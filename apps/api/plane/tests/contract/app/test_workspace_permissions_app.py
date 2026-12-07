@@ -77,7 +77,9 @@ class TestWorkspacePermissionSettings:
         foreign_team = Team.objects.create(name="Foreign", workspace=other_workspace)
 
         unknown = session_client.patch(
-            f"/api/workspaces/{workspace.slug}/permissions/delete_everything/", {"members_allowed": False}, format="json"
+            f"/api/workspaces/{workspace.slug}/permissions/delete_everything/",
+            {"members_allowed": False},
+            format="json",
         )
         foreign = session_client.patch(
             f"/api/workspaces/{workspace.slug}/permissions/create_projects/",
