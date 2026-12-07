@@ -31,6 +31,11 @@
         }
       }
     },
+    "my_work": {
+      "title": "Moja praca",
+      "empty": "Obecnie nic nie jest do Ciebie przypisane. Tutaj pojawią się otwarte elementy pracy przypisane do Ciebie we wszystkich projektach.",
+      "view_all": "Pokaż wszystko"
+    },
     "quick_links": {
       "empty": "Zapisz linki do ważnych rzeczy, które chcesz mieć pod ręką.",
       "add": "Dodaj szybki link",

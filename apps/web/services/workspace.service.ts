@@ -23,6 +23,7 @@ import type {
   TSearchEntityRequestPayload,
   TWidgetEntityData,
   TActivityEntityData,
+  TMyWorkResponse,
   IWorkspaceSidebarNavigationItem,
   IWorkspaceSidebarNavigation,
   IWorkspaceUserPropertiesResponse,
@@ -347,6 +348,14 @@ export class WorkspaceService extends APIService {
         entity_name,
       },
     })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response;
+      });
+  }
+
+  async fetchMyWork(workspaceSlug: string): Promise<TMyWorkResponse> {
+    return this.get(`/api/workspaces/${workspaceSlug}/my-work/`)
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response;

@@ -31,6 +31,11 @@
         }
       }
     },
+    "my_work": {
+      "title": "Il mio lavoro",
+      "empty": "Al momento non Le è assegnato nulla. Qui appariranno gli elementi di lavoro aperti assegnati a Lei in tutti i progetti.",
+      "view_all": "Visualizza tutto"
+    },
     "quick_links": {
       "empty": "Salva link a elementi di lavoro che ti servono.",
       "add": "Aggiungi link rapido",

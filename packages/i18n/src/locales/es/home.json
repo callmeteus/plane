@@ -31,6 +31,11 @@
         }
       }
     },
+    "my_work": {
+      "title": "Mi trabajo",
+      "empty": "No tiene nada asignado en este momento. Aquí aparecerán los elementos de trabajo abiertos asignados a usted en todos los proyectos.",
+      "view_all": "Ver todo"
+    },
     "quick_links": {
       "empty": "Guarda enlaces a cosas de trabajo que te gustaría tener a mano.",
       "add": "Agregar enlace rápido",

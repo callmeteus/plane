@@ -375,6 +375,7 @@ class WorkspaceHomePreference(BaseModel):
     """Preference for the home page of a workspace for a user"""
 
     class HomeWidgetKeys(models.TextChoices):
+        MY_WORK = "my_work", "My Work"
         QUICK_LINKS = "quick_links", "Quick Links"
         RECENTS = "recents", "Recents"
         MY_STICKIES = "my_stickies", "My Stickies"

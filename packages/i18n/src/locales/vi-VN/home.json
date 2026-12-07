@@ -31,6 +31,11 @@
         }
       }
     },
+    "my_work": {
+      "title": "Công việc được giao",
+      "empty": "Hiện chưa có công việc nào được giao cho bạn. Các mục công việc đang mở được giao cho bạn trong tất cả dự án sẽ xuất hiện ở đây.",
+      "view_all": "Xem tất cả"
+    },
     "quick_links": {
       "empty": "Lưu liên kết liên quan đến công việc mà bạn muốn truy cập thuận tiện.",
       "add": "Thêm liên kết nhanh",
