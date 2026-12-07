@@ -54,6 +54,17 @@
         "title": "付箋を削除できませんでした",
         "message": "付箋を削除できませんでした"
       }
+    },
+    "click_to_type_here": "ここをクリックして入力",
+    "colors": {
+      "gray": "グレー",
+      "peach": "ピーチ",
+      "pink": "ピンク",
+      "orange": "オレンジ",
+      "green": "グリーン",
+      "light_blue": "ライトブルー",
+      "dark_blue": "ダークブルー",
+      "purple": "パープル"
     }
   }
 }

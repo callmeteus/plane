@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "비밀 키",
-          "message": "웹훅 페이로드에 로그인하려면 토큰을 생성하세요"
+          "message": "웹훅 페이로드에 로그인하려면 토큰을 생성하세요",
+          "regenerated_message": "새 키가 성공적으로 재생성되었습니다.",
+          "view": "비밀 키 보기",
+          "copy": "비밀 키 복사"
         },
         "options": {
           "all": "모든 항목 보내기",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "비밀 키를 복사하는 중 오류가 발생했습니다."
           }
+        },
+        "empty_state": {
+          "title": "웹훅이 없습니다",
+          "description": "웹훅을 만들어 실시간 업데이트를 받고 작업을 자동화하세요"
+        },
+        "events": {
+          "project_description": "프로젝트가 생성, 업데이트 또는 삭제될 때",
+          "cycle_description": "사이클이 생성, 업데이트 또는 삭제될 때",
+          "work_item_description": "작업 항목이 생성, 업데이트 또는 삭제되거나 사이클 또는 모듈에 추가될 때",
+          "module_description": "모듈이 생성, 업데이트 또는 삭제될 때",
+          "work_item_comments_label": "작업 항목 댓글",
+          "work_item_comments_description": "댓글이 게시, 업데이트 또는 삭제될 때"
+        },
+        "enable_webhook": "웹훅 사용",
+        "delete": {
+          "title": "웹훅 삭제",
+          "confirmation": "이 웹훅을 삭제하시겠습니까? 이후 이벤트는 이 웹훅으로 전송되지 않습니다. 이 작업은 되돌릴 수 없습니다.",
+          "success_message": "웹훅이 삭제되었습니다.",
+          "error_message": "웹훅을 삭제할 수 없습니다. 다시 시도해 주세요.",
+          "danger_zone": "위험 영역",
+          "danger_description": "웹훅을 삭제하면 복구할 수 없습니다. 이후 이벤트는 이 웹훅으로 전송되지 않습니다."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "마지막 사용"
         },
         "expired": "만료됨",
-        "not_used_yet": "아직 사용 안 함"
+        "not_used_yet": "아직 사용 안 함",
+        "empty_state": {
+          "title": "API 토큰이 없습니다",
+          "description": "외부 앱과 안전하고 쉽게 데이터를 공유할 수 있도록 API 토큰을 만드세요. 제어와 보안은 그대로 유지됩니다.",
+          "add_token": "토큰 추가"
+        },
+        "expiry": {
+          "one_week": "1주",
+          "one_month": "1개월",
+          "three_months": "3개월",
+          "one_year": "1년",
+          "custom": "사용자 지정",
+          "custom_date": "사용자 지정 날짜",
+          "set_placeholder": "만료일 설정",
+          "set_date_placeholder": "날짜 설정",
+          "required_error": "만료일을 선택해 주세요."
+        },
+        "copy_secret_key": "비밀 키 복사",
+        "expires_at": "{date} {time}에 만료"
       },
       "integrations": {
         "title": "인테그레이션",

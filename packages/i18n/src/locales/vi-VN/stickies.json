@@ -54,6 +54,17 @@
         "title": "Chưa xóa ghi chú",
         "message": "Không thể xóa ghi chú"
       }
+    },
+    "click_to_type_here": "Nhấp để nhập tại đây",
+    "colors": {
+      "gray": "Xám",
+      "peach": "Đào",
+      "pink": "Hồng",
+      "orange": "Cam",
+      "green": "Xanh lá",
+      "light_blue": "Xanh dương nhạt",
+      "dark_blue": "Xanh dương đậm",
+      "purple": "Tím"
     }
   }
 }

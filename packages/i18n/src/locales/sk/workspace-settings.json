@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Tajný kľúč",
-          "message": "Vygenerujte token na prihlásenie k webhooku"
+          "message": "Vygenerujte token na prihlásenie k webhooku",
+          "regenerated_message": "Nový kľúč bol úspešne vygenerovaný.",
+          "view": "Zobraziť tajný kľúč",
+          "copy": "Kopírovať tajný kľúč"
         },
         "options": {
           "all": "Posielať všetko",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Chyba pri kopírovaní kľúča."
           }
+        },
+        "empty_state": {
+          "title": "Žiadne webhooky",
+          "description": "Vytvorte webhooky, aby ste dostávali aktualizácie v reálnom čase a mohli automatizovať akcie"
+        },
+        "events": {
+          "project_description": "Projekt bol vytvorený, aktualizovaný alebo odstránený",
+          "cycle_description": "Cyklus bol vytvorený, aktualizovaný alebo odstránený",
+          "work_item_description": "Pracovná položka bola vytvorená, aktualizovaná, odstránená alebo pridaná do cyklu či modulu",
+          "module_description": "Modul bol vytvorený, aktualizovaný alebo odstránený",
+          "work_item_comments_label": "Komentáre k pracovným položkám",
+          "work_item_comments_description": "Komentár bol pridaný, aktualizovaný alebo odstránený"
+        },
+        "enable_webhook": "Povoliť webhook",
+        "delete": {
+          "title": "Odstrániť webhook",
+          "confirmation": "Naozaj chcete odstrániť tento webhook? Budúce udalosti sa na tento webhook už nebudú odosielať. Túto akciu nie je možné vrátiť späť.",
+          "success_message": "Webhook bol úspešne odstránený.",
+          "error_message": "Webhook sa nepodarilo odstrániť. Skúste to prosím znova.",
+          "danger_zone": "Nebezpečná zóna",
+          "danger_description": "Po odstránení sa webhook nedá obnoviť. Budúce udalosti sa na tento webhook už nebudú odosielať."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Naposledy použité"
         },
         "expired": "Vypršané",
-        "not_used_yet": "Zatiaľ nepoužité"
+        "not_used_yet": "Zatiaľ nepoužité",
+        "empty_state": {
+          "title": "Žiadne API tokeny",
+          "description": "Vytvárajte API tokeny, aby ste mohli bezpečne a jednoducho zdieľať dáta s externými aplikáciami pri zachovaní kontroly a bezpečnosti.",
+          "add_token": "Pridať token"
+        },
+        "expiry": {
+          "one_week": "1 týždeň",
+          "one_month": "1 mesiac",
+          "three_months": "3 mesiace",
+          "one_year": "1 rok",
+          "custom": "Vlastný",
+          "custom_date": "Vlastný dátum",
+          "set_placeholder": "Nastaviť dátum expirácie",
+          "set_date_placeholder": "Nastaviť dátum",
+          "required_error": "Vyberte dátum expirácie."
+        },
+        "copy_secret_key": "Kopírovať tajný kľúč",
+        "expires_at": "Vyprší {date} o {time}"
       },
       "integrations": {
         "title": "Integrácie",

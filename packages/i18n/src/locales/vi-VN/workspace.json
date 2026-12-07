@@ -278,7 +278,15 @@
       "created": "Đã tạo chế độ xem thành công.",
       "create_error": "Không thể tạo chế độ xem. Vui lòng thử lại.",
       "updated": "Đã cập nhật chế độ xem thành công.",
-      "update_error": "Không thể cập nhật chế độ xem. Vui lòng thử lại."
+      "update_error": "Không thể cập nhật chế độ xem. Vui lòng thử lại.",
+      "deleted_success": "Đã xóa chế độ xem thành công.",
+      "could_not_be_deleted": "Không thể xóa chế độ xem. Vui lòng thử lại.",
+      "create_failed": "Không thể tạo chế độ xem. Vui lòng thử lại.",
+      "update_failed": "Không thể cập nhật chế độ xem. Vui lòng thử lại.",
+      "view_not_found_title": "Không tìm thấy chế độ xem",
+      "view_not_found_message": "Chế độ xem bạn đang cố cập nhật không tồn tại.",
+      "filters_updated": "Đã cập nhật chế độ xem thành công.",
+      "filters_update_error": "Không thể cập nhật chế độ xem của bạn. Vui lòng thử lại."
     }
   },
   "workspace_draft_issues": {

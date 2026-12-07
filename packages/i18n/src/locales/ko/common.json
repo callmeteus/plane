@@ -735,7 +735,40 @@
     },
     "locked": "잠김",
     "leave_confirmation": "이 페이지를 떠나시겠습니까? 저장되지 않은 변경 사항은 사라집니다.",
-    "leave_bulk_selection_confirmation": "이 페이지를 떠나시겠습니까? 현재 대량 작업을 위해 선택한 항목은 사라집니다."
+    "leave_bulk_selection_confirmation": "이 페이지를 떠나시겠습니까? 현재 대량 작업을 위해 선택한 항목은 사라집니다.",
+    "latest_feature": {
+      "text": "페이지가 새롭게 바뀌었습니다! 자유롭게 작성하고 Galileo를 활용해 시작해 보세요.",
+      "image_alt": "Plane – 작업 항목"
+    },
+    "learn_more": "자세히 알아보기",
+    "created_date": "생성 날짜",
+    "only_completed_or_cancelled_modules_can_be_archived": "완료되었거나 취소된 모듈만 보관할 수 있습니다.",
+    "remove_filter": "필터 제거",
+    "invalid_filter": "잘못된 필터",
+    "invalid_filter_description": "이 필터 조건은 더 이상 유효하지 않습니다. 속성이 삭제되었거나 해당 속성에 대한 액세스 권한이 변경되었을 수 있습니다.",
+    "all_filters_applied": "모든 필터가 적용되었습니다",
+    "filter_configuration_error": "필터 구성 오류",
+    "filter_not_configured_error": "이 필터는 올바르게 구성되지 않아 적용할 수 없습니다",
+    "exported_by": "내보낸 사람",
+    "exported_on": "내보낸 날짜",
+    "exported_projects": "내보낸 프로젝트",
+    "exported_projects_count": "{count, plural, one {프로젝트 #개} other {프로젝트 #개}}",
+    "all_projects": "모든 프로젝트",
+    "three_plus_projects": "프로젝트 3개 이상",
+    "add_property": "속성 추가",
+    "group_by_label": "그룹 기준",
+    "add_metric": "측정항목 추가",
+    "no_value": "값 없음",
+    "completion_percentage": "완료율",
+    "not_started": "시작 전",
+    "working_on": "진행 중",
+    "please_select_a_date": "날짜를 선택해 주세요.",
+    "please_select_a_time": "시간을 선택해 주세요.",
+    "edit_label": "레이블 편집",
+    "delete_label": "레이블 삭제",
+    "remove_from_group": "그룹에서 제거",
+    "label_could_not_be_deleted": "레이블을 삭제할 수 없습니다. 다시 시도해 주세요.",
+    "delete_label_title": "레이블 삭제"
   },
   "chart": {
     "x_axis": "X축",
@@ -919,5 +952,6 @@
     "ideal_label": "이상 {title}",
     "x_axis_label": "날짜",
     "y_axis_label": "완료"
-  }
+  },
+  "account_deactivated_successfully": "계정이 비활성화되었습니다."
 }

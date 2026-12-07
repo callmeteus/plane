@@ -219,7 +219,17 @@
       },
       "switch": "Switch estimate system",
       "current": "Current estimate system",
-      "select": "Select an estimate system"
+      "select": "Select an estimate system",
+      "list_title": "შეფასებების სია",
+      "archived_title": "დაარქივებული შეფასებები",
+      "toggle_aria_label": "შეფასებების ჩართვა/გამორთვა",
+      "delete": {
+        "success_title": "შეფასება წაიშალა",
+        "success_message": "შეფასება წაიშალა თქვენი პროექტიდან.",
+        "error_message": "შეფასების წაშლა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.",
+        "title": "შეფასების სისტემის წაშლა",
+        "button": "შეფასების წაშლა"
+      }
     },
     "automations": {
       "label": "ავტომატიზაციები",

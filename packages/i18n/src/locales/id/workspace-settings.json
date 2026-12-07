@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Kunci rahasia",
-          "message": "Hasilkan token untuk masuk ke payload webhook"
+          "message": "Hasilkan token untuk masuk ke payload webhook",
+          "regenerated_message": "Kunci baru berhasil dibuat ulang.",
+          "view": "Lihat kunci rahasia",
+          "copy": "Salin kunci rahasia"
         },
         "options": {
           "all": "Kirim saya semuanya",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Terjadi kesalahan saat menyalin kunci rahasia."
           }
+        },
+        "empty_state": {
+          "title": "Belum ada webhook",
+          "description": "Buat webhook untuk menerima pembaruan real-time dan mengotomatiskan tindakan"
+        },
+        "events": {
+          "project_description": "Proyek dibuat, diperbarui, atau dihapus",
+          "cycle_description": "Siklus dibuat, diperbarui, atau dihapus",
+          "work_item_description": "Item kerja dibuat, diperbarui, dihapus, atau ditambahkan ke siklus atau modul",
+          "module_description": "Modul dibuat, diperbarui, atau dihapus",
+          "work_item_comments_label": "Komentar item kerja",
+          "work_item_comments_description": "Komentar dikirim, diperbarui, atau dihapus"
+        },
+        "enable_webhook": "Aktifkan webhook",
+        "delete": {
+          "title": "Hapus webhook",
+          "confirmation": "Anda yakin ingin menghapus webhook ini? Peristiwa mendatang tidak akan dikirim ke webhook ini. Tindakan ini tidak dapat dibatalkan.",
+          "success_message": "Webhook berhasil dihapus.",
+          "error_message": "Webhook tidak dapat dihapus. Silakan coba lagi.",
+          "danger_zone": "Zona berbahaya",
+          "danger_description": "Setelah webhook dihapus, webhook tidak dapat dipulihkan. Peristiwa mendatang tidak akan dikirim ke webhook ini."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Terakhir digunakan"
         },
         "expired": "Kedaluwarsa",
-        "not_used_yet": "Belum digunakan"
+        "not_used_yet": "Belum digunakan",
+        "empty_state": {
+          "title": "Belum ada API token",
+          "description": "Buat API token untuk berbagi data dengan aman dan mudah dengan aplikasi eksternal, dengan tetap menjaga kontrol dan keamanan.",
+          "add_token": "Tambah token"
+        },
+        "expiry": {
+          "one_week": "1 minggu",
+          "one_month": "1 bulan",
+          "three_months": "3 bulan",
+          "one_year": "1 tahun",
+          "custom": "Kustom",
+          "custom_date": "Tanggal kustom",
+          "set_placeholder": "Atur tanggal kedaluwarsa",
+          "set_date_placeholder": "Atur tanggal",
+          "required_error": "Silakan pilih tanggal kedaluwarsa."
+        },
+        "copy_secret_key": "Salin kunci rahasia",
+        "expires_at": "Kedaluwarsa pada {date} pukul {time}"
       },
       "integrations": {
         "title": "Integrasi",

@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "No results found",
       "clear_search": "Clear search",
-      "go_to_advanced_search": "Go to advanced search"
+      "go_to_advanced_search": "Go to advanced search",
+      "no_views_found": "No views found",
+      "no_workspaces_found": "No workspaces found",
+      "no_modules_found": "No modules found",
+      "no_cycles_found": "No cycles found",
+      "no_labels_found": "No labels found",
+      "no_projects_found": "No projects found",
+      "no_settings_found": "No settings found",
+      "no_estimate_found": "No estimate found"
     },
     "footer": {
       "workspace_level": "Workspace level"
@@ -193,6 +201,13 @@
       "preferences": "Preferences",
       "help": "Help"
     },
-    "commands_search_placeholder": "Search commands..."
+    "commands_search_placeholder": "Search commands...",
+    "toasts": {
+      "theme_updated": "Theme updated",
+      "generic_error": "Some error occurred",
+      "module_update_error": "Module could not be updated. Please try again.",
+      "epic_update_error": "Epic could not be updated. Please try again.",
+      "work_item_update_error": "Work item could not be updated. Please try again."
+    }
   }
 }

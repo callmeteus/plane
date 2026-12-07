@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Không tìm thấy kết quả",
       "clear_search": "Xóa tìm kiếm",
-      "go_to_advanced_search": "Đi đến tìm kiếm nâng cao"
+      "go_to_advanced_search": "Đi đến tìm kiếm nâng cao",
+      "no_views_found": "Không tìm thấy chế độ xem",
+      "no_workspaces_found": "Không tìm thấy workspace",
+      "no_modules_found": "Không tìm thấy mô-đun",
+      "no_cycles_found": "Không tìm thấy chu kỳ",
+      "no_labels_found": "Không tìm thấy nhãn",
+      "no_projects_found": "Không tìm thấy dự án",
+      "no_settings_found": "Không tìm thấy cài đặt",
+      "no_estimate_found": "Không tìm thấy ước lượng"
     },
     "footer": {
       "workspace_level": "Cấp không gian làm việc"
@@ -193,6 +201,13 @@
       "preferences": "Tùy chọn",
       "help": "Trợ giúp"
     },
-    "commands_search_placeholder": "Tìm kiếm lệnh..."
+    "commands_search_placeholder": "Tìm kiếm lệnh...",
+    "toasts": {
+      "theme_updated": "Đã cập nhật chủ đề",
+      "generic_error": "Đã xảy ra lỗi",
+      "module_update_error": "Không thể cập nhật mô-đun. Vui lòng thử lại.",
+      "epic_update_error": "Không thể cập nhật Epic. Vui lòng thử lại.",
+      "work_item_update_error": "Không thể cập nhật mục công việc. Vui lòng thử lại."
+    }
   }
 }

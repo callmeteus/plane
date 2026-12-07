@@ -219,7 +219,17 @@
       },
       "switch": "Prepnúť systém odhadov",
       "current": "Aktuálny systém odhadov",
-      "select": "Vyberte systém odhadov"
+      "select": "Vyberte systém odhadov",
+      "list_title": "Zoznam odhadov",
+      "archived_title": "Archivované odhady",
+      "toggle_aria_label": "Prepnúť odhady",
+      "delete": {
+        "success_title": "Odhad bol odstránený",
+        "success_message": "Odhad bol odstránený z vášho projektu.",
+        "error_message": "Odhad sa nepodarilo odstrániť. Skúste to prosím znova.",
+        "title": "Odstrániť systém odhadov",
+        "button": "Odstrániť odhad"
+      }
     },
     "automations": {
       "label": "Automatizácie",

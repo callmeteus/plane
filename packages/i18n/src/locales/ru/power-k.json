@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Ничего не найдено",
       "clear_search": "Очистить поиск",
-      "go_to_advanced_search": "Перейти к расширенному поиску"
+      "go_to_advanced_search": "Перейти к расширенному поиску",
+      "no_views_found": "Представления не найдены",
+      "no_workspaces_found": "Рабочие пространства не найдены",
+      "no_modules_found": "Модули не найдены",
+      "no_cycles_found": "Циклы не найдены",
+      "no_labels_found": "Метки не найдены",
+      "no_projects_found": "Проекты не найдены",
+      "no_settings_found": "Настройки не найдены",
+      "no_estimate_found": "Оценка не найдена"
     },
     "footer": {
       "workspace_level": "Уровень рабочего пространства"
@@ -193,6 +201,13 @@
       "preferences": "Настройки",
       "help": "Помощь"
     },
-    "commands_search_placeholder": "Поиск команд..."
+    "commands_search_placeholder": "Поиск команд...",
+    "toasts": {
+      "theme_updated": "Тема обновлена",
+      "generic_error": "Произошла ошибка",
+      "module_update_error": "Не удалось обновить модуль. Попробуйте ещё раз.",
+      "epic_update_error": "Не удалось обновить эпик. Попробуйте ещё раз.",
+      "work_item_update_error": "Не удалось обновить рабочий элемент. Попробуйте ещё раз."
+    }
   }
 }

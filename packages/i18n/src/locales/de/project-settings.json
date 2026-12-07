@@ -219,7 +219,17 @@
       },
       "switch": "Schätzsystem wechseln",
       "current": "Aktuelles Schätzsystem",
-      "select": "Wählen Sie ein Schätzsystem"
+      "select": "Wählen Sie ein Schätzsystem",
+      "list_title": "Schätzungsliste",
+      "archived_title": "Archivierte Schätzungen",
+      "toggle_aria_label": "Schätzungen umschalten",
+      "delete": {
+        "success_title": "Schätzung gelöscht",
+        "success_message": "Die Schätzung wurde aus Ihrem Projekt entfernt.",
+        "error_message": "Die Schätzung konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
+        "title": "Schätzungssystem löschen",
+        "button": "Schätzung löschen"
+      }
     },
     "automations": {
       "label": "Automatisierungen",

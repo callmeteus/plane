@@ -219,7 +219,17 @@
       },
       "switch": "見積もりシステムの切り替え",
       "current": "現在の見積もりシステム",
-      "select": "見積もりシステムを選択"
+      "select": "見積もりシステムを選択",
+      "list_title": "見積もりの一覧",
+      "archived_title": "アーカイブされた見積もり",
+      "toggle_aria_label": "見積もりの切り替え",
+      "delete": {
+        "success_title": "見積もりを削除しました",
+        "success_message": "見積もりをプロジェクトから削除しました。",
+        "error_message": "見積もりを削除できませんでした。もう一度お試しください。",
+        "title": "見積もりシステムを削除",
+        "button": "見積もりを削除"
+      }
     },
     "automations": {
       "label": "自動化",

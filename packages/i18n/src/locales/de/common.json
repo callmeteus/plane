@@ -735,7 +735,40 @@
     },
     "locked": "Gesperrt",
     "leave_confirmation": "Seite wirklich verlassen? Ihre Änderungen werden möglicherweise nicht gespeichert.",
-    "leave_bulk_selection_confirmation": "Seite wirklich verlassen? Ihre aktuelle Auswahl für die Massenbearbeitung geht verloren."
+    "leave_bulk_selection_confirmation": "Seite wirklich verlassen? Ihre aktuelle Auswahl für die Massenbearbeitung geht verloren.",
+    "latest_feature": {
+      "text": "Seiten bekommen ein Facelift! Schreiben Sie einfach drauflos und lassen Sie sich mit Galileo den Einstieg erleichtern.",
+      "image_alt": "Plane – Arbeitselemente"
+    },
+    "learn_more": "Mehr erfahren",
+    "created_date": "Erstellungsdatum",
+    "only_completed_or_cancelled_modules_can_be_archived": "Module können nur archiviert werden, wenn sie abgeschlossen oder abgebrochen sind.",
+    "remove_filter": "Filter entfernen",
+    "invalid_filter": "Ungültiger Filter",
+    "invalid_filter_description": "Diese Filterbedingung ist nicht mehr gültig. Die Eigenschaft wurde möglicherweise gelöscht oder Ihr Zugriff darauf wurde geändert.",
+    "all_filters_applied": "Alle Filter angewendet",
+    "filter_configuration_error": "Fehler bei der Filterkonfiguration",
+    "filter_not_configured_error": "Dieser Filter ist nicht richtig konfiguriert und kann nicht angewendet werden",
+    "exported_by": "Exportiert von",
+    "exported_on": "Exportiert am",
+    "exported_projects": "Exportierte Projekte",
+    "exported_projects_count": "{count, plural, one {# Projekt} other {# Projekte}}",
+    "all_projects": "Alle Projekte",
+    "three_plus_projects": "3+ Projekte",
+    "add_property": "Eigenschaft hinzufügen",
+    "group_by_label": "Gruppieren nach",
+    "add_metric": "Kennzahl hinzufügen",
+    "no_value": "Kein Wert",
+    "completion_percentage": "Abschlussquote",
+    "not_started": "Nicht gestartet",
+    "working_on": "In Bearbeitung",
+    "please_select_a_date": "Bitte wählen Sie ein Datum aus.",
+    "please_select_a_time": "Bitte wählen Sie eine Uhrzeit aus.",
+    "edit_label": "Label bearbeiten",
+    "delete_label": "Label löschen",
+    "remove_from_group": "Aus Gruppe entfernen",
+    "label_could_not_be_deleted": "Das Label konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
+    "delete_label_title": "Label löschen"
   },
   "chart": {
     "x_axis": "X-Achse",
@@ -919,5 +952,6 @@
     "ideal_label": "Ideal {title}",
     "x_axis_label": "Datum",
     "y_axis_label": "Fertigstellung"
-  }
+  },
+  "account_deactivated_successfully": "Konto erfolgreich deaktiviert."
 }

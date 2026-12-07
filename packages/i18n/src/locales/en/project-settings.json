@@ -219,7 +219,17 @@
       },
       "switch": "Switch estimate system",
       "current": "Current estimate system",
-      "select": "Select an estimate system"
+      "select": "Select an estimate system",
+      "list_title": "Estimates list",
+      "archived_title": "Archived estimates",
+      "toggle_aria_label": "Toggle estimates",
+      "delete": {
+        "success_title": "Estimate deleted",
+        "success_message": "Estimate has been removed from your project.",
+        "error_message": "We were unable to delete the estimate, please try again.",
+        "title": "Delete Estimate System",
+        "button": "Delete Estimate"
+      }
     },
     "automations": {
       "label": "Automations",

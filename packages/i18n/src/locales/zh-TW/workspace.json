@@ -278,7 +278,15 @@
       "created": "視圖建立成功。",
       "create_error": "無法建立視圖，請再試一次。",
       "updated": "視圖更新成功。",
-      "update_error": "無法更新視圖，請再試一次。"
+      "update_error": "無法更新視圖，請再試一次。",
+      "deleted_success": "檢視已成功刪除。",
+      "could_not_be_deleted": "無法刪除檢視，請再試一次。",
+      "create_failed": "無法建立檢視，請再試一次。",
+      "update_failed": "無法更新檢視，請再試一次。",
+      "view_not_found_title": "無法找到檢視",
+      "view_not_found_message": "您要更新的檢視不存在。",
+      "filters_updated": "您的檢視已成功更新。",
+      "filters_update_error": "無法更新您的檢視，請再試一次。"
     }
   },
   "workspace_draft_issues": {

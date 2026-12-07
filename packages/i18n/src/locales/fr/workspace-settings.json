@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Clé secrète",
-          "message": "Générer un jeton pour signer la charge utile du webhook"
+          "message": "Générer un jeton pour signer la charge utile du webhook",
+          "regenerated_message": "Nouvelle clé régénérée avec succès.",
+          "view": "Afficher la clé secrète",
+          "copy": "Copier la clé secrète"
         },
         "options": {
           "all": "Envoyez-moi tout",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Une erreur s’est produite lors de la copie de la clé secrète."
           }
+        },
+        "empty_state": {
+          "title": "Aucun webhook",
+          "description": "Créez des webhooks pour recevoir des mises à jour en temps réel et automatiser des actions"
+        },
+        "events": {
+          "project_description": "Projet créé, mis à jour ou supprimé",
+          "cycle_description": "Cycle créé, mis à jour ou supprimé",
+          "work_item_description": "Élément de travail créé, mis à jour, supprimé ou ajouté à un cycle ou à un module",
+          "module_description": "Module créé, mis à jour ou supprimé",
+          "work_item_comments_label": "Commentaires des éléments de travail",
+          "work_item_comments_description": "Commentaire publié, mis à jour ou supprimé"
+        },
+        "enable_webhook": "Activer le webhook",
+        "delete": {
+          "title": "Supprimer le webhook",
+          "confirmation": "Voulez-vous vraiment supprimer ce webhook ? Les événements futurs ne seront plus envoyés à ce webhook. Cette action est irréversible.",
+          "success_message": "Webhook supprimé avec succès.",
+          "error_message": "Le webhook n'a pas pu être supprimé. Veuillez réessayer.",
+          "danger_zone": "Zone dangereuse",
+          "danger_description": "Une fois le webhook supprimé, il ne peut pas être restauré. Les événements futurs ne seront plus envoyés à ce webhook."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Dernière utilisation"
         },
         "expired": "Expiré",
-        "not_used_yet": "Pas encore utilisé"
+        "not_used_yet": "Pas encore utilisé",
+        "empty_state": {
+          "title": "Aucun jeton API",
+          "description": "Créez des jetons API pour partager vos données en toute sécurité et simplicité avec des applications externes, tout en gardant le contrôle.",
+          "add_token": "Ajouter un jeton"
+        },
+        "expiry": {
+          "one_week": "1 semaine",
+          "one_month": "1 mois",
+          "three_months": "3 mois",
+          "one_year": "1 an",
+          "custom": "Personnalisée",
+          "custom_date": "Date personnalisée",
+          "set_placeholder": "Définir la date d'expiration",
+          "set_date_placeholder": "Définir la date",
+          "required_error": "Veuillez sélectionner une date d'expiration."
+        },
+        "copy_secret_key": "Copier la clé secrète",
+        "expires_at": "Expire le {date} à {time}"
       },
       "integrations": {
         "title": "Intégrations",

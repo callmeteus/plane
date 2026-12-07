@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import type React from "react";
 import { useEffect, useState, useCallback } from "react";
 // plane imports
@@ -33,6 +34,7 @@ const toolbarItems = TOOLBAR_ITEMS.sticky;
 const preserveEditorFocus = (e: React.MouseEvent) => e.preventDefault();
 
 export function StickyEditorToolbar(props: Props) {
+  const { t } = useTranslation();
   const { executeCommand, editorRef, handleColorChange, handleDelete } = props;
 
   // State to manage active states of toolbar items
@@ -67,14 +69,14 @@ export function StickyEditorToolbar(props: Props) {
     <TooltipProvider>
       <div className="flex h-full w-full items-center justify-between">
         <div className="-ml-2.5 flex items-center">
-          <Toolbar size="sm" elevation="flat" aria-label="Formatting toolbar">
+          <Toolbar size="sm" elevation="flat" aria-label={t("page_editor.toolbar.formatting_toolbar")}>
             {/* color palette */}
             <Popover open={showColorPalette} onOpenChange={setShowColorPalette}>
-              <Tooltip label="Background color">
+              <Tooltip label={t("background_color")}>
                 <PopoverTrigger
                   render={
                     <ToolbarButton
-                      aria-label="Background color"
+                      aria-label={t("background_color")}
                       icon={<Icon icon={PaletteOutline} />}
                       onMouseDown={preserveEditorFocus}
                     />

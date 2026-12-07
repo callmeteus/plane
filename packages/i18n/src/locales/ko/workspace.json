@@ -278,7 +278,15 @@
       "created": "뷰를 생성했습니다.",
       "create_error": "뷰를 생성할 수 없습니다. 다시 시도해 주세요.",
       "updated": "뷰를 업데이트했습니다.",
-      "update_error": "뷰를 업데이트할 수 없습니다. 다시 시도해 주세요."
+      "update_error": "뷰를 업데이트할 수 없습니다. 다시 시도해 주세요.",
+      "deleted_success": "보기가 삭제되었습니다.",
+      "could_not_be_deleted": "보기를 삭제할 수 없습니다. 다시 시도해 주세요.",
+      "create_failed": "보기를 만들 수 없습니다. 다시 시도해 주세요.",
+      "update_failed": "보기를 업데이트할 수 없습니다. 다시 시도해 주세요.",
+      "view_not_found_title": "보기를 찾을 수 없습니다",
+      "view_not_found_message": "업데이트하려는 보기가 존재하지 않습니다.",
+      "filters_updated": "보기가 업데이트되었습니다.",
+      "filters_update_error": "보기를 업데이트할 수 없습니다. 다시 시도해 주세요."
     }
   },
   "workspace_draft_issues": {

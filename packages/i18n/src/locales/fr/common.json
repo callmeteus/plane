@@ -735,7 +735,40 @@
     },
     "locked": "Verrouillé",
     "leave_confirmation": "Voulez-vous vraiment quitter la page ? Les modifications non enregistrées seront perdues.",
-    "leave_bulk_selection_confirmation": "Voulez-vous vraiment quitter la page ? Votre sélection actuelle pour l’opération groupée sera perdue."
+    "leave_bulk_selection_confirmation": "Voulez-vous vraiment quitter la page ? Votre sélection actuelle pour l’opération groupée sera perdue.",
+    "latest_feature": {
+      "text": "Les pages ont fait peau neuve ! Écrivez ce que vous voulez et utilisez Galileo pour vous lancer.",
+      "image_alt": "Plane – Éléments de travail"
+    },
+    "learn_more": "En savoir plus",
+    "created_date": "Date de création",
+    "only_completed_or_cancelled_modules_can_be_archived": "Seuls les modules terminés ou annulés peuvent être archivés.",
+    "remove_filter": "Supprimer le filtre",
+    "invalid_filter": "Filtre invalide",
+    "invalid_filter_description": "Cette condition de filtre n'est plus valide. La propriété a peut-être été supprimée ou votre accès à celle-ci a peut-être changé.",
+    "all_filters_applied": "Tous les filtres sont appliqués",
+    "filter_configuration_error": "Erreur de configuration du filtre",
+    "filter_not_configured_error": "Ce filtre n'est pas correctement configuré et ne peut pas être appliqué",
+    "exported_by": "Exporté par",
+    "exported_on": "Exporté le",
+    "exported_projects": "Projets exportés",
+    "exported_projects_count": "{count, plural, one {# projet} many {# projets} other {# projets}}",
+    "all_projects": "Tous les projets",
+    "three_plus_projects": "3+ projets",
+    "add_property": "Ajouter une propriété",
+    "group_by_label": "Grouper par",
+    "add_metric": "Ajouter une métrique",
+    "no_value": "Aucune valeur",
+    "completion_percentage": "Pourcentage d'achèvement",
+    "not_started": "Non démarré",
+    "working_on": "En cours",
+    "please_select_a_date": "Veuillez sélectionner une date.",
+    "please_select_a_time": "Veuillez sélectionner une heure.",
+    "edit_label": "Modifier l'étiquette",
+    "delete_label": "Supprimer l'étiquette",
+    "remove_from_group": "Retirer du groupe",
+    "label_could_not_be_deleted": "L'étiquette n'a pas pu être supprimée. Veuillez réessayer.",
+    "delete_label_title": "Supprimer l'étiquette"
   },
   "chart": {
     "x_axis": "Axe X",
@@ -919,5 +952,6 @@
     "ideal_label": "Idéal {title}",
     "x_axis_label": "Date",
     "y_axis_label": "Achèvement"
-  }
+  },
+  "account_deactivated_successfully": "Compte désactivé avec succès."
 }

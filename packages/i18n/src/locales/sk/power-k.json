@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Nenašli sa žiadne výsledky",
       "clear_search": "Vymazať vyhľadávanie",
-      "go_to_advanced_search": "Prejsť na pokročilé vyhľadávanie"
+      "go_to_advanced_search": "Prejsť na pokročilé vyhľadávanie",
+      "no_views_found": "Nenašli sa žiadne pohľady",
+      "no_workspaces_found": "Nenašli sa žiadne workspaces",
+      "no_modules_found": "Nenašli sa žiadne moduly",
+      "no_cycles_found": "Nenašli sa žiadne cykly",
+      "no_labels_found": "Nenašli sa žiadne štítky",
+      "no_projects_found": "Nenašli sa žiadne projekty",
+      "no_settings_found": "Nenašli sa žiadne nastavenia",
+      "no_estimate_found": "Nenašiel sa žiadny odhad"
     },
     "footer": {
       "workspace_level": "Úroveň pracovného priestoru"
@@ -193,6 +201,13 @@
       "preferences": "Predvoľby",
       "help": "Pomoc"
     },
-    "commands_search_placeholder": "Hľadať príkazy..."
+    "commands_search_placeholder": "Hľadať príkazy...",
+    "toasts": {
+      "theme_updated": "Téma bola aktualizovaná",
+      "generic_error": "Došlo k chybe",
+      "module_update_error": "Modul sa nepodarilo aktualizovať. Skúste to prosím znova.",
+      "epic_update_error": "Epik sa nepodarilo aktualizovať. Skúste to prosím znova.",
+      "work_item_update_error": "Pracovnú položku sa nepodarilo aktualizovať. Skúste to prosím znova."
+    }
   }
 }

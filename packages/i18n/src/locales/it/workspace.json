@@ -278,7 +278,15 @@
       "created": "Visualizzazione creata con successo.",
       "create_error": "Impossibile creare la visualizzazione. Riprovi.",
       "updated": "Visualizzazione aggiornata con successo.",
-      "update_error": "Impossibile aggiornare la visualizzazione. Riprovi."
+      "update_error": "Impossibile aggiornare la visualizzazione. Riprovi.",
+      "deleted_success": "Visualizzazione eliminata con successo.",
+      "could_not_be_deleted": "Impossibile eliminare la visualizzazione. Riprovi.",
+      "create_failed": "Impossibile creare la visualizzazione. Riprovi.",
+      "update_failed": "Impossibile aggiornare la visualizzazione. Riprovi.",
+      "view_not_found_title": "Impossibile trovare la visualizzazione",
+      "view_not_found_message": "La visualizzazione che sta cercando di aggiornare non esiste.",
+      "filters_updated": "La visualizzazione è stata aggiornata con successo.",
+      "filters_update_error": "Impossibile aggiornare la visualizzazione. Riprovi."
     }
   },
   "workspace_draft_issues": {

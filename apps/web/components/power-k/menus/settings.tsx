@@ -5,6 +5,8 @@
  */
 
 import React from "react";
+// plane imports
+import { useTranslation } from "@plane/i18n";
 import { observer } from "mobx-react";
 // local imports
 import { PowerKMenuBuilder } from "./builder";
@@ -22,6 +24,7 @@ type Props = {
 };
 
 export const PowerKSettingsMenu = observer(function PowerKSettingsMenu({ settings, onSelect }: Props) {
+  const { t } = useTranslation();
   return (
     <PowerKMenuBuilder
       items={settings}
@@ -30,7 +33,7 @@ export const PowerKSettingsMenu = observer(function PowerKSettingsMenu({ setting
       getValue={(setting) => setting.label}
       getLabel={(setting) => setting.label}
       onSelect={onSelect}
-      emptyText="No settings found"
+      emptyText={t("power_k.search_menu.no_settings_found")}
     />
   );
 });

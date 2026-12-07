@@ -54,6 +54,17 @@
         "title": "Yapışkan not kaldırılamadı",
         "message": "Yapışkan not kaldırılamadı"
       }
+    },
+    "click_to_type_here": "Buraya yazmak için tıklayın",
+    "colors": {
+      "gray": "Gri",
+      "peach": "Şeftali",
+      "pink": "Pembe",
+      "orange": "Turuncu",
+      "green": "Yeşil",
+      "light_blue": "Açık mavi",
+      "dark_blue": "Koyu mavi",
+      "purple": "Mor"
     }
   }
 }

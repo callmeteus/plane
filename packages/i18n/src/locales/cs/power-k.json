@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Nenalezeny žádné výsledky",
       "clear_search": "Vymazat hledání",
-      "go_to_advanced_search": "Přejít na pokročilé hledání"
+      "go_to_advanced_search": "Přejít na pokročilé hledání",
+      "no_views_found": "Nenalezeny žádné pohledy",
+      "no_workspaces_found": "Nenalezeny žádné workspaces",
+      "no_modules_found": "Nenalezeny žádné moduly",
+      "no_cycles_found": "Nenalezeny žádné cykly",
+      "no_labels_found": "Nenalezeny žádné štítky",
+      "no_projects_found": "Nenalezeny žádné projekty",
+      "no_settings_found": "Nenalezena žádná nastavení",
+      "no_estimate_found": "Nenalezen žádný odhad"
     },
     "footer": {
       "workspace_level": "Úroveň pracovního prostoru"
@@ -193,6 +201,13 @@
       "preferences": "Předvolby",
       "help": "Nápověda"
     },
-    "commands_search_placeholder": "Hledat příkazy..."
+    "commands_search_placeholder": "Hledat příkazy...",
+    "toasts": {
+      "theme_updated": "Motiv byl aktualizován",
+      "generic_error": "Došlo k chybě",
+      "module_update_error": "Modul nelze aktualizovat. Zkuste to prosím znovu.",
+      "epic_update_error": "Epik nelze aktualizovat. Zkuste to prosím znovu.",
+      "work_item_update_error": "Pracovní položku nelze aktualizovat. Zkuste to prosím znovu."
+    }
   }
 }

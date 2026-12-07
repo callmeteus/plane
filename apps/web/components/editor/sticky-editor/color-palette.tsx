@@ -4,51 +4,53 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import type { TSticky } from "@plane/types";
 
 export const STICKY_COLORS_LIST: {
   key: string;
-  label: string;
+  /** Translation key of the colour name */
+  i18n_label: string;
   backgroundColor: string;
 }[] = [
   {
     key: "gray",
-    label: "Gray",
+    i18n_label: "stickies.colors.gray",
     backgroundColor: "var(--editor-colors-gray-background)",
   },
   {
     key: "peach",
-    label: "Peach",
+    i18n_label: "stickies.colors.peach",
     backgroundColor: "var(--editor-colors-peach-background)",
   },
   {
     key: "pink",
-    label: "Pink",
+    i18n_label: "stickies.colors.pink",
     backgroundColor: "var(--editor-colors-pink-background)",
   },
   {
     key: "orange",
-    label: "Orange",
+    i18n_label: "stickies.colors.orange",
     backgroundColor: "var(--editor-colors-orange-background)",
   },
   {
     key: "green",
-    label: "Green",
+    i18n_label: "stickies.colors.green",
     backgroundColor: "var(--editor-colors-green-background)",
   },
   {
     key: "light-blue",
-    label: "Light blue",
+    i18n_label: "stickies.colors.light_blue",
     backgroundColor: "var(--editor-colors-light-blue-background)",
   },
   {
     key: "dark-blue",
-    label: "Dark blue",
+    i18n_label: "stickies.colors.dark_blue",
     backgroundColor: "var(--editor-colors-dark-blue-background)",
   },
   {
     key: "purple",
-    label: "Purple",
+    i18n_label: "stickies.colors.purple",
     backgroundColor: "var(--editor-colors-purple-background)",
   },
 ];
@@ -58,16 +60,17 @@ type TProps = {
 };
 
 export function ColorPalette(props: TProps) {
+  const { t } = useTranslation();
   const { handleUpdate } = props;
   return (
     <div className="space-y-1.5">
-      <p className="text-caption-sm-semibold text-tertiary">Background colors</p>
-      <div role="group" aria-label="Background colors" className="flex items-center gap-2">
+      <p className="text-caption-sm-semibold text-tertiary">{t("page_editor.toolbar.background_colors")}</p>
+      <div role="group" aria-label={t("page_editor.toolbar.background_colors")} className="flex items-center gap-2">
         {STICKY_COLORS_LIST.map((color) => (
           <button
             key={color.key}
             type="button"
-            aria-label={color.label}
+            aria-label={t(color.i18n_label)}
             onClick={() => {
               handleUpdate({
                 background_color: color.key,

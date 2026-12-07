@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Не знайдено результатів",
       "clear_search": "Очистити пошук",
-      "go_to_advanced_search": "Перейти до розширеного пошуку"
+      "go_to_advanced_search": "Перейти до розширеного пошуку",
+      "no_views_found": "Подання не знайдено",
+      "no_workspaces_found": "Робочі простори не знайдено",
+      "no_modules_found": "Модулів не знайдено",
+      "no_cycles_found": "Циклів не знайдено",
+      "no_labels_found": "Мітки не знайдено",
+      "no_projects_found": "Проєктів не знайдено",
+      "no_settings_found": "Налаштувань не знайдено",
+      "no_estimate_found": "Оцінку не знайдено"
     },
     "footer": {
       "workspace_level": "Рівень робочого простору"
@@ -193,6 +201,13 @@
       "preferences": "Налаштування",
       "help": "Довідка"
     },
-    "commands_search_placeholder": "Пошук команд..."
+    "commands_search_placeholder": "Пошук команд...",
+    "toasts": {
+      "theme_updated": "Тему оновлено",
+      "generic_error": "Сталася помилка",
+      "module_update_error": "Не вдалося оновити модуль. Спробуйте ще раз.",
+      "epic_update_error": "Не вдалося оновити епік. Спробуйте ще раз.",
+      "work_item_update_error": "Не вдалося оновити робочу одиницю. Спробуйте ще раз."
+    }
   }
 }

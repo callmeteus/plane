@@ -278,7 +278,15 @@
       "created": "Görünüm başarıyla oluşturuldu.",
       "create_error": "Görünüm oluşturulamadı. Lütfen tekrar deneyin.",
       "updated": "Görünüm başarıyla güncellendi.",
-      "update_error": "Görünüm güncellenemedi. Lütfen tekrar deneyin."
+      "update_error": "Görünüm güncellenemedi. Lütfen tekrar deneyin.",
+      "deleted_success": "Görünüm başarıyla silindi.",
+      "could_not_be_deleted": "Görünüm silinemedi. Lütfen tekrar deneyin.",
+      "create_failed": "Görünüm oluşturulamadı. Lütfen tekrar deneyin.",
+      "update_failed": "Görünüm güncellenemedi. Lütfen tekrar deneyin.",
+      "view_not_found_title": "Görünüm bulunamadı",
+      "view_not_found_message": "Güncellenmeye çalışılan görünüm mevcut değil.",
+      "filters_updated": "Görünümünüz başarıyla güncellendi.",
+      "filters_update_error": "Görünümünüz güncellenemedi. Lütfen tekrar deneyin."
     }
   },
   "workspace_draft_issues": {

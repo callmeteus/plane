@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Nenhum resultado encontrado",
       "clear_search": "Limpar pesquisa",
-      "go_to_advanced_search": "Ir para pesquisa avançada"
+      "go_to_advanced_search": "Ir para pesquisa avançada",
+      "no_views_found": "Nenhuma visualização encontrada",
+      "no_workspaces_found": "Nenhum workspace encontrado",
+      "no_modules_found": "Nenhum módulo encontrado",
+      "no_cycles_found": "Nenhum ciclo encontrado",
+      "no_labels_found": "Nenhuma etiqueta encontrada",
+      "no_projects_found": "Nenhum projeto encontrado",
+      "no_settings_found": "Nenhuma configuração encontrada",
+      "no_estimate_found": "Nenhuma estimativa encontrada"
     },
     "footer": {
       "workspace_level": "Nível do workspace"
@@ -193,6 +201,13 @@
       "preferences": "Preferências",
       "help": "Ajuda"
     },
-    "commands_search_placeholder": "Pesquisar comandos..."
+    "commands_search_placeholder": "Pesquisar comandos...",
+    "toasts": {
+      "theme_updated": "Tema atualizado",
+      "generic_error": "Ocorreu um erro",
+      "module_update_error": "Não foi possível atualizar o módulo. Tente novamente.",
+      "epic_update_error": "Não foi possível atualizar o Epic. Tente novamente.",
+      "work_item_update_error": "Não foi possível atualizar o item de trabalho. Tente novamente."
+    }
   }
 }

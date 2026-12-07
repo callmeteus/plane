@@ -70,6 +70,7 @@ export const ForgotPasswordForm = observer(function ForgotPasswordForm() {
           message: t("auth.forgot_password.toast.success.message"),
         });
         setResendCodeTimer(30);
+        return;
       })
       .catch((err) => {
         setToast({
@@ -82,7 +83,10 @@ export const ForgotPasswordForm = observer(function ForgotPasswordForm() {
 
   return (
     <FormContainer>
-      <AuthFormHeader title="Reset password" description="Regain access to your account." />
+      <AuthFormHeader
+        title={t("auth.forgot_password.form_title")}
+        description={t("auth.forgot_password.form_description")}
+      />
       <form onSubmit={handleSubmit(handleForgotPassword)} className="space-y-4">
         <div className="space-y-1">
           <Controller

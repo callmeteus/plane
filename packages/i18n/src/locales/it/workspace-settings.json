@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Chiave segreta",
-          "message": "Genera un token per accedere al payload del webhook"
+          "message": "Genera un token per accedere al payload del webhook",
+          "regenerated_message": "Nuova chiave rigenerata con successo.",
+          "view": "Visualizza chiave segreta",
+          "copy": "Copia chiave segreta"
         },
         "options": {
           "all": "Inviami tutto",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Errore durante la copia della chiave segreta."
           }
+        },
+        "empty_state": {
+          "title": "Nessun webhook",
+          "description": "Crei webhook per ricevere aggiornamenti in tempo reale e automatizzare le azioni"
+        },
+        "events": {
+          "project_description": "Progetto creato, aggiornato o eliminato",
+          "cycle_description": "Ciclo creato, aggiornato o eliminato",
+          "work_item_description": "Elemento di lavoro creato, aggiornato, eliminato o aggiunto a un ciclo o a un modulo",
+          "module_description": "Modulo creato, aggiornato o eliminato",
+          "work_item_comments_label": "Commenti agli elementi di lavoro",
+          "work_item_comments_description": "Commento pubblicato, aggiornato o eliminato"
+        },
+        "enable_webhook": "Abilita webhook",
+        "delete": {
+          "title": "Elimina webhook",
+          "confirmation": "Vuole davvero eliminare questo webhook? Gli eventi futuri non verranno più inviati a questo webhook. Questa azione non può essere annullata.",
+          "success_message": "Webhook eliminato con successo.",
+          "error_message": "Impossibile eliminare il webhook. Riprovi.",
+          "danger_zone": "Zona pericolosa",
+          "danger_description": "Una volta eliminato, il webhook non può essere ripristinato. Gli eventi futuri non verranno più inviati a questo webhook."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Ultimo utilizzo"
         },
         "expired": "Scaduto",
-        "not_used_yet": "Non ancora usato"
+        "not_used_yet": "Non ancora usato",
+        "empty_state": {
+          "title": "Nessun API token",
+          "description": "Crei API token per condividere i dati in modo sicuro e semplice con app esterne, mantenendo il controllo e la sicurezza.",
+          "add_token": "Aggiungi token"
+        },
+        "expiry": {
+          "one_week": "1 settimana",
+          "one_month": "1 mese",
+          "three_months": "3 mesi",
+          "one_year": "1 anno",
+          "custom": "Personalizzata",
+          "custom_date": "Data personalizzata",
+          "set_placeholder": "Imposta data di scadenza",
+          "set_date_placeholder": "Imposta data",
+          "required_error": "Selezioni una data di scadenza."
+        },
+        "copy_secret_key": "Copia chiave segreta",
+        "expires_at": "Scade il {date} alle {time}"
       },
       "integrations": {
         "title": "Integrazioni",

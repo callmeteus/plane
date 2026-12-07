@@ -54,6 +54,17 @@
         "title": "Mazanie zlyhalo",
         "message": "Poznámku sa nepodarilo zmazať"
       }
+    },
+    "click_to_type_here": "Kliknite a začnite písať",
+    "colors": {
+      "gray": "Sivá",
+      "peach": "Broskyňová",
+      "pink": "Ružová",
+      "orange": "Oranžová",
+      "green": "Zelená",
+      "light_blue": "Svetlomodrá",
+      "dark_blue": "Tmavomodrá",
+      "purple": "Fialová"
     }
   }
 }

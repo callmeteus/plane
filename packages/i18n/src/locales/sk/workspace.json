@@ -278,7 +278,15 @@
       "created": "Zobrazenie bolo úspešne vytvorené.",
       "create_error": "Zobrazenie sa nepodarilo vytvoriť. Skúste to prosím znova.",
       "updated": "Zobrazenie bolo úspešne aktualizované.",
-      "update_error": "Zobrazenie sa nepodarilo aktualizovať. Skúste to prosím znova."
+      "update_error": "Zobrazenie sa nepodarilo aktualizovať. Skúste to prosím znova.",
+      "deleted_success": "Pohľad bol úspešne odstránený.",
+      "could_not_be_deleted": "Pohľad sa nepodarilo odstrániť. Skúste to prosím znova.",
+      "create_failed": "Pohľad sa nepodarilo vytvoriť. Skúste to prosím znova.",
+      "update_failed": "Pohľad sa nepodarilo aktualizovať. Skúste to prosím znova.",
+      "view_not_found_title": "Pohľad sa nepodarilo nájsť",
+      "view_not_found_message": "Pohľad, ktorý sa má aktualizovať, neexistuje.",
+      "filters_updated": "Váš pohľad bol úspešne aktualizovaný.",
+      "filters_update_error": "Váš pohľad sa nepodarilo aktualizovať. Skúste to prosím znova."
     }
   },
   "workspace_draft_issues": {

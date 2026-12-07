@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Keine Ergebnisse gefunden",
       "clear_search": "Suche löschen",
-      "go_to_advanced_search": "Zur erweiterten Suche"
+      "go_to_advanced_search": "Zur erweiterten Suche",
+      "no_views_found": "Keine Ansichten gefunden",
+      "no_workspaces_found": "Keine Workspaces gefunden",
+      "no_modules_found": "Keine Module gefunden",
+      "no_cycles_found": "Keine Zyklen gefunden",
+      "no_labels_found": "Keine Labels gefunden",
+      "no_projects_found": "Keine Projekte gefunden",
+      "no_settings_found": "Keine Einstellungen gefunden",
+      "no_estimate_found": "Keine Schätzung gefunden"
     },
     "footer": {
       "workspace_level": "Arbeitsbereich-Ebene"
@@ -193,6 +201,13 @@
       "preferences": "Präferenzen",
       "help": "Hilfe"
     },
-    "commands_search_placeholder": "Befehle suchen..."
+    "commands_search_placeholder": "Befehle suchen...",
+    "toasts": {
+      "theme_updated": "Erscheinungsbild aktualisiert",
+      "generic_error": "Ein Fehler ist aufgetreten",
+      "module_update_error": "Das Modul konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+      "epic_update_error": "Das Epic konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+      "work_item_update_error": "Das Arbeitselement konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
+    }
   }
 }

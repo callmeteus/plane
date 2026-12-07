@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Tidak ada hasil yang ditemukan",
       "clear_search": "Hapus pencarian",
-      "go_to_advanced_search": "Ke pencarian lanjutan"
+      "go_to_advanced_search": "Ke pencarian lanjutan",
+      "no_views_found": "Tampilan tidak ditemukan",
+      "no_workspaces_found": "Workspace tidak ditemukan",
+      "no_modules_found": "Modul tidak ditemukan",
+      "no_cycles_found": "Siklus tidak ditemukan",
+      "no_labels_found": "Label tidak ditemukan",
+      "no_projects_found": "Proyek tidak ditemukan",
+      "no_settings_found": "Pengaturan tidak ditemukan",
+      "no_estimate_found": "Estimasi tidak ditemukan"
     },
     "footer": {
       "workspace_level": "Tingkat ruang kerja"
@@ -193,6 +201,13 @@
       "preferences": "Preferensi",
       "help": "Bantuan"
     },
-    "commands_search_placeholder": "Cari perintah..."
+    "commands_search_placeholder": "Cari perintah...",
+    "toasts": {
+      "theme_updated": "Tema diperbarui",
+      "generic_error": "Terjadi kesalahan",
+      "module_update_error": "Modul tidak dapat diperbarui. Silakan coba lagi.",
+      "epic_update_error": "Epic tidak dapat diperbarui. Silakan coba lagi.",
+      "work_item_update_error": "Item kerja tidak dapat diperbarui. Silakan coba lagi."
+    }
   }
 }

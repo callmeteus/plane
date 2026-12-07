@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Geheime sleutel",
-          "message": "Genereer een token om de webhook-payload te ondertekenen"
+          "message": "Genereer een token om de webhook-payload te ondertekenen",
+          "regenerated_message": "Nieuwe sleutel is opnieuw gegenereerd.",
+          "view": "Geheime sleutel weergeven",
+          "copy": "Geheime sleutel kopiëren"
         },
         "options": {
           "all": "Stuur me alles",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Er is een fout opgetreden bij het kopiëren van de geheime sleutel."
           }
+        },
+        "empty_state": {
+          "title": "Geen webhooks",
+          "description": "Maak webhooks aan om updates in realtime te ontvangen en acties te automatiseren"
+        },
+        "events": {
+          "project_description": "Project aangemaakt, bijgewerkt of verwijderd",
+          "cycle_description": "Cyclus aangemaakt, bijgewerkt of verwijderd",
+          "work_item_description": "Werkitem aangemaakt, bijgewerkt, verwijderd of toegevoegd aan een cyclus of module",
+          "module_description": "Module aangemaakt, bijgewerkt of verwijderd",
+          "work_item_comments_label": "Reacties op werkitems",
+          "work_item_comments_description": "Reactie geplaatst, bijgewerkt of verwijderd"
+        },
+        "enable_webhook": "Webhook inschakelen",
+        "delete": {
+          "title": "Webhook verwijderen",
+          "confirmation": "Weet u zeker dat u deze webhook wilt verwijderen? Toekomstige gebeurtenissen worden niet meer naar deze webhook verzonden. Deze actie kan niet ongedaan worden gemaakt.",
+          "success_message": "Webhook is verwijderd.",
+          "error_message": "De webhook kon niet worden verwijderd. Probeer het opnieuw.",
+          "danger_zone": "Gevarenzone",
+          "danger_description": "Zodra een webhook is verwijderd, kan deze niet worden hersteld. Toekomstige gebeurtenissen worden niet meer naar deze webhook verzonden."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Laatst gebruikt"
         },
         "expired": "Verlopen",
-        "not_used_yet": "Nog niet gebruikt"
+        "not_used_yet": "Nog niet gebruikt",
+        "empty_state": {
+          "title": "Geen API-tokens",
+          "description": "Maak API-tokens aan om gegevens veilig en eenvoudig te delen met externe apps, met behoud van controle en beveiliging.",
+          "add_token": "Token toevoegen"
+        },
+        "expiry": {
+          "one_week": "1 week",
+          "one_month": "1 maand",
+          "three_months": "3 maanden",
+          "one_year": "1 jaar",
+          "custom": "Aangepast",
+          "custom_date": "Aangepaste datum",
+          "set_placeholder": "Vervaldatum instellen",
+          "set_date_placeholder": "Datum instellen",
+          "required_error": "Selecteer een vervaldatum."
+        },
+        "copy_secret_key": "Geheime sleutel kopiëren",
+        "expires_at": "Verloopt op {date} om {time}"
       },
       "integrations": {
         "title": "Integraties",

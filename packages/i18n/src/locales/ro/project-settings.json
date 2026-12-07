@@ -219,7 +219,17 @@
       },
       "switch": "Schimbă sistemul de estimări",
       "current": "Sistemul de estimări curent",
-      "select": "Selectează un sistem de estimări"
+      "select": "Selectează un sistem de estimări",
+      "list_title": "Lista estimărilor",
+      "archived_title": "Estimări arhivate",
+      "toggle_aria_label": "Comutați estimările",
+      "delete": {
+        "success_title": "Estimare ștearsă",
+        "success_message": "Estimarea a fost eliminată din proiectul dumneavoastră.",
+        "error_message": "Nu am putut șterge estimarea. Încercați din nou.",
+        "title": "Șterge sistemul de estimare",
+        "button": "Șterge estimarea"
+      }
     },
     "automations": {
       "label": "Automatizări",

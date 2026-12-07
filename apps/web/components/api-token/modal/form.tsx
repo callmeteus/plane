@@ -40,30 +40,24 @@ type Props = {
 const EXPIRY_DATE_OPTIONS = [
   {
     key: "1_week",
-    label: "1 week",
+    i18n_label: "workspace_settings.settings.api_tokens.expiry.one_week",
     value: { weeks: 1 },
   },
   {
     key: "1_month",
-    label: "1 month",
+    i18n_label: "workspace_settings.settings.api_tokens.expiry.one_month",
     value: { months: 1 },
   },
   {
     key: "3_months",
-    label: "3 months",
+    i18n_label: "workspace_settings.settings.api_tokens.expiry.three_months",
     value: { months: 3 },
   },
   {
     key: "1_year",
-    label: "1 year",
+    i18n_label: "workspace_settings.settings.api_tokens.expiry.one_year",
     value: { years: 1 },
   },
-];
-
-/** The expiry picker's rows: the presets plus the "Custom" row that reveals the date picker. */
-const EXPIRY_SELECT_OPTIONS = [
-  ...EXPIRY_DATE_OPTIONS.map(({ key, label }) => ({ value: key, label })),
-  { value: "custom", label: "Custom" },
 ];
 
 const defaultValues: Partial<IApiToken> = {
@@ -101,6 +95,11 @@ export function CreateApiTokenForm(props: Props) {
   } = useForm<IApiToken>({ defaultValues });
   // hooks
   const { t } = useTranslation();
+  // the expiry picker's rows: the presets plus the "Custom" row that reveals the date picker
+  const EXPIRY_SELECT_OPTIONS = [
+    ...EXPIRY_DATE_OPTIONS.map(({ key, i18n_label }) => ({ value: key, label: t(i18n_label) })),
+    { value: "custom", label: t("workspace_settings.settings.api_tokens.expiry.custom") },
+  ];
   // store hooks
   const { data: userProfile } = useUserProfile();
 
@@ -109,8 +108,8 @@ export function CreateApiTokenForm(props: Props) {
     if (!neverExpires && (!data.expired_at || (data.expired_at === "custom" && !customDate)))
       return setToast({
         type: "error",
-        title: "Error!",
-        message: "Please select an expiration date.",
+        title: t("toast.error"),
+        message: t("workspace_settings.settings.api_tokens.expiry.required_error"),
       });
 
     const payload: Partial<IApiToken> = {
@@ -202,7 +201,7 @@ export function CreateApiTokenForm(props: Props) {
                   render={({ field: { onChange, value } }) => (
                     <SelectField<string>
                       name="expired_at"
-                      aria-label="Set expiration date"
+                      aria-label={t("workspace_settings.settings.api_tokens.expiry.set_placeholder")}
                       size="md"
                       variant="pill"
                       value={value ?? null}
@@ -212,11 +211,11 @@ export function CreateApiTokenForm(props: Props) {
                       options={EXPIRY_SELECT_OPTIONS}
                       itemToStringLabel={(expiry) =>
                         expiry === "custom"
-                          ? "Custom date"
+                          ? t("workspace_settings.settings.api_tokens.expiry.custom_date")
                           : (EXPIRY_SELECT_OPTIONS.find((option) => option.value === expiry)?.label ?? expiry)
                       }
                       icon={<CalendarOutline className="size-3.5 shrink-0" />}
-                      placeholder="Set expiration date"
+                      placeholder={t("workspace_settings.settings.api_tokens.expiry.set_placeholder")}
                       disabled={neverExpires}
                     />
                   )}
@@ -227,7 +226,7 @@ export function CreateApiTokenForm(props: Props) {
                     onChange={(date) => setCustomDate(date)}
                     minDate={tomorrow}
                     icon={<CalendarOutline />}
-                    placeholder="Set date"
+                    placeholder={t("workspace_settings.settings.api_tokens.expiry.set_date_placeholder")}
                     disabled={neverExpires}
                     clearable
                     weekStartsOn={userProfile?.start_of_the_week}

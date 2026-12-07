@@ -278,7 +278,15 @@
       "created": "View created successfully.",
       "create_error": "View could not be created. Please try again.",
       "updated": "View updated successfully.",
-      "update_error": "View could not be updated. Please try again."
+      "update_error": "View could not be updated. Please try again.",
+      "deleted_success": "View deleted successfully.",
+      "could_not_be_deleted": "View could not be deleted. Please try again.",
+      "create_failed": "Failed to create view. Please try again.",
+      "update_failed": "Failed to update view. Please try again.",
+      "view_not_found_title": "We couldn't find the view",
+      "view_not_found_message": "The view you're trying to update doesn't exist.",
+      "filters_updated": "Your view has been updated successfully.",
+      "filters_update_error": "Your view could not be updated. Please try again."
     }
   },
   "workspace_draft_issues": {

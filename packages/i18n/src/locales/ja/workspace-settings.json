@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "シークレットキー",
-          "message": "Webhookペイロードに署名するためのトークンを生成"
+          "message": "Webhookペイロードに署名するためのトークンを生成",
+          "regenerated_message": "新しいキーを再生成しました。",
+          "view": "シークレットキーを表示",
+          "copy": "シークレットキーをコピー"
         },
         "options": {
           "all": "すべてを送信",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "シークレットキーのコピー中にエラーが発生しました。"
           }
+        },
+        "empty_state": {
+          "title": "Webhookがありません",
+          "description": "Webhookを作成すると、リアルタイムの更新を受け取り、アクションを自動化できます"
+        },
+        "events": {
+          "project_description": "プロジェクトが作成、更新、または削除されたとき",
+          "cycle_description": "サイクルが作成、更新、または削除されたとき",
+          "work_item_description": "作業項目が作成、更新、削除、またはサイクルやモジュールに追加されたとき",
+          "module_description": "モジュールが作成、更新、または削除されたとき",
+          "work_item_comments_label": "作業項目のコメント",
+          "work_item_comments_description": "コメントが投稿、更新、または削除されたとき"
+        },
+        "enable_webhook": "Webhookを有効にする",
+        "delete": {
+          "title": "Webhookを削除",
+          "confirmation": "このWebhookを削除してもよろしいですか？今後のイベントはこのWebhookに配信されなくなります。この操作は取り消せません。",
+          "success_message": "Webhookを削除しました。",
+          "error_message": "Webhookを削除できませんでした。もう一度お試しください。",
+          "danger_zone": "危険な操作",
+          "danger_description": "Webhookを削除すると元に戻せません。今後のイベントはこのWebhookに配信されなくなります。"
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "最終使用"
         },
         "expired": "期限切れ",
-        "not_used_yet": "未使用"
+        "not_used_yet": "未使用",
+        "empty_state": {
+          "title": "APIトークンがありません",
+          "description": "APIトークンを作成すると、外部アプリとデータを安全かつ簡単に共有でき、管理と安全性も維持できます。",
+          "add_token": "トークンを追加"
+        },
+        "expiry": {
+          "one_week": "1週間",
+          "one_month": "1か月",
+          "three_months": "3か月",
+          "one_year": "1年",
+          "custom": "カスタム",
+          "custom_date": "カスタム日付",
+          "set_placeholder": "有効期限を設定",
+          "set_date_placeholder": "日付を設定",
+          "required_error": "有効期限を選択してください。"
+        },
+        "copy_secret_key": "シークレットキーをコピー",
+        "expires_at": "{date} {time} に期限切れ"
       },
       "integrations": {
         "title": "インテグレーション",

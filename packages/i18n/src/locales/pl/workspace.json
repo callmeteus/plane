@@ -278,7 +278,15 @@
       "created": "Widok został pomyślnie utworzony.",
       "create_error": "Nie udało się utworzyć widoku. Spróbuj ponownie.",
       "updated": "Widok został pomyślnie zaktualizowany.",
-      "update_error": "Nie udało się zaktualizować widoku. Spróbuj ponownie."
+      "update_error": "Nie udało się zaktualizować widoku. Spróbuj ponownie.",
+      "deleted_success": "Widok został pomyślnie usunięty.",
+      "could_not_be_deleted": "Nie udało się usunąć widoku. Proszę spróbować ponownie.",
+      "create_failed": "Nie udało się utworzyć widoku. Proszę spróbować ponownie.",
+      "update_failed": "Nie udało się zaktualizować widoku. Proszę spróbować ponownie.",
+      "view_not_found_title": "Nie można znaleźć widoku",
+      "view_not_found_message": "Widok, który miał zostać zaktualizowany, nie istnieje.",
+      "filters_updated": "Widok został pomyślnie zaktualizowany.",
+      "filters_update_error": "Nie udało się zaktualizować widoku. Proszę spróbować ponownie."
     }
   },
   "workspace_draft_issues": {

@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "密钥",
-          "message": "生成令牌以登录 webhook 负载"
+          "message": "生成令牌以登录 webhook 负载",
+          "regenerated_message": "已成功重新生成新密钥。",
+          "view": "查看密钥",
+          "copy": "复制密钥"
         },
         "options": {
           "all": "发送所有内容",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "复制密钥时出错。"
           }
+        },
+        "empty_state": {
+          "title": "暂无 webhook",
+          "description": "创建 webhook，以接收实时更新并自动执行操作"
+        },
+        "events": {
+          "project_description": "项目已创建、更新或删除",
+          "cycle_description": "周期已创建、更新或删除",
+          "work_item_description": "工作项已创建、更新、删除，或已添加到周期或模块",
+          "module_description": "模块已创建、更新或删除",
+          "work_item_comments_label": "工作项评论",
+          "work_item_comments_description": "评论已发布、更新或删除"
+        },
+        "enable_webhook": "启用 webhook",
+        "delete": {
+          "title": "删除 webhook",
+          "confirmation": "确定要删除此 webhook 吗？之后的事件将不再发送到此 webhook。此操作无法撤销。",
+          "success_message": "Webhook 已成功删除。",
+          "error_message": "无法删除 Webhook，请重试。",
+          "danger_zone": "危险操作区",
+          "danger_description": "删除 Webhook 后将无法恢复。之后的事件将不再发送到此 Webhook。"
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "上次使用"
         },
         "expired": "已过期",
-        "not_used_yet": "尚未使用"
+        "not_used_yet": "尚未使用",
+        "empty_state": {
+          "title": "暂无 API 令牌",
+          "description": "创建 API 令牌，以便安全、轻松地与外部应用共享数据，同时保持控制权和安全性。",
+          "add_token": "添加令牌"
+        },
+        "expiry": {
+          "one_week": "1 周",
+          "one_month": "1 个月",
+          "three_months": "3 个月",
+          "one_year": "1 年",
+          "custom": "自定义",
+          "custom_date": "自定义日期",
+          "set_placeholder": "设置过期日期",
+          "set_date_placeholder": "设置日期",
+          "required_error": "请选择过期日期。"
+        },
+        "copy_secret_key": "复制密钥",
+        "expires_at": "{date} {time} 过期"
       },
       "integrations": {
         "title": "集成",

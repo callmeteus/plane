@@ -54,6 +54,17 @@
         "title": "Sticky non rimosso",
         "message": "Lo sticky non può essere rimosso"
       }
+    },
+    "click_to_type_here": "Clicchi per scrivere qui",
+    "colors": {
+      "gray": "Grigio",
+      "peach": "Pesca",
+      "pink": "Rosa",
+      "orange": "Arancione",
+      "green": "Verde",
+      "light_blue": "Azzurro",
+      "dark_blue": "Blu scuro",
+      "purple": "Viola"
     }
   }
 }

@@ -735,7 +735,40 @@
     },
     "locked": "ロック中",
     "leave_confirmation": "このページを離れてもよろしいですか？保存されていない変更は失われます。",
-    "leave_bulk_selection_confirmation": "このページを離れてもよろしいですか？現在の一括操作の選択内容は失われます。"
+    "leave_bulk_selection_confirmation": "このページを離れてもよろしいですか？現在の一括操作の選択内容は失われます。",
+    "latest_feature": {
+      "text": "ページがリニューアルしました！自由に書き始めて、Galileoで書き出しを手伝ってもらいましょう。",
+      "image_alt": "Plane – 作業項目"
+    },
+    "learn_more": "詳細を見る",
+    "created_date": "作成日",
+    "only_completed_or_cancelled_modules_can_be_archived": "完了またはキャンセルされたモジュールのみアーカイブできます。",
+    "remove_filter": "フィルターを削除",
+    "invalid_filter": "無効なフィルター",
+    "invalid_filter_description": "このフィルター条件は無効になりました。プロパティが削除されたか、そのプロパティへのアクセス権が変更された可能性があります。",
+    "all_filters_applied": "すべてのフィルターが適用されています",
+    "filter_configuration_error": "フィルターの設定エラー",
+    "filter_not_configured_error": "このフィルターは正しく設定されていないため、適用できません",
+    "exported_by": "エクスポート者",
+    "exported_on": "エクスポート日",
+    "exported_projects": "エクスポートされたプロジェクト",
+    "exported_projects_count": "{count, plural, one {# 件のプロジェクト} other {# 件のプロジェクト}}",
+    "all_projects": "すべてのプロジェクト",
+    "three_plus_projects": "3件以上のプロジェクト",
+    "add_property": "プロパティを追加",
+    "group_by_label": "グループ化の基準",
+    "add_metric": "指標を追加",
+    "no_value": "値なし",
+    "completion_percentage": "完了率",
+    "not_started": "未開始",
+    "working_on": "進行中",
+    "please_select_a_date": "日付を選択してください。",
+    "please_select_a_time": "時刻を選択してください。",
+    "edit_label": "ラベルを編集",
+    "delete_label": "ラベルを削除",
+    "remove_from_group": "グループから削除",
+    "label_could_not_be_deleted": "ラベルを削除できませんでした。もう一度お試しください。",
+    "delete_label_title": "ラベルを削除"
   },
   "chart": {
     "x_axis": "エックス アクシス",
@@ -919,5 +952,6 @@
     "ideal_label": "理想 {title}",
     "x_axis_label": "日付",
     "y_axis_label": "完了率"
-  }
+  },
+  "account_deactivated_successfully": "アカウントを無効化しました。"
 }

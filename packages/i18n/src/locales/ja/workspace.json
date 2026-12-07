@@ -278,7 +278,15 @@
       "created": "ビューを作成しました。",
       "create_error": "ビューを作成できませんでした。もう一度お試しください。",
       "updated": "ビューを更新しました。",
-      "update_error": "ビューを更新できませんでした。もう一度お試しください。"
+      "update_error": "ビューを更新できませんでした。もう一度お試しください。",
+      "deleted_success": "ビューを削除しました。",
+      "could_not_be_deleted": "ビューを削除できませんでした。もう一度お試しください。",
+      "create_failed": "ビューを作成できませんでした。もう一度お試しください。",
+      "update_failed": "ビューを更新できませんでした。もう一度お試しください。",
+      "view_not_found_title": "ビューが見つかりません",
+      "view_not_found_message": "更新しようとしたビューは存在しません。",
+      "filters_updated": "ビューを更新しました。",
+      "filters_update_error": "ビューを更新できませんでした。もう一度お試しください。"
     }
   },
   "workspace_draft_issues": {

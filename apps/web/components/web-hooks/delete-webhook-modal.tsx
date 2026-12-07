@@ -9,6 +9,7 @@ import { useParams } from "next/navigation";
 // ui
 import { ConfirmDialog } from "@plane/blocks/dialog";
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 // hooks
 import { useWebhook } from "@/hooks/store/use-webhook";
 import { useAppRouter } from "@/hooks/use-app-router";
@@ -28,6 +29,8 @@ export function DeleteWebhookModal(props: IDeleteWebhook) {
   const router = useAppRouter();
   // store hooks
   const { removeWebhook } = useWebhook();
+  // translation
+  const { t } = useTranslation();
 
   const { workspaceSlug, webhookId: webhookIdParam } = useParams();
   const webhookId = webhookIdProp ?? webhookIdParam;
@@ -45,14 +48,14 @@ export function DeleteWebhookModal(props: IDeleteWebhook) {
       router.replace(`/${workspaceSlug}/settings/webhooks/`);
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Webhook deleted successfully.",
+        title: t("toast.success"),
+        message: t("workspace_settings.settings.webhooks.delete.success_message"),
       });
     } catch (_error) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Webhook could not be deleted. Please try again.",
+        title: t("toast.error"),
+        message: t("workspace_settings.settings.webhooks.delete.error_message"),
       });
     }
     setIsDeleting(false);
@@ -64,13 +67,8 @@ export function DeleteWebhookModal(props: IDeleteWebhook) {
       handleSubmit={handleDelete}
       isSubmitting={isDeleting}
       isOpen={isOpen}
-      title="Delete webhook"
-      content={
-        <>
-          Are you sure you want to delete this webhook? Future events will not be delivered to this webhook. This action
-          cannot be undone.
-        </>
-      }
+      title={t("workspace_settings.settings.webhooks.delete.title")}
+      content={<>{t("workspace_settings.settings.webhooks.delete.confirmation")}</>}
     />
   );
 }

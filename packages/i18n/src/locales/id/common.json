@@ -735,7 +735,40 @@
     },
     "locked": "Terkunci",
     "leave_confirmation": "Yakin ingin meninggalkan halaman ini? Perubahan yang belum disimpan akan hilang.",
-    "leave_bulk_selection_confirmation": "Yakin ingin meninggalkan halaman ini? Pilihan saat ini untuk operasi massal akan hilang."
+    "leave_bulk_selection_confirmation": "Yakin ingin meninggalkan halaman ini? Pilihan saat ini untuk operasi massal akan hilang.",
+    "latest_feature": {
+      "text": "Halaman mendapat tampilan baru! Tulis apa saja dan gunakan Galileo untuk membantu Anda memulai.",
+      "image_alt": "Plane – Item kerja"
+    },
+    "learn_more": "Pelajari selengkapnya",
+    "created_date": "Tanggal dibuat",
+    "only_completed_or_cancelled_modules_can_be_archived": "Hanya modul yang sudah selesai atau dibatalkan yang dapat diarsipkan.",
+    "remove_filter": "Hapus filter",
+    "invalid_filter": "Filter tidak valid",
+    "invalid_filter_description": "Kondisi filter ini tidak lagi valid. Properti mungkin telah dihapus atau akses Anda ke properti tersebut mungkin telah berubah.",
+    "all_filters_applied": "Semua filter diterapkan",
+    "filter_configuration_error": "Kesalahan konfigurasi filter",
+    "filter_not_configured_error": "Filter ini belum dikonfigurasi dengan benar dan tidak dapat diterapkan",
+    "exported_by": "Diekspor oleh",
+    "exported_on": "Diekspor pada",
+    "exported_projects": "Proyek yang diekspor",
+    "exported_projects_count": "{count, plural, one {# proyek} other {# proyek}}",
+    "all_projects": "Semua proyek",
+    "three_plus_projects": "3+ proyek",
+    "add_property": "Tambah properti",
+    "group_by_label": "Kelompokkan berdasarkan",
+    "add_metric": "Tambah metrik",
+    "no_value": "Tidak ada nilai",
+    "completion_percentage": "Persentase penyelesaian",
+    "not_started": "Belum dimulai",
+    "working_on": "Sedang dikerjakan",
+    "please_select_a_date": "Silakan pilih tanggal.",
+    "please_select_a_time": "Silakan pilih waktu.",
+    "edit_label": "Edit label",
+    "delete_label": "Hapus label",
+    "remove_from_group": "Hapus dari grup",
+    "label_could_not_be_deleted": "Label tidak dapat dihapus. Silakan coba lagi.",
+    "delete_label_title": "Hapus label"
   },
   "chart": {
     "x_axis": "Sumbu-X",
@@ -919,5 +952,6 @@
     "ideal_label": "Ideal {title}",
     "x_axis_label": "Tanggal",
     "y_axis_label": "Penyelesaian"
-  }
+  },
+  "account_deactivated_successfully": "Akun berhasil dinonaktifkan."
 }

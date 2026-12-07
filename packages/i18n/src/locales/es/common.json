@@ -735,7 +735,40 @@
     },
     "locked": "Bloqueado",
     "leave_confirmation": "¿Seguro que quiere salir de la página? Los cambios no guardados se perderán.",
-    "leave_bulk_selection_confirmation": "¿Seguro que quiere salir de la página? Se perderá la selección actual de la operación masiva."
+    "leave_bulk_selection_confirmation": "¿Seguro que quiere salir de la página? Se perderá la selección actual de la operación masiva.",
+    "latest_feature": {
+      "text": "¡Las páginas se renuevan! Escriba lo que quiera y use Galileo para empezar.",
+      "image_alt": "Plane: elementos de trabajo"
+    },
+    "learn_more": "Más información",
+    "created_date": "Fecha de creación",
+    "only_completed_or_cancelled_modules_can_be_archived": "Solo se pueden archivar los módulos completados o cancelados.",
+    "remove_filter": "Quitar filtro",
+    "invalid_filter": "Filtro no válido",
+    "invalid_filter_description": "Esta condición de filtro ya no es válida. Es posible que la propiedad se haya eliminado o que haya cambiado su acceso a ella.",
+    "all_filters_applied": "Todos los filtros aplicados",
+    "filter_configuration_error": "Error de configuración del filtro",
+    "filter_not_configured_error": "Este filtro no está configurado correctamente y no se puede aplicar",
+    "exported_by": "Exportado por",
+    "exported_on": "Exportado el",
+    "exported_projects": "Proyectos exportados",
+    "exported_projects_count": "{count, plural, one {# proyecto} other {# proyectos}}",
+    "all_projects": "Todos los proyectos",
+    "three_plus_projects": "3+ proyectos",
+    "add_property": "Añadir propiedad",
+    "group_by_label": "Agrupar por",
+    "add_metric": "Añadir métrica",
+    "no_value": "Sin valor",
+    "completion_percentage": "Porcentaje de finalización",
+    "not_started": "Sin empezar",
+    "working_on": "En curso",
+    "please_select_a_date": "Seleccione una fecha.",
+    "please_select_a_time": "Seleccione una hora.",
+    "edit_label": "Editar etiqueta",
+    "delete_label": "Eliminar etiqueta",
+    "remove_from_group": "Quitar del grupo",
+    "label_could_not_be_deleted": "No se pudo eliminar la etiqueta. Por favor, inténtelo de nuevo.",
+    "delete_label_title": "Eliminar etiqueta"
   },
   "chart": {
     "x_axis": "Eje X",
@@ -919,5 +952,6 @@
     "ideal_label": "Ideal {title}",
     "x_axis_label": "Fecha",
     "y_axis_label": "Completado"
-  }
+  },
+  "account_deactivated_successfully": "La cuenta se ha desactivado correctamente."
 }

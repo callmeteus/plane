@@ -278,7 +278,15 @@
       "created": "Zobrazení bylo úspěšně vytvořeno.",
       "create_error": "Zobrazení nelze vytvořit. Zkuste to prosím znovu.",
       "updated": "Zobrazení bylo úspěšně aktualizováno.",
-      "update_error": "Zobrazení nelze aktualizovat. Zkuste to prosím znovu."
+      "update_error": "Zobrazení nelze aktualizovat. Zkuste to prosím znovu.",
+      "deleted_success": "Pohled byl úspěšně smazán.",
+      "could_not_be_deleted": "Pohled nelze smazat. Zkuste to prosím znovu.",
+      "create_failed": "Pohled se nepodařilo vytvořit. Zkuste to prosím znovu.",
+      "update_failed": "Pohled se nepodařilo aktualizovat. Zkuste to prosím znovu.",
+      "view_not_found_title": "Pohled se nepodařilo najít",
+      "view_not_found_message": "Pohled, který chcete aktualizovat, neexistuje.",
+      "filters_updated": "Váš pohled byl úspěšně aktualizován.",
+      "filters_update_error": "Váš pohled nelze aktualizovat. Zkuste to prosím znovu."
     }
   },
   "workspace_draft_issues": {

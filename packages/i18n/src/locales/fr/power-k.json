@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Aucun résultat trouvé",
       "clear_search": "Effacer la recherche",
-      "go_to_advanced_search": "Aller à la recherche avancée"
+      "go_to_advanced_search": "Aller à la recherche avancée",
+      "no_views_found": "Aucune vue trouvée",
+      "no_workspaces_found": "Aucun espace de travail trouvé",
+      "no_modules_found": "Aucun module trouvé",
+      "no_cycles_found": "Aucun cycle trouvé",
+      "no_labels_found": "Aucune étiquette trouvée",
+      "no_projects_found": "Aucun projet trouvé",
+      "no_settings_found": "Aucun paramètre trouvé",
+      "no_estimate_found": "Aucune estimation trouvée"
     },
     "footer": {
       "workspace_level": "Niveau espace de travail"
@@ -193,6 +201,13 @@
       "preferences": "Préférences",
       "help": "Aide"
     },
-    "commands_search_placeholder": "Rechercher des commandes..."
+    "commands_search_placeholder": "Rechercher des commandes...",
+    "toasts": {
+      "theme_updated": "Thème mis à jour",
+      "generic_error": "Une erreur s'est produite",
+      "module_update_error": "Le module n'a pas pu être mis à jour. Veuillez réessayer.",
+      "epic_update_error": "L'Epic n'a pas pu être mis à jour. Veuillez réessayer.",
+      "work_item_update_error": "L'élément de travail n'a pas pu être mis à jour. Veuillez réessayer."
+    }
   }
 }

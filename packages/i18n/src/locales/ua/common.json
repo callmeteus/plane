@@ -735,7 +735,40 @@
     },
     "locked": "Заблоковано",
     "leave_confirmation": "Покинути сторінку? Незбережені зміни буде втрачено.",
-    "leave_bulk_selection_confirmation": "Покинути сторінку? Поточний вибір для масової операції буде втрачено."
+    "leave_bulk_selection_confirmation": "Покинути сторінку? Поточний вибір для масової операції буде втрачено.",
+    "latest_feature": {
+      "text": "Сторінки оновилися! Пишіть що завгодно й використовуйте Galileo, щоб почати.",
+      "image_alt": "Plane — робочі одиниці"
+    },
+    "learn_more": "Докладніше",
+    "created_date": "Дата створення",
+    "only_completed_or_cancelled_modules_can_be_archived": "До архіву можна перемістити лише завершені або скасовані модулі.",
+    "remove_filter": "Видалити фільтр",
+    "invalid_filter": "Недійсний фільтр",
+    "invalid_filter_description": "Ця умова фільтра більше не дійсна. Властивість могла бути видалена або ваш доступ до неї міг змінитися.",
+    "all_filters_applied": "Усі фільтри застосовано",
+    "filter_configuration_error": "Помилка налаштування фільтра",
+    "filter_not_configured_error": "Цей фільтр налаштовано неправильно, тому його не можна застосувати",
+    "exported_by": "Експортував",
+    "exported_on": "Дата експорту",
+    "exported_projects": "Експортовані проєкти",
+    "exported_projects_count": "{count, plural, one {# проєкт} few {# проєкти} many {# проєктів} other {# проєкту}}",
+    "all_projects": "Усі проєкти",
+    "three_plus_projects": "3+ проєкти",
+    "add_property": "Додати властивість",
+    "group_by_label": "Групувати за",
+    "add_metric": "Додати метрику",
+    "no_value": "Немає значення",
+    "completion_percentage": "Відсоток виконання",
+    "not_started": "Не розпочато",
+    "working_on": "У роботі",
+    "please_select_a_date": "Виберіть дату.",
+    "please_select_a_time": "Виберіть час.",
+    "edit_label": "Редагувати мітку",
+    "delete_label": "Видалити мітку",
+    "remove_from_group": "Вилучити з групи",
+    "label_could_not_be_deleted": "Не вдалося видалити мітку. Спробуйте ще раз.",
+    "delete_label_title": "Видалення мітки"
   },
   "chart": {
     "x_axis": "Вісь X",
@@ -919,5 +952,6 @@
     "ideal_label": "Ідеал {title}",
     "x_axis_label": "Дата",
     "y_axis_label": "Завершено"
-  }
+  },
+  "account_deactivated_successfully": "Обліковий запис деактивовано."
 }

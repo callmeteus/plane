@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Tajný klíč",
-          "message": "Vygenerujte token pro přihlášení k webhooku"
+          "message": "Vygenerujte token pro přihlášení k webhooku",
+          "regenerated_message": "Nový klíč byl úspěšně vygenerován.",
+          "view": "Zobrazit tajný klíč",
+          "copy": "Kopírovat tajný klíč"
         },
         "options": {
           "all": "Posílat vše",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Chyba při kopírování klíče."
           }
+        },
+        "empty_state": {
+          "title": "Žádné webhooky",
+          "description": "Vytvořte webhooky, abyste dostávali aktualizace v reálném čase a mohli automatizovat akce"
+        },
+        "events": {
+          "project_description": "Projekt byl vytvořen, aktualizován nebo smazán",
+          "cycle_description": "Cyklus byl vytvořen, aktualizován nebo smazán",
+          "work_item_description": "Pracovní položka byla vytvořena, aktualizována, smazána nebo přidána do cyklu či modulu",
+          "module_description": "Modul byl vytvořen, aktualizován nebo smazán",
+          "work_item_comments_label": "Komentáře k pracovním položkám",
+          "work_item_comments_description": "Komentář byl přidán, upraven nebo smazán"
+        },
+        "enable_webhook": "Povolit webhook",
+        "delete": {
+          "title": "Smazat webhook",
+          "confirmation": "Opravdu chcete smazat tento webhook? Budoucí události již na něj nebudou doručeny. Tuto akci nelze vrátit zpět.",
+          "success_message": "Webhook byl úspěšně smazán.",
+          "error_message": "Webhook nelze smazat. Zkuste to prosím znovu.",
+          "danger_zone": "Nebezpečná zóna",
+          "danger_description": "Jakmile je webhook smazán, nelze ho obnovit. Budoucí události již na něj nebudou doručeny."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Naposledy použito"
         },
         "expired": "Vypršelo",
-        "not_used_yet": "Zatím nepoužito"
+        "not_used_yet": "Zatím nepoužito",
+        "empty_state": {
+          "title": "Žádné API tokeny",
+          "description": "Vytvářejte API tokeny pro bezpečné a snadné sdílení dat s externími aplikacemi při zachování kontroly a zabezpečení.",
+          "add_token": "Přidat token"
+        },
+        "expiry": {
+          "one_week": "1 týden",
+          "one_month": "1 měsíc",
+          "three_months": "3 měsíce",
+          "one_year": "1 rok",
+          "custom": "Vlastní",
+          "custom_date": "Vlastní datum",
+          "set_placeholder": "Nastavit datum expirace",
+          "set_date_placeholder": "Nastavit datum",
+          "required_error": "Vyberte prosím datum expirace."
+        },
+        "copy_secret_key": "Kopírovat tajný klíč",
+        "expires_at": "Vyprší {date} v {time}"
       },
       "integrations": {
         "title": "Integrace",

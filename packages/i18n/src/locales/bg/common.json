@@ -735,7 +735,40 @@
     },
     "locked": "Заключено",
     "leave_confirmation": "Сигурни ли сте, че искате да напуснете страницата? Незапазените промени ще бъдат загубени.",
-    "leave_bulk_selection_confirmation": "Сигурни ли сте, че искате да напуснете страницата? Текущият избор за масовата операция ще бъде загубен."
+    "leave_bulk_selection_confirmation": "Сигурни ли сте, че искате да напуснете страницата? Текущият избор за масовата операция ще бъде загубен.",
+    "latest_feature": {
+      "text": "Страниците получават ново оформление! Напишете каквото искате и използвайте Galileo, за да започнете.",
+      "image_alt": "Plane — работни елементи"
+    },
+    "learn_more": "Научете повече",
+    "created_date": "Дата на създаване",
+    "only_completed_or_cancelled_modules_can_be_archived": "Модулите могат да бъдат архивирани само ако са завършени или отказани.",
+    "remove_filter": "Премахни филтъра",
+    "invalid_filter": "Невалиден филтър",
+    "invalid_filter_description": "Това условие за филтриране вече не е валидно. Свойството може да е било изтрито или достъпът ви до него да е променен.",
+    "all_filters_applied": "Всички филтри са приложени",
+    "filter_configuration_error": "Грешка в конфигурацията на филтъра",
+    "filter_not_configured_error": "Този филтър не е конфигуриран правилно и не може да бъде приложен",
+    "exported_by": "Експортирано от",
+    "exported_on": "Експортирано на",
+    "exported_projects": "Експортирани проекти",
+    "exported_projects_count": "{count, plural, one {# проект} other {# проекта}}",
+    "all_projects": "Всички проекти",
+    "three_plus_projects": "3+ проекта",
+    "add_property": "Добави свойство",
+    "group_by_label": "Групирай по",
+    "add_metric": "Добави показател",
+    "no_value": "Без стойност",
+    "completion_percentage": "Процент на завършване",
+    "not_started": "Не е започната",
+    "working_on": "В работа",
+    "please_select_a_date": "Моля, изберете дата.",
+    "please_select_a_time": "Моля, изберете час.",
+    "edit_label": "Редактирай етикета",
+    "delete_label": "Изтрий етикета",
+    "remove_from_group": "Премахни от групата",
+    "label_could_not_be_deleted": "Етикетът не можа да бъде изтрит. Моля, опитайте отново.",
+    "delete_label_title": "Изтриване на етикет"
   },
   "chart": {
     "x_axis": "Ос X",
@@ -919,5 +952,6 @@
     "ideal_label": "Идеално {title}",
     "x_axis_label": "Дата",
     "y_axis_label": "Завършеност"
-  }
+  },
+  "account_deactivated_successfully": "Акаунтът е деактивиран успешно."
 }

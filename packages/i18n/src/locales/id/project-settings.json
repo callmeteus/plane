@@ -219,7 +219,17 @@
       },
       "switch": "Alihkan sistem estimasi",
       "current": "Sistem estimasi saat ini",
-      "select": "Pilih sistem estimasi"
+      "select": "Pilih sistem estimasi",
+      "list_title": "Daftar estimasi",
+      "archived_title": "Estimasi yang diarsipkan",
+      "toggle_aria_label": "Aktifkan atau nonaktifkan estimasi",
+      "delete": {
+        "success_title": "Estimasi dihapus",
+        "success_message": "Estimasi telah dihapus dari proyek Anda.",
+        "error_message": "Kami tidak dapat menghapus estimasi. Silakan coba lagi.",
+        "title": "Hapus sistem estimasi",
+        "button": "Hapus estimasi"
+      }
     },
     "automations": {
       "label": "Otomatisasi",

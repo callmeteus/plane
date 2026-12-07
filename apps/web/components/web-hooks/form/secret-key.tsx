@@ -73,13 +73,14 @@ export const WebhookSecretKey = observer(function WebhookSecretKey(props: Props)
         setToast({
           type: "success",
           title: `${t("success")}`,
-          message: "New key regenerated successfully.",
+          message: t("workspace_settings.settings.webhooks.secret_key.regenerated_message"),
         });
 
         if (currentWebhook && webhookSecretKey) {
           const csvData = getCurrentHookAsCSV(currentWorkspace, currentWebhook, webhookSecretKey);
           csvDownload(csvData, `webhook-secret-key-${Date.now()}`);
         }
+        return;
       })
       .catch((err) =>
         setToast({
@@ -94,8 +95,18 @@ export const WebhookSecretKey = observer(function WebhookSecretKey(props: Props)
   const toggleShowKey = () => setShouldShowKey((prevState) => !prevState);
 
   const SECRET_KEY_OPTIONS = [
-    { label: "View secret key", Icon: shouldShowKey ? HideOutline : ShowOutline, onClick: toggleShowKey, key: "eye" },
-    { label: "Copy secret key", Icon: CopyOutline, onClick: handleCopySecretKey, key: "copy" },
+    {
+      label: t("workspace_settings.settings.webhooks.secret_key.view"),
+      Icon: shouldShowKey ? HideOutline : ShowOutline,
+      onClick: toggleShowKey,
+      key: "eye",
+    },
+    {
+      label: t("workspace_settings.settings.webhooks.secret_key.copy"),
+      Icon: CopyOutline,
+      onClick: handleCopySecretKey,
+      key: "copy",
+    },
   ];
 
   return (

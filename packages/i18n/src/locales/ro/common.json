@@ -735,7 +735,40 @@
     },
     "locked": "Blocat",
     "leave_confirmation": "Sigur doriți să părăsiți pagina? Modificările nesalvate vor fi pierdute.",
-    "leave_bulk_selection_confirmation": "Sigur doriți să părăsiți pagina? Selecția curentă pentru operațiunea în masă va fi pierdută."
+    "leave_bulk_selection_confirmation": "Sigur doriți să părăsiți pagina? Selecția curentă pentru operațiunea în masă va fi pierdută.",
+    "latest_feature": {
+      "text": "Paginile au primit un lifting! Scrieți orice și folosiți Galileo pentru a începe.",
+      "image_alt": "Plane – Activități"
+    },
+    "learn_more": "Aflați mai multe",
+    "created_date": "Data creării",
+    "only_completed_or_cancelled_modules_can_be_archived": "Pot fi arhivate doar modulele finalizate sau anulate.",
+    "remove_filter": "Elimină filtrul",
+    "invalid_filter": "Filtru invalid",
+    "invalid_filter_description": "Această condiție de filtrare nu mai este validă. Proprietatea a putut fi ștearsă sau accesul dumneavoastră la ea a putut fi modificat.",
+    "all_filters_applied": "Toate filtrele sunt aplicate",
+    "filter_configuration_error": "Eroare de configurare a filtrului",
+    "filter_not_configured_error": "Acest filtru nu este configurat corect și nu poate fi aplicat",
+    "exported_by": "Exportat de",
+    "exported_on": "Exportat pe",
+    "exported_projects": "Proiecte exportate",
+    "exported_projects_count": "{count, plural, one {# proiect} few {# proiecte} other {# de proiecte}}",
+    "all_projects": "Toate proiectele",
+    "three_plus_projects": "3+ proiecte",
+    "add_property": "Adaugă proprietate",
+    "group_by_label": "Grupează după",
+    "add_metric": "Adaugă metrică",
+    "no_value": "Nicio valoare",
+    "completion_percentage": "Procent de finalizare",
+    "not_started": "Nepornit",
+    "working_on": "În lucru",
+    "please_select_a_date": "Selectați o dată.",
+    "please_select_a_time": "Selectați o oră.",
+    "edit_label": "Editează eticheta",
+    "delete_label": "Șterge eticheta",
+    "remove_from_group": "Elimină din grup",
+    "label_could_not_be_deleted": "Eticheta nu a putut fi ștearsă. Încercați din nou.",
+    "delete_label_title": "Șterge eticheta"
   },
   "chart": {
     "x_axis": "axa-X",
@@ -919,5 +952,6 @@
     "ideal_label": "Ideal {title}",
     "x_axis_label": "Data",
     "y_axis_label": "Finalizare"
-  }
+  },
+  "account_deactivated_successfully": "Contul a fost dezactivat cu succes."
 }

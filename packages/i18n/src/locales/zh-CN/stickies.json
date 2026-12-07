@@ -54,6 +54,17 @@
         "title": "便签未移除",
         "message": "无法移除便签"
       }
+    },
+    "click_to_type_here": "点击此处开始输入",
+    "colors": {
+      "gray": "灰色",
+      "peach": "桃色",
+      "pink": "粉色",
+      "orange": "橙色",
+      "green": "绿色",
+      "light_blue": "浅蓝色",
+      "dark_blue": "深蓝色",
+      "purple": "紫色"
     }
   }
 }

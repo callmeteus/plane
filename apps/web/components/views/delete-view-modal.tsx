@@ -47,13 +47,13 @@ export const DeleteProjectViewModal = observer(function DeleteProjectViewModal(p
       setToast({
         type: "success",
         title: "Success!",
-        message: "View deleted successfully.",
+        message: t("workspace_views.toasts.deleted_success"),
       });
     } catch (_error) {
       setToast({
         type: "error",
         title: "Error!",
-        message: "View could not be deleted. Please try again.",
+        message: t("workspace_views.toasts.could_not_be_deleted"),
       });
     }
     setIsDeleteLoading(false);

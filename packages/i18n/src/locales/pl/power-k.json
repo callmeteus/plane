@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Nie znaleziono wyników",
       "clear_search": "Wyczyść wyszukiwanie",
-      "go_to_advanced_search": "Przejdź do wyszukiwania zaawansowanego"
+      "go_to_advanced_search": "Przejdź do wyszukiwania zaawansowanego",
+      "no_views_found": "Nie znaleziono widoków",
+      "no_workspaces_found": "Nie znaleziono workspace'ów",
+      "no_modules_found": "Nie znaleziono modułów",
+      "no_cycles_found": "Nie znaleziono cykli",
+      "no_labels_found": "Nie znaleziono etykiet",
+      "no_projects_found": "Nie znaleziono projektów",
+      "no_settings_found": "Nie znaleziono ustawień",
+      "no_estimate_found": "Nie znaleziono szacunku"
     },
     "footer": {
       "workspace_level": "Poziom przestrzeni roboczej"
@@ -193,6 +201,13 @@
       "preferences": "Preferencje",
       "help": "Pomoc"
     },
-    "commands_search_placeholder": "Szukaj poleceń..."
+    "commands_search_placeholder": "Szukaj poleceń...",
+    "toasts": {
+      "theme_updated": "Motyw został zaktualizowany",
+      "generic_error": "Wystąpił błąd",
+      "module_update_error": "Moduł nie mógł zostać zaktualizowany. Proszę spróbować ponownie.",
+      "epic_update_error": "Epik nie mógł zostać zaktualizowany. Proszę spróbować ponownie.",
+      "work_item_update_error": "Element pracy nie mógł zostać zaktualizowany. Proszę spróbować ponownie."
+    }
   }
 }

@@ -54,6 +54,17 @@
         "title": "Catatan tempel tidak dihapus",
         "message": "Catatan tempel tidak dapat dihapus"
       }
+    },
+    "click_to_type_here": "Klik untuk mengetik di sini",
+    "colors": {
+      "gray": "Abu-abu",
+      "peach": "Persik",
+      "pink": "Merah muda",
+      "orange": "Oranye",
+      "green": "Hijau",
+      "light_blue": "Biru muda",
+      "dark_blue": "Biru tua",
+      "purple": "Ungu"
     }
   }
 }

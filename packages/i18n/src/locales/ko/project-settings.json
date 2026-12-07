@@ -219,7 +219,17 @@
       },
       "switch": "견적 시스템 전환",
       "current": "현재 견적 시스템",
-      "select": "견적 시스템 선택"
+      "select": "견적 시스템 선택",
+      "list_title": "추정치 목록",
+      "archived_title": "보관된 추정치",
+      "toggle_aria_label": "추정치 전환",
+      "delete": {
+        "success_title": "추정치가 삭제되었습니다",
+        "success_message": "프로젝트에서 추정치가 제거되었습니다.",
+        "error_message": "추정치를 삭제할 수 없습니다. 다시 시도해 주세요.",
+        "title": "추정 시스템 삭제",
+        "button": "추정치 삭제"
+      }
     },
     "automations": {
       "label": "자동화",

@@ -278,7 +278,15 @@
       "created": "Perspectiva a fost creată cu succes.",
       "create_error": "Perspectiva nu a putut fi creată. Încercați din nou.",
       "updated": "Perspectiva a fost actualizată cu succes.",
-      "update_error": "Perspectiva nu a putut fi actualizată. Încercați din nou."
+      "update_error": "Perspectiva nu a putut fi actualizată. Încercați din nou.",
+      "deleted_success": "Perspectiva a fost ștearsă cu succes.",
+      "could_not_be_deleted": "Perspectiva nu a putut fi ștearsă. Încercați din nou.",
+      "create_failed": "Perspectiva nu a putut fi creată. Încercați din nou.",
+      "update_failed": "Perspectiva nu a putut fi actualizată. Încercați din nou.",
+      "view_not_found_title": "Nu am putut găsi perspectiva",
+      "view_not_found_message": "Perspectiva pe care încercați să o actualizați nu există.",
+      "filters_updated": "Perspectiva dumneavoastră a fost actualizată cu succes.",
+      "filters_update_error": "Perspectiva dumneavoastră nu a putut fi actualizată. Încercați din nou."
     }
   },
   "workspace_draft_issues": {

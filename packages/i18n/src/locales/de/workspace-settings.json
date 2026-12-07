@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Geheimer Schlüssel",
-          "message": "Generieren Sie ein Token, um sich bei Webhooks anzumelden"
+          "message": "Generieren Sie ein Token, um sich bei Webhooks anzumelden",
+          "regenerated_message": "Neuer Schlüssel erfolgreich generiert.",
+          "view": "Geheimen Schlüssel anzeigen",
+          "copy": "Geheimen Schlüssel kopieren"
         },
         "options": {
           "all": "Alles senden",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Fehler beim Kopieren des Schlüssels."
           }
+        },
+        "empty_state": {
+          "title": "Keine Webhooks",
+          "description": "Erstellen Sie Webhooks, um Echtzeit-Updates zu erhalten und Aktionen zu automatisieren"
+        },
+        "events": {
+          "project_description": "Projekt erstellt, aktualisiert oder gelöscht",
+          "cycle_description": "Zyklus erstellt, aktualisiert oder gelöscht",
+          "work_item_description": "Arbeitselement erstellt, aktualisiert, gelöscht oder einem Zyklus oder Modul hinzugefügt",
+          "module_description": "Modul erstellt, aktualisiert oder gelöscht",
+          "work_item_comments_label": "Kommentare zu Arbeitselementen",
+          "work_item_comments_description": "Kommentar veröffentlicht, aktualisiert oder gelöscht"
+        },
+        "enable_webhook": "Webhook aktivieren",
+        "delete": {
+          "title": "Webhook löschen",
+          "confirmation": "Möchten Sie diesen Webhook wirklich löschen? Zukünftige Ereignisse werden nicht mehr an diesen Webhook gesendet. Diese Aktion kann nicht rückgängig gemacht werden.",
+          "success_message": "Webhook erfolgreich gelöscht.",
+          "error_message": "Der Webhook konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
+          "danger_zone": "Gefahrenbereich",
+          "danger_description": "Sobald ein Webhook gelöscht ist, kann er nicht wiederhergestellt werden. Zukünftige Ereignisse werden nicht mehr an diesen Webhook gesendet."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Zuletzt verwendet"
         },
         "expired": "Abgelaufen",
-        "not_used_yet": "Noch nicht verwendet"
+        "not_used_yet": "Noch nicht verwendet",
+        "empty_state": {
+          "title": "Keine API-Tokens",
+          "description": "Erstellen Sie API-Tokens für den sicheren und einfachen Datenaustausch mit externen Apps, bei voller Kontrolle und Sicherheit.",
+          "add_token": "Token hinzufügen"
+        },
+        "expiry": {
+          "one_week": "1 Woche",
+          "one_month": "1 Monat",
+          "three_months": "3 Monate",
+          "one_year": "1 Jahr",
+          "custom": "Benutzerdefiniert",
+          "custom_date": "Benutzerdefiniertes Datum",
+          "set_placeholder": "Ablaufdatum festlegen",
+          "set_date_placeholder": "Datum festlegen",
+          "required_error": "Bitte wählen Sie ein Ablaufdatum aus."
+        },
+        "copy_secret_key": "Geheimen Schlüssel kopieren",
+        "expires_at": "Läuft am {date} um {time} ab"
       },
       "integrations": {
         "title": "Integrationen",

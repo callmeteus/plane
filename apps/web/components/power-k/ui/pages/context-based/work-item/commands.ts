@@ -95,12 +95,12 @@ export const usePowerKWorkItemContextBasedCommands = (): TPowerKCommandConfig[] 
       await updateEntity(workspaceSlug.toString(), entityDetails.project_id, entityDetails.id, formData).catch(() => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: `${isEpic ? "Epic" : "Work item"} could not be updated. Please try again.`,
+          title: t("toast.error"),
+          message: isEpic ? t("power_k.toasts.epic_update_error") : t("power_k.toasts.work_item_update_error"),
         });
       });
     },
-    [entityDetails, isEpic, updateEntity, workspaceSlug]
+    [entityDetails, isEpic, updateEntity, workspaceSlug, t]
   );
 
   const handleUpdateAssignee = useCallback(
@@ -154,6 +154,7 @@ export const usePowerKWorkItemContextBasedCommands = (): TPowerKCommandConfig[] 
           type: "success",
           title: t("power_k.contextual_actions.work_item.copy_id_toast_success"),
         });
+        return;
       })
       .catch(() => {
         setToast({
@@ -171,6 +172,7 @@ export const usePowerKWorkItemContextBasedCommands = (): TPowerKCommandConfig[] 
           type: "success",
           title: t("power_k.contextual_actions.work_item.copy_title_toast_success"),
         });
+        return;
       })
       .catch(() => {
         setToast({
@@ -189,6 +191,7 @@ export const usePowerKWorkItemContextBasedCommands = (): TPowerKCommandConfig[] 
           type: "success",
           title: t("power_k.contextual_actions.work_item.copy_url_toast_success"),
         });
+        return;
       })
       .catch(() => {
         setToast({
@@ -325,8 +328,10 @@ export const usePowerKWorkItemContextBasedCommands = (): TPowerKCommandConfig[] 
         } catch {
           setToast({
             type: "error",
-            title: "Error!",
-            message: `${entityDetails.is_epic ? "Epic" : "Work item"} could not be updated. Please try again.`,
+            title: t("toast.error"),
+            message: entityDetails.is_epic
+              ? t("power_k.toasts.epic_update_error")
+              : t("power_k.toasts.work_item_update_error"),
           });
         }
       },
@@ -357,8 +362,10 @@ export const usePowerKWorkItemContextBasedCommands = (): TPowerKCommandConfig[] 
         } catch {
           setToast({
             type: "error",
-            title: "Error!",
-            message: `${entityDetails.is_epic ? "Epic" : "Work item"} could not be updated. Please try again.`,
+            title: t("toast.error"),
+            message: entityDetails.is_epic
+              ? t("power_k.toasts.epic_update_error")
+              : t("power_k.toasts.work_item_update_error"),
           });
         }
       },

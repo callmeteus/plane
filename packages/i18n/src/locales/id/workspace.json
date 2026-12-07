@@ -278,7 +278,15 @@
       "created": "Tampilan berhasil dibuat.",
       "create_error": "Tampilan tidak dapat dibuat. Silakan coba lagi.",
       "updated": "Tampilan berhasil diperbarui.",
-      "update_error": "Tampilan tidak dapat diperbarui. Silakan coba lagi."
+      "update_error": "Tampilan tidak dapat diperbarui. Silakan coba lagi.",
+      "deleted_success": "Tampilan berhasil dihapus.",
+      "could_not_be_deleted": "Tampilan tidak dapat dihapus. Silakan coba lagi.",
+      "create_failed": "Gagal membuat tampilan. Silakan coba lagi.",
+      "update_failed": "Gagal memperbarui tampilan. Silakan coba lagi.",
+      "view_not_found_title": "Tampilan tidak ditemukan",
+      "view_not_found_message": "Tampilan yang ingin Anda perbarui tidak ada.",
+      "filters_updated": "Tampilan Anda berhasil diperbarui.",
+      "filters_update_error": "Tampilan Anda tidak dapat diperbarui. Silakan coba lagi."
     }
   },
   "workspace_draft_issues": {

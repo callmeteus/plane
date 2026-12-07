@@ -278,7 +278,15 @@
       "created": "Visualização criada com sucesso.",
       "create_error": "Não foi possível criar a visualização. Tente novamente.",
       "updated": "Visualização atualizada com sucesso.",
-      "update_error": "Não foi possível atualizar a visualização. Tente novamente."
+      "update_error": "Não foi possível atualizar a visualização. Tente novamente.",
+      "deleted_success": "Visualização excluída com sucesso.",
+      "could_not_be_deleted": "Não foi possível excluir a visualização. Tente novamente.",
+      "create_failed": "Não foi possível criar a visualização. Tente novamente.",
+      "update_failed": "Não foi possível atualizar a visualização. Tente novamente.",
+      "view_not_found_title": "Não foi possível encontrar a visualização",
+      "view_not_found_message": "A visualização que você está tentando atualizar não existe.",
+      "filters_updated": "Sua visualização foi atualizada com sucesso.",
+      "filters_update_error": "Não foi possível atualizar sua visualização. Tente novamente."
     }
   },
   "workspace_draft_issues": {
