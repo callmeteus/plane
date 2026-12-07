@@ -115,6 +115,32 @@
           "error": "Algo salió mal. Inténtelo de nuevo."
         }
       },
+      "permissions": {
+        "title": "Permisos",
+        "description": "Elija quién puede hacer estas acciones en el espacio de trabajo. Los administradores siempre pueden y los invitados nunca. Desactive “Todos los miembros” para permitirlo solo a los miembros de los equipos que elija.",
+        "all_members": "Todos los miembros",
+        "choose_teams": "Elegir equipos",
+        "admins_only": "Solo administradores",
+        "no_teams": "Aún no hay equipos. Cree uno para dar permisos a un grupo de miembros.",
+        "items": {
+          "create_projects": {
+            "title": "Crear proyectos",
+            "description": "Crear proyectos nuevos en este espacio de trabajo."
+          },
+          "view_analytics": {
+            "title": "Ver analíticas",
+            "description": "Abrir las analíticas del espacio de trabajo."
+          },
+          "export_data": {
+            "title": "Exportar datos",
+            "description": "Exportar elementos de trabajo del espacio de trabajo."
+          },
+          "invite_members": {
+            "title": "Invitar miembros",
+            "description": "Invitar personas al espacio de trabajo, con un rol hasta el propio."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Facturación y Planes",
         "description": "Elige tu plan, gestiona las suscripciones y actualiza fácilmente a medida que crecen tus necesidades.",

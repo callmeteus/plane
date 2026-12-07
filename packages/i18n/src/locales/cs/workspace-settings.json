@@ -115,6 +115,32 @@
           "error": "Něco se pokazilo. Zkuste to prosím znovu."
         }
       },
+      "permissions": {
+        "title": "Oprávnění",
+        "description": "Vyberte, kdo může v pracovním prostoru provádět tyto akce. Správci mohou vždy, hosté nikdy. Vypněte „Všichni členové“, chcete-li to povolit jen členům vybraných týmů.",
+        "all_members": "Všichni členové",
+        "choose_teams": "Vybrat týmy",
+        "admins_only": "Pouze správci",
+        "no_teams": "Zatím nejsou žádné týmy. Vytvořte tým a udělte oprávnění skupině členů.",
+        "items": {
+          "create_projects": {
+            "title": "Vytváření projektů",
+            "description": "Vytváření nových projektů v tomto pracovním prostoru."
+          },
+          "view_analytics": {
+            "title": "Zobrazení analýz",
+            "description": "Otevření analýz pracovního prostoru."
+          },
+          "export_data": {
+            "title": "Export dat",
+            "description": "Export pracovních položek z pracovního prostoru."
+          },
+          "invite_members": {
+            "title": "Zvaní členů",
+            "description": "Zvaní lidí do pracovního prostoru s rolí nejvýše rovnou vlastní."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Fakturace a plány",
         "description": "Vyberte si plán, spravujte předplatná a snadno je upgradujte, jak rostou vaše potřeby.",

@@ -115,6 +115,32 @@
           "error": "出了点问题，请重试。"
         }
       },
+      "permissions": {
+        "title": "权限",
+        "description": "选择谁可以在工作区中执行这些操作。管理员始终可以，访客始终不可以。关闭“所有成员”后，只有所选团队的成员可以执行。",
+        "all_members": "所有成员",
+        "choose_teams": "选择团队",
+        "admins_only": "仅管理员",
+        "no_teams": "还没有团队。创建团队后即可为一组成员授予权限。",
+        "items": {
+          "create_projects": {
+            "title": "创建项目",
+            "description": "在此工作区中创建新项目。"
+          },
+          "view_analytics": {
+            "title": "查看分析",
+            "description": "打开工作区分析。"
+          },
+          "export_data": {
+            "title": "导出数据",
+            "description": "从工作区导出工作项。"
+          },
+          "invite_members": {
+            "title": "邀请成员",
+            "description": "以不高于自身的角色邀请他人加入工作区。"
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "账单与计划",
         "description": "选择您的计划、管理订阅，并随着需求增长轻松升级。",

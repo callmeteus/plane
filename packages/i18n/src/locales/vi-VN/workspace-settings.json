@@ -115,6 +115,32 @@
           "error": "Đã xảy ra lỗi. Vui lòng thử lại."
         }
       },
+      "permissions": {
+        "title": "Quyền",
+        "description": "Chọn ai có thể thực hiện các thao tác này trong không gian làm việc. Quản trị viên luôn có quyền và khách thì không bao giờ. Tắt \"Tất cả thành viên\" để chỉ cho phép thành viên của các nhóm bạn chọn.",
+        "all_members": "Tất cả thành viên",
+        "choose_teams": "Chọn nhóm",
+        "admins_only": "Chỉ quản trị viên",
+        "no_teams": "Chưa có nhóm nào. Hãy tạo nhóm để cấp quyền cho một nhóm thành viên.",
+        "items": {
+          "create_projects": {
+            "title": "Tạo dự án",
+            "description": "Tạo dự án mới trong không gian làm việc này."
+          },
+          "view_analytics": {
+            "title": "Xem phân tích",
+            "description": "Mở phân tích của không gian làm việc."
+          },
+          "export_data": {
+            "title": "Xuất dữ liệu",
+            "description": "Xuất các mục công việc từ không gian làm việc."
+          },
+          "invite_members": {
+            "title": "Mời thành viên",
+            "description": "Mời người khác vào không gian làm việc với vai trò không cao hơn vai trò của mình."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Thanh toán và Kế hoạch",
         "description": "Chọn gói của bạn, quản lý đăng ký và dễ dàng nâng cấp khi nhu cầu của bạn phát triển.",

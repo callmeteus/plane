@@ -115,6 +115,32 @@
           "error": "Une erreur s’est produite. Veuillez réessayer."
         }
       },
+      "permissions": {
+        "title": "Autorisations",
+        "description": "Choisissez qui peut effectuer ces actions dans l’espace de travail. Les administrateurs le peuvent toujours et les invités jamais. Désactivez « Tous les membres » pour l’autoriser uniquement aux membres des équipes choisies.",
+        "all_members": "Tous les membres",
+        "choose_teams": "Choisir des équipes",
+        "admins_only": "Administrateurs uniquement",
+        "no_teams": "Aucune équipe pour le moment. Créez-en une pour accorder des autorisations à un groupe de membres.",
+        "items": {
+          "create_projects": {
+            "title": "Créer des projets",
+            "description": "Créer de nouveaux projets dans cet espace de travail."
+          },
+          "view_analytics": {
+            "title": "Voir les analyses",
+            "description": "Ouvrir les analyses de l’espace de travail."
+          },
+          "export_data": {
+            "title": "Exporter les données",
+            "description": "Exporter les éléments de travail de l’espace de travail."
+          },
+          "invite_members": {
+            "title": "Inviter des membres",
+            "description": "Inviter des personnes dans l’espace de travail, avec un rôle au plus égal au leur."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Facturation & Plans",
         "description": "Choisissez votre forfait, gérez vos abonnements et passez facilement à une version supérieure au fur et à mesure que vos besoins évoluent.",

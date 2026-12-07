@@ -115,6 +115,32 @@
           "error": "發生問題，請再試一次。"
         }
       },
+      "permissions": {
+        "title": "權限",
+        "description": "選擇誰可以在工作區中執行這些操作。管理員一律可以，訪客一律不可以。關閉「所有成員」後，只有所選團隊的成員可以執行。",
+        "all_members": "所有成員",
+        "choose_teams": "選擇團隊",
+        "admins_only": "僅限管理員",
+        "no_teams": "尚無團隊。建立團隊後即可為一群成員授予權限。",
+        "items": {
+          "create_projects": {
+            "title": "建立專案",
+            "description": "在此工作區中建立新專案。"
+          },
+          "view_analytics": {
+            "title": "檢視分析",
+            "description": "開啟工作區分析。"
+          },
+          "export_data": {
+            "title": "匯出資料",
+            "description": "從工作區匯出工作事項。"
+          },
+          "invite_members": {
+            "title": "邀請成員",
+            "description": "以不高於自身的角色邀請他人加入工作區。"
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "計費與方案",
         "description": "選擇您的方案、管理訂閱，並在需求增加時輕鬆升級。",

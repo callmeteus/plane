@@ -115,6 +115,32 @@
           "error": "Terjadi kesalahan. Silakan coba lagi."
         }
       },
+      "permissions": {
+        "title": "Izin",
+        "description": "Pilih siapa yang dapat melakukan tindakan ini di ruang kerja. Admin selalu dapat dan tamu tidak pernah. Matikan \"Semua anggota\" agar hanya anggota tim yang Anda pilih yang diizinkan.",
+        "all_members": "Semua anggota",
+        "choose_teams": "Pilih tim",
+        "admins_only": "Hanya admin",
+        "no_teams": "Belum ada tim. Buat tim untuk memberi izin kepada sekelompok anggota.",
+        "items": {
+          "create_projects": {
+            "title": "Membuat proyek",
+            "description": "Membuat proyek baru di ruang kerja ini."
+          },
+          "view_analytics": {
+            "title": "Melihat analitik",
+            "description": "Membuka analitik ruang kerja."
+          },
+          "export_data": {
+            "title": "Mengekspor data",
+            "description": "Mengekspor item kerja dari ruang kerja."
+          },
+          "invite_members": {
+            "title": "Mengundang anggota",
+            "description": "Mengundang orang ke ruang kerja dengan peran paling tinggi setara perannya sendiri."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Penagihan & Rencana",
         "description": "Pilih rencana Anda, kelola langganan, dan tingkatkan dengan mudah seiring pertumbuhan kebutuhan Anda.",

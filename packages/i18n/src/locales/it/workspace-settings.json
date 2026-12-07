@@ -115,6 +115,32 @@
           "error": "Si è verificato un errore. Riprovi."
         }
       },
+      "permissions": {
+        "title": "Autorizzazioni",
+        "description": "Scelga chi può svolgere queste azioni nel workspace. Gli amministratori possono sempre e gli ospiti mai. Disattivi «Tutti i membri» per consentirlo solo ai membri dei team scelti.",
+        "all_members": "Tutti i membri",
+        "choose_teams": "Scegli i team",
+        "admins_only": "Solo amministratori",
+        "no_teams": "Non ci sono ancora team. Ne crei uno per concedere autorizzazioni a un gruppo di membri.",
+        "items": {
+          "create_projects": {
+            "title": "Creare progetti",
+            "description": "Creare nuovi progetti in questo workspace."
+          },
+          "view_analytics": {
+            "title": "Vedere le analisi",
+            "description": "Aprire le analisi del workspace."
+          },
+          "export_data": {
+            "title": "Esportare dati",
+            "description": "Esportare elementi di lavoro dal workspace."
+          },
+          "invite_members": {
+            "title": "Invitare membri",
+            "description": "Invitare persone nel workspace, con un ruolo fino al proprio."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Fatturazione e piani",
         "description": "Scegli il tuo piano, gestisci gli abbonamenti e aggiorna facilmente man mano che le tue esigenze crescono.",

@@ -115,6 +115,32 @@
           "error": "문제가 발생했습니다. 다시 시도해 주세요."
         }
       },
+      "permissions": {
+        "title": "권한",
+        "description": "워크스페이스에서 이 작업을 할 수 있는 사람을 선택하세요. 관리자는 항상 가능하고 게스트는 항상 불가능합니다. \"모든 멤버\"를 끄면 선택한 팀의 멤버만 허용됩니다.",
+        "all_members": "모든 멤버",
+        "choose_teams": "팀 선택",
+        "admins_only": "관리자만",
+        "no_teams": "아직 팀이 없습니다. 팀을 만들어 멤버 그룹에 권한을 부여하세요.",
+        "items": {
+          "create_projects": {
+            "title": "프로젝트 만들기",
+            "description": "이 워크스페이스에서 새 프로젝트를 만듭니다."
+          },
+          "view_analytics": {
+            "title": "분석 보기",
+            "description": "워크스페이스 분석을 엽니다."
+          },
+          "export_data": {
+            "title": "데이터 내보내기",
+            "description": "워크스페이스의 작업 항목을 내보냅니다."
+          },
+          "invite_members": {
+            "title": "멤버 초대",
+            "description": "자신의 역할 이하의 역할로 워크스페이스에 사람을 초대합니다."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "청구 및 플랜",
         "description": "플랜을 선택하고, 구독을 관리하며, 필요에 따라 손쉽게 업그레이드하세요.",

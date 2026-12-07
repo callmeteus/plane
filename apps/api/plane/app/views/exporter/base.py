@@ -7,6 +7,7 @@ from rest_framework import status
 from rest_framework.response import Response
 
 from plane.app.permissions import allow_permission, ROLE
+from plane.app.permissions.workspace_permission import require_workspace_permission
 from plane.app.serializers import ExporterHistorySerializer
 from plane.bgtasks.export_task import issue_export_task
 from plane.db.models import ExporterHistory, Project, Workspace
@@ -21,6 +22,7 @@ class ExportIssuesEndpoint(BaseAPIView):
     serializer_class = ExporterHistorySerializer
 
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER], level="WORKSPACE")
+    @require_workspace_permission("export_data")
     def post(self, request, slug):
         # Get the workspace
         workspace = Workspace.objects.get(slug=slug)
@@ -66,6 +68,7 @@ class ExportIssuesEndpoint(BaseAPIView):
             )
 
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER], level="WORKSPACE")
+    @require_workspace_permission("export_data")
     def get(self, request, slug):
         # Users see only the exports they initiated.
         exporter_history = ExporterHistory.objects.filter(

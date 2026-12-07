@@ -29,6 +29,7 @@ import { UpgradeBadge } from "@/components/workspace/upgrade-badge";
 import { useAppTheme } from "@/hooks/store/use-app-theme";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
 import { useWorkspaceNavigationPreferences } from "@/hooks/use-navigation-preferences";
+import { NAVIGATION_ITEM_PERMISSIONS, useWorkspacePermission } from "@/hooks/store/use-workspace-permission";
 // local imports
 import { getSidebarNavigationItemIcon } from "./helper";
 
@@ -61,6 +62,7 @@ export const ExtendedSidebarItem = observer(function ExtendedSidebarItem(props: 
   const { toggleExtendedSidebar } = useAppTheme();
   const { data } = useUser();
   const { allowPermissions } = useUserPermissions();
+  const { canPerform } = useWorkspacePermission();
   const { preferences: workspacePreferences, toggleWorkspaceItem } = useWorkspaceNavigationPreferences();
 
   // derived values
@@ -158,6 +160,8 @@ export const ExtendedSidebarItem = observer(function ExtendedSidebarItem(props: 
   if (!allowPermissions(item.access as any, EUserPermissionsLevel.WORKSPACE, workspaceSlug.toString())) {
     return null;
   }
+  const requiredPermission = NAVIGATION_ITEM_PERMISSIONS[item.key];
+  if (requiredPermission && !canPerform(workspaceSlug.toString(), requiredPermission)) return null;
 
   return (
     <div

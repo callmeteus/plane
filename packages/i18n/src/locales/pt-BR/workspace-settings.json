@@ -115,6 +115,32 @@
           "error": "Algo deu errado. Tente novamente."
         }
       },
+      "permissions": {
+        "title": "Permissões",
+        "description": "Escolha quem pode fazer estas ações no workspace. Admins sempre podem e convidados nunca podem. Desative “Todos os membros” para permitir apenas os membros dos times que você escolher.",
+        "all_members": "Todos os membros",
+        "choose_teams": "Escolher times",
+        "admins_only": "Apenas admins",
+        "no_teams": "Ainda não há times. Crie um para dar permissões a um grupo de membros.",
+        "items": {
+          "create_projects": {
+            "title": "Criar projetos",
+            "description": "Criar novos projetos neste workspace."
+          },
+          "view_analytics": {
+            "title": "Ver analytics",
+            "description": "Abrir o analytics do workspace."
+          },
+          "export_data": {
+            "title": "Exportar dados",
+            "description": "Exportar itens de trabalho do workspace."
+          },
+          "invite_members": {
+            "title": "Convidar membros",
+            "description": "Convidar pessoas para o workspace, com papel até o seu próprio."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Faturamento e planos",
         "description": "Escolha seu plano, gerencie assinaturas e faça upgrade facilmente conforme suas necessidades crescem.",

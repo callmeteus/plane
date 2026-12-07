@@ -18,6 +18,8 @@ import { EUserPermissions } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import type { IWorkspace } from "@plane/types";
 import { cn, getFileURL, getUserRole } from "@plane/utils";
+// hooks
+import { useWorkspacePermission } from "@/hooks/store/use-workspace-permission";
 
 type TProps = {
   workspace: IWorkspace;
@@ -30,8 +32,10 @@ const SidebarDropdownItem = observer(function SidebarDropdownItem(props: TProps)
   const { workspace, activeWorkspace, handleItemClick, handleWorkspaceNavigation, handleClose } = props;
   // hooks
   const { t } = useTranslation();
+  const { canPerform } = useWorkspacePermission();
   // derived values
   const isActiveWorkspace = workspace.id === activeWorkspace?.id;
+  const canInviteMembers = canPerform(workspace.slug, "invite_members");
 
   return (
     <div
@@ -106,7 +110,7 @@ const SidebarDropdownItem = observer(function SidebarDropdownItem(props: TProps)
               {t("members")}
             </Menu.Item>
           )}
-          {[EUserPermissions.ADMIN].includes(workspace?.role) && (
+          {canInviteMembers && (
             <Menu.Item
               render={
                 <Button

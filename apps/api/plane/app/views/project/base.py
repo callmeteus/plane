@@ -17,6 +17,7 @@ from rest_framework.response import Response
 
 # Module imports
 from plane.app.permissions import ROLE, ProjectMemberPermission, allow_permission
+from plane.app.permissions.workspace_permission import require_workspace_permission
 from plane.app.serializers import (
     DeployBoardSerializer,
     ProjectListSerializer,
@@ -256,6 +257,7 @@ class ProjectViewSet(BaseViewSet):
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER], level="WORKSPACE")
+    @require_workspace_permission("create_projects")
     def create(self, request, slug):
         workspace = Workspace.objects.get(slug=slug)
 

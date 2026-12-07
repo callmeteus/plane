@@ -29,6 +29,7 @@ import { useMember } from "@/hooks/store/use-member";
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUserPermissions } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";
+import { useCanPerformWorkspaceAction } from "@/hooks/store/use-workspace-permission";
 // local imports
 import type { Route } from "./+types/page";
 import { MembersWorkspaceSettingsHeader } from "./header";
@@ -51,6 +52,7 @@ const WorkspaceMembersSettingsPage = observer(function WorkspaceMembersSettingsP
 
   // derived values
   const canPerformWorkspaceAdminActions = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.WORKSPACE);
+  const canInviteMembers = useCanPerformWorkspaceAction("invite_members");
   const canPerformWorkspaceMemberActions = allowPermissions(
     [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
     EUserPermissionsLevel.WORKSPACE
@@ -59,10 +61,10 @@ const WorkspaceMembersSettingsPage = observer(function WorkspaceMembersSettingsP
   // open the invite modal when arriving from the workspace menu's "Invite" shortcut (?invite=true)
   const shouldOpenInviteModal = searchParams.get("invite") === "true";
   useEffect(() => {
-    if (!shouldOpenInviteModal || !canPerformWorkspaceAdminActions) return;
+    if (!shouldOpenInviteModal || !canInviteMembers) return;
     setInviteModal(true);
     router.replace(`/${workspaceSlug}/settings/members`);
-  }, [shouldOpenInviteModal, canPerformWorkspaceAdminActions, router, workspaceSlug]);
+  }, [shouldOpenInviteModal, canInviteMembers, router, workspaceSlug]);
 
   const handleWorkspaceInvite = async (data: IWorkspaceBulkInviteFormData) => {
     try {
@@ -150,7 +152,7 @@ const WorkspaceMembersSettingsPage = observer(function WorkspaceMembersSettingsP
                 handleUpdate={handleRoleFilterUpdate}
                 memberType="workspace"
               />
-              {canPerformWorkspaceAdminActions && (
+              {canInviteMembers && (
                 <Button
                   variant="primary"
                   size="md"
