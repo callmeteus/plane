@@ -428,7 +428,9 @@
         "config_missing": "Atur VITE_GOOGLE_DRIVE_API_KEY dan VITE_GOOGLE_DRIVE_APP_ID saat build.",
         "sign_in_required": "Masuk dengan Google untuk melampirkan file dari Drive.",
         "open_failed": "Gagal membuka Drive"
-      }
+      },
+      "show_preview": "Tampilkan pratinjau",
+      "hide_preview": "Sembunyikan pratinjau"
     },
     "layout": {
       "empty_state": {

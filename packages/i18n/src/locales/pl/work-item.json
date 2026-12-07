@@ -428,7 +428,9 @@
         "config_missing": "Ustaw VITE_GOOGLE_DRIVE_API_KEY i VITE_GOOGLE_DRIVE_APP_ID podczas kompilacji.",
         "sign_in_required": "Zaloguj się przez Google, aby dołączać pliki z Drive.",
         "open_failed": "Błąd podczas otwierania Drive"
-      }
+      },
+      "show_preview": "Pokaż podgląd",
+      "hide_preview": "Ukryj podgląd"
     },
     "layout": {
       "empty_state": {

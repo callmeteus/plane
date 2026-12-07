@@ -428,7 +428,9 @@
         "config_missing": "Impostare VITE_GOOGLE_DRIVE_API_KEY e VITE_GOOGLE_DRIVE_APP_ID al momento della build.",
         "sign_in_required": "Accedere con Google per allegare file da Drive.",
         "open_failed": "Errore durante l'apertura di Drive"
-      }
+      },
+      "show_preview": "Mostra anteprima",
+      "hide_preview": "Nascondi anteprima"
     },
     "layout": {
       "empty_state": {

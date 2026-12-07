@@ -428,7 +428,9 @@
         "config_missing": "Définissez VITE_GOOGLE_DRIVE_API_KEY et VITE_GOOGLE_DRIVE_APP_ID au moment de la compilation.",
         "sign_in_required": "Connectez-vous avec Google pour joindre des fichiers depuis Drive.",
         "open_failed": "Erreur lors de l’ouverture de Drive"
-      }
+      },
+      "show_preview": "Afficher l’aperçu",
+      "hide_preview": "Masquer l’aperçu"
     },
     "layout": {
       "empty_state": {

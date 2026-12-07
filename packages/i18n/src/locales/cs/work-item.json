@@ -428,7 +428,9 @@
         "config_missing": "Při sestavení nastavte VITE_GOOGLE_DRIVE_API_KEY a VITE_GOOGLE_DRIVE_APP_ID.",
         "sign_in_required": "Pro připojení souborů z Drive se přihlaste pomocí Google.",
         "open_failed": "Chyba při otevírání Drive"
-      }
+      },
+      "show_preview": "Zobrazit náhled",
+      "hide_preview": "Skrýt náhled"
     },
     "layout": {
       "empty_state": {

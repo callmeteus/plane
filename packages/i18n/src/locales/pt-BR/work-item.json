@@ -428,7 +428,9 @@
         "config_missing": "Defina VITE_GOOGLE_DRIVE_API_KEY e VITE_GOOGLE_DRIVE_APP_ID no momento da compilação.",
         "sign_in_required": "Entre com o Google para anexar arquivos do Drive.",
         "open_failed": "Erro ao abrir o Drive"
-      }
+      },
+      "show_preview": "Mostrar prévia",
+      "hide_preview": "Ocultar prévia"
     },
     "layout": {
       "empty_state": {

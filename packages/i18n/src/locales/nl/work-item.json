@@ -428,7 +428,9 @@
         "config_missing": "VITE_GOOGLE_DRIVE_API_KEY en VITE_GOOGLE_DRIVE_APP_ID instellen tijdens het bouwen.",
         "sign_in_required": "Meld u aan met Google om bestanden vanuit Drive bij te voegen.",
         "open_failed": "Fout bij het openen van Drive"
-      }
+      },
+      "show_preview": "Voorbeeld tonen",
+      "hide_preview": "Voorbeeld verbergen"
     },
     "layout": {
       "empty_state": {

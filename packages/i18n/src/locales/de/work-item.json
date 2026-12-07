@@ -428,7 +428,9 @@
         "config_missing": "VITE_GOOGLE_DRIVE_API_KEY und VITE_GOOGLE_DRIVE_APP_ID zur Build-Zeit festlegen.",
         "sign_in_required": "Mit Google anmelden, um Dateien aus Drive anzuhängen.",
         "open_failed": "Fehler beim Öffnen von Drive"
-      }
+      },
+      "show_preview": "Vorschau anzeigen",
+      "hide_preview": "Vorschau ausblenden"
     },
     "layout": {
       "empty_state": {

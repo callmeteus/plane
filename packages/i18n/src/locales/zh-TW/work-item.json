@@ -428,7 +428,9 @@
         "config_missing": "建置時請設定 VITE_GOOGLE_DRIVE_API_KEY 與 VITE_GOOGLE_DRIVE_APP_ID。",
         "sign_in_required": "請使用 Google 帳戶登入，以從 Drive 附加檔案。",
         "open_failed": "開啟 Drive 時發生錯誤"
-      }
+      },
+      "show_preview": "顯示預覽",
+      "hide_preview": "隱藏預覽"
     },
     "layout": {
       "empty_state": {

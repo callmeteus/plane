@@ -428,7 +428,9 @@
         "config_missing": "Đặt VITE_GOOGLE_DRIVE_API_KEY và VITE_GOOGLE_DRIVE_APP_ID khi build.",
         "sign_in_required": "Đăng nhập bằng Google để đính kèm tệp từ Drive.",
         "open_failed": "Lỗi khi mở Drive"
-      }
+      },
+      "show_preview": "Hiện bản xem trước",
+      "hide_preview": "Ẩn bản xem trước"
     },
     "layout": {
       "empty_state": {

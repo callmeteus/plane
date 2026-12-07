@@ -428,7 +428,9 @@
         "config_missing": "빌드 시 VITE_GOOGLE_DRIVE_API_KEY 및 VITE_GOOGLE_DRIVE_APP_ID 환경 변수를 설정하세요.",
         "sign_in_required": "Drive에서 파일을 첨부하려면 Google에 로그인하세요.",
         "open_failed": "Drive를 여는 중 오류가 발생했습니다"
-      }
+      },
+      "show_preview": "미리보기 표시",
+      "hide_preview": "미리보기 숨기기"
     },
     "layout": {
       "empty_state": {

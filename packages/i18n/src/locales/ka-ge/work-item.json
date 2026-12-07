@@ -428,7 +428,9 @@
         "config_missing": "დააკონფიგურირეთ VITE_GOOGLE_DRIVE_API_KEY და VITE_GOOGLE_DRIVE_APP_ID build-ის დროს.",
         "sign_in_required": "შედით Google-ით, რომ Drive-დან ფაილები დაურთოთ.",
         "open_failed": "Drive-ის გახსნის შეცდომა"
-      }
+      },
+      "show_preview": "გადახედვის ჩვენება",
+      "hide_preview": "გადახედვის დამალვა"
     },
     "layout": {
       "empty_state": {

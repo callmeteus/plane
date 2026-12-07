@@ -428,7 +428,9 @@
         "config_missing": "Derleme sırasında VITE_GOOGLE_DRIVE_API_KEY ve VITE_GOOGLE_DRIVE_APP_ID değerlerini ayarlayın.",
         "sign_in_required": "Drive'dan dosya eklemek için Google ile oturum açın.",
         "open_failed": "Drive açılırken hata oluştu"
-      }
+      },
+      "show_preview": "Önizlemeyi göster",
+      "hide_preview": "Önizlemeyi gizle"
     },
     "layout": {
       "empty_state": {

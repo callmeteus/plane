@@ -428,7 +428,9 @@
         "config_missing": "Set VITE_GOOGLE_DRIVE_API_KEY and VITE_GOOGLE_DRIVE_APP_ID at build time.",
         "sign_in_required": "Sign in with Google to attach files from Drive.",
         "open_failed": "Error opening Drive"
-      }
+      },
+      "show_preview": "Show preview",
+      "hide_preview": "Hide preview"
     },
     "layout": {
       "empty_state": {
