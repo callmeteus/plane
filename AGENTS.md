@@ -56,4 +56,11 @@ Strings live in `packages/i18n/src/locales/<lang>/<namespace>.json`; `en` is the
 
 ## Pull requests
 
-Open PRs against `preview`. New `.py`, `.ts` and `.tsx` files need the `COPYRIGHT.txt` header (checked in CI, see `COPYRIGHT_CHECK.md`).
+This repository is a fork (`callmeteus/plane`); its main branch is `master`. Open PRs against `master` of the fork (pass `--repo callmeteus/plane` to `gh`), never against upstream `makeplane/plane`. New `.py`, `.ts` and `.tsx` files need the `COPYRIGHT.txt` header (checked in CI, see `COPYRIGHT_CHECK.md`).
+
+Workflow for every improvement:
+
+- Each improvement goes in its own branch and its own PR; do not bundle unrelated changes
+- After opening the PR, the agent reviews it itself (read the diff, run the relevant checks) and fixes anything found
+- Then the agent merges it into `master` right away and moves on from an up-to-date `master`
+- Do not let PRs pile up: there should be no open PR left behind when starting the next improvement
