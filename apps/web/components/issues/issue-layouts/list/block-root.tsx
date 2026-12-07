@@ -70,6 +70,8 @@ export const IssueBlockRoot = observer(function IssueBlockRoot(props: Props) {
   } = props;
   // states
   const [isExpanded, setExpanded] = useState<boolean>(false);
+  // lives here, not in IssueBlock, because the block unmounts when it scrolls out of view
+  const hasAutoExpandedRef = useRef(false);
   const [instruction, setInstruction] = useState<"DRAG_OVER" | "DRAG_BELOW" | undefined>(undefined);
   const [isCurrentBlockDragging, setIsCurrentBlockDragging] = useState(false);
   // ref
@@ -159,6 +161,7 @@ export const IssueBlockRoot = observer(function IssueBlockRoot(props: Props) {
           isCurrentBlockDragging={isParentIssueBeingDragged || isCurrentBlockDragging}
           setIsCurrentBlockDragging={setIsCurrentBlockDragging}
           isEpic={isEpic}
+          hasAutoExpandedRef={hasAutoExpandedRef}
         />
       </RenderIfVisible>
 

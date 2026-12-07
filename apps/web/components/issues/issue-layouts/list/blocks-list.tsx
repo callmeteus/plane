@@ -26,6 +26,8 @@ interface Props {
   canDropOverIssue: boolean;
   selectionHelpers: TSelectionHelper;
   isEpic?: boolean;
+  /** Every work item listed in the layout: a child whose parent is listed shows nested under it instead. */
+  listedIssueIds?: Set<string>;
 }
 
 export function IssueBlocksList(props: Props) {
@@ -42,13 +44,19 @@ export function IssueBlocksList(props: Props) {
     isDragAllowed,
     canDropOverIssue,
     isEpic = false,
+    listedIssueIds,
   } = props;
+
+  // the parent renders its children nested (see IssueBlockRoot), so don't repeat them as top-level rows
+  const topLevelIssueIds: string[] = (issueIds ?? []).filter((issueId: string) => {
+    const parentId = issuesMap[issueId]?.parent_id;
+    return isEpic || !parentId || !listedIssueIds?.has(parentId);
+  });
 
   return (
     <div className="relative h-full w-full">
-      {issueIds &&
-        issueIds.length > 0 &&
-        issueIds.map((issueId: string, index: number) => (
+      {topLevelIssueIds.length > 0 &&
+        topLevelIssueIds.map((issueId: string, index: number) => (
           <IssueBlockRoot
             key={issueId}
             issueId={issueId}
@@ -62,7 +70,7 @@ export function IssueBlocksList(props: Props) {
             containerRef={containerRef}
             selectionHelpers={selectionHelpers}
             groupId={groupId}
-            isLastChild={index === issueIds.length - 1}
+            isLastChild={index === topLevelIssueIds.length - 1}
             isDragAllowed={isDragAllowed}
             canDropOverIssue={canDropOverIssue}
             isEpic={isEpic}

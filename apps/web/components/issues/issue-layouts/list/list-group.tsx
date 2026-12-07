@@ -49,6 +49,7 @@ import type { TRenderQuickActions } from "./list-view-types";
 
 interface Props {
   groupIssueIds: string[] | undefined;
+  listedIssueIds?: Set<string>;
   group: IGroupByColumn;
   issuesMap: TIssueMap;
   group_by: TIssueGroupByOptions | null;
@@ -76,6 +77,7 @@ interface Props {
 export const ListGroup = observer(function ListGroup(props: Props) {
   const {
     groupIssueIds = [],
+    listedIssueIds,
     group,
     issuesMap,
     group_by,
@@ -118,6 +120,20 @@ export const ListGroup = observer(function ListGroup(props: Props) {
   const isWorkflowIssueCreationDisabled = getIsWorkflowWorkItemCreationDisabled(group.id);
 
   const groupIssueCount = getGroupIssueCount(group.id, undefined, false) ?? 0;
+  // a child listed under its parent shows inside the group of its top-level ancestor, so count it there
+  const groupIssueIdSet = new Set(groupIssueIds);
+  const getListedRootId = (issueId: string) => {
+    let rootId = issueId;
+    for (let depth = 0; depth < 20; depth++) {
+      const parentId = issuesMap[rootId]?.parent_id;
+      if (!parentId || !listedIssueIds?.has(parentId)) break;
+      rootId = parentId;
+    }
+    return rootId;
+  };
+  const nestedElsewhereCount = isEpic
+    ? 0
+    : groupIssueIds.filter((issueId) => !groupIssueIdSet.has(getListedRootId(issueId))).length;
   const nextPageResults = getPaginationData(group.id, undefined)?.nextPageResults;
   const isPaginating = !!getIssueLoader(group.id);
 
@@ -273,7 +289,7 @@ export const ListGroup = observer(function ListGroup(props: Props) {
           groupBy={group_by}
           icon={group.icon}
           title={group.name}
-          count={groupIssueCount}
+          count={Math.max(groupIssueCount - nestedElsewhereCount, 0)}
           issuePayload={group.payload}
           canEditProperties={canEditProperties}
           disableIssueCreation={
@@ -301,6 +317,7 @@ export const ListGroup = observer(function ListGroup(props: Props) {
           {groupIssueIds && (
             <IssueBlocksList
               issueIds={groupIssueIds}
+              listedIssueIds={listedIssueIds}
               groupId={group.id}
               issuesMap={issuesMap}
               updateIssue={updateIssue}
