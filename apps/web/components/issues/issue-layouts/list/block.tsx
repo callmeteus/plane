@@ -34,9 +34,6 @@ import { usePlatformOS } from "@/hooks/use-platform-os";
 import { calculateIdentifierWidth } from "../utils";
 import type { TRenderQuickActions } from "./list-view-types";
 
-// rows nest up to this level; deeper work items open in the peek view
-const MAX_NESTING_LEVEL = 3;
-
 interface IssueBlockProps {
   issueId: string;
   issuesMap: TIssueMap;

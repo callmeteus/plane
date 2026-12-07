@@ -43,7 +43,7 @@ import {
   getSourceFromDropPayload,
   highlightIssueOnDrop,
 } from "../utils";
-import { IssueBlocksList } from "./blocks-list";
+import { IssueBlocksList, getListedHierarchy } from "./blocks-list";
 import { HeaderGroupByCard } from "./headers/group-by-card";
 import type { TRenderQuickActions } from "./list-view-types";
 
@@ -122,18 +122,11 @@ export const ListGroup = observer(function ListGroup(props: Props) {
   const groupIssueCount = getGroupIssueCount(group.id, undefined, false) ?? 0;
   // a child listed under its parent shows inside the group of its top-level ancestor, so count it there
   const groupIssueIdSet = new Set(groupIssueIds);
-  const getListedRootId = (issueId: string) => {
-    let rootId = issueId;
-    for (let depth = 0; depth < 20; depth++) {
-      const parentId = issuesMap[rootId]?.parent_id;
-      if (!parentId || !listedIssueIds?.has(parentId)) break;
-      rootId = parentId;
-    }
-    return rootId;
-  };
   const nestedElsewhereCount = isEpic
     ? 0
-    : groupIssueIds.filter((issueId) => !groupIssueIdSet.has(getListedRootId(issueId))).length;
+    : groupIssueIds.filter(
+        (issueId) => !groupIssueIdSet.has(getListedHierarchy(issueId, issuesMap, listedIssueIds).rootId)
+      ).length;
   const nextPageResults = getPaginationData(group.id, undefined)?.nextPageResults;
   const isPaginating = !!getIssueLoader(group.id);
 
