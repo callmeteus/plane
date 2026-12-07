@@ -888,3 +888,6 @@ export const useGroupByOptions = (
   const groupByOptions = ISSUE_GROUP_BY_OPTIONS.filter((option) => options.includes(option.key));
   return groupByOptions;
 };
+
+// list rows nest sub-work items up to this level; deeper work items open in the peek view
+export const MAX_NESTING_LEVEL = 3;

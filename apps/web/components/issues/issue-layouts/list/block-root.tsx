@@ -26,9 +26,6 @@ import { usePlatformOS } from "@/hooks/use-platform-os";
 // types
 import { HIGHLIGHT_CLASS, getIssueBlockId, isIssueNew } from "../utils";
 import { IssueBlock } from "./block";
-
-// rows nest up to this level; deeper work items open in the peek view
-export const MAX_NESTING_LEVEL = 3;
 import type { TRenderQuickActions } from "./list-view-types";
 
 type Props = {

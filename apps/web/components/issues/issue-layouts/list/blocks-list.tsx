@@ -10,7 +10,8 @@ import type { TIssue, IIssueDisplayProperties, TIssueMap, TGroupedIssues } from 
 // hooks
 import type { TSelectionHelper } from "@/hooks/use-multiple-select";
 // types
-import { IssueBlockRoot, MAX_NESTING_LEVEL } from "./block-root";
+import { MAX_NESTING_LEVEL } from "../utils";
+import { IssueBlockRoot } from "./block-root";
 import type { TRenderQuickActions } from "./list-view-types";
 
 interface Props {
