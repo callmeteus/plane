@@ -77,6 +77,11 @@
       "trial_ends_in_days": "Пробният период изтича след {days, plural, one {# ден} other {# дни}}",
       "start_subscription": "Започни абонамент",
       "explore_business_features": "Разгледайте функциите на Business"
+    },
+    "greeting": {
+      "morning": "Добро утро, {name}",
+      "afternoon": "Добър ден, {name}",
+      "evening": "Добър вечер, {name}"
     }
   }
 }

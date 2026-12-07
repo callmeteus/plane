@@ -20,23 +20,27 @@ export function UserGreetingsView(props: IUserGreetingsView) {
   // current time hook
   const { currentTime } = useCurrentTime();
   // store hooks
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
+  // date and weekday in the user's language ("ua" is Ukrainian's app code; Intl expects "uk")
+  const intlLocale = currentLocale === "ua" ? "uk" : currentLocale;
 
+  // en-US keeps the hour a plain number to pick the greeting; use the same time zone as the clock below
   const hour = new Intl.DateTimeFormat("en-US", {
+    timeZone: user?.user_timezone,
     hour12: false,
     hour: "numeric",
   }).format(currentTime);
 
-  const date = new Intl.DateTimeFormat("en-US", {
+  const date = new Intl.DateTimeFormat(intlLocale, {
     month: "short",
     day: "numeric",
   }).format(currentTime);
 
-  const weekDay = new Intl.DateTimeFormat("en-US", {
+  const weekDay = new Intl.DateTimeFormat(intlLocale, {
     weekday: "long",
   }).format(currentTime);
 
-  const timeString = new Intl.DateTimeFormat("en-US", {
+  const timeString = new Intl.DateTimeFormat(intlLocale, {
     timeZone: user?.user_timezone,
     hour12: false, // Use 24-hour format
     hour: "2-digit",
@@ -44,12 +48,11 @@ export function UserGreetingsView(props: IUserGreetingsView) {
   }).format(currentTime);
 
   const greeting = parseInt(hour, 10) < 12 ? "morning" : parseInt(hour, 10) < 18 ? "afternoon" : "evening";
+  const fullName = [user?.first_name, user?.last_name].filter(Boolean).join(" ");
 
   return (
     <div className="my-6 flex flex-col items-center">
-      <h2 className="text-center text-h4-semibold">
-        {t("good")} {t(greeting)}, {user?.first_name} {user?.last_name}
-      </h2>
+      <h2 className="text-center text-h4-semibold">{t(`home.greeting.${greeting}`, { name: fullName })}</h2>
       <h5 className="flex items-center gap-2 font-medium text-placeholder">
         <div>{greeting === "morning" ? "🌤️" : greeting === "afternoon" ? "🌥️" : "🌙️"}</div>
         <div>
