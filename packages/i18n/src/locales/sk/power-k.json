@@ -192,6 +192,7 @@
       "miscellaneous": "Rôzne",
       "preferences": "Predvoľby",
       "help": "Pomoc"
-    }
+    },
+    "commands_search_placeholder": "Hľadať príkazy..."
   }
 }

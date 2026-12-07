@@ -48,7 +48,8 @@
         "title": "Erreur",
         "message": "L’espace de travail n’a pas pu être créé. Veuillez réessayer."
       }
-    }
+    },
+    "creation_disabled_alt": "Création d’espace de travail désactivée"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Brouillon supprimé"
       }
-    }
+    },
+    "page_title": "Brouillon de l’espace de travail"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Tâches"
+  },
+  "workspace_invitation": {
+    "description": "Votre espace de travail est l’endroit où vous créerez des projets, collaborerez sur vos éléments de travail et organiserez différents flux de travail dans votre compte Plane.",
+    "not_found_title": "INVITATION INTROUVABLE",
+    "invited_title": "Vous avez été invité à rejoindre {workspace}",
+    "already_member_title": "Vous êtes déjà membre de {workspace}",
+    "inactive_title": "Ce lien d’invitation n’est plus actif.",
+    "continue_to_home": "Continuer vers l’accueil",
+    "sign_in_to_continue": "Se connecter pour continuer",
+    "join_community": "Rejoindre notre communauté de créateurs actifs",
+    "start_empty_project": "Ou commencer à partir d’un projet vide",
+    "accept": "Accepter",
+    "ignore": "Ignorer"
   }
 }

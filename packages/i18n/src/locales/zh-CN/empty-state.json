@@ -21,6 +21,17 @@
       "title": "服务器错误",
       "description": "我们无法连接并从服务器获取数据。请放心,我们正在处理。",
       "cta_primary": "尝试重新加载"
+    },
+    "error_page": {
+      "title": "🚧 看起来出错了！",
+      "description": "我们会自动记录这些错误，并正在努力恢复服务。如果问题仍然存在，请与我们联系。在此期间，您可以尝试刷新页面。",
+      "contact_support": "联系支持",
+      "status_page": "状态页面",
+      "reload": "重新加载"
+    },
+    "not_found_page": {
+      "title": "哎呀！出错了。",
+      "description": "抱歉，找不到您要查看的页面。该页面可能已被删除、重命名，或暂时不可用。"
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "添加状态",
         "description": "选择工作项推进过程中经历的状态。"
       }
+    },
+    "projects": {
+      "title": "暂无项目",
+      "description": "项目是以目标为导向的工作的基础。通过项目，您可以管理团队、任务以及完成工作所需的一切。",
+      "learn_more": "了解有关项目的更多信息"
     }
   }
 }

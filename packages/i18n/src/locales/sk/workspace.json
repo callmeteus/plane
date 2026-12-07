@@ -48,7 +48,8 @@
         "title": "Chyba",
         "message": "Vytvorenie pracovného priestoru zlyhalo. Skúste to prosím znova."
       }
-    }
+    },
+    "creation_disabled_alt": "Vytváranie pracovného priestoru je zakázané"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Koncept zmazaný"
       }
-    }
+    },
+    "page_title": "Koncept pracovného priestoru"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Úlohy"
+  },
+  "workspace_invitation": {
+    "description": "Váš pracovný priestor je miesto, kde vytvárate projekty, spolupracujete na pracovných položkách a organizujete rôzne pracovné toky vo svojom účte Plane.",
+    "not_found_title": "POZVÁNKA NENÁJDENÁ",
+    "invited_title": "Boli ste pozvaní do {workspace}",
+    "already_member_title": "Už ste členom {workspace}",
+    "inactive_title": "Tento odkaz na pozvánku už nie je aktívny.",
+    "continue_to_home": "Pokračovať na úvod",
+    "sign_in_to_continue": "Prihláste sa, ak chcete pokračovať",
+    "join_community": "Pridajte sa k našej komunite aktívnych tvorcov",
+    "start_empty_project": "Alebo začnite s prázdnym projektom",
+    "accept": "Prijať",
+    "ignore": "Ignorovať"
   }
 }

@@ -192,6 +192,7 @@
       "miscellaneous": "其他",
       "preferences": "偏好设置",
       "help": "帮助"
-    }
+    },
+    "commands_search_placeholder": "搜索命令..."
   }
 }

@@ -32,5 +32,29 @@
     "upgrade_plan": "Plán upgradu",
     "plane_pro": "Plane Pro",
     "business": "Byznys"
+  },
+  "app_rail": {
+    "icon_only": "Pouze ikony",
+    "icon_with_name": "Ikony s názvy",
+    "dock": "Ukotvit lištu aplikací",
+    "undock": "Odepnout lištu aplikací"
+  },
+  "tab_navigation": {
+    "clear_default": "Zrušit jako výchozí",
+    "hide_in_more_menu": "Skrýt v nabídce Více",
+    "default_tab_updated": "Výchozí karta byla úspěšně aktualizována.",
+    "default_tab_update_failed": "Výchozí kartu se nepodařilo aktualizovat. Zkuste to prosím později.",
+    "hide_tab_failed": "Kartu se nepodařilo skrýt. Zkuste to prosím později.",
+    "something_went_wrong_later": "Něco se pokazilo. Zkuste to prosím později."
+  },
+  "project_actions": {
+    "copy_failed_title": "Kopírování se nezdařilo",
+    "copy_failed_message": "Odkaz se nepodařilo zkopírovat. Zkuste to prosím znovu.",
+    "link_copied_message": "Odkaz na projekt byl zkopírován do schránky."
+  },
+  "customize_navigation_dialog": {
+    "description": "Vybrané položky budou vždy viditelné v postranním panelu. Ostatní najdete kdykoli v nabídce Více. Tyto změny jsou osobní a neovlivní nikoho dalšího ve vašem pracovním prostoru.",
+    "accordion_description": "Karty funkcí se zobrazí jako vnořené položky pod projektem a fungují jako akordeon.",
+    "tabbed_description": "Karty funkcí se zobrazí jako vodorovné karty uvnitř projektu."
   }
 }

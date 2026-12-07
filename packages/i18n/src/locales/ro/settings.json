@@ -153,7 +153,8 @@
         "title": "Nicio activitate urmărită",
         "description": "Abonează-te la activitățile care te interesează și urmărește-le pe toate aici."
       }
-    }
+    },
+    "activity_page_title": "Profil - Activitate"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Temă personalizată"
       }
-    }
+    },
+    "choose_color_mode": "Alegeți modul de culoare",
+    "light_mode": "Mod luminos",
+    "dark_mode": "Mod întunecat",
+    "neutral_color_required": "Culoarea neutră este obligatorie",
+    "brand_color_required": "Culoarea brandului este obligatorie",
+    "enter_valid_hex_code": "Introduceți un cod hex valid",
+    "reloading_to_apply": "Se reîncarcă pentru a aplica modificările...",
+    "generating": "Se generează",
+    "import_config": "Importați configurația",
+    "download_config": "Descărcați configurația",
+    "config_imported": "Configurația temei a fost importată cu succes",
+    "config_import_failed": "Configurația temei nu a putut fi importată",
+    "config_downloaded": "Configurația temei a fost descărcată cu succes.",
+    "config_download_failed": "Configurația temei nu a putut fi descărcată.",
+    "import_error_missing_fields": "Lipsesc câmpurile obligatorii: primary și background",
+    "import_error_invalid_brand_color": "Format hex invalid pentru culoarea brandului",
+    "import_error_invalid_neutral_color": "Format hex invalid pentru culoarea neutră",
+    "import_error_invalid_theme_mode": "Mod de temă invalid. Trebuie să fie o valoare booleană."
   }
 }

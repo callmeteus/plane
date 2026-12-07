@@ -56,7 +56,13 @@
       "content": "確定要封存此週期嗎？所有封存內容之後都可以還原。",
       "error": "無法封存週期，請再試一次。"
     },
-    "transfer_work_items": "轉移工作項"
+    "transfer_work_items": "轉移工作項",
+    "not_found": {
+      "title": "週期不存在",
+      "description": "您要尋找的週期不存在或已被刪除。",
+      "view_other_cycles": "查看其他週期"
+    },
+    "work_items_in_cycle": "此週期中有 {count, plural, one {# 個工作事項} other {# 個工作事項}}"
   },
   "active_cycle_analytics": {
     "empty_state": {

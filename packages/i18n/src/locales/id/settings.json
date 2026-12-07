@@ -153,7 +153,8 @@
         "title": "Belum ada item kerja",
         "description": "Langganan item kerja yang Anda minati, lacak semuanya di sini."
       }
-    }
+    },
+    "activity_page_title": "Profil - Aktivitas"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Tema kustom"
       }
-    }
+    },
+    "choose_color_mode": "Pilih mode warna",
+    "light_mode": "Mode terang",
+    "dark_mode": "Mode gelap",
+    "neutral_color_required": "Warna netral wajib diisi",
+    "brand_color_required": "Warna merek wajib diisi",
+    "enter_valid_hex_code": "Masukkan kode hex yang valid",
+    "reloading_to_apply": "Memuat ulang untuk menerapkan perubahan...",
+    "generating": "Membuat",
+    "import_config": "Impor konfigurasi",
+    "download_config": "Unduh konfigurasi",
+    "config_imported": "Konfigurasi tema berhasil diimpor",
+    "config_import_failed": "Gagal mengimpor konfigurasi tema",
+    "config_downloaded": "Konfigurasi tema berhasil diunduh.",
+    "config_download_failed": "Gagal mengunduh konfigurasi tema.",
+    "import_error_missing_fields": "Kolom wajib belum lengkap: primary dan background",
+    "import_error_invalid_brand_color": "Format hex warna merek tidak valid",
+    "import_error_invalid_neutral_color": "Format hex warna netral tidak valid",
+    "import_error_invalid_theme_mode": "Mode tema tidak valid. Harus berupa boolean."
   }
 }

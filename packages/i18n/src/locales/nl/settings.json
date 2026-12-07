@@ -153,7 +153,8 @@
         "title": "Nog geen werkitems",
         "description": "Abonneer je op werkitems die je interesseren en volg ze hier allemaal."
       }
-    }
+    },
+    "activity_page_title": "Profiel - Activiteit"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Aangepast thema"
       }
-    }
+    },
+    "choose_color_mode": "Kies de kleurmodus",
+    "light_mode": "Lichte modus",
+    "dark_mode": "Donkere modus",
+    "neutral_color_required": "Neutrale kleur is verplicht",
+    "brand_color_required": "Merkkleur is verplicht",
+    "enter_valid_hex_code": "Voer een geldige hexcode in",
+    "reloading_to_apply": "Opnieuw laden om de wijzigingen toe te passen...",
+    "generating": "Genereren",
+    "import_config": "Configuratie importeren",
+    "download_config": "Configuratie downloaden",
+    "config_imported": "Themaconfiguratie succesvol geïmporteerd",
+    "config_import_failed": "Themaconfiguratie kon niet worden geïmporteerd",
+    "config_downloaded": "Themaconfiguratie succesvol gedownload.",
+    "config_download_failed": "Themaconfiguratie kon niet worden gedownload.",
+    "import_error_missing_fields": "Verplichte velden ontbreken: primary en background",
+    "import_error_invalid_brand_color": "Ongeldig hexformaat voor de merkkleur",
+    "import_error_invalid_neutral_color": "Ongeldig hexformaat voor de neutrale kleur",
+    "import_error_invalid_theme_mode": "Ongeldige themamodus. Moet een boolean zijn."
   }
 }

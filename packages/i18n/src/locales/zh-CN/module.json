@@ -53,6 +53,12 @@
       "added": "添加于{time}",
       "added_by": "由 {name} 添加于{time}",
       "added_by_bot": "由 {name} Bot 添加于{time}"
-    }
+    },
+    "not_found": {
+      "title": "模块不存在",
+      "description": "您要查找的模块不存在或已被删除。",
+      "view_other_modules": "查看其他模块"
+    },
+    "work_items_in_module": "此模块中有 {count, plural, one {# 个工作项} other {# 个工作项}}"
   }
 }

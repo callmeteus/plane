@@ -32,5 +32,29 @@
     "upgrade_plan": "Nâng cấp gói",
     "plane_pro": "Plane Pro",
     "business": "Doanh nghiệp"
+  },
+  "app_rail": {
+    "icon_only": "Chỉ biểu tượng",
+    "icon_with_name": "Biểu tượng kèm tên",
+    "dock": "Ghim thanh ứng dụng",
+    "undock": "Bỏ ghim thanh ứng dụng"
+  },
+  "tab_navigation": {
+    "clear_default": "Bỏ đặt làm mặc định",
+    "hide_in_more_menu": "Ẩn trong menu Khác",
+    "default_tab_updated": "Đã cập nhật thẻ mặc định thành công.",
+    "default_tab_update_failed": "Không thể cập nhật thẻ mặc định. Vui lòng thử lại sau.",
+    "hide_tab_failed": "Không thể ẩn thẻ. Vui lòng thử lại sau.",
+    "something_went_wrong_later": "Đã xảy ra lỗi. Vui lòng thử lại sau."
+  },
+  "project_actions": {
+    "copy_failed_title": "Sao chép thất bại",
+    "copy_failed_message": "Không thể sao chép liên kết. Vui lòng thử lại.",
+    "link_copied_message": "Đã sao chép liên kết dự án vào bộ nhớ tạm."
+  },
+  "customize_navigation_dialog": {
+    "description": "Các mục đã chọn sẽ luôn hiển thị trong thanh bên. Bạn vẫn có thể tìm các mục khác bất cứ lúc nào trong menu Khác. Những thay đổi này chỉ áp dụng cho riêng bạn và không ảnh hưởng đến người khác trong không gian làm việc.",
+    "accordion_description": "Các thẻ tính năng sẽ hiển thị dưới dạng mục lồng bên dưới dự án và hoạt động như một accordion.",
+    "tabbed_description": "Các thẻ tính năng sẽ hiển thị dưới dạng thẻ ngang bên trong dự án."
   }
 }

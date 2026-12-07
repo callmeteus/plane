@@ -153,7 +153,8 @@
         "title": "Henüz iş öğesi yok",
         "description": "İlgilendiğiniz iş öğelerine abone olun, hepsini buradan takip edin."
       }
-    }
+    },
+    "activity_page_title": "Profil - Etkinlik"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Özel tema"
       }
-    }
+    },
+    "choose_color_mode": "Renk modunu seçin",
+    "light_mode": "Açık mod",
+    "dark_mode": "Koyu mod",
+    "neutral_color_required": "Nötr renk gerekli",
+    "brand_color_required": "Marka rengi gerekli",
+    "enter_valid_hex_code": "Geçerli bir hex kodu girin",
+    "reloading_to_apply": "Değişiklikleri uygulamak için yeniden yükleniyor...",
+    "generating": "Oluşturuluyor",
+    "import_config": "Yapılandırmayı içe aktar",
+    "download_config": "Yapılandırmayı indir",
+    "config_imported": "Tema yapılandırması başarıyla içe aktarıldı",
+    "config_import_failed": "Tema yapılandırması içe aktarılamadı",
+    "config_downloaded": "Tema yapılandırması başarıyla indirildi.",
+    "config_download_failed": "Tema yapılandırması indirilemedi.",
+    "import_error_missing_fields": "Zorunlu alanlar eksik: primary ve background",
+    "import_error_invalid_brand_color": "Marka rengi için geçersiz hex biçimi",
+    "import_error_invalid_neutral_color": "Nötr renk için geçersiz hex biçimi",
+    "import_error_invalid_theme_mode": "Geçersiz tema modu. Bir boolean değer olmalıdır."
   }
 }

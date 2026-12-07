@@ -6,6 +6,7 @@
 
 import { useEffect } from "react";
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 import { useParams } from "next/navigation";
 // store hooks
 // icons
@@ -38,6 +39,7 @@ import { usePlatformOS } from "@/hooks/use-platform-os";
 // types
 
 export function IssueLink({ activity }: { activity: IIssueActivity }) {
+  const { t } = useTranslation();
   // router params
   const { workspaceSlug } = useParams();
   const { isMobile } = usePlatformOS();
@@ -52,7 +54,7 @@ export function IssueLink({ activity }: { activity: IIssueActivity }) {
 
   return (
     <Tooltip
-      label={activity?.issue_detail ? activity.issue_detail.name : "This work item has been deleted"}
+      label={activity?.issue_detail ? activity.issue_detail.name : t("issue.activity.work_item_deleted")}
       layout="stacked"
       disabled={isMobile}
     >

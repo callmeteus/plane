@@ -894,5 +894,30 @@
       "save_as": "Uložit jako",
       "hide_filters": "Skrýt filtry"
     }
+  },
+  "image_upload": {
+    "title": "Nahrát obrázek",
+    "drag_drop_idle": "Přetáhněte sem obrázek",
+    "drag_drop_active": "Pusťte obrázek sem pro nahrání",
+    "too_large": "Obrázek nesmí být větší než 5 MB.",
+    "invalid_format": "Nahrajte soubor v podporovaném formátu.",
+    "preview_alt": "Náhled obrázku",
+    "uploading": "Nahrávání",
+    "not_uploaded_title": "Obrázek nebyl nahrán",
+    "not_uploaded_message": "Obrázek nebylo možné nahrát",
+    "tab_images": "Obrázky",
+    "tab_upload": "Nahrát",
+    "search_placeholder": "Hledat obrázky",
+    "select_image": "Vybrat obrázek",
+    "select_image_with_description": "Vybrat obrázek: {description}",
+    "select_cover_image": "Vybrat úvodní obrázek {index}",
+    "cover_image_alt": "Úvodní obrázek {index}",
+    "supported_formats": "Podporované formáty souborů: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Skutečnost {title}",
+    "ideal_label": "Ideál {title}",
+    "x_axis_label": "Datum",
+    "y_axis_label": "Dokončení"
   }
 }

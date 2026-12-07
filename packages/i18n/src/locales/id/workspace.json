@@ -48,7 +48,8 @@
         "title": "Kesalahan",
         "message": "Ruang kerja tidak dapat dibuat. Silakan coba lagi."
       }
-    }
+    },
+    "creation_disabled_alt": "Pembuatan ruang kerja dinonaktifkan"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Draf berhasil dihapus"
       }
-    }
+    },
+    "page_title": "Draf ruang kerja"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Tugas"
+  },
+  "workspace_invitation": {
+    "description": "Ruang kerja Anda adalah tempat untuk membuat proyek, berkolaborasi pada item kerja, dan mengatur berbagai alur kerja di akun Plane Anda.",
+    "not_found_title": "UNDANGAN TIDAK DITEMUKAN",
+    "invited_title": "Anda telah diundang ke {workspace}",
+    "already_member_title": "Anda sudah menjadi anggota {workspace}",
+    "inactive_title": "Tautan undangan ini sudah tidak aktif.",
+    "continue_to_home": "Lanjut ke beranda",
+    "sign_in_to_continue": "Masuk untuk melanjutkan",
+    "join_community": "Bergabung dengan komunitas kreator aktif kami",
+    "start_empty_project": "Atau mulai dari proyek kosong",
+    "accept": "Terima",
+    "ignore": "Abaikan"
   }
 }

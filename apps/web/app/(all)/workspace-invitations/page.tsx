@@ -12,6 +12,7 @@ import useSWR from "swr";
 import { AnchorButton } from "@makeplane/propel/components/anchor-button";
 import { Button } from "@makeplane/propel/components/button";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
+import { useTranslation } from "@plane/i18n";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
 // constants
@@ -41,6 +42,8 @@ function WorkspaceInvitationPage() {
   // store hooks
   const { data: currentUser } = useUser();
   const { config } = useInstance();
+  // plane hooks
+  const { t } = useTranslation();
 
   const { data: invitationDetail, error } = useSWR(
     invitation_id && slug && WORKSPACE_INVITATION(invitation_id.toString()),
@@ -90,17 +93,17 @@ function WorkspaceInvitationPage() {
               align="center"
               assetKey="invalid-link"
               assetClassName="size-40"
-              title="INVITATION NOT FOUND"
+              title={t("workspace_invitation.not_found_title")}
             />
           ) : (
             <EmptyStateDetailed
               align="center"
               assetKey="inbox"
-              title={`You have been invited to ${invitationDetail.workspace.name}`}
-              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
+              title={t("workspace_invitation.invited_title", { workspace: invitationDetail.workspace.name })}
+              description={t("workspace_invitation.description")}
               actions={[
-                { label: "Accept", variant: "primary", onClick: handleAccept },
-                { label: "Ignore", variant: "secondary", onClick: handleReject },
+                { label: t("workspace_invitation.accept"), variant: "primary", onClick: handleAccept },
+                { label: t("workspace_invitation.ignore"), variant: "secondary", onClick: handleReject },
               ]}
             />
           )
@@ -109,14 +112,14 @@ function WorkspaceInvitationPage() {
             <EmptyStateDetailed
               align="center"
               assetKey="project"
-              title={`You are already a member of ${invitationDetail.workspace.name}`}
-              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
+              title={t("workspace_invitation.already_member_title", { workspace: invitationDetail.workspace.name })}
+              description={t("workspace_invitation.description")}
               customButton={
                 <Button
                   variant="primary"
                   size="lg"
                   stretch="auto"
-                  label="Continue to home"
+                  label={t("workspace_invitation.continue_to_home")}
                   nativeButton={false}
                   render={<Link href="/" />}
                 />
@@ -126,15 +129,19 @@ function WorkspaceInvitationPage() {
             <EmptyStateDetailed
               align="center"
               assetKey="invalid-link"
-              title="This invitation link is not active anymore."
-              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
+              title={t("workspace_invitation.inactive_title")}
+              description={t("workspace_invitation.description")}
               customButton={
                 <div className="flex flex-col items-center gap-4">
                   <Button
                     variant="primary"
                     size="lg"
                     stretch="auto"
-                    label={!currentUser ? "Sign in to continue" : "Continue to home"}
+                    label={
+                      !currentUser
+                        ? t("workspace_invitation.sign_in_to_continue")
+                        : t("workspace_invitation.continue_to_home")
+                    }
                     nativeButton={false}
                     render={<Link href="/" />}
                   />
@@ -145,7 +152,7 @@ function WorkspaceInvitationPage() {
                         size="md"
                         href="https://github.com/makeplane"
                         external
-                        label="Star us on GitHub"
+                        label={t("home.star_us_on_github")}
                       />
                     )}
                     <AnchorButton
@@ -153,13 +160,13 @@ function WorkspaceInvitationPage() {
                       size="md"
                       href="https://forum.plane.so"
                       external
-                      label="Join our community of active creators"
+                      label={t("workspace_invitation.join_community")}
                     />
                     <AnchorButton
                       variant="secondary"
                       size="md"
                       render={<Link href="/" />}
-                      label="Or start from an empty project"
+                      label={t("workspace_invitation.start_empty_project")}
                     />
                   </div>
                 </div>

@@ -60,6 +60,20 @@
       "rewrite": "重写",
       "use_this": "使用此",
       "refine": "优化"
+    },
+    "assistant": {
+      "empty_task_message": "请输入任务，以获取 AI 协助。",
+      "use_response": "使用此回复",
+      "generate_response": "生成回复",
+      "generate_again": "重新生成",
+      "generating_response": "正在生成回复...",
+      "content_label": "内容：",
+      "response_label": "回复：",
+      "no_response_message": "无法生成回复。内容或任务信息可能不足。请重试。",
+      "prompt_placeholder_with_content": "告诉 AI 要对此内容执行什么操作...",
+      "prompt_placeholder": "向 AI 提问任何问题...",
+      "generic_error": "发生错误，请重试。",
+      "third_party_consent": "使用此功能即表示您同意将消息分享给第三方服务。"
     }
   },
   "formatting_toolbar": {

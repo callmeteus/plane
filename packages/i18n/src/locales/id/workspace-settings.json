@@ -591,6 +591,7 @@
         "title": "Belum ada impor",
         "description": "Temukan semua impor Anda sebelumnya di sini dan unduh."
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook berhasil diperbarui."
   }
 }

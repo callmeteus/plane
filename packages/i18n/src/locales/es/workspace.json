@@ -48,7 +48,8 @@
         "title": "Error",
         "message": "No se pudo crear el espacio de trabajo. Por favor, inténtalo de nuevo."
       }
-    }
+    },
+    "creation_disabled_alt": "Creación de espacios de trabajo desactivada"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Borrador eliminado"
       }
-    }
+    },
+    "page_title": "Borrador del espacio de trabajo"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Tareas"
+  },
+  "workspace_invitation": {
+    "description": "Su espacio de trabajo es el lugar donde creará proyectos, colaborará en sus elementos de trabajo y organizará distintas líneas de trabajo en su cuenta de Plane.",
+    "not_found_title": "INVITACIÓN NO ENCONTRADA",
+    "invited_title": "Le han invitado a {workspace}",
+    "already_member_title": "Ya es miembro de {workspace}",
+    "inactive_title": "Este enlace de invitación ya no está activo.",
+    "continue_to_home": "Continuar al inicio",
+    "sign_in_to_continue": "Inicie sesión para continuar",
+    "join_community": "Únase a nuestra comunidad de creadores activos",
+    "start_empty_project": "O empiece con un proyecto vacío",
+    "accept": "Aceptar",
+    "ignore": "Ignorar"
   }
 }

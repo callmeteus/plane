@@ -591,6 +591,7 @@
         "title": "尚無匯入",
         "description": "在這裡找到所有您先前的匯入並下載它們。"
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook 已成功更新。"
   }
 }

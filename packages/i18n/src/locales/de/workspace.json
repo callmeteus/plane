@@ -48,7 +48,8 @@
         "title": "Fehler",
         "message": "Arbeitsbereich konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
       }
-    }
+    },
+    "creation_disabled_alt": "Erstellung von Arbeitsbereichen deaktiviert"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Entwurf gelöscht"
       }
-    }
+    },
+    "page_title": "Entwurf des Arbeitsbereichs"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Aufgaben"
+  },
+  "workspace_invitation": {
+    "description": "Ihr Arbeitsbereich ist der Ort, an dem Sie Projekte anlegen, an Ihren Arbeitselementen zusammenarbeiten und verschiedene Arbeitsstränge in Ihrem Plane-Konto organisieren.",
+    "not_found_title": "EINLADUNG NICHT GEFUNDEN",
+    "invited_title": "Sie wurden zu {workspace} eingeladen",
+    "already_member_title": "Sie sind bereits Mitglied von {workspace}",
+    "inactive_title": "Dieser Einladungslink ist nicht mehr aktiv.",
+    "continue_to_home": "Zur Startseite",
+    "sign_in_to_continue": "Anmelden, um fortzufahren",
+    "join_community": "Unserer Community aktiver Creator beitreten",
+    "start_empty_project": "Oder mit einem leeren Projekt beginnen",
+    "accept": "Annehmen",
+    "ignore": "Ignorieren"
   }
 }

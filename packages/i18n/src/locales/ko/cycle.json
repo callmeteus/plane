@@ -56,7 +56,13 @@
       "content": "사이클을 아카이브하시겠습니까? 아카이브된 항목은 나중에 복원할 수 있습니다.",
       "error": "사이클을 아카이브할 수 없습니다. 다시 시도해 주세요."
     },
-    "transfer_work_items": "작업 항목 이전"
+    "transfer_work_items": "작업 항목 이전",
+    "not_found": {
+      "title": "사이클이 존재하지 않습니다",
+      "description": "찾으시는 사이클이 존재하지 않거나 삭제되었습니다.",
+      "view_other_cycles": "다른 사이클 보기"
+    },
+    "work_items_in_cycle": "이 사이클의 작업 항목 {count, plural, one {#개} other {#개}}"
   },
   "active_cycle_analytics": {
     "empty_state": {

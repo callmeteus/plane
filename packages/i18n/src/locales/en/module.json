@@ -53,6 +53,12 @@
       "added": "Added {time}",
       "added_by": "Added {time} by {name}",
       "added_by_bot": "Added {time} by {name} Bot"
-    }
+    },
+    "not_found": {
+      "title": "Module does not exist",
+      "description": "The module you are looking for does not exist or has been deleted.",
+      "view_other_modules": "View other modules"
+    },
+    "work_items_in_module": "There are {count, plural, one {# work item} other {# work items}} in this module"
   }
 }

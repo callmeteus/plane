@@ -591,6 +591,7 @@
         "title": "아직 가져오기 없음",
         "description": "이전 가져오기를 모두 여기에서 찾고 다운로드하세요."
       }
-    }
+    },
+    "webhook_updated_successfully": "웹훅이 업데이트되었습니다."
   }
 }

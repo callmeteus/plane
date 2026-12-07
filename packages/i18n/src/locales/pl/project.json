@@ -493,6 +493,7 @@
       "members": {
         "role_change_failed_title": "Nie można jeszcze zmienić tej roli."
       }
-    }
+    },
+    "work_items_archived": "{count, plural, one {# zarchiwizowany element pracy} few {# zarchiwizowane elementy pracy} many {# zarchiwizowanych elementów pracy} other {# zarchiwizowanego elementu pracy}} w tym projekcie"
   }
 }

@@ -894,5 +894,30 @@
       "save_as": "Guardar como",
       "hide_filters": "Ocultar filtros"
     }
+  },
+  "image_upload": {
+    "title": "Subir imagen",
+    "drag_drop_idle": "Arrastre y suelte la imagen aquí",
+    "drag_drop_active": "Suelte la imagen aquí para subirla",
+    "too_large": "La imagen no puede superar los 5 MB.",
+    "invalid_format": "Suba un archivo en un formato válido.",
+    "preview_alt": "Vista previa de la imagen",
+    "uploading": "Subiendo",
+    "not_uploaded_title": "Imagen no subida",
+    "not_uploaded_message": "No se pudo subir la imagen",
+    "tab_images": "Imágenes",
+    "tab_upload": "Subir",
+    "search_placeholder": "Buscar imágenes",
+    "select_image": "Seleccionar imagen",
+    "select_image_with_description": "Seleccionar imagen: {description}",
+    "select_cover_image": "Seleccionar imagen de portada {index}",
+    "cover_image_alt": "Imagen de portada {index}",
+    "supported_formats": "Formatos de archivo admitidos: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Real {title}",
+    "ideal_label": "Ideal {title}",
+    "x_axis_label": "Fecha",
+    "y_axis_label": "Completado"
   }
 }

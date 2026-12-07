@@ -24,7 +24,8 @@
       "close_project_menu": "Proje menüsünü kapat",
       "collapse_sidebar": "Kenar çubuğunu daralt",
       "expand_sidebar": "Kenar çubuğunu genişlet",
-      "edition_badge": "Ücretli planlar modalını aç"
+      "edition_badge": "Ücretli planlar modalını aç",
+      "toggle_sidebar": "Kenar çubuğunu aç/kapat"
     },
     "auth_forms": {
       "clear_email": "E-postayı temizle",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "Diğer işlemler",
-      "remove": "Kaldır"
+      "remove": "Kaldır",
+      "select_all_in_group": "Gruptaki tümünü seç",
+      "select_work_item": "İş öğesi seç"
     },
     "color_picker": {
       "open": "Renk seçiciyi aç",

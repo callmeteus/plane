@@ -5,6 +5,7 @@
  */
 
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 import type { Control } from "react-hook-form";
 import { Controller } from "react-hook-form";
 // plane imports
@@ -15,15 +16,16 @@ type Props = {
   control: Control<IUserTheme>;
 };
 
-export const CustomThemeColorInputs = observer(function CustomThemeColorInputs(props: Props) {
-  const { control } = props;
+const handleValueChange = (val: string | undefined, onChange: (...args: unknown[]) => void) => {
+  let hex = val;
+  // prepend a hashtag if it doesn't exist
+  if (val && val[0] !== "#") hex = `#${val}`;
+  onChange(hex);
+};
 
-  const handleValueChange = (val: string | undefined, onChange: (...args: unknown[]) => void) => {
-    let hex = val;
-    // prepend a hashtag if it doesn't exist
-    if (val && val[0] !== "#") hex = `#${val}`;
-    onChange(hex);
-  };
+export const CustomThemeColorInputs = observer(function CustomThemeColorInputs(props: Props) {
+  const { t } = useTranslation();
+  const { control } = props;
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -37,10 +39,10 @@ export const CustomThemeColorInputs = observer(function CustomThemeColorInputs(p
             control={control}
             name="background"
             rules={{
-              required: "Neutral color is required",
+              required: t("themes.neutral_color_required"),
               pattern: {
                 value: /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/,
-                message: "Enter a valid hex code",
+                message: t("themes.enter_valid_hex_code"),
               },
             }}
             render={({ field: { value, onChange } }) => (
@@ -70,10 +72,10 @@ export const CustomThemeColorInputs = observer(function CustomThemeColorInputs(p
             control={control}
             name="primary"
             rules={{
-              required: "Brand color is required",
+              required: t("themes.brand_color_required"),
               pattern: {
                 value: /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/,
-                message: "Enter a valid hex code",
+                message: t("themes.enter_valid_hex_code"),
               },
             }}
             render={({ field: { value, onChange } }) => (

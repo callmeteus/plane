@@ -32,5 +32,29 @@
     "upgrade_plan": "Apgreyd plen",
     "plane_pro": "Pleyn Pro",
     "business": "Biznis"
+  },
+  "app_rail": {
+    "icon_only": "Yalnızca simgeler",
+    "icon_with_name": "Adlı simgeler",
+    "dock": "Uygulama çubuğunu sabitle",
+    "undock": "Uygulama çubuğunun sabitlemesini kaldır"
+  },
+  "tab_navigation": {
+    "clear_default": "Varsayılanı kaldır",
+    "hide_in_more_menu": "Diğer menüsünde gizle",
+    "default_tab_updated": "Varsayılan sekme başarıyla güncellendi.",
+    "default_tab_update_failed": "Varsayılan sekme güncellenemedi. Lütfen daha sonra tekrar deneyin.",
+    "hide_tab_failed": "Sekme gizlenemedi. Lütfen daha sonra tekrar deneyin.",
+    "something_went_wrong_later": "Bir şeyler ters gitti. Lütfen daha sonra tekrar deneyin."
+  },
+  "project_actions": {
+    "copy_failed_title": "Kopyalama başarısız",
+    "copy_failed_message": "Bağlantı kopyalanamadı. Lütfen tekrar deneyin.",
+    "link_copied_message": "Proje bağlantısı panoya kopyalandı."
+  },
+  "customize_navigation_dialog": {
+    "description": "Seçtiğiniz öğeler her zaman kenar çubuğunuzda görünür kalır. Diğerlerini istediğiniz zaman Diğer menüsünden bulabilirsiniz. Bu değişiklikler size özeldir ve çalışma alanınızdaki başka kimseyi etkilemez.",
+    "accordion_description": "Özellik sekmeleri, projenin altında iç içe öğeler olarak görünür ve akordeon gibi çalışır.",
+    "tabbed_description": "Özellik sekmeleri, bir projenin içinde yatay sekmeler olarak görünür."
   }
 }

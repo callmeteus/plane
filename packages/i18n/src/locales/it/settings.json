@@ -153,7 +153,8 @@
         "title": "Nessun elemento di lavoro ancora",
         "description": "Iscriviti agli elementi di lavoro che ti interessano, tracciali tutti qui."
       }
-    }
+    },
+    "activity_page_title": "Profilo - Attività"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Tema personalizzato"
       }
-    }
+    },
+    "choose_color_mode": "Scelga la modalità colore",
+    "light_mode": "Modalità chiara",
+    "dark_mode": "Modalità scura",
+    "neutral_color_required": "Il colore neutro è obbligatorio",
+    "brand_color_required": "Il colore del brand è obbligatorio",
+    "enter_valid_hex_code": "Inserisca un codice esadecimale valido",
+    "reloading_to_apply": "Ricaricamento per applicare le modifiche...",
+    "generating": "Generazione",
+    "import_config": "Importa configurazione",
+    "download_config": "Scarica configurazione",
+    "config_imported": "Configurazione del tema importata correttamente",
+    "config_import_failed": "Impossibile importare la configurazione del tema",
+    "config_downloaded": "Configurazione del tema scaricata correttamente.",
+    "config_download_failed": "Impossibile scaricare la configurazione del tema.",
+    "import_error_missing_fields": "Campi obbligatori mancanti: primary e background",
+    "import_error_invalid_brand_color": "Formato esadecimale del colore del brand non valido",
+    "import_error_invalid_neutral_color": "Formato esadecimale del colore neutro non valido",
+    "import_error_invalid_theme_mode": "Modalità del tema non valida. Deve essere un valore booleano."
   }
 }

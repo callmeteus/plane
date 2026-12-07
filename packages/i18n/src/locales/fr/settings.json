@@ -153,7 +153,8 @@
         "title": "Aucun élément de travail pour le moment",
         "description": "Abonnez-vous aux éléments de travail qui vous intéressent, suivez-les tous ici."
       }
-    }
+    },
+    "activity_page_title": "Profil - Activité"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Thème personnalisé"
       }
-    }
+    },
+    "choose_color_mode": "Choisir le mode de couleur",
+    "light_mode": "Mode clair",
+    "dark_mode": "Mode sombre",
+    "neutral_color_required": "La couleur neutre est obligatoire",
+    "brand_color_required": "La couleur de marque est obligatoire",
+    "enter_valid_hex_code": "Saisissez un code hexadécimal valide",
+    "reloading_to_apply": "Rechargement pour appliquer les modifications...",
+    "generating": "Génération",
+    "import_config": "Importer la configuration",
+    "download_config": "Télécharger la configuration",
+    "config_imported": "Configuration du thème importée avec succès",
+    "config_import_failed": "Échec de l’importation de la configuration du thème",
+    "config_downloaded": "Configuration du thème téléchargée avec succès.",
+    "config_download_failed": "Échec du téléchargement de la configuration du thème.",
+    "import_error_missing_fields": "Champs obligatoires manquants : primary et background",
+    "import_error_invalid_brand_color": "Format hexadécimal de la couleur de marque invalide",
+    "import_error_invalid_neutral_color": "Format hexadécimal de la couleur neutre invalide",
+    "import_error_invalid_theme_mode": "Mode de thème invalide. La valeur doit être un booléen."
   }
 }

@@ -56,7 +56,13 @@
       "content": "Czy na pewno chcesz zarchiwizować cykl? Wszystkie archiwa można później przywrócić.",
       "error": "Nie udało się zarchiwizować cyklu. Spróbuj ponownie."
     },
-    "transfer_work_items": "Przenieś elementy pracy"
+    "transfer_work_items": "Przenieś elementy pracy",
+    "not_found": {
+      "title": "Cykl nie istnieje",
+      "description": "Szukany cykl nie istnieje lub został usunięty.",
+      "view_other_cycles": "Zobacz inne cykle"
+    },
+    "work_items_in_cycle": "{count, plural, one {# element pracy} few {# elementy pracy} many {# elementów pracy} other {# elementu pracy}} w tym cyklu"
   },
   "active_cycle_analytics": {
     "empty_state": {

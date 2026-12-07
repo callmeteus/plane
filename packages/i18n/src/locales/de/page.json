@@ -176,7 +176,9 @@
       "updated_at": "Änderungsdatum"
     },
     "search_placeholder": "Seiten durchsuchen",
-    "create_failed": "Seite konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
+    "create_failed": "Seite konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+    "view_other_pages": "Andere Seiten ansehen",
+    "create_failed_message": "Die Seite konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
   },
   "page_modals": {
     "delete": {

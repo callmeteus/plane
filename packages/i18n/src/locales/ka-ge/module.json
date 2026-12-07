@@ -53,6 +53,12 @@
       "added": "დამატებულია {time}",
       "added_by": "დამატებულია {time}, {name}-ის მიერ",
       "added_by_bot": "დამატებულია {time}, {name} Bot-ის მიერ"
-    }
+    },
+    "not_found": {
+      "title": "მოდული არ არსებობს",
+      "description": "მოდული, რომელსაც ეძებთ, არ არსებობს ან წაშლილია.",
+      "view_other_modules": "სხვა მოდულების ნახვა"
+    },
+    "work_items_in_module": "ამ მოდულში {count, plural, one {# სამუშაო ელემენტი} other {# სამუშაო ელემენტი}}"
   }
 }

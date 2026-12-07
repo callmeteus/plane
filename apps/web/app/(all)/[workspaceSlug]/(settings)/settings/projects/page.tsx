@@ -10,6 +10,7 @@ import { useTheme } from "next-themes";
 // plane imports
 import { Button } from "@makeplane/propel/components/button";
 import { Button as ButtonElement } from "@makeplane/propel/elements/button";
+import { useTranslation } from "@plane/i18n";
 // assets
 import ProjectDarkEmptyState from "@/app/assets/empty-state/project-settings/no-projects-dark.png?url";
 import ProjectLightEmptyState from "@/app/assets/empty-state/project-settings/no-projects-light.png?url";
@@ -20,15 +21,16 @@ function ProjectSettingsPage() {
   // store hooks
   const { resolvedTheme } = useTheme();
   const { toggleCreateProjectModal } = useCommandPalette();
+  // plane hooks
+  const { t } = useTranslation();
   // derived values
   const resolvedPath = resolvedTheme === "dark" ? ProjectDarkEmptyState : ProjectLightEmptyState;
   return (
     <div className="mx-auto flex h-full max-w-[480px] flex-col items-center justify-center gap-4">
-      <img src={resolvedPath} alt="No projects yet" />
-      <div className="text-body-md-semibold text-tertiary">No projects yet</div>
+      <img src={resolvedPath} alt={t("settings_empty_state.projects.title")} />
+      <div className="text-body-md-semibold text-tertiary">{t("settings_empty_state.projects.title")}</div>
       <div className="text-center text-body-xs-regular text-tertiary">
-        Projects act as the foundation for goal-driven work. They let you manage your teams, tasks, and everything you
-        need to get things done.
+        {t("settings_empty_state.projects.description")}
       </div>
       <div className="flex gap-2">
         <ButtonElement
@@ -37,13 +39,13 @@ function ProjectSettingsPage() {
           stretch="auto"
           render={<Link href="https://plane.so/" target="_blank" />}
         >
-          Learn more about projects
+          {t("settings_empty_state.projects.learn_more")}
         </ButtonElement>
         <Button
           variant="primary"
           size="sm"
           stretch="auto"
-          label="Start your first project"
+          label={t("workspace_projects.empty_state.general.primary_button.text")}
           onClick={() => toggleCreateProjectModal(true)}
         />
       </div>

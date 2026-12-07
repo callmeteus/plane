@@ -53,6 +53,12 @@
       "added": "Hinzugefügt {time}",
       "added_by": "Hinzugefügt {time} von {name}",
       "added_by_bot": "Hinzugefügt {time} von {name} Bot"
-    }
+    },
+    "not_found": {
+      "title": "Modul existiert nicht",
+      "description": "Das gesuchte Modul existiert nicht oder wurde gelöscht.",
+      "view_other_modules": "Andere Module ansehen"
+    },
+    "work_items_in_module": "{count, plural, one {# Arbeitselement} other {# Arbeitselemente}} in diesem Modul"
   }
 }

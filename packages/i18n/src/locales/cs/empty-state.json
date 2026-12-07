@@ -21,6 +21,17 @@
       "title": "Chyba serveru",
       "description": "Nemůžeme se připojit a načíst data z našeho serveru. Nebojte se, pracujeme na tom.",
       "cta_primary": "Zkuste znovu načíst"
+    },
+    "error_page": {
+      "title": "🚧 Vypadá to, že se něco pokazilo!",
+      "description": "Tyto chyby automaticky evidujeme a pracujeme na tom, aby vše zase fungovalo. Pokud problém přetrvává, neváhejte nás kontaktovat. Mezitím zkuste stránku znovu načíst.",
+      "contact_support": "Kontaktovat podporu",
+      "status_page": "Stránka stavu",
+      "reload": "Znovu načíst"
+    },
+    "not_found_page": {
+      "title": "Jejda! Něco se pokazilo.",
+      "description": "Omlouváme se, stránku, kterou hledáte, nelze najít. Mohla být odstraněna, přejmenována nebo je dočasně nedostupná."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Přidat stavy",
         "description": "Vyberte stavy, kterými pracovní položka prochází."
       }
+    },
+    "projects": {
+      "title": "Zatím žádné projekty",
+      "description": "Projekty tvoří základ práce zaměřené na cíle. Umožňují spravovat týmy, úkoly a vše, co potřebujete k dokončení práce.",
+      "learn_more": "Další informace o projektech"
     }
   }
 }

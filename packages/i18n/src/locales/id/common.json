@@ -894,5 +894,30 @@
       "save_as": "Simpan sebagai",
       "hide_filters": "Sembunyikan filter"
     }
+  },
+  "image_upload": {
+    "title": "Unggah gambar",
+    "drag_drop_idle": "Seret dan lepas gambar di sini",
+    "drag_drop_active": "Lepas gambar di sini untuk mengunggah",
+    "too_large": "Ukuran gambar tidak boleh melebihi 5 MB.",
+    "invalid_format": "Unggah file dengan format yang valid.",
+    "preview_alt": "Pratinjau gambar",
+    "uploading": "Mengunggah",
+    "not_uploaded_title": "Gambar belum diunggah",
+    "not_uploaded_message": "Gambar tidak dapat diunggah",
+    "tab_images": "Gambar",
+    "tab_upload": "Unggah",
+    "search_placeholder": "Cari gambar",
+    "select_image": "Pilih gambar",
+    "select_image_with_description": "Pilih gambar: {description}",
+    "select_cover_image": "Pilih gambar sampul {index}",
+    "cover_image_alt": "Gambar sampul {index}",
+    "supported_formats": "Format file yang didukung: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Aktual {title}",
+    "ideal_label": "Ideal {title}",
+    "x_axis_label": "Tanggal",
+    "y_axis_label": "Penyelesaian"
   }
 }

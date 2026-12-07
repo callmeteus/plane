@@ -894,5 +894,30 @@
       "save_as": "Save as",
       "hide_filters": "Hide filters"
     }
+  },
+  "image_upload": {
+    "title": "Upload image",
+    "drag_drop_idle": "Drag & drop image here",
+    "drag_drop_active": "Drop image here to upload",
+    "too_large": "The image size cannot exceed 5 MB.",
+    "invalid_format": "Please upload a file in a valid format.",
+    "preview_alt": "Image preview",
+    "uploading": "Uploading",
+    "not_uploaded_title": "Image not uploaded",
+    "not_uploaded_message": "The image could not be uploaded",
+    "tab_images": "Images",
+    "tab_upload": "Upload",
+    "search_placeholder": "Search for images",
+    "select_image": "Select image",
+    "select_image_with_description": "Select image: {description}",
+    "select_cover_image": "Select cover image {index}",
+    "cover_image_alt": "Cover image {index}",
+    "supported_formats": "File formats supported- .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Current {title}",
+    "ideal_label": "Ideal {title}",
+    "x_axis_label": "Date",
+    "y_axis_label": "Completion"
   }
 }

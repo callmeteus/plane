@@ -472,7 +472,8 @@
       },
       "view_not_found": {
         "title": "Weergave bestaat niet",
-        "description": "De weergave die u zoekt bestaat niet of u hebt geen toestemming om deze te bekijken."
+        "description": "De weergave die u zoekt bestaat niet of u hebt geen toestemming om deze te bekijken.",
+        "view_other_views": "Andere weergaven bekijken"
       },
       "go_to_all_work_items": "Naar alle werkitems gaan",
       "save_as": "Opslaan als",
@@ -486,7 +487,8 @@
       },
       "all_epics": "Alle Epics",
       "cycle_completed_drop_error": "Werkitem kan niet naar voltooide cycli worden verplaatst"
-    }
+    },
+    "toggle_workspace_level_search": "Zoeken op werkruimteniveau in- of uitschakelen"
   },
   "sub_work_item": {
     "update": {
@@ -551,7 +553,11 @@
     "upgrade_banner": {
       "message": "Wijzig de status, prioriteit en meer van meerdere werkitems tegelijk. Bespaar gemiddeld drie minuten per handeling.",
       "cta": "Upgrade naar One"
-    }
+    },
+    "select_at_least_one_work_item": "Selecteer minimaal één werkitem.",
+    "delete_success_message": "Werkitems succesvol verwijderd!",
+    "deleting": "Verwijderen...",
+    "delete_selected": "Geselecteerde werkitems verwijderen"
   },
   "recurring_work_items": {
     "settings": {

@@ -24,7 +24,8 @@
       "close_project_menu": "Închide meniul proiectului",
       "collapse_sidebar": "Restrânge bara laterală",
       "expand_sidebar": "Extinde bara laterală",
-      "edition_badge": "Deschide modalul planurilor plătite"
+      "edition_badge": "Deschide modalul planurilor plătite",
+      "toggle_sidebar": "Afișați sau ascundeți bara laterală"
     },
     "auth_forms": {
       "clear_email": "Șterge e-mailul",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "Mai multe acțiuni",
-      "remove": "Elimină"
+      "remove": "Elimină",
+      "select_all_in_group": "Selectați tot din grup",
+      "select_work_item": "Selectați activitatea"
     },
     "color_picker": {
       "open": "Deschide selectorul de culoare",

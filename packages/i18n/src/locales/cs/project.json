@@ -493,6 +493,7 @@
       "members": {
         "role_change_failed_title": "Tuto roli zatím nelze změnit."
       }
-    }
+    },
+    "work_items_archived": "{count, plural, one {# archivovaná pracovní položka} few {# archivované pracovní položky} many {# archivované pracovní položky} other {# archivovaných pracovních položek}} v tomto projektu"
   }
 }

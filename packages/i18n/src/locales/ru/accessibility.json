@@ -24,7 +24,8 @@
       "close_project_menu": "Закрыть меню проекта",
       "collapse_sidebar": "Свернуть боковую панель",
       "expand_sidebar": "Развернуть боковую панель",
-      "edition_badge": "Открыть модал платных планов"
+      "edition_badge": "Открыть модал платных планов",
+      "toggle_sidebar": "Показать или скрыть боковую панель"
     },
     "auth_forms": {
       "clear_email": "Очистить email",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "Другие действия",
-      "remove": "Удалить"
+      "remove": "Удалить",
+      "select_all_in_group": "Выбрать все в группе",
+      "select_work_item": "Выбрать рабочий элемент"
     },
     "color_picker": {
       "open": "Открыть выбор цвета",

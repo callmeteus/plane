@@ -894,5 +894,30 @@
       "save_as": "Speichern unter",
       "hide_filters": "Filter ausblenden"
     }
+  },
+  "image_upload": {
+    "title": "Bild hochladen",
+    "drag_drop_idle": "Bild hierher ziehen und ablegen",
+    "drag_drop_active": "Bild zum Hochladen hier ablegen",
+    "too_large": "Das Bild darf höchstens 5 MB groß sein.",
+    "invalid_format": "Bitte laden Sie eine Datei in einem gültigen Format hoch.",
+    "preview_alt": "Bildvorschau",
+    "uploading": "Wird hochgeladen",
+    "not_uploaded_title": "Bild nicht hochgeladen",
+    "not_uploaded_message": "Das Bild konnte nicht hochgeladen werden",
+    "tab_images": "Bilder",
+    "tab_upload": "Hochladen",
+    "search_placeholder": "Nach Bildern suchen",
+    "select_image": "Bild auswählen",
+    "select_image_with_description": "Bild auswählen: {description}",
+    "select_cover_image": "Titelbild {index} auswählen",
+    "cover_image_alt": "Titelbild {index}",
+    "supported_formats": "Unterstützte Dateiformate – .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Aktuell {title}",
+    "ideal_label": "Ideal {title}",
+    "x_axis_label": "Datum",
+    "y_axis_label": "Fertigstellung"
   }
 }

@@ -32,5 +32,29 @@
     "upgrade_plan": "Piano di aggiornamento",
     "plane_pro": "Plane Pro",
     "business": "Business"
+  },
+  "app_rail": {
+    "icon_only": "Solo icone",
+    "icon_with_name": "Icone con nome",
+    "dock": "Ancora la barra delle app",
+    "undock": "Sgancia la barra delle app"
+  },
+  "tab_navigation": {
+    "clear_default": "Rimuovi predefinito",
+    "hide_in_more_menu": "Nascondi nel menu Altro",
+    "default_tab_updated": "Scheda predefinita aggiornata correttamente.",
+    "default_tab_update_failed": "Impossibile aggiornare la scheda predefinita. Riprovi più tardi.",
+    "hide_tab_failed": "Impossibile nascondere la scheda. Riprovi più tardi.",
+    "something_went_wrong_later": "Qualcosa è andato storto. Riprovi più tardi."
+  },
+  "project_actions": {
+    "copy_failed_title": "Copia non riuscita",
+    "copy_failed_message": "Impossibile copiare il link. Riprovi.",
+    "link_copied_message": "Link del progetto copiato negli appunti."
+  },
+  "customize_navigation_dialog": {
+    "description": "Gli elementi selezionati resteranno sempre visibili nella barra laterale. Gli altri sono sempre disponibili nel menu Altro. Queste modifiche sono personali e non influiscono su nessun altro membro dello spazio di lavoro.",
+    "accordion_description": "Le schede delle funzionalità appariranno come elementi annidati sotto il progetto e funzioneranno come una fisarmonica.",
+    "tabbed_description": "Le schede delle funzionalità appariranno come schede orizzontali all'interno di un progetto."
   }
 }

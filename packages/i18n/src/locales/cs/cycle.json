@@ -56,7 +56,13 @@
       "content": "Opravdu chcete cyklus archivovat? Všechny archivované položky lze později obnovit.",
       "error": "Cyklus se nepodařilo archivovat. Zkuste to prosím znovu."
     },
-    "transfer_work_items": "Přenos pracovních položek"
+    "transfer_work_items": "Přenos pracovních položek",
+    "not_found": {
+      "title": "Cyklus neexistuje",
+      "description": "Cyklus, který hledáte, neexistuje nebo byl smazán.",
+      "view_other_cycles": "Zobrazit další cykly"
+    },
+    "work_items_in_cycle": "{count, plural, one {# pracovní položka} few {# pracovní položky} many {# pracovní položky} other {# pracovních položek}} v tomto cyklu"
   },
   "active_cycle_analytics": {
     "empty_state": {

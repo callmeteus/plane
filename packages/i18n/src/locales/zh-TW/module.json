@@ -53,6 +53,12 @@
       "added": "新增於{time}",
       "added_by": "由 {name} 新增於{time}",
       "added_by_bot": "由 {name} Bot 新增於{time}"
-    }
+    },
+    "not_found": {
+      "title": "模組不存在",
+      "description": "您要尋找的模組不存在或已被刪除。",
+      "view_other_modules": "查看其他模組"
+    },
+    "work_items_in_module": "此模組中有 {count, plural, one {# 個工作事項} other {# 個工作事項}}"
   }
 }

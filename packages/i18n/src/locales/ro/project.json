@@ -493,6 +493,7 @@
       "members": {
         "role_change_failed_title": "Nu puteți schimba încă acest rol."
       }
-    }
+    },
+    "work_items_archived": "{count, plural, one {# activitate arhivată} few {# activități arhivate} other {# de activități arhivate}} în acest proiect"
   }
 }

@@ -56,7 +56,13 @@
       "content": "Döngüyü arşivlemek istediğinizden emin misiniz? Tüm arşivler daha sonra geri yüklenebilir.",
       "error": "Döngü arşivlenemedi. Lütfen tekrar deneyin."
     },
-    "transfer_work_items": "Çalışma öğelerini aktarın"
+    "transfer_work_items": "Çalışma öğelerini aktarın",
+    "not_found": {
+      "title": "Döngü mevcut değil",
+      "description": "Aradığınız döngü mevcut değil veya silinmiş.",
+      "view_other_cycles": "Diğer döngüleri görüntüle"
+    },
+    "work_items_in_cycle": "Bu döngüde {count, plural, one {# iş öğesi} other {# iş öğesi}} var"
   },
   "active_cycle_analytics": {
     "empty_state": {

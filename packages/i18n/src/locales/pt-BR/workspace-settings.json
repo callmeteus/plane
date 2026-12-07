@@ -591,6 +591,7 @@
         "title": "Nenhuma importação ainda",
         "description": "Encontre todas as suas importações anteriores aqui e baixe-as."
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook atualizado com sucesso."
   }
 }

@@ -32,5 +32,29 @@
     "upgrade_plan": "Apgrejduj plan",
     "plane_pro": "Plejn Pro",
     "business": "Biznes"
+  },
+  "app_rail": {
+    "icon_only": "Tylko ikony",
+    "icon_with_name": "Ikony z nazwami",
+    "dock": "Zadokuj pasek aplikacji",
+    "undock": "Odłącz pasek aplikacji"
+  },
+  "tab_navigation": {
+    "clear_default": "Usuń jako domyślną",
+    "hide_in_more_menu": "Ukryj w menu Więcej",
+    "default_tab_updated": "Domyślna karta została zaktualizowana pomyślnie.",
+    "default_tab_update_failed": "Nie udało się zaktualizować domyślnej karty. Spróbuj ponownie później.",
+    "hide_tab_failed": "Nie udało się ukryć karty. Spróbuj ponownie później.",
+    "something_went_wrong_later": "Coś poszło nie tak. Spróbuj ponownie później."
+  },
+  "project_actions": {
+    "copy_failed_title": "Kopiowanie nie powiodło się",
+    "copy_failed_message": "Nie udało się skopiować linku. Spróbuj ponownie.",
+    "link_copied_message": "Link do projektu skopiowano do schowka."
+  },
+  "customize_navigation_dialog": {
+    "description": "Wybrane elementy zawsze pozostaną widoczne na pasku bocznym. Pozostałe można znaleźć w menu Więcej. Te zmiany są osobiste i nie wpływają na innych członków przestrzeni roboczej.",
+    "accordion_description": "Karty funkcji będą wyświetlane jako zagnieżdżone elementy w projekcie i działać będą jak akordeon.",
+    "tabbed_description": "Karty funkcji będą wyświetlane jako poziome karty w projekcie."
   }
 }

@@ -56,7 +56,13 @@
       "content": "Sei sicuro di voler archiviare il ciclo? Tutti i tuoi archivi potranno essere ripristinati in seguito.",
       "error": "Impossibile archiviare il ciclo. Riprova."
     },
-    "transfer_work_items": "Trasferisci elementi di lavoro"
+    "transfer_work_items": "Trasferisci elementi di lavoro",
+    "not_found": {
+      "title": "Il ciclo non esiste",
+      "description": "Il ciclo che sta cercando non esiste o è stato eliminato.",
+      "view_other_cycles": "Visualizza altri cicli"
+    },
+    "work_items_in_cycle": "{count, plural, one {# elemento di lavoro} many {# elementi di lavoro} other {# elementi di lavoro}} in questo ciclo"
   },
   "active_cycle_analytics": {
     "empty_state": {

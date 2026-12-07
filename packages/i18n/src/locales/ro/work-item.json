@@ -472,7 +472,8 @@
       },
       "view_not_found": {
         "title": "Vizualizarea nu există",
-        "description": "Vizualizarea pe care o căutați nu există sau nu aveți permisiunea să o vedeți."
+        "description": "Vizualizarea pe care o căutați nu există sau nu aveți permisiunea să o vedeți.",
+        "view_other_views": "Vedeți alte vizualizări"
       },
       "go_to_all_work_items": "Accesați toate activitățile",
       "save_as": "Salvează ca",
@@ -486,7 +487,8 @@
       },
       "all_epics": "Toate Epic-urile",
       "cycle_completed_drop_error": "Elementul de lucru nu poate fi mutat în cicluri finalizate"
-    }
+    },
+    "toggle_workspace_level_search": "Activați sau dezactivați căutarea la nivelul spațiului de lucru"
   },
   "sub_work_item": {
     "update": {
@@ -551,7 +553,11 @@
     "upgrade_banner": {
       "message": "Schimbă starea, prioritatea și multe altele pentru mai multe activități simultan. Economisește în medie trei minute per operațiune.",
       "cta": "Treci la One"
-    }
+    },
+    "select_at_least_one_work_item": "Selectați cel puțin o activitate.",
+    "delete_success_message": "Activitățile au fost șterse cu succes!",
+    "deleting": "Se șterge...",
+    "delete_selected": "Ștergeți activitățile selectate"
   },
   "recurring_work_items": {
     "settings": {

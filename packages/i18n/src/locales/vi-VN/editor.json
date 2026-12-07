@@ -60,6 +60,20 @@
       "rewrite": "Viết lại",
       "use_this": "Sử dụng cái này",
       "refine": "Tinh chỉnh"
+    },
+    "assistant": {
+      "empty_task_message": "Nhập một tác vụ để nhận hỗ trợ từ AI.",
+      "use_response": "Sử dụng phản hồi này",
+      "generate_response": "Tạo phản hồi",
+      "generate_again": "Tạo lại",
+      "generating_response": "Đang tạo phản hồi...",
+      "content_label": "Nội dung:",
+      "response_label": "Phản hồi:",
+      "no_response_message": "Không thể tạo phản hồi. Có thể nội dung hoặc thông tin tác vụ chưa đủ. Vui lòng thử lại.",
+      "prompt_placeholder_with_content": "Cho AI biết cần thực hiện thao tác gì với nội dung này...",
+      "prompt_placeholder": "Hỏi AI bất cứ điều gì...",
+      "generic_error": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "third_party_consent": "Khi sử dụng tính năng này, bạn đồng ý chia sẻ tin nhắn với dịch vụ của bên thứ ba."
     }
   },
   "formatting_toolbar": {

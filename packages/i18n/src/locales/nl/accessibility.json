@@ -24,7 +24,8 @@
       "close_project_menu": "Projectmenu sluiten",
       "collapse_sidebar": "Zijbalk inklappen",
       "expand_sidebar": "Zijbalk uitklappen",
-      "edition_badge": "Venster met betaalde abonnementen openen"
+      "edition_badge": "Venster met betaalde abonnementen openen",
+      "toggle_sidebar": "Zijbalk tonen of verbergen"
     },
     "auth_forms": {
       "clear_email": "E-mail wissen",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "Meer acties",
-      "remove": "Verwijderen"
+      "remove": "Verwijderen",
+      "select_all_in_group": "Alles in de groep selecteren",
+      "select_work_item": "Werkitem selecteren"
     },
     "color_picker": {
       "open": "Kleurkiezer openen",

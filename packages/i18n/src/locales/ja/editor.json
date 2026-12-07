@@ -60,6 +60,20 @@
       "rewrite": "書き換え",
       "use_this": "これを使用",
       "refine": "改良"
+    },
+    "assistant": {
+      "empty_task_message": "AI の支援を受けるには、タスクを入力してください。",
+      "use_response": "この回答を使用",
+      "generate_response": "回答を生成",
+      "generate_again": "再生成",
+      "generating_response": "回答を生成しています...",
+      "content_label": "内容：",
+      "response_label": "回答：",
+      "no_response_message": "回答を生成できませんでした。内容またはタスクの情報が不足している可能性があります。もう一度お試しください。",
+      "prompt_placeholder_with_content": "このコンテンツに対して実行する操作を AI に伝えてください...",
+      "prompt_placeholder": "AI に何でも質問してください...",
+      "generic_error": "エラーが発生しました。もう一度お試しください。",
+      "third_party_consent": "この機能を使用すると、メッセージが第三者のサービスと共有されることに同意したものとみなされます。"
     }
   },
   "formatting_toolbar": {

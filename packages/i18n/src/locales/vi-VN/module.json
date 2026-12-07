@@ -53,6 +53,12 @@
       "added": "Đã thêm {time}",
       "added_by": "Đã thêm {time} bởi {name}",
       "added_by_bot": "Đã thêm {time} bởi {name} Bot"
-    }
+    },
+    "not_found": {
+      "title": "Mô-đun không tồn tại",
+      "description": "Mô-đun bạn đang tìm không tồn tại hoặc đã bị xóa.",
+      "view_other_modules": "Xem các mô-đun khác"
+    },
+    "work_items_in_module": "Có {count, plural, one {# mục công việc} other {# mục công việc}} trong mô-đun này"
   }
 }

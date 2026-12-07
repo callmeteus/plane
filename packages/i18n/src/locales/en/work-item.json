@@ -472,7 +472,8 @@
       },
       "view_not_found": {
         "title": "View does not exist",
-        "description": "The view you are looking for does not exist or you don't have permission to view it."
+        "description": "The view you are looking for does not exist or you don't have permission to view it.",
+        "view_other_views": "View other views"
       },
       "go_to_all_work_items": "Go to All work items",
       "save_as": "Save as",
@@ -486,7 +487,8 @@
       },
       "all_epics": "All Epics",
       "cycle_completed_drop_error": "Work item cannot be moved to completed cycles"
-    }
+    },
+    "toggle_workspace_level_search": "Toggle workspace level search"
   },
   "sub_work_item": {
     "update": {
@@ -551,7 +553,11 @@
     "upgrade_banner": {
       "message": "Change state, priority, and more for several work items at once. Save three minutes on an average per operation.",
       "cta": "Upgrade to One"
-    }
+    },
+    "select_at_least_one_work_item": "Please select at least one work item.",
+    "delete_success_message": "Work items deleted successfully!",
+    "deleting": "Deleting...",
+    "delete_selected": "Delete selected work items"
   },
   "recurring_work_items": {
     "settings": {

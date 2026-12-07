@@ -192,6 +192,7 @@
       "miscellaneous": "Miscellaneous",
       "preferences": "Preferences",
       "help": "Help"
-    }
+    },
+    "commands_search_placeholder": "ბრძანებების ძიება..."
   }
 }

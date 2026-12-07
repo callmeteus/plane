@@ -153,7 +153,8 @@
         "title": "Нет отслеживаемых рабочих элементов",
         "description": "Подпишитесь на интересующие рабочие элементы."
       }
-    }
+    },
+    "activity_page_title": "Профиль — Активность"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Пользовательская тема"
       }
-    }
+    },
+    "choose_color_mode": "Выберите цветовой режим",
+    "light_mode": "Светлый режим",
+    "dark_mode": "Тёмный режим",
+    "neutral_color_required": "Нейтральный цвет обязателен",
+    "brand_color_required": "Цвет бренда обязателен",
+    "enter_valid_hex_code": "Введите корректный HEX-код",
+    "reloading_to_apply": "Перезагрузка для применения изменений...",
+    "generating": "Генерация",
+    "import_config": "Импортировать конфигурацию",
+    "download_config": "Скачать конфигурацию",
+    "config_imported": "Конфигурация темы успешно импортирована",
+    "config_import_failed": "Не удалось импортировать конфигурацию темы",
+    "config_downloaded": "Конфигурация темы успешно скачана.",
+    "config_download_failed": "Не удалось скачать конфигурацию темы.",
+    "import_error_missing_fields": "Отсутствуют обязательные поля: primary и background",
+    "import_error_invalid_brand_color": "Неверный HEX-формат цвета бренда",
+    "import_error_invalid_neutral_color": "Неверный HEX-формат нейтрального цвета",
+    "import_error_invalid_theme_mode": "Неверный режим темы. Значение должно быть логическим (boolean)."
   }
 }

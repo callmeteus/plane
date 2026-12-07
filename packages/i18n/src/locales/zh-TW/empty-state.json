@@ -21,6 +21,17 @@
       "title": "伺服器錯誤",
       "description": "我們無法連線並從伺服器取得資料。請放心,我們正在處理。",
       "cta_primary": "嘗試重新載入"
+    },
+    "error_page": {
+      "title": "🚧 看起來發生錯誤了！",
+      "description": "我們會自動記錄這些錯誤，並正在努力恢復服務。如果問題仍然存在，請與我們聯絡。在此期間，您可以嘗試重新整理頁面。",
+      "contact_support": "聯絡支援",
+      "status_page": "狀態頁面",
+      "reload": "重新載入"
+    },
+    "not_found_page": {
+      "title": "哎呀！發生錯誤。",
+      "description": "抱歉，找不到您要查看的頁面。該頁面可能已被刪除、重新命名，或暫時無法使用。"
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "新增狀態",
         "description": "選擇工作項目經過的狀態。"
       }
+    },
+    "projects": {
+      "title": "尚無專案",
+      "description": "專案是以目標為導向之工作的基礎。透過專案，您可以管理團隊、任務，以及完成工作所需的一切。",
+      "learn_more": "進一步了解專案"
     }
   }
 }

@@ -153,7 +153,8 @@
         "title": "Chưa có mục công việc",
         "description": "Đăng ký mục công việc bạn quan tâm, theo dõi tất cả chúng tại đây."
       }
-    }
+    },
+    "activity_page_title": "Hồ sơ - Hoạt động"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Chủ đề tùy chỉnh"
       }
-    }
+    },
+    "choose_color_mode": "Chọn chế độ màu",
+    "light_mode": "Chế độ sáng",
+    "dark_mode": "Chế độ tối",
+    "neutral_color_required": "Vui lòng nhập màu trung tính",
+    "brand_color_required": "Vui lòng nhập màu thương hiệu",
+    "enter_valid_hex_code": "Nhập mã hex hợp lệ",
+    "reloading_to_apply": "Đang tải lại để áp dụng thay đổi...",
+    "generating": "Đang tạo",
+    "import_config": "Nhập cấu hình",
+    "download_config": "Tải xuống cấu hình",
+    "config_imported": "Đã nhập cấu hình giao diện thành công",
+    "config_import_failed": "Không thể nhập cấu hình giao diện",
+    "config_downloaded": "Đã tải xuống cấu hình giao diện thành công.",
+    "config_download_failed": "Không thể tải xuống cấu hình giao diện.",
+    "import_error_missing_fields": "Thiếu các trường bắt buộc: primary và background",
+    "import_error_invalid_brand_color": "Định dạng hex của màu thương hiệu không hợp lệ",
+    "import_error_invalid_neutral_color": "Định dạng hex của màu trung tính không hợp lệ",
+    "import_error_invalid_theme_mode": "Chế độ giao diện không hợp lệ. Giá trị phải là boolean."
   }
 }

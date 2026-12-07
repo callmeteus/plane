@@ -60,6 +60,20 @@
       "rewrite": "Reescribir",
       "use_this": "Usar esto",
       "refine": "Refinar"
+    },
+    "assistant": {
+      "empty_task_message": "Introduzca una tarea para obtener ayuda de la IA.",
+      "use_response": "Usar esta respuesta",
+      "generate_response": "Generar respuesta",
+      "generate_again": "Generar de nuevo",
+      "generating_response": "Generando respuesta...",
+      "content_label": "Contenido:",
+      "response_label": "Respuesta:",
+      "no_response_message": "No se pudo generar una respuesta. Puede que falte contenido o información sobre la tarea. Inténtelo de nuevo.",
+      "prompt_placeholder_with_content": "Indique a la IA qué acción debe realizar con este contenido...",
+      "prompt_placeholder": "Pregunte lo que quiera a la IA...",
+      "generic_error": "Se ha producido un error. Inténtelo de nuevo.",
+      "third_party_consent": "Al usar esta función, acepta que el mensaje se comparta con un servicio de terceros."
     }
   },
   "formatting_toolbar": {

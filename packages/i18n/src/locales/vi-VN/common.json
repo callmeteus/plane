@@ -894,5 +894,30 @@
       "save_as": "Lưu thành",
       "hide_filters": "Ẩn bộ lọc"
     }
+  },
+  "image_upload": {
+    "title": "Tải ảnh lên",
+    "drag_drop_idle": "Kéo và thả ảnh vào đây",
+    "drag_drop_active": "Thả ảnh vào đây để tải lên",
+    "too_large": "Ảnh không được vượt quá 5 MB.",
+    "invalid_format": "Vui lòng tải lên tệp có định dạng hợp lệ.",
+    "preview_alt": "Xem trước ảnh",
+    "uploading": "Đang tải lên",
+    "not_uploaded_title": "Ảnh chưa được tải lên",
+    "not_uploaded_message": "Không thể tải ảnh lên",
+    "tab_images": "Ảnh",
+    "tab_upload": "Tải lên",
+    "search_placeholder": "Tìm kiếm ảnh",
+    "select_image": "Chọn ảnh",
+    "select_image_with_description": "Chọn ảnh: {description}",
+    "select_cover_image": "Chọn ảnh bìa {index}",
+    "cover_image_alt": "Ảnh bìa {index}",
+    "supported_formats": "Các định dạng tệp được hỗ trợ: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Thực tế {title}",
+    "ideal_label": "Lý tưởng {title}",
+    "x_axis_label": "Ngày",
+    "y_axis_label": "Hoàn thành"
   }
 }

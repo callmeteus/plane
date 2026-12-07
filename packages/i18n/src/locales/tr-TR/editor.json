@@ -60,6 +60,20 @@
       "rewrite": "Yeniden yaz",
       "use_this": "Bunu kullan",
       "refine": "İyileştir"
+    },
+    "assistant": {
+      "empty_task_message": "AI yardımı almak için bir görev girin.",
+      "use_response": "Bu yanıtı kullan",
+      "generate_response": "Yanıt oluştur",
+      "generate_again": "Yeniden oluştur",
+      "generating_response": "Yanıt oluşturuluyor...",
+      "content_label": "İçerik:",
+      "response_label": "Yanıt:",
+      "no_response_message": "Yanıt oluşturulamadı. İçerik veya görev bilgisi yetersiz olabilir. Lütfen tekrar deneyin.",
+      "prompt_placeholder_with_content": "Yapay zekâya bu içerik üzerinde hangi işlemi yapacağını söyleyin...",
+      "prompt_placeholder": "Yapay zekâya istediğinizi sorun...",
+      "generic_error": "Bir hata oluştu. Lütfen tekrar deneyin.",
+      "third_party_consent": "Bu özelliği kullanarak mesajın üçüncü taraf bir hizmetle paylaşılmasına onay vermiş olursunuz."
     }
   },
   "formatting_toolbar": {

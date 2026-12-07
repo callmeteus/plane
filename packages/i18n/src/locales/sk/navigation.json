@@ -32,5 +32,29 @@
     "upgrade_plan": "Apgrejd plán",
     "plane_pro": "Plejn Pro",
     "business": "Biznis"
+  },
+  "app_rail": {
+    "icon_only": "Iba ikony",
+    "icon_with_name": "Ikony s názvami",
+    "dock": "Ukotviť lištu aplikácií",
+    "undock": "Odpojiť lištu aplikácií"
+  },
+  "tab_navigation": {
+    "clear_default": "Zrušiť ako predvolené",
+    "hide_in_more_menu": "Skryť v ponuke Viac",
+    "default_tab_updated": "Predvolená karta bola úspešne aktualizovaná.",
+    "default_tab_update_failed": "Predvolenú kartu sa nepodarilo aktualizovať. Skúste to neskôr.",
+    "hide_tab_failed": "Kartu sa nepodarilo skryť. Skúste to neskôr.",
+    "something_went_wrong_later": "Niečo sa pokazilo. Skúste to neskôr."
+  },
+  "project_actions": {
+    "copy_failed_title": "Kopírovanie zlyhalo",
+    "copy_failed_message": "Odkaz sa nepodarilo skopírovať. Skúste to znova.",
+    "link_copied_message": "Odkaz na projekt bol skopírovaný do schránky."
+  },
+  "customize_navigation_dialog": {
+    "description": "Vybrané položky budú vždy viditeľné v bočnom paneli. Ostatné nájdete kedykoľvek v ponuke Viac. Tieto zmeny sú osobné a neovplyvnia nikoho iného vo vašom pracovnom priestore.",
+    "accordion_description": "Karty funkcií sa zobrazia ako vnorené položky pod projektom a budú fungovať ako akordeón.",
+    "tabbed_description": "Karty funkcií sa zobrazia ako horizontálne karty vnútri projektu."
   }
 }

@@ -192,6 +192,7 @@
       "miscellaneous": "Çeşitli",
       "preferences": "Tercihler",
       "help": "Yardım"
-    }
+    },
+    "commands_search_placeholder": "Komutları ara..."
   }
 }

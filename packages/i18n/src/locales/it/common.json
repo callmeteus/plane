@@ -894,5 +894,30 @@
       "save_as": "Salva come",
       "hide_filters": "Nascondi filtri"
     }
+  },
+  "image_upload": {
+    "title": "Carica immagine",
+    "drag_drop_idle": "Trascini e rilasci qui l'immagine",
+    "drag_drop_active": "Rilasci qui l'immagine per caricarla",
+    "too_large": "La dimensione dell'immagine non può superare i 5 MB.",
+    "invalid_format": "Carichi un file in un formato valido.",
+    "preview_alt": "Anteprima dell'immagine",
+    "uploading": "Caricamento in corso",
+    "not_uploaded_title": "Immagine non caricata",
+    "not_uploaded_message": "Impossibile caricare l'immagine",
+    "tab_images": "Immagini",
+    "tab_upload": "Carica",
+    "search_placeholder": "Cerca immagini",
+    "select_image": "Seleziona immagine",
+    "select_image_with_description": "Seleziona immagine: {description}",
+    "select_cover_image": "Seleziona immagine di copertina {index}",
+    "cover_image_alt": "Immagine di copertina {index}",
+    "supported_formats": "Formati di file supportati: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Reale {title}",
+    "ideal_label": "Ideale {title}",
+    "x_axis_label": "Data",
+    "y_axis_label": "Completamento"
   }
 }

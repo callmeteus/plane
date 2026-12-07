@@ -56,7 +56,13 @@
       "content": "Bạn có chắc chắn muốn lưu trữ chu kỳ không? Tất cả nội dung lưu trữ có thể được khôi phục sau.",
       "error": "Không thể lưu trữ chu kỳ. Vui lòng thử lại."
     },
-    "transfer_work_items": "Chuyển các mục công việc"
+    "transfer_work_items": "Chuyển các mục công việc",
+    "not_found": {
+      "title": "Chu kỳ không tồn tại",
+      "description": "Chu kỳ bạn đang tìm không tồn tại hoặc đã bị xóa.",
+      "view_other_cycles": "Xem các chu kỳ khác"
+    },
+    "work_items_in_cycle": "Có {count, plural, one {# mục công việc} other {# mục công việc}} trong chu kỳ này"
   },
   "active_cycle_analytics": {
     "empty_state": {

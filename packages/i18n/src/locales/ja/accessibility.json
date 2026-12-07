@@ -24,7 +24,8 @@
       "close_project_menu": "プロジェクトメニューを閉じる",
       "collapse_sidebar": "サイドバーを折りたたむ",
       "expand_sidebar": "サイドバーを展開",
-      "edition_badge": "有料プランのモーダルを開く"
+      "edition_badge": "有料プランのモーダルを開く",
+      "toggle_sidebar": "サイドバーの表示を切り替え"
     },
     "auth_forms": {
       "clear_email": "メールをクリア",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "その他の操作",
-      "remove": "削除"
+      "remove": "削除",
+      "select_all_in_group": "グループ内のすべてを選択",
+      "select_work_item": "作業項目を選択"
     },
     "color_picker": {
       "open": "カラーピッカーを開く",

@@ -192,6 +192,7 @@
       "miscellaneous": "Varios",
       "preferences": "Preferencias",
       "help": "Ayuda"
-    }
+    },
+    "commands_search_placeholder": "Buscar comandos..."
   }
 }

@@ -21,6 +21,17 @@
       "title": "Serverfehler",
       "description": "Wir können keine Verbindung herstellen und Daten von unserem Server abrufen. Keine Sorge, wir arbeiten daran.",
       "cta_primary": "Versuchen Sie neu zu laden"
+    },
+    "error_page": {
+      "title": "🚧 Es sieht so aus, als sei etwas schiefgelaufen!",
+      "description": "Wir erfassen diese Fehler automatisch und arbeiten daran, alles wieder zum Laufen zu bringen. Falls das Problem weiterhin besteht, kontaktieren Sie uns gern. Laden Sie in der Zwischenzeit die Seite neu.",
+      "contact_support": "Support kontaktieren",
+      "status_page": "Statusseite",
+      "reload": "Neu laden"
+    },
+    "not_found_page": {
+      "title": "Hoppla! Etwas ist schiefgelaufen.",
+      "description": "Die gesuchte Seite konnte nicht gefunden werden. Sie wurde möglicherweise entfernt oder umbenannt oder ist vorübergehend nicht verfügbar."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Zustände hinzufügen",
         "description": "Wählen Sie die Zustände aus, die das Arbeitselement durchläuft."
       }
+    },
+    "projects": {
+      "title": "Noch keine Projekte",
+      "description": "Projekte bilden die Grundlage für zielorientierte Arbeit. Mit ihnen verwalten Sie Teams, Aufgaben und alles, was Sie zum Erledigen brauchen.",
+      "learn_more": "Mehr über Projekte erfahren"
     }
   }
 }

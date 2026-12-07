@@ -493,6 +493,7 @@
       "members": {
         "role_change_failed_title": "Você ainda não pode alterar esta função."
       }
-    }
+    },
+    "work_items_archived": "{count, plural, one {# item de trabalho arquivado} many {# itens de trabalho arquivados} other {# itens de trabalho arquivados}} neste projeto"
   }
 }

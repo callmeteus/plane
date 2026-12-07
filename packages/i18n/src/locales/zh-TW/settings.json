@@ -153,7 +153,8 @@
         "title": "尚無工作事項",
         "description": "訂閱您感興趣的工作事項，在這裡追蹤它們。"
       }
-    }
+    },
+    "activity_page_title": "個人檔案 - 活動"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "自訂主題"
       }
-    }
+    },
+    "choose_color_mode": "選擇色彩模式",
+    "light_mode": "淺色模式",
+    "dark_mode": "深色模式",
+    "neutral_color_required": "必須填寫中性色",
+    "brand_color_required": "必須填寫品牌色",
+    "enter_valid_hex_code": "請輸入有效的十六進位色碼",
+    "reloading_to_apply": "正在重新載入以套用變更...",
+    "generating": "產生中",
+    "import_config": "匯入設定",
+    "download_config": "下載設定",
+    "config_imported": "主題設定已成功匯入",
+    "config_import_failed": "無法匯入主題設定",
+    "config_downloaded": "主題設定已成功下載。",
+    "config_download_failed": "無法下載主題設定。",
+    "import_error_missing_fields": "缺少必填欄位：primary 和 background",
+    "import_error_invalid_brand_color": "品牌色的十六進位格式無效",
+    "import_error_invalid_neutral_color": "中性色的十六進位格式無效",
+    "import_error_invalid_theme_mode": "主題模式無效，必須為布林值。"
   }
 }

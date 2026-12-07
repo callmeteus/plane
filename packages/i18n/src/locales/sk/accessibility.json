@@ -24,7 +24,8 @@
       "close_project_menu": "Zavrieť menu projektu",
       "collapse_sidebar": "Zbaliť bočný panel",
       "expand_sidebar": "Rozbaliť bočný panel",
-      "edition_badge": "Otvoriť modal platených plánov"
+      "edition_badge": "Otvoriť modal platených plánov",
+      "toggle_sidebar": "Zobraziť alebo skryť bočný panel"
     },
     "auth_forms": {
       "clear_email": "Vymazať e-mail",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "Ďalšie akcie",
-      "remove": "Odstrániť"
+      "remove": "Odstrániť",
+      "select_all_in_group": "Vybrať všetko v skupine",
+      "select_work_item": "Vybrať pracovnú položku"
     },
     "color_picker": {
       "open": "Otvoriť výber farby",

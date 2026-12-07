@@ -192,6 +192,7 @@
       "miscellaneous": "Różne",
       "preferences": "Preferencje",
       "help": "Pomoc"
-    }
+    },
+    "commands_search_placeholder": "Szukaj poleceń..."
   }
 }

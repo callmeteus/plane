@@ -32,5 +32,29 @@
     "upgrade_plan": "Actualizare plan",
     "plane_pro": "Plane Pro",
     "business": "Business"
+  },
+  "app_rail": {
+    "icon_only": "Doar pictograme",
+    "icon_with_name": "Pictograme cu nume",
+    "dock": "Andocați bara de aplicații",
+    "undock": "Desprindeți bara de aplicații"
+  },
+  "tab_navigation": {
+    "clear_default": "Eliminați din implicit",
+    "hide_in_more_menu": "Ascundeți în meniul Mai mult",
+    "default_tab_updated": "Fila implicită a fost actualizată cu succes.",
+    "default_tab_update_failed": "Fila implicită nu a putut fi actualizată. Încercați mai târziu.",
+    "hide_tab_failed": "Fila nu a putut fi ascunsă. Încercați mai târziu.",
+    "something_went_wrong_later": "Ceva nu a mers bine. Încercați mai târziu."
+  },
+  "project_actions": {
+    "copy_failed_title": "Copierea a eșuat",
+    "copy_failed_message": "Nu s-a putut copia linkul. Încercați din nou.",
+    "link_copied_message": "Linkul proiectului a fost copiat în clipboard."
+  },
+  "customize_navigation_dialog": {
+    "description": "Elementele selectate vor rămâne mereu vizibile în bara laterală. Celelalte le puteți găsi oricând în meniul Mai mult. Aceste modificări sunt personale și nu afectează pe nimeni altcineva din spațiul de lucru.",
+    "accordion_description": "Filele funcțiilor vor apărea ca elemente imbricate sub proiect și vor funcționa ca un acordeon.",
+    "tabbed_description": "Filele funcțiilor vor apărea ca file orizontale în cadrul unui proiect."
   }
 }

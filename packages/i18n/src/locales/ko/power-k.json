@@ -192,6 +192,7 @@
       "miscellaneous": "기타",
       "preferences": "환경 설정",
       "help": "도움말"
-    }
+    },
+    "commands_search_placeholder": "명령 검색..."
   }
 }

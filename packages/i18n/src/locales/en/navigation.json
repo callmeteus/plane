@@ -32,5 +32,29 @@
     "upgrade_plan": "Upgrade plan",
     "plane_pro": "Plane Pro",
     "business": "Business"
+  },
+  "app_rail": {
+    "icon_only": "Icon only",
+    "icon_with_name": "Icon with name",
+    "dock": "Dock App Rail",
+    "undock": "Undock App Rail"
+  },
+  "tab_navigation": {
+    "clear_default": "Clear default",
+    "hide_in_more_menu": "Hide in more menu",
+    "default_tab_updated": "Default tab updated successfully.",
+    "default_tab_update_failed": "Failed to update default tab. Please try again later.",
+    "hide_tab_failed": "Failed to hide tab. Please try again later.",
+    "something_went_wrong_later": "Something went wrong. Please try again later."
+  },
+  "project_actions": {
+    "copy_failed_title": "Copy failed",
+    "copy_failed_message": "We couldn't copy the link. Please try again.",
+    "link_copied_message": "Project link copied to clipboard."
+  },
+  "customize_navigation_dialog": {
+    "description": "Selected items will always stay visible in your sidebar. You can still find the others anytime from the More menu. These changes are personal to you and won't affect anyone else on your workspace.",
+    "accordion_description": "Feature tabs will appear as nested items under project and acts as accordion.",
+    "tabbed_description": "Feature tabs will appear as horizontal tabs inside a project."
   }
 }

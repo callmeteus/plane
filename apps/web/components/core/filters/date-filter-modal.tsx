@@ -157,7 +157,7 @@ export function DateFilterModal({ title, handleClose, isOpen, onSelect }: Props)
               size="md"
               stretch="auto"
               type="button"
-              label="Apply"
+              label={t("common.apply")}
               onClick={() => {
                 void handleSubmit(handleFormSubmit)();
               }}

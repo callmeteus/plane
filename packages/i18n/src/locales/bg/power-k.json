@@ -192,6 +192,7 @@
       "miscellaneous": "Други",
       "preferences": "Предпочитания",
       "help": "Помощ"
-    }
+    },
+    "commands_search_placeholder": "Търсене на команди..."
   }
 }

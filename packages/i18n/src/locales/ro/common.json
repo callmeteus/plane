@@ -894,5 +894,30 @@
       "save_as": "Salvează ca",
       "hide_filters": "Ascunde filtrele"
     }
+  },
+  "image_upload": {
+    "title": "Încărcați imaginea",
+    "drag_drop_idle": "Trageți și plasați imaginea aici",
+    "drag_drop_active": "Plasați imaginea aici pentru a o încărca",
+    "too_large": "Imaginea nu poate depăși 5 MB.",
+    "invalid_format": "Încărcați un fișier într-un format valid.",
+    "preview_alt": "Previzualizarea imaginii",
+    "uploading": "Se încarcă",
+    "not_uploaded_title": "Imagine neîncărcată",
+    "not_uploaded_message": "Imaginea nu a putut fi încărcată",
+    "tab_images": "Imagini",
+    "tab_upload": "Încărcare",
+    "search_placeholder": "Căutați imagini",
+    "select_image": "Selectați imaginea",
+    "select_image_with_description": "Selectați imaginea: {description}",
+    "select_cover_image": "Selectați imaginea de copertă {index}",
+    "cover_image_alt": "Imagine de copertă {index}",
+    "supported_formats": "Formate de fișier acceptate: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Real {title}",
+    "ideal_label": "Ideal {title}",
+    "x_axis_label": "Data",
+    "y_axis_label": "Finalizare"
   }
 }

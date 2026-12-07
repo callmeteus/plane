@@ -192,6 +192,7 @@
       "miscellaneous": "Diversen",
       "preferences": "Voorkeuren",
       "help": "Help"
-    }
+    },
+    "commands_search_placeholder": "Opdrachten zoeken..."
   }
 }

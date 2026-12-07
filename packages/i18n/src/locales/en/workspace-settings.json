@@ -591,6 +591,7 @@
         "title": "No imports yet",
         "description": "Find all your previous imports here and download them."
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook updated successfully."
   }
 }

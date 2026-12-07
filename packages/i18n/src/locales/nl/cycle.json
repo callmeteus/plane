@@ -56,7 +56,13 @@
       "content": "Weet u zeker dat u de cyclus wilt archiveren? Alle archieven kunnen later worden hersteld.",
       "error": "De cyclus kon niet worden gearchiveerd. Probeer het opnieuw."
     },
-    "transfer_work_items": "Werkitems overzetten"
+    "transfer_work_items": "Werkitems overzetten",
+    "not_found": {
+      "title": "Cyclus bestaat niet",
+      "description": "De cyclus die je zoekt bestaat niet of is verwijderd.",
+      "view_other_cycles": "Andere cycli bekijken"
+    },
+    "work_items_in_cycle": "{count, plural, one {# werkitem} other {# werkitems}} in deze cyclus"
   },
   "active_cycle_analytics": {
     "empty_state": {

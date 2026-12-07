@@ -153,7 +153,8 @@
         "title": "ჯერ სამუშაო ელემენტები არ არის",
         "description": "გამოიწერეთ თქვენთვის საინტერესო სამუშაო ელემენტები, თვალყური ადევნეთ ყველას აქ."
       }
-    }
+    },
+    "activity_page_title": "პროფილი - აქტივობა"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "მორგებული თემა"
       }
-    }
+    },
+    "choose_color_mode": "აირჩიეთ ფერის რეჟიმი",
+    "light_mode": "ნათელი რეჟიმი",
+    "dark_mode": "მუქი რეჟიმი",
+    "neutral_color_required": "ნეიტრალური ფერი სავალდებულოა",
+    "brand_color_required": "ბრენდის ფერი სავალდებულოა",
+    "enter_valid_hex_code": "შეიყვანეთ სწორი hex კოდი",
+    "reloading_to_apply": "იტვირთება ცვლილებების გამოსაყენებლად...",
+    "generating": "იქმნება",
+    "import_config": "კონფიგურაციის იმპორტი",
+    "download_config": "კონფიგურაციის ჩამოტვირთვა",
+    "config_imported": "თემის კონფიგურაცია წარმატებით იმპორტირდა",
+    "config_import_failed": "თემის კონფიგურაციის იმპორტი ვერ მოხერხდა",
+    "config_downloaded": "თემის კონფიგურაცია წარმატებით ჩამოიტვირთა.",
+    "config_download_failed": "თემის კონფიგურაციის ჩამოტვირთვა ვერ მოხერხდა.",
+    "import_error_missing_fields": "აკლია სავალდებულო ველები: primary და background",
+    "import_error_invalid_brand_color": "ბრენდის ფერის hex ფორმატი არასწორია",
+    "import_error_invalid_neutral_color": "ნეიტრალური ფერის hex ფორმატი არასწორია",
+    "import_error_invalid_theme_mode": "თემის რეჟიმი არასწორია. უნდა იყოს ლოგიკური მნიშვნელობა (boolean)."
   }
 }

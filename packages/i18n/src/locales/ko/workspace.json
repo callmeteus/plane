@@ -48,7 +48,8 @@
         "title": "오류",
         "message": "작업 공간을 생성할 수 없습니다. 다시 시도해주세요."
       }
-    }
+    },
+    "creation_disabled_alt": "워크스페이스 생성이 비활성화되어 있습니다"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "초안 삭제됨"
       }
-    }
+    },
+    "page_title": "워크스페이스 초안"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "작업"
+  },
+  "workspace_invitation": {
+    "description": "워크스페이스는 프로젝트를 만들고, 작업 항목에서 협업하고, Plane 계정에서 여러 작업 흐름을 정리하는 곳입니다.",
+    "not_found_title": "초대를 찾을 수 없습니다",
+    "invited_title": "{workspace}에 초대되었습니다",
+    "already_member_title": "이미 {workspace}의 멤버입니다",
+    "inactive_title": "이 초대 링크는 더 이상 활성 상태가 아닙니다.",
+    "continue_to_home": "홈으로 계속",
+    "sign_in_to_continue": "계속하려면 로그인하세요",
+    "join_community": "활동 중인 크리에이터 커뮤니티에 참여하기",
+    "start_empty_project": "또는 빈 프로젝트로 시작하기",
+    "accept": "수락",
+    "ignore": "무시"
   }
 }

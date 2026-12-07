@@ -493,6 +493,7 @@
       "members": {
         "role_change_failed_title": "Bạn chưa thể thay đổi vai trò này."
       }
-    }
+    },
+    "work_items_archived": "Có {count, plural, one {# mục công việc} other {# mục công việc}} đã lưu trữ trong dự án này"
   }
 }

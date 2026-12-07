@@ -56,7 +56,13 @@
       "content": "Voulez-vous vraiment archiver le cycle ? Toutes vos archives pourront être restaurées ultérieurement.",
       "error": "Impossible d’archiver le cycle. Veuillez réessayer."
     },
-    "transfer_work_items": "Transférer les éléments de travail"
+    "transfer_work_items": "Transférer les éléments de travail",
+    "not_found": {
+      "title": "Le cycle n’existe pas",
+      "description": "Le cycle que vous recherchez n’existe pas ou a été supprimé.",
+      "view_other_cycles": "Voir les autres cycles"
+    },
+    "work_items_in_cycle": "{count, plural, one {# élément de travail} many {# éléments de travail} other {# éléments de travail}} dans ce cycle"
   },
   "active_cycle_analytics": {
     "empty_state": {

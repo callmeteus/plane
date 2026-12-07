@@ -591,6 +591,7 @@
         "title": "尚无导入",
         "description": "在这里查找所有以前的导入并下载它们。"
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook 已成功更新。"
   }
 }

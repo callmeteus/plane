@@ -21,6 +21,17 @@
       "title": "Serverfout",
       "description": "We kunnen geen verbinding maken en geen gegevens ophalen van onze server. Geen zorgen, we werken eraan.",
       "cta_primary": "Opnieuw laden"
+    },
+    "error_page": {
+      "title": "🚧 Er lijkt iets misgegaan te zijn!",
+      "description": "We registreren deze fouten automatisch en werken eraan om alles weer goed te laten werken. Neem gerust contact met ons op als het probleem blijft bestaan. Probeer de pagina in de tussentijd te vernieuwen.",
+      "contact_support": "Contact opnemen met support",
+      "status_page": "Statuspagina",
+      "reload": "Opnieuw laden"
+    },
+    "not_found_page": {
+      "title": "Oeps! Er is iets misgegaan.",
+      "description": "Sorry, de pagina die je zoekt kan niet worden gevonden. Mogelijk is de pagina verwijderd, hernoemd of tijdelijk niet beschikbaar."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Statussen toevoegen",
         "description": "Selecteer de statussen die het werkitem doorloopt."
       }
+    },
+    "projects": {
+      "title": "Nog geen projecten",
+      "description": "Projecten vormen de basis van doelgericht werk. Je beheert er teams, taken en alles wat nodig is om het werk af te ronden.",
+      "learn_more": "Meer informatie over projecten"
     }
   }
 }

@@ -153,7 +153,8 @@
         "title": "尚无工作项",
         "description": "订阅您感兴趣的工作项，在这里跟踪所有这些工作项。"
       }
-    }
+    },
+    "activity_page_title": "个人资料 - 活动"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "自定义主题"
       }
-    }
+    },
+    "choose_color_mode": "选择颜色模式",
+    "light_mode": "浅色模式",
+    "dark_mode": "深色模式",
+    "neutral_color_required": "必须填写中性色",
+    "brand_color_required": "必须填写品牌色",
+    "enter_valid_hex_code": "请输入有效的十六进制颜色代码",
+    "reloading_to_apply": "正在重新加载以应用更改...",
+    "generating": "生成中",
+    "import_config": "导入配置",
+    "download_config": "下载配置",
+    "config_imported": "主题配置已成功导入",
+    "config_import_failed": "无法导入主题配置",
+    "config_downloaded": "主题配置已成功下载。",
+    "config_download_failed": "无法下载主题配置。",
+    "import_error_missing_fields": "缺少必填字段：primary 和 background",
+    "import_error_invalid_brand_color": "品牌色的十六进制格式无效",
+    "import_error_invalid_neutral_color": "中性色的十六进制格式无效",
+    "import_error_invalid_theme_mode": "主题模式无效，必须为布尔值。"
   }
 }
