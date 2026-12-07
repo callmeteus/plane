@@ -38,6 +38,7 @@ from plane.db.models import (
     IssueActivity,
     Profile,
     ProjectMember,
+    TeamMember,
     User,
     WorkspaceMember,
     WorkspaceMemberInvite,
@@ -332,6 +333,7 @@ class UserEndpoint(BaseViewSet):
                 )
 
         ProjectMember.objects.bulk_update(projects_to_deactivate, ["is_active"], batch_size=100)
+        TeamMember.objects.filter(member=user).delete()
 
         WorkspaceMember.objects.bulk_update(workspaces_to_deactivate, ["is_active"], batch_size=100)
 

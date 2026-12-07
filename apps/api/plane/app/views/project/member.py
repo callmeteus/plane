@@ -22,6 +22,12 @@ from plane.db.models import Project, ProjectMember, ProjectUserProperty, Workspa
 from plane.bgtasks.project_add_user_email_task import project_add_user_email
 from plane.utils.host import base_host
 from plane.app.permissions.base import allow_permission, ROLE
+from plane.utils.team_access import (
+    grant_direct_access,
+    highest_team_role,
+    revoke_direct_access,
+    sync_team_project_access,
+)
 
 # Personal fields of a membership row, only returned to the member who owns it
 PERSONAL_MEMBER_FIELDS = ("preferences", "view_props", "default_props")
@@ -99,10 +105,14 @@ class ProjectMemberViewSet(BaseViewSet):
         ):
             project_member.role = member_roles[str(project_member.member_id)]
             project_member.is_active = True
+            project_member.is_direct = True
+            project_member.direct_role = None
             bulk_project_members.append(project_member)
 
         # Update the roles of the existing members
-        ProjectMember.objects.bulk_update(bulk_project_members, ["is_active", "role"], batch_size=100)
+        ProjectMember.objects.bulk_update(
+            bulk_project_members, ["is_active", "role", "is_direct", "direct_role"], batch_size=100
+        )
 
         # Get the minimum sort_order for each member in the workspace
         member_sort_orders = (
@@ -144,6 +154,11 @@ class ProjectMemberViewSet(BaseViewSet):
         project_members = ProjectMember.objects.bulk_create(bulk_project_members, batch_size=10, ignore_conflicts=True)
 
         _ = ProjectUserProperty.objects.bulk_create(bulk_issue_props, batch_size=10, ignore_conflicts=True)
+
+        # teams may grant some of these members a higher role than the direct one
+        sync_team_project_access(
+            project.workspace_id, project_ids=[project.id], user_ids=[member.get("member_id") for member in members]
+        )
 
         project_members = ProjectMember.objects.filter(
             project_id=project_id,
@@ -304,10 +319,27 @@ class ProjectMemberViewSet(BaseViewSet):
                     status=status.HTTP_403_FORBIDDEN,
                 )
 
+        if request.data.get("is_active") is False and highest_team_role(
+            project_member.workspace_id, project_id, project_member.member_id
+        ):
+            return Response(
+                {"error": "This member has access through a team. Remove them from the team or the team's access."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         serializer = ProjectMemberSerializer(project_member, data=request.data, partial=True)
 
         if serializer.is_valid():
             serializer.save()
+            # a role or status set here is a direct grant; teams can still raise it
+            if "role" in request.data or "is_active" in request.data:
+                project_member.refresh_from_db()
+                if project_member.is_active:
+                    grant_direct_access(project_member, project_member.role)
+                else:
+                    revoke_direct_access(project_member)
+                project_member.refresh_from_db()
+                serializer = ProjectMemberSerializer(project_member)
             return Response(
                 _without_personal_fields(serializer.data, project_member, request.user), status=status.HTTP_200_OK
             )
@@ -342,8 +374,13 @@ class ProjectMemberViewSet(BaseViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        project_member.is_active = False
-        project_member.save()
+        if highest_team_role(project_member.workspace_id, project_id, project_member.member_id):
+            return Response(
+                {"error": "This member has access through a team. Remove them from the team or the team's access."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        revoke_direct_access(project_member)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST])
@@ -369,9 +406,13 @@ class ProjectMemberViewSet(BaseViewSet):
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
+        if highest_team_role(project_member.workspace_id, project_id, request.user.id):
+            return Response(
+                {"error": "You have access to this project through a team. Ask a team lead to remove you."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
         # Deactivate the user
-        project_member.is_active = False
-        project_member.save()
+        revoke_direct_access(project_member)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

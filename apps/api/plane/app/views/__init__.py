@@ -53,6 +53,14 @@ from .workspace.favorite import (
 )
 from .workspace.recent_visit import UserRecentVisitViewSet
 from .workspace.my_work import UserMyWorkEndpoint
+from .workspace.team import (
+    TeamEndpoint,
+    TeamDetailEndpoint,
+    TeamMemberEndpoint,
+    TeamMemberDetailEndpoint,
+    ProjectTeamAccessEndpoint,
+    ProjectTeamAccessDetailEndpoint,
+)
 from .workspace.user_preference import WorkspaceUserPreferenceViewSet
 
 from .workspace.member import (

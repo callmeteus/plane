@@ -66,6 +66,7 @@ from .user import Account, Profile, User, BotTypeEnum
 from .view import IssueView
 from .webhook import Webhook, WebhookLog
 from .workspace import (
+    Team,
     Workspace,
     WorkspaceBaseModel,
     WorkspaceMember,
@@ -88,5 +89,7 @@ from .label import Label
 from .device import Device, DeviceSession
 
 from .sticky import Sticky
+
+from .team import TeamMember, TeamProjectAccess
 
 from .description import Description, DescriptionVersion
