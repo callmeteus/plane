@@ -385,5 +385,8 @@
       "title": "Ainda não há espaços de trabalho",
       "description": "Os espaços de trabalho criados nesta instância aparecem aqui."
     }
+  },
+  "workspace_tasks": {
+    "label": "Tarefas"
   }
 }

@@ -385,5 +385,8 @@
       "title": "尚無工作區",
       "description": "在此執行個體上建立的工作區會顯示在這裡。"
     }
+  },
+  "workspace_tasks": {
+    "label": "任務"
   }
 }

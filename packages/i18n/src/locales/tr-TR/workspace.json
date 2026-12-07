@@ -385,5 +385,8 @@
       "title": "Henüz çalışma alanı yok",
       "description": "Bu kurulumda oluşturulan çalışma alanları burada görünür."
     }
+  },
+  "workspace_tasks": {
+    "label": "Görevler"
   }
 }

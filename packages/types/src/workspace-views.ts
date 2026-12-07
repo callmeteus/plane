@@ -38,6 +38,9 @@ export interface IWorkspaceView {
   };
 }
 
-export const STATIC_VIEW_TYPES = ["all-issues", "assigned", "created", "subscribed"];
+export const STATIC_VIEW_TYPES = ["all-issues", "assigned", "created", "subscribed", "tasks"];
+
+// "Tasks" lists work items across the workspace's projects, grouped by project by default
+export const WORKSPACE_TASKS_VIEW_ID = "tasks";
 
 export type TStaticViewTypes = (typeof STATIC_VIEW_TYPES)[number];

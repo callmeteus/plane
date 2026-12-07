@@ -385,5 +385,8 @@
       "title": "Chưa có không gian làm việc nào",
       "description": "Các không gian làm việc được tạo trên phiên bản này sẽ hiển thị tại đây."
     }
+  },
+  "workspace_tasks": {
+    "label": "Nhiệm vụ"
   }
 }

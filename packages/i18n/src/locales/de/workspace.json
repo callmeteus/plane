@@ -385,5 +385,8 @@
       "title": "Noch keine Arbeitsbereiche",
       "description": "Auf dieser Instanz erstellte Arbeitsbereiche werden hier angezeigt."
     }
+  },
+  "workspace_tasks": {
+    "label": "Aufgaben"
   }
 }

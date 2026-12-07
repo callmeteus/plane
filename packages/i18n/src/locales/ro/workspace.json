@@ -385,5 +385,8 @@
       "title": "Încă nu există spații de lucru",
       "description": "Spațiile de lucru create pe această instanță apar aici."
     }
+  },
+  "workspace_tasks": {
+    "label": "Sarcini"
   }
 }
