@@ -115,7 +115,8 @@
         "choose_estimate_system": "見積もりシステムを選択",
         "enter_estimate_point": "見積もりを入力",
         "step": "ステップ {step} の {total}",
-        "label": "見積もりを作成"
+        "label": "見積もりを作成",
+        "custom_description": "最初から独自の <0>{name}</0> システムを作成します。"
       },
       "toasts": {
         "created": {

@@ -85,7 +85,8 @@
         "kanban": "Tata Letak Papan",
         "calendar": "Tata Letak Kalender",
         "spreadsheet": "Tata Letak Tabel",
-        "gantt": "Tata Letak Garis Waktu"
+        "gantt": "Tata Letak Garis Waktu",
+        "gantt_layout": "Tata Letak Gantt"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "Tidak ada item kerja ditemukan"
       }
-    }
+    },
+    "add_related_work_items": "Tambahkan item kerja terkait"
   },
   "issue_comment": {
     "empty_state": {

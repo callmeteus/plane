@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Oops! Something went wrong.",
       "description": "Sorry, the page you are looking for cannot be found. It may have been removed, had its name changed, or is temporarily unavailable."
+    },
+    "not_authorized": {
+      "title": "Oops! You are not authorized to view this page"
     }
   },
   "project_empty_state": {

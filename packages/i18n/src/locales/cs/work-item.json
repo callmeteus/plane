@@ -85,7 +85,8 @@
         "kanban": "Nástěnkové rozložení",
         "calendar": "Kalendářové rozložení",
         "spreadsheet": "Tabulkové rozložení",
-        "gantt": "Rozložení časové osy"
+        "gantt": "Rozložení časové osy",
+        "gantt_layout": "Rozložení Gantt"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "Žádné položky"
       }
-    }
+    },
+    "add_related_work_items": "Přidat související pracovní položky"
   },
   "issue_comment": {
     "empty_state": {

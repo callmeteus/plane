@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Ups! Terjadi kesalahan.",
       "description": "Maaf, halaman yang Anda cari tidak dapat ditemukan. Halaman tersebut mungkin telah dihapus, diganti namanya, atau sedang tidak tersedia."
+    },
+    "not_authorized": {
+      "title": "Aduh! Anda tidak berwenang melihat halaman ini"
     }
   },
   "project_empty_state": {

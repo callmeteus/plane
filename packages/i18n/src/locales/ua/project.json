@@ -494,6 +494,73 @@
         "role_change_failed_title": "Поки що ви не можете змінити цю роль."
       }
     },
-    "work_items_archived": "{count, plural, one {# заархівована робоча одиниця} few {# заархівовані робочі одиниці} many {# заархівованих робочих одиниць} other {# заархівованої робочої одиниці}} у цьому проєкті"
+    "work_items_archived": "{count, plural, one {# заархівована робоча одиниця} few {# заархівовані робочі одиниці} many {# заархівованих робочих одиниць} other {# заархівованої робочої одиниці}} у цьому проєкті",
+    "cover_image_upload_failed": "Не вдалося завантажити зображення обкладинки"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Перетягування доступне лише за ручного сортування",
+    "update_dates_error": "Сталася помилка під час оновлення дат блоку"
+  },
+  "project_activity": {
+    "priority": "встановив(ла) пріоритет на <0>{value}</0>",
+    "state": "встановив(ла) стан на <0>{value}</0>",
+    "identifier": "оновив(ла) ідентифікатор проєкту на <0>{value}</0>",
+    "timezone": "змінив(ла) часовий пояс проєкту на <0>{value}</0>",
+    "name": "перейменував(ла) проєкт на <0>{value}</0>",
+    "archived": "архівував(ла) проєкт",
+    "restored": "відновив(ла) проєкт",
+    "description_updated": "оновив(ла) опис проєкту",
+    "description_removed": "видалив(ла) опис проєкту",
+    "start_date_set": "встановив(ла) дату початку на <0>{value}</0>",
+    "start_date_removed": "видалив(ла) дату початку",
+    "target_date_set": "встановив(ла) цільову дату на <0>{value}</0>",
+    "target_date_removed": "видалив(ла) цільову дату",
+    "estimate_set": "встановив(ла) точку оцінки на <0>{value}</0>",
+    "estimate_removed": "видалив(ла) точку оцінки",
+    "estimate_removed_with_value": "видалив(ла) точку оцінки <0>{value}</0>",
+    "cycle_to": "{verb} цей проєкт до циклу",
+    "cycle_from": "{verb} цей проєкт з циклу",
+    "module_to": "{verb} цей проєкт до модуля",
+    "module_from": "{verb} цей проєкт з модуля",
+    "label": "{verb} мітку <0>{value}</0>",
+    "page_created": "створив(ла) сторінку проєкту <0>{value}</0>",
+    "page_removed": "видалив(ла) сторінку проєкту <0>{value}</0>",
+    "view_toggled": "{state} вигляд {view}",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "увімкнув(ла)",
+      "disabled": "вимкнув(ла)"
+    },
+    "features": {
+      "project_updates": "оновлення проєкту",
+      "epics": "Епіки",
+      "custom_workflow": "власний робочий процес",
+      "time_tracking": "облік часу",
+      "work_item_types": "типи робочих одиниць",
+      "inbox": "Intake",
+      "network_access": "мережевий доступ"
+    },
+    "views": {
+      "module": "модуля",
+      "cycle": "циклу",
+      "issue_views": "робочих одиниць",
+      "page": "сторінки",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "додав(ла)",
+      "removed": "видалив(ла)",
+      "updated": "оновив(ла)",
+      "created": "створив(ла)",
+      "deleted": "видалив(ла)"
+    },
+    "values": {
+      "none": "жодного",
+      "default": "типовий",
+      "unknown_cycle": "Невідомий цикл",
+      "unknown_module": "Невідомий модуль",
+      "untitled_label": "Мітка без назви",
+      "untitled_page": "Сторінка без назви"
+    }
   }
 }

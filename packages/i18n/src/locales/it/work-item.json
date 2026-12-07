@@ -85,7 +85,8 @@
         "kanban": "Layout a schede",
         "calendar": "Layout a calendario",
         "spreadsheet": "Layout a tabella",
-        "gantt": "Layout a timeline"
+        "gantt": "Layout a timeline",
+        "gantt_layout": "Layout Gantt"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "Nessun elemento di lavoro trovato"
       }
-    }
+    },
+    "add_related_work_items": "Aggiungi elementi di lavoro correlati"
   },
   "issue_comment": {
     "empty_state": {

@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Hay aksi! Bir sorun oluştu.",
       "description": "Üzgünüz, aradığınız sayfa bulunamadı. Kaldırılmış, adı değiştirilmiş veya geçici olarak kullanılamıyor olabilir."
+    },
+    "not_authorized": {
+      "title": "Hay aksi! Bu sayfayı görüntüleme yetkiniz yok"
     }
   },
   "project_empty_state": {

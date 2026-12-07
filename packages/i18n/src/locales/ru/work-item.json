@@ -85,7 +85,8 @@
         "kanban": "Доска",
         "calendar": "Календарь",
         "spreadsheet": "Таблица",
-        "gantt": "График"
+        "gantt": "График",
+        "gantt_layout": "Макет «График»"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "Рабочие элементы не найдены"
       }
-    }
+    },
+    "add_related_work_items": "Добавить связанные рабочие элементы"
   },
   "issue_comment": {
     "empty_state": {

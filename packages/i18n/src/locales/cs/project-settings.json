@@ -115,7 +115,8 @@
         "choose_estimate_system": "Vybrat systém odhadů",
         "enter_estimate_point": "Zadat odhad",
         "step": "Krok {step} z {total}",
-        "label": "Vytvořit odhad"
+        "label": "Vytvořit odhad",
+        "custom_description": "Vytvořte od začátku vlastní systém: <0>{name}</0>."
       },
       "toasts": {
         "created": {

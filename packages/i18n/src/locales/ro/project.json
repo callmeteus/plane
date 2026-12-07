@@ -494,6 +494,73 @@
         "role_change_failed_title": "Nu puteți schimba încă acest rol."
       }
     },
-    "work_items_archived": "{count, plural, one {# activitate arhivată} few {# activități arhivate} other {# de activități arhivate}} în acest proiect"
+    "work_items_archived": "{count, plural, one {# activitate arhivată} few {# activități arhivate} other {# de activități arhivate}} în acest proiect",
+    "cover_image_upload_failed": "Nu s-a putut încărca imaginea de copertă"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Glisarea și plasarea sunt active doar când sortarea este manuală",
+    "update_dates_error": "A apărut o eroare la actualizarea datelor blocului"
+  },
+  "project_activity": {
+    "priority": "a setat prioritatea la <0>{value}</0>",
+    "state": "a setat starea la <0>{value}</0>",
+    "identifier": "a actualizat identificatorul proiectului la <0>{value}</0>",
+    "timezone": "a schimbat fusul orar al proiectului la <0>{value}</0>",
+    "name": "a redenumit proiectul în <0>{value}</0>",
+    "archived": "a arhivat proiectul",
+    "restored": "a restaurat proiectul",
+    "description_updated": "a actualizat descrierea proiectului",
+    "description_removed": "a eliminat descrierea proiectului",
+    "start_date_set": "a setat data de început la <0>{value}</0>",
+    "start_date_removed": "a eliminat data de început",
+    "target_date_set": "a setat data țintă la <0>{value}</0>",
+    "target_date_removed": "a eliminat data țintă",
+    "estimate_set": "a setat punctul de estimare la <0>{value}</0>",
+    "estimate_removed": "a eliminat punctul de estimare",
+    "estimate_removed_with_value": "a eliminat punctul de estimare <0>{value}</0>",
+    "cycle_to": "{verb} acest proiect în ciclu",
+    "cycle_from": "{verb} acest proiect din ciclu",
+    "module_to": "{verb} acest proiect în modul",
+    "module_from": "{verb} acest proiect din modul",
+    "label": "{verb} eticheta <0>{value}</0>",
+    "page_created": "a creat pagina proiectului <0>{value}</0>",
+    "page_removed": "a eliminat pagina proiectului <0>{value}</0>",
+    "view_toggled": "{state} vizualizarea {view}",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "a activat",
+      "disabled": "a dezactivat"
+    },
+    "features": {
+      "project_updates": "actualizările proiectului",
+      "epics": "Epic-urile",
+      "custom_workflow": "fluxul de lucru personalizat",
+      "time_tracking": "urmărirea timpului",
+      "work_item_types": "tipurile de elemente de lucru",
+      "inbox": "Intake",
+      "network_access": "accesul la rețea"
+    },
+    "views": {
+      "module": "Modul",
+      "cycle": "Ciclu",
+      "issue_views": "elementelor de lucru",
+      "page": "Pagină",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "a adăugat",
+      "removed": "a eliminat",
+      "updated": "a actualizat",
+      "created": "a creat",
+      "deleted": "a șters"
+    },
+    "values": {
+      "none": "niciuna",
+      "default": "implicit",
+      "unknown_cycle": "Ciclu necunoscut",
+      "unknown_module": "Modul necunoscut",
+      "untitled_label": "Etichetă fără titlu",
+      "untitled_page": "Pagină fără titlu"
+    }
   }
 }

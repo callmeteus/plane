@@ -115,7 +115,8 @@
         "choose_estimate_system": "Scegli un sistema di stima",
         "enter_estimate_point": "Inserisci stima",
         "step": "Passo {step} di {total}",
-        "label": "Crea stima"
+        "label": "Crea stima",
+        "custom_description": "Crei un proprio sistema di <0>{name}</0> da zero."
       },
       "toasts": {
         "created": {

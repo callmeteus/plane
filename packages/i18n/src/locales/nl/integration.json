@@ -15,7 +15,26 @@
     "select_state": "Status selecteren",
     "set_state": "Status instellen",
     "choose_project": "Project kiezen...",
-    "skip_backward_state_movement": "Voorkom dat werkitems naar een eerdere status gaan door PR-updates"
+    "skip_backward_state_movement": "Voorkom dat werkitems naar een eerdere status gaan door PR-updates",
+    "details": {
+      "github": {
+        "installed": "Activeer GitHub in afzonderlijke projecten om ze te synchroniseren met specifieke repositories.",
+        "not_installed": "Verbind GitHub met je Plane-werkruimte om de werkitems van het project te synchroniseren."
+      },
+      "slack": {
+        "installed": "Activeer Slack in afzonderlijke projecten om ze te synchroniseren met specifieke kanalen.",
+        "not_installed": "Verbind Slack met je Plane-werkruimte om de werkitems van het project te synchroniseren."
+      }
+    },
+    "delete_toast": {
+      "success_title": "Succesvol verwijderd!",
+      "success_message": "De integratie {title} is succesvol verwijderd.",
+      "error_message": "De integratie {title} kon niet worden verwijderd. Probeer het opnieuw."
+    },
+    "no_permission": "Je hebt geen toestemming om deze actie uit te voeren",
+    "loading_more": "Laden...",
+    "load_more": "Klik om meer te laden...",
+    "logo_alt": "{title}-logo"
   },
   "github_integration": {
     "name": "GitHub",

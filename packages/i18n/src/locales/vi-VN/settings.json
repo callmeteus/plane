@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Thiếu các trường bắt buộc: primary và background",
     "import_error_invalid_brand_color": "Định dạng hex của màu thương hiệu không hợp lệ",
     "import_error_invalid_neutral_color": "Định dạng hex của màu trung tính không hợp lệ",
-    "import_error_invalid_theme_mode": "Chế độ giao diện không hợp lệ. Giá trị phải là boolean."
+    "import_error_invalid_theme_mode": "Chế độ giao diện không hợp lệ. Giá trị phải là boolean.",
+    "updating_theme": "Đang cập nhật giao diện...",
+    "update_failed": "Không thể cập nhật giao diện. Vui lòng thử lại."
   }
 }

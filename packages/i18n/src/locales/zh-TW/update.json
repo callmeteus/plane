@@ -64,6 +64,10 @@
         "title": "更新未更新",
         "message": "更新未更新。"
       }
+    },
+    "product_updates_fallback": {
+      "description": "無法取得更新。請前往我們的變更日誌查看最新更新。",
+      "go_to_changelog": "前往變更日誌"
     }
   }
 }

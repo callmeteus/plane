@@ -115,7 +115,8 @@
         "choose_estimate_system": "추정 시스템 선택",
         "enter_estimate_point": "추정 입력",
         "step": "단계 {step}/{total}",
-        "label": "추정 생성"
+        "label": "추정 생성",
+        "custom_description": "처음부터 나만의 <0>{name}</0> 체계를 만드세요."
       },
       "toasts": {
         "created": {

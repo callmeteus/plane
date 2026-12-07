@@ -15,7 +15,26 @@
     "select_state": "Select State",
     "set_state": "Set State",
     "choose_project": "Choose Project...",
-    "skip_backward_state_movement": "Prevent issues from moving to an earlier state due to PR updates"
+    "skip_backward_state_movement": "Prevent issues from moving to an earlier state due to PR updates",
+    "details": {
+      "github": {
+        "installed": "ჩართეთ GitHub ინდივიდუალურ პროექტებში, რათა სინქრონიზება მოახდინოთ კონკრეტულ რეპოზიტორიებთან.",
+        "not_installed": "დააკავშირეთ GitHub თქვენს Plane-ის სამუშაო სივრცესთან, რათა პროექტის სამუშაო ელემენტები სინქრონიზდეს."
+      },
+      "slack": {
+        "installed": "ჩართეთ Slack ინდივიდუალურ პროექტებში, რათა სინქრონიზება მოახდინოთ კონკრეტულ არხებთან.",
+        "not_installed": "დააკავშირეთ Slack თქვენს Plane-ის სამუშაო სივრცესთან, რათა პროექტის სამუშაო ელემენტები სინქრონიზდეს."
+      }
+    },
+    "delete_toast": {
+      "success_title": "წარმატებით წაიშალა!",
+      "success_message": "{title} ინტეგრაცია წარმატებით წაიშალა.",
+      "error_message": "{title} ინტეგრაციის წაშლა ვერ მოხერხდა. სცადეთ ხელახლა."
+    },
+    "no_permission": "ამ მოქმედების შესრულების უფლება არ გაქვთ",
+    "loading_more": "იტვირთება...",
+    "load_more": "დააწკაპუნეთ მეტის ჩასატვირთად...",
+    "logo_alt": "{title}-ის ლოგო"
   },
   "github_integration": {
     "name": "GitHub",

@@ -15,7 +15,26 @@
     "select_state": "Status auswählen",
     "set_state": "Status setzen",
     "choose_project": "Projekt auswählen...",
-    "skip_backward_state_movement": "Verhindern, dass Issues durch PR-Updates in einen früheren Status verschoben werden"
+    "skip_backward_state_movement": "Verhindern, dass Issues durch PR-Updates in einen früheren Status verschoben werden",
+    "details": {
+      "github": {
+        "installed": "Aktivieren Sie GitHub in einzelnen Projekten, um sie mit bestimmten Repositories zu synchronisieren.",
+        "not_installed": "Verbinden Sie GitHub mit Ihrem Arbeitsbereich in Plane, um die Arbeitselemente des Projekts zu synchronisieren."
+      },
+      "slack": {
+        "installed": "Aktivieren Sie Slack in einzelnen Projekten, um sie mit bestimmten Kanälen zu synchronisieren.",
+        "not_installed": "Verbinden Sie Slack mit Ihrem Arbeitsbereich in Plane, um die Arbeitselemente des Projekts zu synchronisieren."
+      }
+    },
+    "delete_toast": {
+      "success_title": "Erfolgreich gelöscht!",
+      "success_message": "Die Integration {title} wurde erfolgreich gelöscht.",
+      "error_message": "Die Integration {title} konnte nicht gelöscht werden. Bitte versuchen Sie es erneut."
+    },
+    "no_permission": "Sie haben keine Berechtigung, diese Aktion auszuführen",
+    "loading_more": "Wird geladen...",
+    "load_more": "Klicken, um mehr zu laden...",
+    "logo_alt": "{title}-Logo"
   },
   "github_integration": {
     "name": "GitHub",

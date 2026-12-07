@@ -953,5 +953,16 @@
     "x_axis_label": "Fecha",
     "y_axis_label": "Completado"
   },
-  "account_deactivated_successfully": "La cuenta se ha desactivado correctamente."
+  "account_deactivated_successfully": "La cuenta se ha desactivado correctamente.",
+  "instance": {
+    "not_ready": {
+      "title": "Bienvenido a Plane",
+      "description": "Configure su instancia y cree su primer espacio de trabajo para empezar a gestionar proyectos y trabajo.",
+      "logo_alt": "Logotipo de Plane"
+    },
+    "maintenance": {
+      "title": "¡Parece que Plane no se ha iniciado correctamente!",
+      "description": "Es posible que algunos servicios no se hayan iniciado. Revise los registros de sus contenedores para identificar y resolver el problema. Si necesita ayuda, póngase en contacto con nuestro equipo de soporte."
+    }
+  }
 }

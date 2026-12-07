@@ -115,7 +115,8 @@
         "choose_estimate_system": "Schätzungssystem wählen",
         "enter_estimate_point": "Schätzung eingeben",
         "step": "Schritt {step} von {total}",
-        "label": "Schätzung erstellen"
+        "label": "Schätzung erstellen",
+        "custom_description": "Erstellen Sie eigene <0>{name}</0> von Grund auf."
       },
       "toasts": {
         "created": {

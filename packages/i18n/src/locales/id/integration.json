@@ -15,7 +15,26 @@
     "select_state": "Pilih Status",
     "set_state": "Set Status",
     "choose_project": "Pilih Projek...",
-    "skip_backward_state_movement": "Cegah item berpindah ke status sebelumnya karena pembaruan PR"
+    "skip_backward_state_movement": "Cegah item berpindah ke status sebelumnya karena pembaruan PR",
+    "details": {
+      "github": {
+        "installed": "Aktifkan GitHub di proyek individual untuk disinkronkan dengan repositori tertentu.",
+        "not_installed": "Hubungkan GitHub dengan ruang kerja Plane Anda untuk menyinkronkan item kerja proyek."
+      },
+      "slack": {
+        "installed": "Aktifkan Slack di proyek individual untuk disinkronkan dengan saluran tertentu.",
+        "not_installed": "Hubungkan Slack dengan ruang kerja Plane Anda untuk menyinkronkan item kerja proyek."
+      }
+    },
+    "delete_toast": {
+      "success_title": "Berhasil dihapus!",
+      "success_message": "Integrasi {title} berhasil dihapus.",
+      "error_message": "Integrasi {title} tidak dapat dihapus. Silakan coba lagi."
+    },
+    "no_permission": "Anda tidak memiliki izin untuk melakukan ini",
+    "loading_more": "Memuat...",
+    "load_more": "Klik untuk memuat lebih banyak...",
+    "logo_alt": "Logo {title}"
   },
   "github_integration": {
     "name": "GitHub",

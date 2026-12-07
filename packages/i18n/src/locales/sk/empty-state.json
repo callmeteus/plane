@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Ups! Niečo sa pokazilo.",
       "description": "Ospravedlňujeme sa, stránku, ktorú hľadáte, sa nepodarilo nájsť. Mohla byť odstránená, premenovaná alebo je dočasne nedostupná."
+    },
+    "not_authorized": {
+      "title": "Ups! Nemáte oprávnenie zobraziť túto stránku"
     }
   },
   "project_empty_state": {

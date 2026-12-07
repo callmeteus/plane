@@ -494,6 +494,73 @@
         "role_change_failed_title": "Diese Rolle kann noch nicht geändert werden."
       }
     },
-    "work_items_archived": "{count, plural, one {# archiviertes Arbeitselement} other {# archivierte Arbeitselemente}} in diesem Projekt"
+    "work_items_archived": "{count, plural, one {# archiviertes Arbeitselement} other {# archivierte Arbeitselemente}} in diesem Projekt",
+    "cover_image_upload_failed": "Titelbild konnte nicht hochgeladen werden"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Drag & Drop ist nur verfügbar, wenn manuell sortiert wird",
+    "update_dates_error": "Beim Aktualisieren der Blockdaten ist ein Fehler aufgetreten"
+  },
+  "project_activity": {
+    "priority": "hat die Priorität auf <0>{value}</0> gesetzt",
+    "state": "hat den Status auf <0>{value}</0> gesetzt",
+    "identifier": "hat die Projektkennung auf <0>{value}</0> aktualisiert",
+    "timezone": "hat die Zeitzone des Projekts auf <0>{value}</0> geändert",
+    "name": "hat das Projekt in <0>{value}</0> umbenannt",
+    "archived": "hat das Projekt archiviert",
+    "restored": "hat das Projekt wiederhergestellt",
+    "description_updated": "hat die Projektbeschreibung aktualisiert",
+    "description_removed": "hat die Projektbeschreibung entfernt",
+    "start_date_set": "hat das Startdatum auf <0>{value}</0> gesetzt",
+    "start_date_removed": "hat das Startdatum entfernt",
+    "target_date_set": "hat das Zieldatum auf <0>{value}</0> gesetzt",
+    "target_date_removed": "hat das Zieldatum entfernt",
+    "estimate_set": "hat den Schätzpunkt auf <0>{value}</0> gesetzt",
+    "estimate_removed": "hat den Schätzpunkt entfernt",
+    "estimate_removed_with_value": "hat den Schätzpunkt <0>{value}</0> entfernt",
+    "cycle_to": "hat dieses Projekt dem Zyklus {verb}",
+    "cycle_from": "hat dieses Projekt aus dem Zyklus {verb}",
+    "module_to": "hat dieses Projekt dem Modul {verb}",
+    "module_from": "hat dieses Projekt aus dem Modul {verb}",
+    "label": "hat das Label <0>{value}</0> {verb}",
+    "page_created": "hat die Projektseite <0>{value}</0> erstellt",
+    "page_removed": "hat die Projektseite <0>{value}</0> entfernt",
+    "view_toggled": "hat die Ansicht {view} {state}",
+    "toggled": "hat {feature} {state}",
+    "states": {
+      "enabled": "aktiviert",
+      "disabled": "deaktiviert"
+    },
+    "features": {
+      "project_updates": "Projekt-Updates",
+      "epics": "Epics",
+      "custom_workflow": "den benutzerdefinierten Workflow",
+      "time_tracking": "die Zeiterfassung",
+      "work_item_types": "die Arbeitselementtypen",
+      "inbox": "Intake",
+      "network_access": "den Netzwerkzugriff"
+    },
+    "views": {
+      "module": "Modul",
+      "cycle": "Zyklus",
+      "issue_views": "Arbeitselemente",
+      "page": "Seite",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "hinzugefügt",
+      "removed": "entfernt",
+      "updated": "aktualisiert",
+      "created": "erstellt",
+      "deleted": "gelöscht"
+    },
+    "values": {
+      "none": "nichts",
+      "default": "Standard",
+      "unknown_cycle": "Unbekannter Zyklus",
+      "unknown_module": "Unbekanntes Modul",
+      "untitled_label": "Label ohne Titel",
+      "untitled_page": "Seite ohne Titel"
+    }
   }
 }

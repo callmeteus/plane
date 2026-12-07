@@ -194,6 +194,8 @@
     "import_error_missing_fields": "必須項目がありません: primary と background",
     "import_error_invalid_brand_color": "ブランドカラーの 16 進数形式が無効です",
     "import_error_invalid_neutral_color": "ニュートラルカラーの 16 進数形式が無効です",
-    "import_error_invalid_theme_mode": "テーマモードが無効です。真偽値（boolean）である必要があります。"
+    "import_error_invalid_theme_mode": "テーマモードが無効です。真偽値（boolean）である必要があります。",
+    "updating_theme": "テーマを更新しています...",
+    "update_failed": "テーマを更新できませんでした。もう一度お試しください。"
   }
 }

@@ -85,7 +85,8 @@
         "kanban": "看板布局",
         "calendar": "日历布局",
         "spreadsheet": "表格布局",
-        "gantt": "时间线布局"
+        "gantt": "时间线布局",
+        "gantt_layout": "甘特图布局"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "未找到工作项"
       }
-    }
+    },
+    "add_related_work_items": "添加相关工作项"
   },
   "issue_comment": {
     "empty_state": {

@@ -494,6 +494,73 @@
         "role_change_failed_title": "まだこのロールを変更できません。"
       }
     },
-    "work_items_archived": "このプロジェクトにはアーカイブされた作業項目が{count, plural, one {#件} other {#件}}あります"
+    "work_items_archived": "このプロジェクトにはアーカイブされた作業項目が{count, plural, one {#件} other {#件}}あります",
+    "cover_image_upload_failed": "カバー画像のアップロードに失敗しました"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "ドラッグ＆ドロップは手動で並べ替えている場合にのみ使用できます",
+    "update_dates_error": "ブロックの日付を更新中に問題が発生しました"
+  },
+  "project_activity": {
+    "priority": "優先度を <0>{value}</0> に設定しました",
+    "state": "状態を <0>{value}</0> に設定しました",
+    "identifier": "プロジェクトの識別子を <0>{value}</0> に更新しました",
+    "timezone": "プロジェクトのタイムゾーンを <0>{value}</0> に変更しました",
+    "name": "プロジェクト名を <0>{value}</0> に変更しました",
+    "archived": "プロジェクトをアーカイブしました",
+    "restored": "プロジェクトを復元しました",
+    "description_updated": "プロジェクトの説明を更新しました",
+    "description_removed": "プロジェクトの説明を削除しました",
+    "start_date_set": "開始日を <0>{value}</0> に設定しました",
+    "start_date_removed": "開始日を削除しました",
+    "target_date_set": "目標日を <0>{value}</0> に設定しました",
+    "target_date_removed": "目標日を削除しました",
+    "estimate_set": "見積もりポイントを <0>{value}</0> に設定しました",
+    "estimate_removed": "見積もりポイントを削除しました",
+    "estimate_removed_with_value": "見積もりポイント <0>{value}</0> を削除しました",
+    "cycle_to": "このプロジェクトをサイクルに{verb}",
+    "cycle_from": "このプロジェクトをサイクルから{verb}",
+    "module_to": "このプロジェクトをモジュールに{verb}",
+    "module_from": "このプロジェクトをモジュールから{verb}",
+    "label": "ラベル <0>{value}</0> を{verb}",
+    "page_created": "プロジェクトページ <0>{value}</0> を作成しました",
+    "page_removed": "プロジェクトページ <0>{value}</0> を削除しました",
+    "view_toggled": "{view}ビューを{state}",
+    "toggled": "{feature}を{state}",
+    "states": {
+      "enabled": "有効にしました",
+      "disabled": "無効にしました"
+    },
+    "features": {
+      "project_updates": "プロジェクトのアップデート",
+      "epics": "エピック",
+      "custom_workflow": "カスタムワークフロー",
+      "time_tracking": "時間追跡",
+      "work_item_types": "作業項目タイプ",
+      "inbox": "Intake",
+      "network_access": "ネットワークアクセス"
+    },
+    "views": {
+      "module": "モジュール",
+      "cycle": "サイクル",
+      "issue_views": "作業項目",
+      "page": "ページ",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "追加しました",
+      "removed": "削除しました",
+      "updated": "更新しました",
+      "created": "作成しました",
+      "deleted": "削除しました"
+    },
+    "values": {
+      "none": "なし",
+      "default": "デフォルト",
+      "unknown_cycle": "不明なサイクル",
+      "unknown_module": "不明なモジュール",
+      "untitled_label": "無題のラベル",
+      "untitled_page": "無題のページ"
+    }
   }
 }

@@ -494,6 +494,73 @@
         "role_change_failed_title": "Bạn chưa thể thay đổi vai trò này."
       }
     },
-    "work_items_archived": "Có {count, plural, one {# mục công việc} other {# mục công việc}} đã lưu trữ trong dự án này"
+    "work_items_archived": "Có {count, plural, one {# mục công việc} other {# mục công việc}} đã lưu trữ trong dự án này",
+    "cover_image_upload_failed": "Không thể tải lên ảnh bìa"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Kéo và thả chỉ khả dụng khi sắp xếp thủ công",
+    "update_dates_error": "Đã xảy ra lỗi khi cập nhật ngày của khối"
+  },
+  "project_activity": {
+    "priority": "đã đặt ưu tiên thành <0>{value}</0>",
+    "state": "đã đặt trạng thái thành <0>{value}</0>",
+    "identifier": "đã cập nhật mã định danh dự án thành <0>{value}</0>",
+    "timezone": "đã đổi múi giờ dự án thành <0>{value}</0>",
+    "name": "đã đổi tên dự án thành <0>{value}</0>",
+    "archived": "đã lưu trữ dự án",
+    "restored": "đã khôi phục dự án",
+    "description_updated": "đã cập nhật mô tả dự án",
+    "description_removed": "đã xóa mô tả dự án",
+    "start_date_set": "đã đặt ngày bắt đầu thành <0>{value}</0>",
+    "start_date_removed": "đã xóa ngày bắt đầu",
+    "target_date_set": "đã đặt ngày mục tiêu thành <0>{value}</0>",
+    "target_date_removed": "đã xóa ngày mục tiêu",
+    "estimate_set": "đã đặt điểm ước tính thành <0>{value}</0>",
+    "estimate_removed": "đã xóa điểm ước tính",
+    "estimate_removed_with_value": "đã xóa điểm ước tính <0>{value}</0>",
+    "cycle_to": "{verb} dự án này vào chu kỳ",
+    "cycle_from": "{verb} dự án này khỏi chu kỳ",
+    "module_to": "{verb} dự án này vào mô-đun",
+    "module_from": "{verb} dự án này khỏi mô-đun",
+    "label": "{verb} nhãn <0>{value}</0>",
+    "page_created": "đã tạo trang dự án <0>{value}</0>",
+    "page_removed": "đã xóa trang dự án <0>{value}</0>",
+    "view_toggled": "đã {state} chế độ xem {view}",
+    "toggled": "đã {state} {feature}",
+    "states": {
+      "enabled": "bật",
+      "disabled": "tắt"
+    },
+    "features": {
+      "project_updates": "cập nhật dự án",
+      "epics": "Epic",
+      "custom_workflow": "quy trình làm việc tùy chỉnh",
+      "time_tracking": "theo dõi thời gian",
+      "work_item_types": "loại mục công việc",
+      "inbox": "Intake",
+      "network_access": "truy cập mạng"
+    },
+    "views": {
+      "module": "mô-đun",
+      "cycle": "chu kỳ",
+      "issue_views": "mục công việc",
+      "page": "trang",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "đã thêm",
+      "removed": "đã xóa",
+      "updated": "đã cập nhật",
+      "created": "đã tạo",
+      "deleted": "đã xóa"
+    },
+    "values": {
+      "none": "không có",
+      "default": "mặc định",
+      "unknown_cycle": "Chu kỳ không xác định",
+      "unknown_module": "Mô-đun không xác định",
+      "untitled_label": "Nhãn chưa có tiêu đề",
+      "untitled_page": "Trang chưa có tiêu đề"
+    }
   }
 }

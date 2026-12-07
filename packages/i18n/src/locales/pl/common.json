@@ -953,5 +953,16 @@
     "x_axis_label": "Data",
     "y_axis_label": "Ukończenie"
   },
-  "account_deactivated_successfully": "Konto zostało dezaktywowane."
+  "account_deactivated_successfully": "Konto zostało dezaktywowane.",
+  "instance": {
+    "not_ready": {
+      "title": "Witaj w Plane",
+      "description": "Skonfiguruj swoją instancję i utwórz pierwszy obszar roboczy, aby zacząć zarządzać projektami i pracą.",
+      "logo_alt": "Logo Plane"
+    },
+    "maintenance": {
+      "title": "Wygląda na to, że Plane nie uruchomił się poprawnie!",
+      "description": "Niektóre usługi mogły nie wystartować. Sprawdź logi kontenerów, aby znaleźć i rozwiązać problem. Jeśli nie możesz sobie poradzić, skontaktuj się z naszym zespołem wsparcia."
+    }
+  }
 }

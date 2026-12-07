@@ -494,6 +494,73 @@
         "role_change_failed_title": "Todavía no puede cambiar este rol."
       }
     },
-    "work_items_archived": "{count, plural, one {# elemento de trabajo archivado} other {# elementos de trabajo archivados}} en este proyecto"
+    "work_items_archived": "{count, plural, one {# elemento de trabajo archivado} other {# elementos de trabajo archivados}} en este proyecto",
+    "cover_image_upload_failed": "No se pudo subir la imagen de portada"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Arrastrar y soltar solo está disponible cuando se ordena manualmente",
+    "update_dates_error": "Se produjo un error al actualizar las fechas del bloque"
+  },
+  "project_activity": {
+    "priority": "estableció la prioridad en <0>{value}</0>",
+    "state": "cambió el estado a <0>{value}</0>",
+    "identifier": "actualizó el identificador del proyecto a <0>{value}</0>",
+    "timezone": "cambió la zona horaria del proyecto a <0>{value}</0>",
+    "name": "cambió el nombre del proyecto a <0>{value}</0>",
+    "archived": "archivó el proyecto",
+    "restored": "restauró el proyecto",
+    "description_updated": "actualizó la descripción del proyecto",
+    "description_removed": "eliminó la descripción del proyecto",
+    "start_date_set": "estableció la fecha de inicio en <0>{value}</0>",
+    "start_date_removed": "eliminó la fecha de inicio",
+    "target_date_set": "estableció la fecha objetivo en <0>{value}</0>",
+    "target_date_removed": "eliminó la fecha objetivo",
+    "estimate_set": "estableció el punto de estimación en <0>{value}</0>",
+    "estimate_removed": "eliminó el punto de estimación",
+    "estimate_removed_with_value": "eliminó el punto de estimación <0>{value}</0>",
+    "cycle_to": "{verb} este proyecto al ciclo",
+    "cycle_from": "{verb} este proyecto del ciclo",
+    "module_to": "{verb} este proyecto al módulo",
+    "module_from": "{verb} este proyecto del módulo",
+    "label": "{verb} la etiqueta <0>{value}</0>",
+    "page_created": "creó la página del proyecto <0>{value}</0>",
+    "page_removed": "eliminó la página del proyecto <0>{value}</0>",
+    "view_toggled": "{state} la vista {view}",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "activó",
+      "disabled": "desactivó"
+    },
+    "features": {
+      "project_updates": "las actualizaciones del proyecto",
+      "epics": "las Epics",
+      "custom_workflow": "el flujo de trabajo personalizado",
+      "time_tracking": "el seguimiento de tiempo",
+      "work_item_types": "los tipos de elementos de trabajo",
+      "inbox": "Intake",
+      "network_access": "el acceso a la red"
+    },
+    "views": {
+      "module": "módulo",
+      "cycle": "ciclo",
+      "issue_views": "elementos de trabajo",
+      "page": "página",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "añadió",
+      "removed": "eliminó",
+      "updated": "actualizó",
+      "created": "creó",
+      "deleted": "eliminó"
+    },
+    "values": {
+      "none": "ninguno",
+      "default": "predeterminado",
+      "unknown_cycle": "Ciclo desconocido",
+      "unknown_module": "Módulo desconocido",
+      "untitled_label": "Etiqueta sin título",
+      "untitled_page": "Página sin título"
+    }
   }
 }

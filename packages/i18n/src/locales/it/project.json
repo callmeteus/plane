@@ -494,6 +494,73 @@
         "role_change_failed_title": "Non può ancora modificare questo ruolo."
       }
     },
-    "work_items_archived": "{count, plural, one {# elemento di lavoro archiviato} many {# elementi di lavoro archiviati} other {# elementi di lavoro archiviati}} in questo progetto"
+    "work_items_archived": "{count, plural, one {# elemento di lavoro archiviato} many {# elementi di lavoro archiviati} other {# elementi di lavoro archiviati}} in questo progetto",
+    "cover_image_upload_failed": "Impossibile caricare l’immagine di copertina"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Trascina e rilascia è disponibile solo quando l’ordinamento è manuale",
+    "update_dates_error": "Si è verificato un errore durante l’aggiornamento delle date del blocco"
+  },
+  "project_activity": {
+    "priority": "ha impostato la priorità su <0>{value}</0>",
+    "state": "ha impostato lo stato su <0>{value}</0>",
+    "identifier": "ha aggiornato l’identificativo del progetto a <0>{value}</0>",
+    "timezone": "ha modificato il fuso orario del progetto in <0>{value}</0>",
+    "name": "ha rinominato il progetto in <0>{value}</0>",
+    "archived": "ha archiviato il progetto",
+    "restored": "ha ripristinato il progetto",
+    "description_updated": "ha aggiornato la descrizione del progetto",
+    "description_removed": "ha rimosso la descrizione del progetto",
+    "start_date_set": "ha impostato la data di inizio su <0>{value}</0>",
+    "start_date_removed": "ha rimosso la data di inizio",
+    "target_date_set": "ha impostato la data obiettivo su <0>{value}</0>",
+    "target_date_removed": "ha rimosso la data obiettivo",
+    "estimate_set": "ha impostato il punto di stima su <0>{value}</0>",
+    "estimate_removed": "ha rimosso il punto di stima",
+    "estimate_removed_with_value": "ha rimosso il punto di stima <0>{value}</0>",
+    "cycle_to": "{verb} questo progetto al ciclo",
+    "cycle_from": "{verb} questo progetto dal ciclo",
+    "module_to": "{verb} questo progetto al modulo",
+    "module_from": "{verb} questo progetto dal modulo",
+    "label": "{verb} l’etichetta <0>{value}</0>",
+    "page_created": "ha creato la pagina del progetto <0>{value}</0>",
+    "page_removed": "ha rimosso la pagina del progetto <0>{value}</0>",
+    "view_toggled": "{state} la vista {view}",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "ha attivato",
+      "disabled": "ha disattivato"
+    },
+    "features": {
+      "project_updates": "gli aggiornamenti del progetto",
+      "epics": "gli Epic",
+      "custom_workflow": "il workflow personalizzato",
+      "time_tracking": "il monitoraggio del tempo",
+      "work_item_types": "i tipi di elemento di lavoro",
+      "inbox": "Intake",
+      "network_access": "l’accesso alla rete"
+    },
+    "views": {
+      "module": "modulo",
+      "cycle": "ciclo",
+      "issue_views": "elementi di lavoro",
+      "page": "pagina",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "ha aggiunto",
+      "removed": "ha rimosso",
+      "updated": "ha aggiornato",
+      "created": "ha creato",
+      "deleted": "ha eliminato"
+    },
+    "values": {
+      "none": "nessuno",
+      "default": "predefinito",
+      "unknown_cycle": "Ciclo sconosciuto",
+      "unknown_module": "Modulo sconosciuto",
+      "untitled_label": "Etichetta senza titolo",
+      "untitled_page": "Pagina senza titolo"
+    }
   }
 }

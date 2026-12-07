@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Oeps! Er is iets misgegaan.",
       "description": "Sorry, de pagina die je zoekt kan niet worden gevonden. Mogelijk is de pagina verwijderd, hernoemd of tijdelijk niet beschikbaar."
+    },
+    "not_authorized": {
+      "title": "Oeps! Je bent niet gemachtigd om deze pagina te bekijken"
     }
   },
   "project_empty_state": {

@@ -494,6 +494,73 @@
         "role_change_failed_title": "ამ როლის შეცვლა ჯერ ვერ მოხერხდება."
       }
     },
-    "work_items_archived": "ამ პროექტში დაარქივებულია {count, plural, one {# სამუშაო ელემენტი} other {# სამუშაო ელემენტი}}"
+    "work_items_archived": "ამ პროექტში დაარქივებულია {count, plural, one {# სამუშაო ელემენტი} other {# სამუშაო ელემენტი}}",
+    "cover_image_upload_failed": "გარეკანის სურათის ატვირთვა ვერ მოხერხდა"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "გადათრევა და ჩაგდება ხელმისაწვდომია მხოლოდ ხელით დალაგებისას",
+    "update_dates_error": "ბლოკის თარიღების განახლებისას რაღაც შეცდომა მოხდა"
+  },
+  "project_activity": {
+    "priority": "პრიორიტეტად <0>{value}</0> დააყენა",
+    "state": "სტატუსად <0>{value}</0> დააყენა",
+    "identifier": "პროექტის იდენტიფიკატორი <0>{value}</0>-ად განაახლა",
+    "timezone": "პროექტის დროის სარტყელი <0>{value}</0>-ად შეცვალა",
+    "name": "პროექტი <0>{value}</0>-ად გადაარქვა",
+    "archived": "პროექტი დაარქივა",
+    "restored": "პროექტი აღადგინა",
+    "description_updated": "პროექტის აღწერა განაახლა",
+    "description_removed": "პროექტის აღწერა წაშალა",
+    "start_date_set": "დაწყების თარიღი <0>{value}</0>-ად დააყენა",
+    "start_date_removed": "დაწყების თარიღი წაშალა",
+    "target_date_set": "სამიზნე თარიღი <0>{value}</0>-ად დააყენა",
+    "target_date_removed": "სამიზნე თარიღი წაშალა",
+    "estimate_set": "შეფასების ქულა <0>{value}</0>-ად დააყენა",
+    "estimate_removed": "შეფასების ქულა წაშალა",
+    "estimate_removed_with_value": "შეფასების ქულა <0>{value}</0> წაშალა",
+    "cycle_to": "ეს პროექტი ციკლს {verb}",
+    "cycle_from": "ეს პროექტი ციკლიდან {verb}",
+    "module_to": "ეს პროექტი მოდულს {verb}",
+    "module_from": "ეს პროექტი მოდულიდან {verb}",
+    "label": "ეტიკეტი <0>{value}</0> {verb}",
+    "page_created": "პროექტის გვერდი <0>{value}</0> შექმნა",
+    "page_removed": "პროექტის გვერდი <0>{value}</0> წაშალა",
+    "view_toggled": "{view} ხედი {state}",
+    "toggled": "{feature} {state}",
+    "states": {
+      "enabled": "ჩართო",
+      "disabled": "გამორთო"
+    },
+    "features": {
+      "project_updates": "პროექტის განახლებები",
+      "epics": "ეპიკები",
+      "custom_workflow": "მორგებული სამუშაო ნაკადი",
+      "time_tracking": "დროის აღრიცხვა",
+      "work_item_types": "სამუშაო ელემენტის ტიპები",
+      "inbox": "Intake",
+      "network_access": "ქსელზე წვდომა"
+    },
+    "views": {
+      "module": "მოდულის",
+      "cycle": "ციკლის",
+      "issue_views": "სამუშაო ელემენტების",
+      "page": "გვერდის",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "დაამატა",
+      "removed": "ამოიღო",
+      "updated": "განაახლა",
+      "created": "შექმნა",
+      "deleted": "წაშალა"
+    },
+    "values": {
+      "none": "არცერთი",
+      "default": "ნაგულისხმევი",
+      "unknown_cycle": "უცნობი ციკლი",
+      "unknown_module": "უცნობი მოდული",
+      "untitled_label": "უსათაურო ეტიკეტი",
+      "untitled_page": "უსათაურო გვერდი"
+    }
   }
 }

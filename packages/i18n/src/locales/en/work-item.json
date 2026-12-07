@@ -85,7 +85,8 @@
         "kanban": "Board Layout",
         "calendar": "Calendar Layout",
         "spreadsheet": "Table Layout",
-        "gantt": "Timeline Layout"
+        "gantt": "Timeline Layout",
+        "gantt_layout": "Gantt Layout"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "No work items found"
       }
-    }
+    },
+    "add_related_work_items": "Add related work items"
   },
   "issue_comment": {
     "empty_state": {

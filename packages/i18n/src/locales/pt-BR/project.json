@@ -494,6 +494,73 @@
         "role_change_failed_title": "Você ainda não pode alterar esta função."
       }
     },
-    "work_items_archived": "{count, plural, one {# item de trabalho arquivado} many {# itens de trabalho arquivados} other {# itens de trabalho arquivados}} neste projeto"
+    "work_items_archived": "{count, plural, one {# item de trabalho arquivado} many {# itens de trabalho arquivados} other {# itens de trabalho arquivados}} neste projeto",
+    "cover_image_upload_failed": "Falha ao enviar a imagem de capa"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Arrastar e soltar só está disponível quando a ordenação é manual",
+    "update_dates_error": "Algo deu errado ao atualizar as datas do bloco"
+  },
+  "project_activity": {
+    "priority": "definiu a prioridade como <0>{value}</0>",
+    "state": "definiu o estado como <0>{value}</0>",
+    "identifier": "atualizou o identificador do projeto para <0>{value}</0>",
+    "timezone": "alterou o fuso horário do projeto para <0>{value}</0>",
+    "name": "renomeou o projeto para <0>{value}</0>",
+    "archived": "arquivou o projeto",
+    "restored": "restaurou o projeto",
+    "description_updated": "atualizou a descrição do projeto",
+    "description_removed": "removeu a descrição do projeto",
+    "start_date_set": "definiu a data de início como <0>{value}</0>",
+    "start_date_removed": "removeu a data de início",
+    "target_date_set": "definiu a data alvo como <0>{value}</0>",
+    "target_date_removed": "removeu a data alvo",
+    "estimate_set": "definiu o ponto de estimativa como <0>{value}</0>",
+    "estimate_removed": "removeu o ponto de estimativa",
+    "estimate_removed_with_value": "removeu o ponto de estimativa <0>{value}</0>",
+    "cycle_to": "{verb} este projeto ao ciclo",
+    "cycle_from": "{verb} este projeto do ciclo",
+    "module_to": "{verb} este projeto ao módulo",
+    "module_from": "{verb} este projeto do módulo",
+    "label": "{verb} o rótulo <0>{value}</0>",
+    "page_created": "criou a página do projeto <0>{value}</0>",
+    "page_removed": "removeu a página do projeto <0>{value}</0>",
+    "view_toggled": "{state} a visualização {view}",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "ativou",
+      "disabled": "desativou"
+    },
+    "features": {
+      "project_updates": "as atualizações do projeto",
+      "epics": "os Epics",
+      "custom_workflow": "o fluxo de trabalho personalizado",
+      "time_tracking": "o controle de tempo",
+      "work_item_types": "os tipos de item de trabalho",
+      "inbox": "Intake",
+      "network_access": "o acesso à rede"
+    },
+    "views": {
+      "module": "módulo",
+      "cycle": "ciclo",
+      "issue_views": "itens de trabalho",
+      "page": "página",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "adicionou",
+      "removed": "removeu",
+      "updated": "atualizou",
+      "created": "criou",
+      "deleted": "excluiu"
+    },
+    "values": {
+      "none": "nenhum",
+      "default": "padrão",
+      "unknown_cycle": "Ciclo desconhecido",
+      "unknown_module": "Módulo desconhecido",
+      "untitled_label": "Rótulo sem título",
+      "untitled_page": "Página sem título"
+    }
   }
 }

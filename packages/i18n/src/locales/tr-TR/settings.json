@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Zorunlu alanlar eksik: primary ve background",
     "import_error_invalid_brand_color": "Marka rengi için geçersiz hex biçimi",
     "import_error_invalid_neutral_color": "Nötr renk için geçersiz hex biçimi",
-    "import_error_invalid_theme_mode": "Geçersiz tema modu. Bir boolean değer olmalıdır."
+    "import_error_invalid_theme_mode": "Geçersiz tema modu. Bir boolean değer olmalıdır.",
+    "updating_theme": "Tema güncelleniyor...",
+    "update_failed": "Tema güncellenemedi. Lütfen tekrar deneyin."
   }
 }

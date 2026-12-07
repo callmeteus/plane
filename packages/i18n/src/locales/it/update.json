@@ -64,6 +64,10 @@
         "title": "Aggiornamento non aggiornato",
         "message": "L'aggiornamento non può essere aggiornato."
       }
+    },
+    "product_updates_fallback": {
+      "description": "Non riusciamo a caricare gli aggiornamenti. Visiti il nostro changelog per vedere gli ultimi aggiornamenti.",
+      "go_to_changelog": "Vai al changelog"
     }
   }
 }

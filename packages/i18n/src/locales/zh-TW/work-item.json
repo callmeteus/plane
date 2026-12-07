@@ -85,7 +85,8 @@
         "kanban": "看板版面配置",
         "calendar": "日曆版面配置",
         "spreadsheet": "試算表版面配置",
-        "gantt": "甘特圖版面配置"
+        "gantt": "甘特圖版面配置",
+        "gantt_layout": "甘特圖版面配置"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "找不到工作事項"
       }
-    }
+    },
+    "add_related_work_items": "新增相關工作事項"
   },
   "issue_comment": {
     "empty_state": {

@@ -115,7 +115,8 @@
         "choose_estimate_system": "Kies een inschattingssysteem",
         "enter_estimate_point": "Voer inschatting in",
         "step": "Stap {step} van {total}",
-        "label": "Inschatting aanmaken"
+        "label": "Inschatting aanmaken",
+        "custom_description": "Maak je eigen <0>{name}</0> vanaf nul."
       },
       "toasts": {
         "created": {

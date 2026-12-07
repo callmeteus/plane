@@ -85,7 +85,8 @@
         "kanban": "Pano Düzeni",
         "calendar": "Takvim Düzeni",
         "spreadsheet": "Tablo Düzeni",
-        "gantt": "Zaman Çizelgesi Düzeni"
+        "gantt": "Zaman Çizelgesi Düzeni",
+        "gantt_layout": "Gantt Düzeni"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "İş öğesi bulunamadı"
       }
-    }
+    },
+    "add_related_work_items": "İlgili iş öğeleri ekle"
   },
   "issue_comment": {
     "empty_state": {

@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "哎呀！出错了。",
       "description": "抱歉，找不到您要查看的页面。该页面可能已被删除、重命名，或暂时不可用。"
+    },
+    "not_authorized": {
+      "title": "抱歉，您无权查看此页面"
     }
   },
   "project_empty_state": {

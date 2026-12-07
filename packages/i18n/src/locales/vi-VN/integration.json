@@ -15,7 +15,26 @@
     "select_state": "Chọn trạng thái",
     "set_state": "Cập nhật trạng thái",
     "choose_project": "Chọn dự án...",
-    "skip_backward_state_movement": "Ngăn các vấn đề chuyển về trạng thái trước đó do cập nhật PR"
+    "skip_backward_state_movement": "Ngăn các vấn đề chuyển về trạng thái trước đó do cập nhật PR",
+    "details": {
+      "github": {
+        "installed": "Bật GitHub trong từng dự án để đồng bộ với các kho lưu trữ cụ thể.",
+        "not_installed": "Kết nối GitHub với không gian làm việc Plane của bạn để đồng bộ mục công việc của dự án."
+      },
+      "slack": {
+        "installed": "Bật Slack trong từng dự án để đồng bộ với các kênh cụ thể.",
+        "not_installed": "Kết nối Slack với không gian làm việc Plane của bạn để đồng bộ mục công việc của dự án."
+      }
+    },
+    "delete_toast": {
+      "success_title": "Xóa thành công!",
+      "success_message": "Tích hợp {title} đã được xóa thành công.",
+      "error_message": "Không thể xóa tích hợp {title}. Vui lòng thử lại."
+    },
+    "no_permission": "Bạn không có quyền thực hiện thao tác này",
+    "loading_more": "Đang tải...",
+    "load_more": "Nhấp để tải thêm...",
+    "logo_alt": "Logo {title}"
   },
   "github_integration": {
     "name": "GitHub",

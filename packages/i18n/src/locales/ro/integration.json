@@ -15,7 +15,26 @@
     "select_state": "Selectează Starea",
     "set_state": "Setează Starea",
     "choose_project": "Alege Proiectul...",
-    "skip_backward_state_movement": "Împiedică mutarea problemelor într-o stare anterioară din cauza actualizărilor PR"
+    "skip_backward_state_movement": "Împiedică mutarea problemelor într-o stare anterioară din cauza actualizărilor PR",
+    "details": {
+      "github": {
+        "installed": "Activați GitHub în proiecte individuale pentru a sincroniza cu depozite specifice.",
+        "not_installed": "Conectați GitHub la spațiul de lucru Plane pentru a sincroniza elementele de lucru ale proiectului."
+      },
+      "slack": {
+        "installed": "Activați Slack în proiecte individuale pentru a sincroniza cu canale specifice.",
+        "not_installed": "Conectați Slack la spațiul de lucru Plane pentru a sincroniza elementele de lucru ale proiectului."
+      }
+    },
+    "delete_toast": {
+      "success_title": "Ștergere reușită!",
+      "success_message": "Integrarea {title} a fost ștearsă cu succes.",
+      "error_message": "Integrarea {title} nu a putut fi ștearsă. Încercați din nou."
+    },
+    "no_permission": "Nu aveți permisiunea de a efectua această acțiune",
+    "loading_more": "Se încarcă...",
+    "load_more": "Faceți clic pentru a încărca mai multe...",
+    "logo_alt": "Logo {title}"
   },
   "github_integration": {
     "name": "GitHub",

@@ -85,7 +85,8 @@
         "kanban": "보드 레이아웃",
         "calendar": "캘린더 레이아웃",
         "spreadsheet": "테이블 레이아웃",
-        "gantt": "타임라인 레이아웃"
+        "gantt": "타임라인 레이아웃",
+        "gantt_layout": "간트 레이아웃"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "작업 항목 없음"
       }
-    }
+    },
+    "add_related_work_items": "관련 작업 항목 추가"
   },
   "issue_comment": {
     "empty_state": {

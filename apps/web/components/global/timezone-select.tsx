@@ -66,7 +66,7 @@ export const TimezoneSelect = observer(function TimezoneSelect(props: TTimezoneS
     error = false,
     errorMessage,
     fieldLabel,
-    label = "Select a timezone",
+    label,
     size = "lg",
     width,
     className = "",
@@ -77,6 +77,7 @@ export const TimezoneSelect = observer(function TimezoneSelect(props: TTimezoneS
   const { contains } = useFilter();
   const { disabled: isDisabled, timezones } = useTimezone();
   // derived values
+  const placeholder = label ?? t("automations.trigger.schedule.timezone_placeholder");
   const isSelectDisabled = Boolean(isDisabled) || disabled;
   const options: TTimezoneOption[] = timezones.map((option) => ({
     value: option.value,
@@ -87,7 +88,9 @@ export const TimezoneSelect = observer(function TimezoneSelect(props: TTimezoneS
   return (
     <div className={cn("w-full", className)}>
       <ComboboxField<string, TTimezoneOption>
-        {...(fieldLabel !== undefined ? { label: fieldLabel, "aria-label": label } : { "aria-label": label })}
+        {...(fieldLabel !== undefined
+          ? { label: fieldLabel, "aria-label": placeholder }
+          : { "aria-label": placeholder })}
         size={size}
         width={width}
         items={options}
@@ -100,7 +103,7 @@ export const TimezoneSelect = observer(function TimezoneSelect(props: TTimezoneS
         filter={(option, query) => contains(option.query, query)}
         empty={t("common.search.no_matches_found")}
         searchLabel={t("common.search.label")}
-        placeholder={label}
+        placeholder={placeholder}
         disabled={isSelectDisabled}
         error={errorMessage ?? (error ? true : undefined)}
       />

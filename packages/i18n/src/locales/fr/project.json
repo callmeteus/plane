@@ -494,6 +494,73 @@
         "role_change_failed_title": "Vous ne pouvez pas encore modifier ce rôle."
       }
     },
-    "work_items_archived": "{count, plural, one {# élément de travail archivé} many {# éléments de travail archivés} other {# éléments de travail archivés}} dans ce projet"
+    "work_items_archived": "{count, plural, one {# élément de travail archivé} many {# éléments de travail archivés} other {# éléments de travail archivés}} dans ce projet",
+    "cover_image_upload_failed": "Échec du téléversement de l’image de couverture"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Le glisser-déposer n’est activé que lorsque le tri est manuel",
+    "update_dates_error": "Une erreur s’est produite lors de la mise à jour des dates du bloc"
+  },
+  "project_activity": {
+    "priority": "a défini la priorité sur <0>{value}</0>",
+    "state": "a défini l’état sur <0>{value}</0>",
+    "identifier": "a mis à jour l’identifiant du projet sur <0>{value}</0>",
+    "timezone": "a modifié le fuseau horaire du projet sur <0>{value}</0>",
+    "name": "a renommé le projet en <0>{value}</0>",
+    "archived": "a archivé le projet",
+    "restored": "a restauré le projet",
+    "description_updated": "a mis à jour la description du projet",
+    "description_removed": "a supprimé la description du projet",
+    "start_date_set": "a défini la date de début sur <0>{value}</0>",
+    "start_date_removed": "a supprimé la date de début",
+    "target_date_set": "a défini la date cible sur <0>{value}</0>",
+    "target_date_removed": "a supprimé la date cible",
+    "estimate_set": "a défini le point d’estimation sur <0>{value}</0>",
+    "estimate_removed": "a supprimé le point d’estimation",
+    "estimate_removed_with_value": "a supprimé le point d’estimation <0>{value}</0>",
+    "cycle_to": "a {verb} ce projet au cycle",
+    "cycle_from": "a {verb} ce projet du cycle",
+    "module_to": "a {verb} ce projet au module",
+    "module_from": "a {verb} ce projet du module",
+    "label": "a {verb} le libellé <0>{value}</0>",
+    "page_created": "a créé la page du projet <0>{value}</0>",
+    "page_removed": "a supprimé la page du projet <0>{value}</0>",
+    "view_toggled": "a {state} la vue {view}",
+    "toggled": "a {state} {feature}",
+    "states": {
+      "enabled": "activé",
+      "disabled": "désactivé"
+    },
+    "features": {
+      "project_updates": "les mises à jour du projet",
+      "epics": "les Epics",
+      "custom_workflow": "le workflow personnalisé",
+      "time_tracking": "le suivi du temps",
+      "work_item_types": "les types d’éléments de travail",
+      "inbox": "Intake",
+      "network_access": "l’accès réseau"
+    },
+    "views": {
+      "module": "Module",
+      "cycle": "Cycle",
+      "issue_views": "éléments de travail",
+      "page": "Page",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "ajouté",
+      "removed": "retiré",
+      "updated": "mis à jour",
+      "created": "créé",
+      "deleted": "supprimé"
+    },
+    "values": {
+      "none": "aucun",
+      "default": "par défaut",
+      "unknown_cycle": "Cycle inconnu",
+      "unknown_module": "Module inconnu",
+      "untitled_label": "Libellé sans titre",
+      "untitled_page": "Page sans titre"
+    }
   }
 }

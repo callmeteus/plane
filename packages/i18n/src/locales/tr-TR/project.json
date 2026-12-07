@@ -494,6 +494,73 @@
         "role_change_failed_title": "Bu rolü henüz değiştiremezsiniz."
       }
     },
-    "work_items_archived": "Bu projede arşivlenmiş {count, plural, one {# iş öğesi} other {# iş öğesi}} var"
+    "work_items_archived": "Bu projede arşivlenmiş {count, plural, one {# iş öğesi} other {# iş öğesi}} var",
+    "cover_image_upload_failed": "Kapak görseli yüklenemedi"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Sürükle ve bırak yalnızca manuel sıralamada kullanılabilir",
+    "update_dates_error": "Blok tarihleri güncellenirken bir sorun oluştu"
+  },
+  "project_activity": {
+    "priority": "önceliği <0>{value}</0> olarak ayarladı",
+    "state": "durumu <0>{value}</0> olarak ayarladı",
+    "identifier": "proje tanımlayıcısını <0>{value}</0> olarak güncelledi",
+    "timezone": "projenin saat dilimini <0>{value}</0> olarak değiştirdi",
+    "name": "projeyi <0>{value}</0> olarak yeniden adlandırdı",
+    "archived": "projeyi arşivledi",
+    "restored": "projeyi geri yükledi",
+    "description_updated": "proje açıklamasını güncelledi",
+    "description_removed": "proje açıklamasını kaldırdı",
+    "start_date_set": "başlangıç tarihini <0>{value}</0> olarak ayarladı",
+    "start_date_removed": "başlangıç tarihini kaldırdı",
+    "target_date_set": "hedef tarihi <0>{value}</0> olarak ayarladı",
+    "target_date_removed": "hedef tarihi kaldırdı",
+    "estimate_set": "tahmin puanını <0>{value}</0> olarak ayarladı",
+    "estimate_removed": "tahmin puanını kaldırdı",
+    "estimate_removed_with_value": "tahmin puanı <0>{value}</0> değerini kaldırdı",
+    "cycle_to": "bu projeyi döngüye {verb}",
+    "cycle_from": "bu projeyi döngüden {verb}",
+    "module_to": "bu projeyi modüle {verb}",
+    "module_from": "bu projeyi modülden {verb}",
+    "label": "<0>{value}</0> etiketini {verb}",
+    "page_created": "<0>{value}</0> proje sayfasını oluşturdu",
+    "page_removed": "<0>{value}</0> proje sayfasını kaldırdı",
+    "view_toggled": "{view} görünümünü {state}",
+    "toggled": "{feature} {state}",
+    "states": {
+      "enabled": "etkinleştirdi",
+      "disabled": "devre dışı bıraktı"
+    },
+    "features": {
+      "project_updates": "proje güncellemelerini",
+      "epics": "Epic'leri",
+      "custom_workflow": "özel iş akışını",
+      "time_tracking": "zaman takibini",
+      "work_item_types": "iş öğesi türlerini",
+      "inbox": "Intake'i",
+      "network_access": "ağ erişimini"
+    },
+    "views": {
+      "module": "modül",
+      "cycle": "döngü",
+      "issue_views": "iş öğesi",
+      "page": "sayfa",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "ekledi",
+      "removed": "kaldırdı",
+      "updated": "güncelledi",
+      "created": "oluşturdu",
+      "deleted": "sildi"
+    },
+    "values": {
+      "none": "hiçbiri",
+      "default": "varsayılan",
+      "unknown_cycle": "Bilinmeyen döngü",
+      "unknown_module": "Bilinmeyen modül",
+      "untitled_label": "Başlıksız etiket",
+      "untitled_page": "Başlıksız sayfa"
+    }
   }
 }

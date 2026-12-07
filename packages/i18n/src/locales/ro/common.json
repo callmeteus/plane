@@ -953,5 +953,16 @@
     "x_axis_label": "Data",
     "y_axis_label": "Finalizare"
   },
-  "account_deactivated_successfully": "Contul a fost dezactivat cu succes."
+  "account_deactivated_successfully": "Contul a fost dezactivat cu succes.",
+  "instance": {
+    "not_ready": {
+      "title": "Bun venit în Plane",
+      "description": "Configurați instanța și creați primul spațiu de lucru pentru a începe să gestionați proiecte și activități.",
+      "logo_alt": "Logo Plane"
+    },
+    "maintenance": {
+      "title": "Se pare că Plane nu a pornit corect!",
+      "description": "Este posibil ca unele servicii să nu fi pornit. Verificați jurnalele containerelor pentru a identifica și rezolva problema. Dacă aveți nevoie de ajutor, contactați echipa de asistență."
+    }
+  }
 }

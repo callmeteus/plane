@@ -85,7 +85,8 @@
         "kanban": "Bordweergave",
         "calendar": "Agendaweergave",
         "spreadsheet": "Tabelweergave",
-        "gantt": "Tijdlijnweergave"
+        "gantt": "Tijdlijnweergave",
+        "gantt_layout": "Gantt-weergave"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "Geen werkitems gevonden"
       }
-    }
+    },
+    "add_related_work_items": "Gerelateerde werkitems toevoegen"
   },
   "issue_comment": {
     "empty_state": {

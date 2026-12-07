@@ -85,7 +85,8 @@
         "kanban": "Vizualizare tip Tablă",
         "calendar": "Vizualizare tip Calendar",
         "spreadsheet": "Vizualizare tip Tabel",
-        "gantt": "Vizualizare tip Cronologic"
+        "gantt": "Vizualizare tip Cronologic",
+        "gantt_layout": "Aspect Gantt"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "Nu au fost găsite activități"
       }
-    }
+    },
+    "add_related_work_items": "Adăugați elemente de lucru asociate"
   },
   "issue_comment": {
     "empty_state": {

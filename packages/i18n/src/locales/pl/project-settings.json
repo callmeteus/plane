@@ -115,7 +115,8 @@
         "choose_estimate_system": "Wybierz system szacowania",
         "enter_estimate_point": "Wprowadź punkt szacunkowy",
         "step": "Krok {step} z {total}",
-        "label": "Utwórz szacunek"
+        "label": "Utwórz szacunek",
+        "custom_description": "Utwórz od podstaw własny system: <0>{name}</0>."
       },
       "toasts": {
         "created": {

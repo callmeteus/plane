@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "¡Vaya! Algo salió mal.",
       "description": "Lo sentimos, no se encuentra la página que busca. Es posible que se haya eliminado, que haya cambiado de nombre o que no esté disponible temporalmente."
+    },
+    "not_authorized": {
+      "title": "¡Vaya! No tiene autorización para ver esta página"
     }
   },
   "project_empty_state": {

@@ -494,6 +494,73 @@
         "role_change_failed_title": "您目前還無法變更此角色。"
       }
     },
-    "work_items_archived": "此專案中已封存 {count, plural, one {# 個工作事項} other {# 個工作事項}}"
+    "work_items_archived": "此專案中已封存 {count, plural, one {# 個工作事項} other {# 個工作事項}}",
+    "cover_image_upload_failed": "上傳封面圖片失敗"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "僅在手動排序時可拖放",
+    "update_dates_error": "更新區塊日期時發生錯誤"
+  },
+  "project_activity": {
+    "priority": "將優先順序設定為 <0>{value}</0>",
+    "state": "將狀態設定為 <0>{value}</0>",
+    "identifier": "將專案識別碼更新為 <0>{value}</0>",
+    "timezone": "將專案時區變更為 <0>{value}</0>",
+    "name": "將專案重新命名為 <0>{value}</0>",
+    "archived": "已封存專案",
+    "restored": "已還原專案",
+    "description_updated": "已更新專案描述",
+    "description_removed": "已移除專案描述",
+    "start_date_set": "將開始日期設定為 <0>{value}</0>",
+    "start_date_removed": "已移除開始日期",
+    "target_date_set": "將目標日期設定為 <0>{value}</0>",
+    "target_date_removed": "已移除目標日期",
+    "estimate_set": "將估算點數設定為 <0>{value}</0>",
+    "estimate_removed": "已移除估算點數",
+    "estimate_removed_with_value": "已移除估算點數 <0>{value}</0>",
+    "cycle_to": "將此專案{verb}到週期",
+    "cycle_from": "將此專案從週期中{verb}",
+    "module_to": "將此專案{verb}到模組",
+    "module_from": "將此專案從模組中{verb}",
+    "label": "{verb}標籤 <0>{value}</0>",
+    "page_created": "已建立專案頁面 <0>{value}</0>",
+    "page_removed": "已刪除專案頁面 <0>{value}</0>",
+    "view_toggled": "{state}{view}檢視",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "已啟用",
+      "disabled": "已停用"
+    },
+    "features": {
+      "project_updates": "專案更新",
+      "epics": "史詩",
+      "custom_workflow": "自訂工作流程",
+      "time_tracking": "時間追蹤",
+      "work_item_types": "工作事項類型",
+      "inbox": "Intake",
+      "network_access": "網路存取"
+    },
+    "views": {
+      "module": "模組",
+      "cycle": "週期",
+      "issue_views": "工作事項",
+      "page": "頁面",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "新增",
+      "removed": "移除",
+      "updated": "更新",
+      "created": "建立",
+      "deleted": "刪除"
+    },
+    "values": {
+      "none": "無",
+      "default": "預設",
+      "unknown_cycle": "未知的週期",
+      "unknown_module": "未知的模組",
+      "untitled_label": "未命名標籤",
+      "untitled_page": "未命名頁面"
+    }
   }
 }

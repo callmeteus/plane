@@ -5,6 +5,7 @@
  */
 
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
+import { useTranslation } from "@plane/i18n";
 
 type TProductUpdatesFallbackProps = {
   description: string;
@@ -13,6 +14,8 @@ type TProductUpdatesFallbackProps = {
 
 export function ProductUpdatesFallback(props: TProductUpdatesFallbackProps) {
   const { description, variant } = props;
+  // plane hooks
+  const { t } = useTranslation();
   // derived values
   const changelogUrl =
     variant === "cloud"
@@ -27,7 +30,7 @@ export function ProductUpdatesFallback(props: TProductUpdatesFallbackProps) {
         align="center"
         actions={[
           {
-            label: "Go to changelog",
+            label: t("updates.product_updates_fallback.go_to_changelog"),
             variant: "primary",
             onClick: () => window.open(changelogUrl, "_blank"),
           },

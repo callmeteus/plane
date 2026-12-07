@@ -268,6 +268,12 @@
           }
         }
       }
+    },
+    "month_modal": {
+      "validation_error": "1 ile 12 arasında bir ay seçin.",
+      "placeholder": "Ayları girin",
+      "unit": "ay",
+      "submitting": "Gönderiliyor..."
     }
   }
 }

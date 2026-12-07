@@ -115,7 +115,8 @@
         "choose_estimate_system": "Изберете система за оценки",
         "enter_estimate_point": "Въведете оценка",
         "step": "Стъпка {step} от {total}",
-        "label": "Създай оценка"
+        "label": "Създай оценка",
+        "custom_description": "Създайте собствена система: <0>{name}</0> от нулата."
       },
       "toasts": {
         "created": {

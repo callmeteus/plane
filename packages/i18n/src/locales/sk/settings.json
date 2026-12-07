@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Chýbajú povinné polia: primary a background",
     "import_error_invalid_brand_color": "Neplatný formát hex pre farbu značky",
     "import_error_invalid_neutral_color": "Neplatný formát hex pre neutrálnu farbu",
-    "import_error_invalid_theme_mode": "Neplatný režim témy. Musí byť logická hodnota."
+    "import_error_invalid_theme_mode": "Neplatný režim témy. Musí byť logická hodnota.",
+    "updating_theme": "Aktualizácia motívu...",
+    "update_failed": "Motív sa nepodarilo aktualizovať. Skúste to prosím znova."
   }
 }

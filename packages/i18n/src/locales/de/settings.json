@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Pflichtfelder fehlen: primary und background",
     "import_error_invalid_brand_color": "Ungültiges Hex-Format für die Markenfarbe",
     "import_error_invalid_neutral_color": "Ungültiges Hex-Format für die neutrale Farbe",
-    "import_error_invalid_theme_mode": "Ungültiger Designmodus. Der Wert muss ein Boolean sein."
+    "import_error_invalid_theme_mode": "Ungültiger Designmodus. Der Wert muss ein Boolean sein.",
+    "updating_theme": "Design wird aktualisiert...",
+    "update_failed": "Design konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
   }
 }

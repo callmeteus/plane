@@ -64,6 +64,10 @@
         "title": "Update not updated",
         "message": "The update could not be updated"
       }
+    },
+    "product_updates_fallback": {
+      "description": "We're having trouble fetching the updates. Please visit our changelog to view the latest updates.",
+      "go_to_changelog": "Go to changelog"
     }
   }
 }

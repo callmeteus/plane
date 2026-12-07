@@ -64,6 +64,10 @@
         "title": "Mise à jour non mise à jour",
         "message": "La mise à jour n'a pas pu être mise à jour."
       }
+    },
+    "product_updates_fallback": {
+      "description": "Nous ne parvenons pas à récupérer les mises à jour. Veuillez consulter notre journal des modifications pour voir les dernières mises à jour.",
+      "go_to_changelog": "Accéder au journal des modifications"
     }
   }
 }

@@ -15,7 +15,26 @@
     "select_state": "Durum Seçin",
     "set_state": "Durumu Ayarla",
     "choose_project": "Proje Seçin...",
-    "skip_backward_state_movement": "PR güncellemeleri nedeniyle sorunların önceki bir duruma taşınmasını önle"
+    "skip_backward_state_movement": "PR güncellemeleri nedeniyle sorunların önceki bir duruma taşınmasını önle",
+    "details": {
+      "github": {
+        "installed": "Belirli depolarla senkronize etmek için GitHub'ı tek tek projelerde etkinleştirin.",
+        "not_installed": "Projenin iş öğelerini senkronize etmek için GitHub'ı Plane çalışma alanınıza bağlayın."
+      },
+      "slack": {
+        "installed": "Belirli kanallarla senkronize etmek için Slack'i tek tek projelerde etkinleştirin.",
+        "not_installed": "Projenin iş öğelerini senkronize etmek için Slack'i Plane çalışma alanınıza bağlayın."
+      }
+    },
+    "delete_toast": {
+      "success_title": "Başarıyla silindi!",
+      "success_message": "{title} entegrasyonu başarıyla silindi.",
+      "error_message": "{title} entegrasyonu silinemedi. Lütfen tekrar deneyin."
+    },
+    "no_permission": "Bu işlemi gerçekleştirme izniniz yok",
+    "loading_more": "Yükleniyor...",
+    "load_more": "Daha fazlasını yüklemek için tıklayın...",
+    "logo_alt": "{title} logosu"
   },
   "github_integration": {
     "name": "GitHub",

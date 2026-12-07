@@ -64,6 +64,10 @@
         "title": "Update not updated",
         "message": "The update could not be updated"
       }
+    },
+    "product_updates_fallback": {
+      "description": "განახლებების ჩატვირთვა ვერ ხერხდება. უახლესი განახლებები იხილეთ ცვლილებების ჟურნალში.",
+      "go_to_changelog": "ცვლილებების ჟურნალზე გადასვლა"
     }
   }
 }

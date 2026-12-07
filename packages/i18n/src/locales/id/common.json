@@ -953,5 +953,16 @@
     "x_axis_label": "Tanggal",
     "y_axis_label": "Penyelesaian"
   },
-  "account_deactivated_successfully": "Akun berhasil dinonaktifkan."
+  "account_deactivated_successfully": "Akun berhasil dinonaktifkan.",
+  "instance": {
+    "not_ready": {
+      "title": "Selamat datang di Plane",
+      "description": "Siapkan instans Anda dan buat ruang kerja pertama untuk mulai mengelola proyek dan pekerjaan.",
+      "logo_alt": "Logo Plane"
+    },
+    "maintenance": {
+      "title": "Sepertinya Plane tidak berjalan dengan benar!",
+      "description": "Beberapa layanan mungkin gagal dimulai. Silakan periksa log container Anda untuk menemukan dan mengatasi masalahnya. Jika masih kesulitan, hubungi tim dukungan kami."
+    }
+  }
 }

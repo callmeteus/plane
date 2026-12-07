@@ -494,6 +494,73 @@
         "role_change_failed_title": "Je kunt deze rol nog niet wijzigen."
       }
     },
-    "work_items_archived": "{count, plural, one {# gearchiveerd werkitem} other {# gearchiveerde werkitems}} in dit project"
+    "work_items_archived": "{count, plural, one {# gearchiveerd werkitem} other {# gearchiveerde werkitems}} in dit project",
+    "cover_image_upload_failed": "Omslagafbeelding uploaden mislukt"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Slepen en neerzetten is alleen beschikbaar wanneer handmatig wordt gesorteerd",
+    "update_dates_error": "Er is iets misgegaan bij het bijwerken van de datums van het blok"
+  },
+  "project_activity": {
+    "priority": "heeft de prioriteit ingesteld op <0>{value}</0>",
+    "state": "heeft de status ingesteld op <0>{value}</0>",
+    "identifier": "heeft de projectidentificatie bijgewerkt naar <0>{value}</0>",
+    "timezone": "heeft de tijdzone van het project gewijzigd naar <0>{value}</0>",
+    "name": "heeft het project hernoemd naar <0>{value}</0>",
+    "archived": "heeft het project gearchiveerd",
+    "restored": "heeft het project hersteld",
+    "description_updated": "heeft de projectbeschrijving bijgewerkt",
+    "description_removed": "heeft de projectbeschrijving verwijderd",
+    "start_date_set": "heeft de startdatum ingesteld op <0>{value}</0>",
+    "start_date_removed": "heeft de startdatum verwijderd",
+    "target_date_set": "heeft de streefdatum ingesteld op <0>{value}</0>",
+    "target_date_removed": "heeft de streefdatum verwijderd",
+    "estimate_set": "heeft het schattingspunt ingesteld op <0>{value}</0>",
+    "estimate_removed": "heeft het schattingspunt verwijderd",
+    "estimate_removed_with_value": "heeft het schattingspunt <0>{value}</0> verwijderd",
+    "cycle_to": "heeft dit project aan de cyclus {verb}",
+    "cycle_from": "heeft dit project uit de cyclus {verb}",
+    "module_to": "heeft dit project aan de module {verb}",
+    "module_from": "heeft dit project uit de module {verb}",
+    "label": "heeft het label <0>{value}</0> {verb}",
+    "page_created": "heeft de projectpagina <0>{value}</0> aangemaakt",
+    "page_removed": "heeft de projectpagina <0>{value}</0> verwijderd",
+    "view_toggled": "heeft de weergave {view} {state}",
+    "toggled": "heeft {feature} {state}",
+    "states": {
+      "enabled": "ingeschakeld",
+      "disabled": "uitgeschakeld"
+    },
+    "features": {
+      "project_updates": "projectupdates",
+      "epics": "Epics",
+      "custom_workflow": "de aangepaste workflow",
+      "time_tracking": "tijdregistratie",
+      "work_item_types": "werkitemtypes",
+      "inbox": "Intake",
+      "network_access": "netwerktoegang"
+    },
+    "views": {
+      "module": "Module",
+      "cycle": "Cyclus",
+      "issue_views": "werkitems",
+      "page": "Pagina",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "toegevoegd",
+      "removed": "verwijderd",
+      "updated": "bijgewerkt",
+      "created": "aangemaakt",
+      "deleted": "verwijderd"
+    },
+    "values": {
+      "none": "geen",
+      "default": "standaard",
+      "unknown_cycle": "Onbekende cyclus",
+      "unknown_module": "Onbekende module",
+      "untitled_label": "Label zonder titel",
+      "untitled_page": "Pagina zonder titel"
+    }
   }
 }

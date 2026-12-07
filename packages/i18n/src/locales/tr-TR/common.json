@@ -953,5 +953,16 @@
     "x_axis_label": "Tarih",
     "y_axis_label": "Tamamlanma"
   },
-  "account_deactivated_successfully": "Hesap başarıyla devre dışı bırakıldı."
+  "account_deactivated_successfully": "Hesap başarıyla devre dışı bırakıldı.",
+  "instance": {
+    "not_ready": {
+      "title": "Plane'e hoş geldiniz",
+      "description": "Örneğinizi kurun ve projeleri ile işleri yönetmeye başlamak için ilk çalışma alanınızı oluşturun.",
+      "logo_alt": "Plane logosu"
+    },
+    "maintenance": {
+      "title": "Plane düzgün şekilde başlatılmamış gibi görünüyor!",
+      "description": "Bazı hizmetler başlatılamamış olabilir. Sorunu bulmak ve çözmek için lütfen kapsayıcı günlüklerini kontrol edin. Hâlâ sorun yaşıyorsanız daha fazla yardım için destek ekibimizle iletişime geçin."
+    }
+  }
 }

@@ -115,7 +115,8 @@
         "choose_estimate_system": "選擇預估系統",
         "enter_estimate_point": "輸入預估",
         "step": "步驟 {step} 共 {total}",
-        "label": "建立預估"
+        "label": "建立預估",
+        "custom_description": "從頭建立您自己的 <0>{name}</0> 體系。"
       },
       "toasts": {
         "created": {
