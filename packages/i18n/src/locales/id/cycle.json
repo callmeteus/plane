@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {Siklus} other {Siklus}}",
-    "no_cycle": "Tidak ada siklus"
+    "no_cycle": "Tidak ada siklus",
+    "issue_title_tooltip": "Judul: {name}",
+    "target_date_tooltip": "Tanggal target: {date}",
+    "no_labels": "Tidak ada label",
+    "pending_points": "Poin tertunda - {count}",
+    "pending_work_items": "Item kerja tertunda - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {item kerja ditutup} other {item kerja ditutup}}",
+    "work_items_count": "{count, plural, one {# item kerja} other {# item kerja}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# item kerja yang dibatalkan dikecualikan dari laporan ini.} other {# item kerja yang dibatalkan dikecualikan dari laporan ini.}}",
+    "chart": {
+      "burndown": "Burndown",
+      "burnup": "Burnup"
+    },
+    "status_filter_label": "Status siklus",
+    "members_count": "{count, plural, one {# anggota} other {# anggota}}",
+    "search_for_cycle": "Cari siklus...",
+    "completed_not_editable": "Siklus yang sudah selesai tidak dapat diedit.",
+    "transfer_success": "Item kerja berhasil dipindahkan",
+    "transfer_error": "Tidak dapat memindahkan item kerja. Silakan coba lagi.",
+    "transfer_fetch_error": "Tidak dapat mengambil detail siklus",
+    "created_success": "Siklus berhasil dibuat.",
+    "create_error": "Gagal membuat siklus. Silakan coba lagi.",
+    "update_error": "Gagal memperbarui siklus. Silakan coba lagi.",
+    "already_exists_error": "Anda sudah memiliki siklus pada tanggal tersebut. Jika ingin membuat siklus draf, hapus tanggalnya.",
+    "deleted_success": "Siklus berhasil dihapus.",
+    "delete_error": "Terjadi kesalahan. Silakan coba lagi nanti.",
+    "delete": {
+      "title": "Hapus siklus",
+      "content_prefix": "Anda yakin ingin menghapus siklus \"",
+      "content_suffix": "\"? Semua data yang terkait dengan siklus akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan."
+    },
+    "archive": {
+      "title": "Arsipkan siklus {name}",
+      "content": "Anda yakin ingin mengarsipkan siklus? Semua arsip Anda dapat dipulihkan nanti.",
+      "error": "Siklus tidak dapat diarsipkan. Silakan coba lagi."
+    },
+    "transfer_work_items": "Transfer item pekerjaan"
   },
   "active_cycle_analytics": {
     "empty_state": {

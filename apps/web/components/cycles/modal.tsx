@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { mutate } from "swr";
 // types
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 import type { CycleDateCheckData, ICycle, TCycleTabOptions } from "@plane/types";
 // ui
 import { Dialog, DialogContent } from "@makeplane/propel/components/dialog";
@@ -34,6 +35,7 @@ type CycleModalProps = {
 const cycleService = new CycleService();
 
 export function CycleCreateUpdateModal(props: CycleModalProps) {
+  const { t } = useTranslation();
   const { isOpen, handleClose, data, workspaceSlug, projectId } = props;
   // states
   const [activeProject, setActiveProject] = useState<string | null>(null);
@@ -62,15 +64,16 @@ export function CycleCreateUpdateModal(props: CycleModalProps) {
 
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Cycle created successfully.",
+          title: t("toast.success"),
+          message: t("cycle.created_success"),
         });
+        return;
       })
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: err?.detail ?? "Error in creating cycle. Please try again.",
+          title: t("toast.error"),
+          message: err?.detail ?? t("cycle.create_error"),
         });
       });
   };
@@ -83,24 +86,26 @@ export function CycleCreateUpdateModal(props: CycleModalProps) {
       .then((_res) => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Cycle updated successfully.",
+          title: t("toast.success"),
+          message: t("project_cycles.action.update.success.description"),
         });
+        return;
       })
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: err?.detail ?? "Error in updating cycle. Please try again.",
+          title: t("toast.error"),
+          message: err?.detail ?? t("cycle.update_error"),
         });
       });
   };
 
-  const dateChecker = async (projectId: string, payload: CycleDateCheckData) => {
+  const dateChecker = async (checkProjectId: string, payload: CycleDateCheckData) => {
     let status = false;
 
-    await cycleService.cycleDateCheck(workspaceSlug, projectId, payload).then((res) => {
+    await cycleService.cycleDateCheck(workspaceSlug, checkProjectId, payload).then((res) => {
       status = res.status;
+      return;
     });
 
     return status;
@@ -145,14 +150,15 @@ export function CycleCreateUpdateModal(props: CycleModalProps) {
       else {
         await handleCreateCycle(payload).then(() => {
           setCycleTab("all");
+          return;
         });
       }
       handleClose();
     } else
       setToast({
         type: "error",
-        title: "Error!",
-        message: "You already have a cycle on the given dates, if you want to create a draft cycle, remove the dates.",
+        title: t("toast.error"),
+        message: t("cycle.already_exists_error"),
       });
   };
 

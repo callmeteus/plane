@@ -56,9 +56,10 @@ export const ActiveCycleProgress = observer(function ActiveCycleProgress(props: 
           <h3 className="text-body-sm-semibold text-tertiary">{t("project_cycles.active_cycle.progress")}</h3>
           {cycle.total_issues > 0 && (
             <span className="flex gap-1 rounded-xs px-3 py-1 text-body-xs-medium whitespace-nowrap text-placeholder">
-              {`${cycle.completed_issues + cycle.cancelled_issues}/${cycle.total_issues - cycle.cancelled_issues} ${
-                cycle.completed_issues + cycle.cancelled_issues > 1 ? "Work items" : "Work item"
-              } closed`}
+              {t("cycle.closed_work_items", {
+                closed: cycle.completed_issues + cycle.cancelled_issues,
+                total: cycle.total_issues - cycle.cancelled_issues,
+              })}
             </span>
           )}
         </div>
@@ -72,7 +73,8 @@ export const ActiveCycleProgress = observer(function ActiveCycleProgress(props: 
           {Object.keys(groupedIssues).map((group, index) => (
             <>
               {groupedIssues[group] > 0 && (
-                <div key={index}>
+                <div key={group}>
+                  {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events, jsx_a11y/no-static-element-interactions */}
                   <div
                     className="flex cursor-pointer items-center justify-between gap-2 text-body-xs-regular"
                     onClick={() => {
@@ -88,9 +90,9 @@ export const ActiveCycleProgress = observer(function ActiveCycleProgress(props: 
                       />
                       <span className="w-16 font-medium text-tertiary capitalize">{group}</span>
                     </div>
-                    <span className="text-tertiary">{`${groupedIssues[group]} ${
-                      groupedIssues[group] > 1 ? "Work items" : "Work item"
-                    }`}</span>
+                    <span className="text-tertiary">
+                      {t("cycle.work_items_count", { count: groupedIssues[group] })}
+                    </span>
                   </div>
                 </div>
               )}
@@ -98,11 +100,7 @@ export const ActiveCycleProgress = observer(function ActiveCycleProgress(props: 
           ))}
           {cycle.cancelled_issues > 0 && (
             <span className="flex items-center gap-2 text-body-xs-regular text-tertiary">
-              <span>
-                {`${cycle.cancelled_issues} cancelled ${
-                  cycle.cancelled_issues > 1 ? "work items are" : "work item is"
-                } excluded from this report.`}{" "}
-              </span>
+              <span>{t("cycle.cancelled_work_items_excluded", { count: cycle.cancelled_issues })} </span>
             </span>
           )}
         </div>

@@ -8,6 +8,7 @@ import { useState } from "react";
 // ui
 import { ConfirmDialog } from "@plane/blocks/dialog";
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 // hooks
 import { useCycle } from "@/hooks/store/use-cycle";
 import { useAppRouter } from "@/hooks/use-app-router";
@@ -22,6 +23,7 @@ type Props = {
 };
 
 export function ArchiveCycleModal(props: Props) {
+  const { t } = useTranslation();
   const { workspaceSlug, projectId, cycleId, isOpen, handleClose } = props;
   // router
   const router = useAppRouter();
@@ -43,8 +45,8 @@ export function ArchiveCycleModal(props: Props) {
       .then(() => {
         setToast({
           type: "success",
-          title: "Archive success",
-          message: "Your archives can be found in project archives.",
+          title: t("issue.archive.success.label"),
+          message: t("issue.archive.success.message"),
         });
         onClose();
         router.push(`/${workspaceSlug}/projects/${projectId}/cycles`);
@@ -53,8 +55,8 @@ export function ArchiveCycleModal(props: Props) {
       .catch(() => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Cycle could not be archived. Please try again.",
+          title: t("toast.error"),
+          message: t("cycle.archive.error"),
         });
       })
       .finally(() => setIsArchiving(false));
@@ -67,10 +69,10 @@ export function ArchiveCycleModal(props: Props) {
       handleSubmit={handleArchiveCycle}
       isSubmitting={isArchiving}
       variant="primary"
-      title={`Archive cycle ${cycleName ?? ""}`}
-      content="Are you sure you want to archive the cycle? All your archives can be restored later."
-      primaryButtonText={{ loading: "Archiving", default: "Archive" }}
-      secondaryButtonText="Cancel"
+      title={t("cycle.archive.title", { name: cycleName ?? "" })}
+      content={t("cycle.archive.content")}
+      primaryButtonText={{ loading: t("common.archiving"), default: t("common.archive") }}
+      secondaryButtonText={t("common.cancel")}
     />
   );
 }

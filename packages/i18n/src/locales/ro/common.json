@@ -375,7 +375,8 @@
   "copied_to_clipboard_description": "URL-ul a fost copiat cu succes în clipboard",
   "toast": {
     "success": "Succes!",
-    "error": "Eroare!"
+    "error": "Eroare!",
+    "warning": "Atenție!"
   },
   "links": {
     "toasts": {

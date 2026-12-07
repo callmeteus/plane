@@ -375,7 +375,8 @@
   "copied_to_clipboard_description": "L'URL a été copiée avec succès dans votre presse-papiers",
   "toast": {
     "success": "Succès !",
-    "error": "Erreur !"
+    "error": "Erreur !",
+    "warning": "Avertissement !"
   },
   "links": {
     "toasts": {

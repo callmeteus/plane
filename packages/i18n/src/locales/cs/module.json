@@ -9,6 +9,50 @@
         "points_done": "Hotovo {completed} z {scope, plural, one {# bodu} few {# bodů} many {# bodu} other {# bodů}}",
         "empty": "Přidejte do modulu pracovní položky a sledujte průběh."
       }
+    },
+    "favorite": "Oblíbené",
+    "issue_count": {
+      "empty": "0 pracovních položek",
+      "completed": "{count, plural, one {# pracovní položka} few {# pracovní položky} many {# pracovní položky} other {# pracovních položek}}",
+      "progress": "{completed}/{total} pracovních položek"
+    },
+    "toast": {
+      "created_success": "Modul byl úspěšně vytvořen.",
+      "create_error": "Modul se nepodařilo vytvořit. Zkuste to prosím znovu.",
+      "updated_success": "Modul byl úspěšně aktualizován.",
+      "update_error": "Modul se nepodařilo aktualizovat. Zkuste to prosím znovu.",
+      "deleted_success": "Modul byl úspěšně smazán.",
+      "archive_error": "Modul se nepodařilo archivovat. Zkuste to prosím znovu.",
+      "restore_error": "Modul se nepodařilo obnovit. Zkuste to prosím znovu.",
+      "restore_success_message": "Váš modul najdete v modulech projektu.",
+      "favorite_adding": "Přidávání modulu do oblíbených...",
+      "favorite_added": "Modul byl přidán do oblíbených.",
+      "favorite_add_error": "Modul se nepodařilo přidat do oblíbených. Zkuste to prosím znovu.",
+      "favorite_removing": "Odebírání modulu z oblíbených...",
+      "favorite_removed": "Modul byl odebrán z oblíbených.",
+      "favorite_remove_error": "Modul se nepodařilo odebrat z oblíbených. Zkuste to prosím znovu.",
+      "link_copied_title": "Odkaz zkopírován!",
+      "link_copied_message": "Odkaz na modul byl zkopírován do schránky.",
+      "link_created": "Odkaz na modul byl úspěšně vytvořen.",
+      "link_updated": "Odkaz na modul byl úspěšně aktualizován.",
+      "link_deleted": "Odkaz na modul byl úspěšně smazán.",
+      "link_delete_error": "Došlo k chybě"
+    },
+    "archive": {
+      "title": "Archivovat modul {name}",
+      "content": "Opravdu chcete modul archivovat? Všechny archivované položky lze později obnovit."
+    },
+    "delete": {
+      "content_prefix": "Opravdu chcete smazat modul „",
+      "content_suffix": "“? Všechna data související s modulem budou trvale odstraněna. Tuto akci nelze vrátit zpět."
+    },
+    "links": {
+      "title_placeholder": "Jak chcete, aby se tento odkaz zobrazoval",
+      "adding": "Přidávání odkazu",
+      "updating": "Aktualizace odkazu",
+      "added": "Přidáno {time}",
+      "added_by": "Přidáno {time} od {name}",
+      "added_by_bot": "Přidáno {time} od {name} Bot"
     }
   }
 }

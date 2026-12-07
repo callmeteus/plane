@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {ციკლი} other {ციკლები}}",
-    "no_cycle": "ციკლი არ არის"
+    "no_cycle": "ციკლი არ არის",
+    "issue_title_tooltip": "სათაური: {name}",
+    "target_date_tooltip": "სამიზნე თარიღი: {date}",
+    "no_labels": "ეტიკეტები არ არის",
+    "pending_points": "მომლოდინე ქულები - {count}",
+    "pending_work_items": "მომლოდინე სამუშაო ელემენტები - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {დახურული სამუშაო ელემენტი} other {დახურული სამუშაო ელემენტი}}",
+    "work_items_count": "{count, plural, one {# სამუშაო ელემენტი} other {# სამუშაო ელემენტი}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# გაუქმებული სამუშაო ელემენტი ამ ანგარიშიდან გამორიცხულია.} other {# გაუქმებული სამუშაო ელემენტი ამ ანგარიშიდან გამორიცხულია.}}",
+    "chart": {
+      "burndown": "Burn-down",
+      "burnup": "Burn-up"
+    },
+    "status_filter_label": "ციკლის სტატუსი",
+    "members_count": "{count, plural, one {# წევრი} other {# წევრი}}",
+    "search_for_cycle": "ციკლის ძებნა...",
+    "completed_not_editable": "დასრულებული სიკლები რედაქტირებადი არ არის.",
+    "transfer_success": "სამუშაო ელემენტები წარმატებით გადაიტანა",
+    "transfer_error": "სამუშაო ელემენტების გადატანა ვერ მოხერხდა. სცადეთ ხელახლა.",
+    "transfer_fetch_error": "ციკლის დეტალების მიღება ვერ მოხერხდა",
+    "created_success": "ციკლი წარმატებით შეიქმნა.",
+    "create_error": "ციკლის შექმნისას შეცდომა მოხდა. სცადეთ ხელახლა.",
+    "update_error": "ციკლის განახლებისას შეცდომა მოხდა. სცადეთ ხელახლა.",
+    "already_exists_error": "თქვენ უკვე გაქვთ ციკლი მითითებულ თარიღებზე. თუ გსურთ მონახაზის ციკლის შექმნა, წაშალეთ თარიღები.",
+    "deleted_success": "ციკლი წარმატებით წაიშალა.",
+    "delete_error": "რაღაც შეცდა. სცადეთ მოგვიანებით.",
+    "delete": {
+      "title": "ციკლის წაშლა",
+      "content_prefix": "ნამდვილად გსურთ ციკლის წაშლა „",
+      "content_suffix": "“? ციკლთან დაკავშირებული ყველა მონაცემი სამუდამოდ წაიშლება. ამ მოქმედების გაუქმება შეუძლებელია."
+    },
+    "archive": {
+      "title": "ციკლის {name} არქივირება",
+      "content": "დარწმუნებული ხართ, რომ გსურთ ციკლის არქივირება? ყველა არქივი მოგვიანებით აღდგენა შეიძლება.",
+      "error": "ციკლის არქივირება ვერ მოხერხდა. სცადეთ ხელახლა."
+    },
+    "transfer_work_items": "Transfer work items"
   },
   "active_cycle_analytics": {
     "empty_state": {

@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {周期} other {周期}}",
-    "no_cycle": "无周期"
+    "no_cycle": "无周期",
+    "issue_title_tooltip": "标题：{name}",
+    "target_date_tooltip": "目标日期：{date}",
+    "no_labels": "无标签",
+    "pending_points": "待处理点数 - {count}",
+    "pending_work_items": "待处理工作项 - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {已关闭的工作项} other {已关闭的工作项}}",
+    "work_items_count": "{count, plural, one {# 个工作项} other {# 个工作项}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# 个已取消的工作项已从此报告中排除。} other {# 个已取消的工作项已从此报告中排除。}}",
+    "chart": {
+      "burndown": "燃尽图",
+      "burnup": "燃起图"
+    },
+    "status_filter_label": "周期状态",
+    "members_count": "{count, plural, one {# 位成员} other {# 位成员}}",
+    "search_for_cycle": "搜索周期...",
+    "completed_not_editable": "已完成的周期不可编辑。",
+    "transfer_success": "工作项已成功转移",
+    "transfer_error": "无法转移工作项，请重试。",
+    "transfer_fetch_error": "无法获取周期详情",
+    "created_success": "周期创建成功。",
+    "create_error": "创建周期时出错，请重试。",
+    "update_error": "更新周期时出错，请重试。",
+    "already_exists_error": "您在所选日期已有一个周期。如果要创建草稿周期，请移除日期。",
+    "deleted_success": "周期已成功删除。",
+    "delete_error": "出现问题，请稍后重试。",
+    "delete": {
+      "title": "删除周期",
+      "content_prefix": "确定要删除周期\"",
+      "content_suffix": "\"吗？周期的所有相关数据都将被永久删除。此操作无法撤销。"
+    },
+    "archive": {
+      "title": "归档周期 {name}",
+      "content": "确定要归档此周期吗？所有归档内容之后都可以恢复。",
+      "error": "无法归档周期，请重试。"
+    },
+    "transfer_work_items": "转移工作项"
   },
   "active_cycle_analytics": {
     "empty_state": {

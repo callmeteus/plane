@@ -46,6 +46,11 @@ type Props = {
   moduleId: string;
 };
 
+const handleEventPropagation = (e: SyntheticEvent<HTMLDivElement>) => {
+  e.stopPropagation();
+  e.preventDefault();
+};
+
 export const ModuleCardItem = observer(function ModuleCardItem(props: Props) {
   const { moduleId } = props;
   const { t } = useTranslation();
@@ -81,18 +86,19 @@ export const ModuleCardItem = observer(function ModuleCardItem(props: Props) {
     const addToFavoritePromise = addModuleToFavorites(workspaceSlug.toString(), projectId.toString(), moduleId).then(
       () => {
         if (!storedValue) toggleFavoriteMenu(true);
+        return;
       }
     );
 
     setPromiseToast(addToFavoritePromise, {
-      loading: "Adding module to favorites...",
+      loading: t("module.toast.favorite_adding"),
       success: {
-        title: "Success!",
-        message: () => "Module added to favorites.",
+        title: t("toast.success"),
+        message: () => t("module.toast.favorite_added"),
       },
       error: {
-        title: "Error!",
-        message: () => "Couldn't add the module to favorites. Please try again.",
+        title: t("toast.error"),
+        message: () => t("module.toast.favorite_add_error"),
       },
     });
   };
@@ -109,21 +115,16 @@ export const ModuleCardItem = observer(function ModuleCardItem(props: Props) {
     );
 
     setPromiseToast(removeFromFavoritePromise, {
-      loading: "Removing module from favorites...",
+      loading: t("module.toast.favorite_removing"),
       success: {
-        title: "Success!",
-        message: () => "Module removed from favorites.",
+        title: t("toast.success"),
+        message: () => t("module.toast.favorite_removed"),
       },
       error: {
-        title: "Error!",
-        message: () => "Couldn't remove the module from favorites. Please try again.",
+        title: t("toast.error"),
+        message: () => t("module.toast.favorite_remove_error"),
       },
     });
-  };
-
-  const handleEventPropagation = (e: SyntheticEvent<HTMLDivElement>) => {
-    e.stopPropagation();
-    e.preventDefault();
   };
 
   const handleModuleDetailsChange = async (payload: Partial<IModule>) => {
@@ -133,15 +134,16 @@ export const ModuleCardItem = observer(function ModuleCardItem(props: Props) {
       .then(() => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Module updated successfully.",
+          title: t("toast.success"),
+          message: t("module.toast.updated_success"),
         });
+        return;
       })
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: err?.detail ?? "Module could not be updated. Please try again.",
+          title: t("toast.error"),
+          message: err?.detail ?? t("module.toast.update_error"),
         });
       });
   };
@@ -175,11 +177,11 @@ export const ModuleCardItem = observer(function ModuleCardItem(props: Props) {
 
   const issueCount = moduleDetails
     ? !moduleTotalIssues || moduleTotalIssues === 0
-      ? `0 work items`
+      ? t("module.issue_count.empty")
       : moduleTotalIssues === moduleCompletedIssues
-        ? `${moduleTotalIssues} Work item${moduleTotalIssues > 1 ? `s` : ``}`
-        : `${moduleCompletedIssues}/${moduleTotalIssues} Work items`
-    : `0 work items`;
+        ? t("module.issue_count.completed", { count: moduleTotalIssues })
+        : t("module.issue_count.progress", { completed: moduleCompletedIssues, total: moduleTotalIssues })
+    : t("module.issue_count.empty");
 
   const moduleLeadDetails = moduleDetails.lead_id ? getUserDetails(moduleDetails.lead_id) : undefined;
   // One segment per state group; the bar normalises the counts, so an empty module shows only the track.
@@ -237,13 +239,15 @@ export const ModuleCardItem = observer(function ModuleCardItem(props: Props) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-secondary">
               <WorkItemsOutline className="size-4 text-tertiary" />
-              <span className="text-caption-sm-regular text-tertiary">{issueCount ?? "0 Work item"}</span>
+              <span className="text-caption-sm-regular text-tertiary">
+                {issueCount ?? t("module.issue_count.empty")}
+              </span>
             </div>
             <span className="relative z-[1] flex shrink-0 items-center">
               {moduleLeadDetails ? (
                 <ButtonAvatars showTooltip={false} userIds={moduleLeadDetails?.id} />
               ) : (
-                <Tooltip label="No lead">
+                <Tooltip label={t("workspace_projects.card.no_lead")}>
                   <span className="grid size-5 place-items-center text-tertiary">
                     <LeadOutline className="size-4" />
                   </span>

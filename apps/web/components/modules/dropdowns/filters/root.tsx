@@ -9,6 +9,7 @@ import { observer } from "mobx-react";
 import { MenuCheckboxItem, MenuSeparator } from "@makeplane/propel/components/menu";
 import type { TModuleStatus } from "@plane/blocks/icons";
 import type { TModuleDisplayFilters, TModuleFilters } from "@plane/types";
+import { useTranslation } from "@plane/i18n";
 // local imports
 import { FilterLead } from "./lead";
 import { FilterMembers } from "./members";
@@ -34,13 +35,14 @@ export const ModuleFiltersSelection = observer(function ModuleFiltersSelection(p
     memberIds,
     isArchived = false,
   } = props;
+  const { t } = useTranslation();
 
   return (
     <>
       {!isArchived && (
         <>
           <MenuCheckboxItem
-            label="Favorites"
+            label={t("favorites")}
             checked={!!displayFilters.favorites}
             onCheckedChange={(checked) => handleDisplayFiltersUpdate({ favorites: checked })}
           />

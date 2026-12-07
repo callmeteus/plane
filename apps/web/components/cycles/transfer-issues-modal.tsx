@@ -54,16 +54,17 @@ export const TransferIssuesModal = observer(function TransferIssuesModal(props: 
       .then(async () => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Work items have been transferred successfully",
+          title: t("toast.success"),
+          message: t("cycle.transfer_success"),
         });
         await getCycleDetails(payload.new_cycle_id);
+        return;
       })
       .catch(() => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Unable to transfer work items. Please try again.",
+          title: t("toast.error"),
+          message: t("cycle.transfer_error"),
         });
       });
   };
@@ -77,8 +78,8 @@ export const TransferIssuesModal = observer(function TransferIssuesModal(props: 
     await Promise.all(cyclesFetch).catch((error) => {
       setToast({
         type: "error",
-        title: "Error",
-        message: error.error || "Unable to fetch cycle details",
+        title: t("error"),
+        message: error.error || t("cycle.transfer_fetch_error"),
       });
     });
   };
@@ -109,14 +110,14 @@ export const TransferIssuesModal = observer(function TransferIssuesModal(props: 
         <DialogMain>
           <DialogHeader>
             <DialogHeading>
-              <DialogTitle>Transfer work items</DialogTitle>
+              <DialogTitle>{t("cycle.transfer_work_items")}</DialogTitle>
             </DialogHeading>
           </DialogHeader>
           <div className="flex items-center gap-2 border-b border-subtle pb-3">
             <SearchOutline className="size-4 shrink-0 text-placeholder" />
             <input
               className="w-full bg-transparent text-body-xs-regular outline-none placeholder:text-placeholder"
-              placeholder="Search for a cycle..."
+              placeholder={t("cycle.search_for_cycle")}
               onChange={(e) => setQuery(e.target.value)}
               value={query}
             />

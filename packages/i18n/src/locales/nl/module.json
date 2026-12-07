@@ -9,6 +9,50 @@
         "points_done": "{completed} van {scope, plural, one {# punt} other {# punten}} voltooid",
         "empty": "Voeg werkitems toe aan de module om de voortgang te volgen."
       }
+    },
+    "favorite": "Favoriet",
+    "issue_count": {
+      "empty": "0 werkitems",
+      "completed": "{count, plural, one {# werkitem} other {# werkitems}}",
+      "progress": "{completed}/{total} werkitems"
+    },
+    "toast": {
+      "created_success": "Module succesvol aangemaakt.",
+      "create_error": "Het module kon niet worden aangemaakt. Probeer het opnieuw.",
+      "updated_success": "Module succesvol bijgewerkt.",
+      "update_error": "Het module kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "deleted_success": "Module succesvol verwijderd.",
+      "archive_error": "Het module kon niet worden gearchiveerd. Probeer het opnieuw.",
+      "restore_error": "Het module kon niet worden hersteld. Probeer het opnieuw.",
+      "restore_success_message": "Uw module is terug te vinden bij de modules van het project.",
+      "favorite_adding": "Module wordt toegevoegd aan favorieten...",
+      "favorite_added": "Module toegevoegd aan favorieten.",
+      "favorite_add_error": "Het module kon niet worden toegevoegd aan favorieten. Probeer het opnieuw.",
+      "favorite_removing": "Module wordt verwijderd uit favorieten...",
+      "favorite_removed": "Module verwijderd uit favorieten.",
+      "favorite_remove_error": "Het module kon niet worden verwijderd uit favorieten. Probeer het opnieuw.",
+      "link_copied_title": "Link gekopieerd!",
+      "link_copied_message": "Modulelink gekopieerd naar het klembord.",
+      "link_created": "Modulelink succesvol aangemaakt.",
+      "link_updated": "Modulelink succesvol bijgewerkt.",
+      "link_deleted": "Modulelink succesvol verwijderd.",
+      "link_delete_error": "Er is een fout opgetreden"
+    },
+    "archive": {
+      "title": "Module {name} archiveren",
+      "content": "Weet u zeker dat u de module wilt archiveren? Alle archieven kunnen later worden hersteld."
+    },
+    "delete": {
+      "content_prefix": "Weet u zeker dat u module \"",
+      "content_suffix": "\" wilt verwijderen? Alle gegevens van de module worden definitief verwijderd. Deze actie kan niet ongedaan worden gemaakt."
+    },
+    "links": {
+      "title_placeholder": "Hoe u deze link wilt zien",
+      "adding": "Koppeling toevoegen",
+      "updating": "Koppeling bijwerken",
+      "added": "Toegevoegd {time}",
+      "added_by": "Toegevoegd {time} door {name}",
+      "added_by_bot": "Toegevoegd {time} door {name} Bot"
     }
   }
 }

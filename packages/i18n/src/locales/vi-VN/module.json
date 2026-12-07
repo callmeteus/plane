@@ -9,6 +9,50 @@
         "points_done": "Đã hoàn thành {completed}/{scope, plural, one {# điểm} other {# điểm}}",
         "empty": "Thêm mục công việc vào mô-đun để theo dõi tiến độ."
       }
+    },
+    "favorite": "Yêu thích",
+    "issue_count": {
+      "empty": "0 mục công việc",
+      "completed": "{count, plural, one {# mục công việc} other {# mục công việc}}",
+      "progress": "{completed}/{total} mục công việc"
+    },
+    "toast": {
+      "created_success": "Đã tạo mô-đun thành công.",
+      "create_error": "Không thể tạo mô-đun. Vui lòng thử lại.",
+      "updated_success": "Đã cập nhật mô-đun thành công.",
+      "update_error": "Không thể cập nhật mô-đun. Vui lòng thử lại.",
+      "deleted_success": "Đã xóa mô-đun thành công.",
+      "archive_error": "Không thể lưu trữ mô-đun. Vui lòng thử lại.",
+      "restore_error": "Không thể khôi phục mô-đun. Vui lòng thử lại.",
+      "restore_success_message": "Bạn có thể tìm thấy mô-đun trong danh sách mô-đun của dự án.",
+      "favorite_adding": "Đang thêm mô-đun vào yêu thích...",
+      "favorite_added": "Đã thêm mô-đun vào yêu thích.",
+      "favorite_add_error": "Không thể thêm mô-đun vào yêu thích. Vui lòng thử lại.",
+      "favorite_removing": "Đang xóa mô-đun khỏi yêu thích...",
+      "favorite_removed": "Đã xóa mô-đun khỏi yêu thích.",
+      "favorite_remove_error": "Không thể xóa mô-đun khỏi yêu thích. Vui lòng thử lại.",
+      "link_copied_title": "Đã sao chép liên kết!",
+      "link_copied_message": "Đã sao chép liên kết mô-đun vào bộ nhớ tạm.",
+      "link_created": "Đã tạo liên kết mô-đun thành công.",
+      "link_updated": "Đã cập nhật liên kết mô-đun thành công.",
+      "link_deleted": "Đã xóa liên kết mô-đun thành công.",
+      "link_delete_error": "Đã xảy ra lỗi"
+    },
+    "archive": {
+      "title": "Lưu trữ mô-đun {name}",
+      "content": "Bạn có chắc chắn muốn lưu trữ mô-đun không? Tất cả nội dung lưu trữ có thể được khôi phục sau."
+    },
+    "delete": {
+      "content_prefix": "Bạn có chắc chắn muốn xóa mô-đun \"",
+      "content_suffix": "\"? Mọi dữ liệu liên quan đến mô-đun sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác."
+    },
+    "links": {
+      "title_placeholder": "Bạn muốn hiển thị liên kết này như thế nào",
+      "adding": "Đang thêm liên kết",
+      "updating": "Đang cập nhật liên kết",
+      "added": "Đã thêm {time}",
+      "added_by": "Đã thêm {time} bởi {name}",
+      "added_by_bot": "Đã thêm {time} bởi {name} Bot"
     }
   }
 }

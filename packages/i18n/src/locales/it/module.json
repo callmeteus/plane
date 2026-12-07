@@ -9,6 +9,50 @@
         "points_done": "{completed} di {scope, plural, one {# punto} many {# di punti} other {# punti}} completati",
         "empty": "Aggiunga elementi di lavoro al modulo per monitorare l’avanzamento."
       }
+    },
+    "favorite": "Preferito",
+    "issue_count": {
+      "empty": "0 elementi di lavoro",
+      "completed": "{count, plural, one {# elemento di lavoro} many {# di elementi di lavoro} other {# elementi di lavoro}}",
+      "progress": "{completed}/{total} elementi di lavoro"
+    },
+    "toast": {
+      "created_success": "Modulo creato con successo.",
+      "create_error": "Impossibile creare il modulo. Riprova.",
+      "updated_success": "Modulo aggiornato con successo.",
+      "update_error": "Impossibile aggiornare il modulo. Riprova.",
+      "deleted_success": "Modulo eliminato con successo.",
+      "archive_error": "Impossibile archiviare il modulo. Riprova.",
+      "restore_error": "Impossibile ripristinare il modulo. Riprova.",
+      "restore_success_message": "Il tuo modulo è disponibile tra i moduli del progetto.",
+      "favorite_adding": "Aggiunta del modulo ai preferiti...",
+      "favorite_added": "Modulo aggiunto ai preferiti.",
+      "favorite_add_error": "Impossibile aggiungere il modulo ai preferiti. Riprova.",
+      "favorite_removing": "Rimozione del modulo dai preferiti...",
+      "favorite_removed": "Modulo rimosso dai preferiti.",
+      "favorite_remove_error": "Impossibile rimuovere il modulo dai preferiti. Riprova.",
+      "link_copied_title": "Link copiato!",
+      "link_copied_message": "Link del modulo copiato negli appunti.",
+      "link_created": "Link del modulo creato con successo.",
+      "link_updated": "Link del modulo aggiornato con successo.",
+      "link_deleted": "Link del modulo eliminato con successo.",
+      "link_delete_error": "Si è verificato un errore"
+    },
+    "archive": {
+      "title": "Archivia modulo {name}",
+      "content": "Sei sicuro di voler archiviare il modulo? Tutti i tuoi archivi potranno essere ripristinati in seguito."
+    },
+    "delete": {
+      "content_prefix": "Sei sicuro di voler eliminare il modulo \"",
+      "content_suffix": "\"? Tutti i dati relativi al modulo verranno rimossi in modo permanente. Questa azione non può essere annullata."
+    },
+    "links": {
+      "title_placeholder": "Come vuoi che venga visualizzato questo link",
+      "adding": "Aggiunta del link",
+      "updating": "Aggiornamento del link",
+      "added": "Aggiunto {time}",
+      "added_by": "Aggiunto {time} da {name}",
+      "added_by_bot": "Aggiunto {time} da {name} Bot"
     }
   }
 }

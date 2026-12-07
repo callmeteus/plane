@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {Cyclus} other {Cycli}}",
-    "no_cycle": "Geen cyclus"
+    "no_cycle": "Geen cyclus",
+    "issue_title_tooltip": "Titel: {name}",
+    "target_date_tooltip": "Streefdatum: {date}",
+    "no_labels": "Geen labels",
+    "pending_points": "Openstaande punten - {count}",
+    "pending_work_items": "Openstaande werkitems - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {gesloten werkitem} other {gesloten werkitems}}",
+    "work_items_count": "{count, plural, one {# werkitem} other {# werkitems}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# geannuleerd werkitem is uitgesloten van dit rapport.} other {# geannuleerde werkitems zijn uitgesloten van dit rapport.}}",
+    "chart": {
+      "burndown": "Burndown",
+      "burnup": "Burnup"
+    },
+    "status_filter_label": "Status van de cyclus",
+    "members_count": "{count, plural, one {# lid} other {# leden}}",
+    "search_for_cycle": "Zoek een cyclus...",
+    "completed_not_editable": "Voltooide cycli kunnen niet worden bewerkt.",
+    "transfer_success": "Werkitems zijn succesvol overgezet",
+    "transfer_error": "Werkitems kunnen niet worden overgezet. Probeer het opnieuw.",
+    "transfer_fetch_error": "Cyclusdetails kunnen niet worden opgehaald",
+    "created_success": "Cyclus succesvol aangemaakt.",
+    "create_error": "Fout bij het aanmaken van de cyclus. Probeer het opnieuw.",
+    "update_error": "Fout bij het bijwerken van de cyclus. Probeer het opnieuw.",
+    "already_exists_error": "U hebt al een cyclus op de opgegeven data. Als u een conceptcyclus wilt maken, verwijdert u de data.",
+    "deleted_success": "Cyclus succesvol verwijderd.",
+    "delete_error": "Er is iets misgegaan. Probeer het later opnieuw.",
+    "delete": {
+      "title": "Cyclus verwijderen",
+      "content_prefix": "Weet u zeker dat u cyclus \"",
+      "content_suffix": "\" wilt verwijderen? Alle gegevens van de cyclus worden definitief verwijderd. Deze actie kan niet ongedaan worden gemaakt."
+    },
+    "archive": {
+      "title": "Cyclus {name} archiveren",
+      "content": "Weet u zeker dat u de cyclus wilt archiveren? Alle archieven kunnen later worden hersteld.",
+      "error": "De cyclus kon niet worden gearchiveerd. Probeer het opnieuw."
+    },
+    "transfer_work_items": "Werkitems overzetten"
   },
   "active_cycle_analytics": {
     "empty_state": {

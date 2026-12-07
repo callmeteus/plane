@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {Döngü} other {Döngüler}}",
-    "no_cycle": "Döngü yok"
+    "no_cycle": "Döngü yok",
+    "issue_title_tooltip": "Başlık: {name}",
+    "target_date_tooltip": "Hedef tarih: {date}",
+    "no_labels": "Etiket yok",
+    "pending_points": "Bekleyen puan - {count}",
+    "pending_work_items": "Bekleyen iş öğeleri - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {kapatılmış iş öğesi} other {kapatılmış iş öğesi}}",
+    "work_items_count": "{count, plural, one {# iş öğesi} other {# iş öğesi}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# iptal edilmiş iş öğesi bu rapordan hariç tutulur.} other {# iptal edilmiş iş öğesi bu rapordan hariç tutulur.}}",
+    "chart": {
+      "burndown": "Burndown",
+      "burnup": "Burnup"
+    },
+    "status_filter_label": "Döngünün durumu",
+    "members_count": "{count, plural, one {# üye} other {# üye}}",
+    "search_for_cycle": "Bir döngü arayın...",
+    "completed_not_editable": "Tamamlanmış döngüler düzenlenemez.",
+    "transfer_success": "İş öğeleri başarıyla aktarıldı",
+    "transfer_error": "İş öğeleri aktarılamadı. Lütfen tekrar deneyin.",
+    "transfer_fetch_error": "Döngü ayrıntıları alınamadı",
+    "created_success": "Döngü başarıyla oluşturuldu.",
+    "create_error": "Döngü oluşturulurken hata oluştu. Lütfen tekrar deneyin.",
+    "update_error": "Döngü güncellenirken hata oluştu. Lütfen tekrar deneyin.",
+    "already_exists_error": "Belirtilen tarihlerde zaten bir döngünüz var. Taslak döngü oluşturmak istiyorsanız tarihleri kaldırın.",
+    "deleted_success": "Döngü başarıyla silindi.",
+    "delete_error": "Bir sorun oluştu. Lütfen daha sonra tekrar deneyin.",
+    "delete": {
+      "title": "Döngüyü sil",
+      "content_prefix": "Döngüyü \"",
+      "content_suffix": "\" silmek istediğinizden emin misiniz? Döngüyle ilgili tüm veriler kalıcı olarak silinecektir. Bu işlem geri alınamaz."
+    },
+    "archive": {
+      "title": "{name} döngüsünü arşivle",
+      "content": "Döngüyü arşivlemek istediğinizden emin misiniz? Tüm arşivler daha sonra geri yüklenebilir.",
+      "error": "Döngü arşivlenemedi. Lütfen tekrar deneyin."
+    },
+    "transfer_work_items": "Çalışma öğelerini aktarın"
   },
   "active_cycle_analytics": {
     "empty_state": {

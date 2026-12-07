@@ -375,7 +375,8 @@
   "copied_to_clipboard_description": "URL 已成功複製到您的剪貼簿",
   "toast": {
     "success": "成功！",
-    "error": "錯誤！"
+    "error": "錯誤！",
+    "warning": "警告！"
   },
   "links": {
     "toasts": {

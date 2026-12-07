@@ -375,7 +375,8 @@
   "copied_to_clipboard_description": "Die URL wurde erfolgreich in Ihre Zwischenablage kopiert",
   "toast": {
     "success": "Erfolg!",
-    "error": "Fehler!"
+    "error": "Fehler!",
+    "warning": "Warnung!"
   },
   "links": {
     "toasts": {
