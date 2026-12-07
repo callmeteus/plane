@@ -4,8 +4,9 @@
  * See the LICENSE file for details.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
+import { useSearchParams } from "next/navigation";
 // types
 import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
@@ -27,6 +28,7 @@ import { SendWorkspaceInvitationModal } from "@/components/workspace/members";
 import { useMember } from "@/hooks/store/use-member";
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUserPermissions } from "@/hooks/store/user";
+import { useAppRouter } from "@/hooks/use-app-router";
 // local imports
 import type { Route } from "./+types/page";
 import { MembersWorkspaceSettingsHeader } from "./header";
@@ -37,6 +39,8 @@ const WorkspaceMembersSettingsPage = observer(function WorkspaceMembersSettingsP
   const [searchQuery, setSearchQuery] = useState<string>("");
   // router
   const { workspaceSlug } = params;
+  const router = useAppRouter();
+  const searchParams = useSearchParams();
   // store hooks
   const { workspaceUserInfo, allowPermissions } = useUserPermissions();
   const {
@@ -51,6 +55,14 @@ const WorkspaceMembersSettingsPage = observer(function WorkspaceMembersSettingsP
     [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
     EUserPermissionsLevel.WORKSPACE
   );
+
+  // open the invite modal when arriving from the workspace menu's "Invite" shortcut (?invite=true)
+  const shouldOpenInviteModal = searchParams.get("invite") === "true";
+  useEffect(() => {
+    if (!shouldOpenInviteModal || !canPerformWorkspaceAdminActions) return;
+    setInviteModal(true);
+    router.replace(`/${workspaceSlug}/settings/members`);
+  }, [shouldOpenInviteModal, canPerformWorkspaceAdminActions, router, workspaceSlug]);
 
   const handleWorkspaceInvite = async (data: IWorkspaceBulkInviteFormData) => {
     try {
