@@ -33,10 +33,11 @@ export enum EIssueGroupByToServerOptions {
   "cycle" = "cycle_id",
   "module" = "issue_module__module_id",
   "target_date" = "target_date",
+  // oxlint-disable-next-line typescript/no-duplicate-enum-values -- team_project below groups by project too
   "project" = "project_id",
   "created_by" = "created_by",
-  // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
   "team_project" = "project_id",
+  "parent" = "parent_id",
 }
 
 export enum EIssueGroupBYServerToProperty {
@@ -50,6 +51,7 @@ export enum EIssueGroupBYServerToProperty {
   "target_date" = "target_date",
   "project_id" = "project_id",
   "created_by" = "created_by",
+  "parent_id" = "parent_id",
 }
 
 export enum EIssueCommentAccessSpecifier {
@@ -124,6 +126,7 @@ export const ISSUE_GROUP_BY_OPTIONS: {
   { key: "labels", titleTranslationKey: "common.labels" },
   { key: "assignees", titleTranslationKey: "common.assignees" },
   { key: "created_by", titleTranslationKey: "common.created_by" },
+  { key: "parent", titleTranslationKey: "common.parent" },
   { key: null, titleTranslationKey: "common.none" },
 ];
 

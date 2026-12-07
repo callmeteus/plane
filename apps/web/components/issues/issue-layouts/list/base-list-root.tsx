@@ -82,7 +82,9 @@ export const BaseListRoot = observer(function BaseListRoot(props: IBaseListRoot)
   const group_by = (displayFilters?.group_by || null) as GroupByColumnTypes | null;
   const showEmptyGroup = displayFilters?.show_empty_groups ?? false;
   // nest sub-work items under their parent (archived lists stay flat)
-  const showHierarchy = displayFilters?.show_hierarchy !== false && storeType !== EIssuesStoreType.ARCHIVED;
+  // grouping by parent already shows each parent's children, so nesting them again would empty the groups
+  const showHierarchy =
+    displayFilters?.show_hierarchy !== false && storeType !== EIssuesStoreType.ARCHIVED && group_by !== "parent";
 
   const { workspaceSlug, projectId } = useParams();
   const { updateFilters } = useIssuesActions(storeType);

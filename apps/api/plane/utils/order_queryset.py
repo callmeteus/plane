@@ -108,6 +108,7 @@ ISSUE_GROUP_BY_ALLOWLIST = frozenset({
     "created_by",
     "target_date",
     "start_date",
+    "parent_id",
 })
 
 # Cycle list queryset.

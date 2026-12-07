@@ -209,6 +209,13 @@ def issue_group_values(
         else:
             return list(queryset)
 
+    if field == "parent_id":
+        # one group per parent of the listed work items, plus the work items without a parent
+        parents = queryset.filter(parent_id__isnull=False)
+        if project_id:
+            parents = parents.filter(project_id=project_id)
+        return list(parents.values_list("parent_id", flat=True).distinct()) + ["None"]
+
     if field == "created_by":
         queryset = queryset.values_list("created_by", flat=True).distinct()
         if project_id:
