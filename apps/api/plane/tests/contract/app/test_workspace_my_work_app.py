@@ -19,10 +19,16 @@ from plane.db.models import Issue, IssueAssignee, Project, ProjectMember, State,
 from plane.db.models.workspace import WorkspaceHomePreference
 
 
-def _project(workspace, user, identifier, is_active=True):
-    project = Project.objects.create(name=identifier, identifier=identifier, workspace=workspace, created_by=user)
+def _project(workspace, user, identifier, is_active=True, role=20, guest_view_all_features=True):
+    project = Project.objects.create(
+        name=identifier,
+        identifier=identifier,
+        workspace=workspace,
+        created_by=user,
+        guest_view_all_features=guest_view_all_features,
+    )
     ProjectMember.objects.update_or_create(
-        project=project, member=user, defaults={"workspace": workspace, "role": 20, "is_active": is_active}
+        project=project, member=user, defaults={"workspace": workspace, "role": role, "is_active": is_active}
     )
     return project
 
@@ -31,10 +37,18 @@ def _state(project, group):
     return State.objects.create(name=group.title(), group=group, project=project, workspace=project.workspace)
 
 
-def _issue(project, state, assignee, name, priority="none", target_date=None):
+def _issue(project, state, assignee, name, priority="none", target_date=None, created_by=None):
     issue = Issue.objects.create(
-        name=name, project=project, workspace=project.workspace, state=state, priority=priority, target_date=target_date
+        name=name,
+        project=project,
+        workspace=project.workspace,
+        state=state,
+        priority=priority,
+        target_date=target_date,
     )
+    if created_by:
+        # BaseModel.save() overwrites created_by with the request user, so set it afterwards
+        Issue.objects.filter(pk=issue.pk).update(created_by=created_by)
     if assignee:
         IssueAssignee.objects.create(issue=issue, assignee=assignee, project=project, workspace=project.workspace)
     return issue
@@ -77,6 +91,21 @@ class TestMyWorkEndpoint:
         first = response.data["results"][0]
         assert first["project_identifier"] == "BETA"
         assert first["state_group"] == "backlog"
+
+    @pytest.mark.django_db
+    def test_restricted_guest_only_sees_items_they_created(self, session_client, create_user, workspace):
+        other = User.objects.create(email="other@plane.so", username="other_user")
+        restricted = _project(workspace, create_user, "GST", role=5, guest_view_all_features=False)
+        state = _state(restricted, "started")
+
+        own = _issue(restricted, state, create_user, "mine", created_by=create_user)
+        _issue(restricted, state, create_user, "created by someone else", created_by=other)
+
+        response = session_client.get(reverse("workspace-my-work", kwargs={"slug": workspace.slug}))
+
+        assert response.status_code == status.HTTP_200_OK
+        assert [item["id"] for item in response.data["results"]] == [own.id]
+        assert response.data["total_count"] == 1
 
     @pytest.mark.django_db
     def test_requires_workspace_membership(self, api_client, workspace):

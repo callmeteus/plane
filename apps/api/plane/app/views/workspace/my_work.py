@@ -3,7 +3,7 @@
 # See the LICENSE file for details.
 
 # Django imports
-from django.db.models import Case, F, IntegerField, Value, When
+from django.db.models import Case, F, IntegerField, Q, Value, When
 
 # Third party imports
 from rest_framework import status
@@ -11,7 +11,7 @@ from rest_framework.response import Response
 
 # Module imports
 from plane.app.permissions import ROLE, allow_permission
-from plane.db.models import Issue
+from plane.db.models import Issue, ProjectMember
 from plane.db.models.state import StateGroup
 
 from ..base import BaseAPIView
@@ -35,6 +35,13 @@ class UserMyWorkEndpoint(BaseAPIView):
 
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="WORKSPACE")
     def get(self, request, slug):
+        restricted_guest_projects = ProjectMember.objects.filter(
+            workspace__slug=slug,
+            member=request.user,
+            role=ROLE.GUEST.value,
+            is_active=True,
+            project__guest_view_all_features=False,
+        ).values("project_id")
         issues = (
             Issue.issue_objects.filter(
                 workspace__slug=slug,
@@ -44,6 +51,8 @@ class UserMyWorkEndpoint(BaseAPIView):
                 project__project_projectmember__is_active=True,
                 state__group__in=OPEN_STATE_GROUPS,
             )
+            # restricted guests (guest_view_all_features off) can only open the items they created
+            .exclude(Q(project_id__in=restricted_guest_projects) & ~Q(created_by=request.user))
             .annotate(priority_rank=PRIORITY_RANK)
             .distinct()
             .order_by("priority_rank", F("target_date").asc(nulls_last=True), "-updated_at")
