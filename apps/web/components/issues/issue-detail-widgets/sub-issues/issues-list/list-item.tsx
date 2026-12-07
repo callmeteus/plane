@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useEffect, useRef } from "react";
 import { observer } from "mobx-react";
 import { useTranslation } from "@plane/i18n";
 import {
@@ -55,6 +56,9 @@ type Props = {
   storeType?: EIssuesStoreType;
 };
 
+// stop expanding on its own past this depth (each level adds 22px of indentation)
+const MAX_AUTO_EXPAND_SPACING = 10 + 22 * 8;
+
 export const SubIssuesListItem = observer(function SubIssuesListItem(props: Props) {
   const {
     workspaceSlug,
@@ -97,12 +101,53 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
   const displayProperties = subIssueFilters?.displayProperties ?? {};
 
   //
-  const handleIssuePeekOverview = (issue: TIssue) => handleRedirection(workspaceSlug, issue, isMobile);
-
-  if (!issue) return <></>;
+  const handleIssuePeekOverview = (workItem: TIssue) => handleRedirection(workspaceSlug, workItem, isMobile);
 
   // check if current issue is the root issue
   const isCurrentIssueRoot = issueId === rootIssueId;
+  const isExpanded = subIssueHelpers.issue_visibility.includes(issueId);
+  const canExpand = subIssueCount > 0 && !isCurrentIssueRoot && spacingLeft < MAX_AUTO_EXPAND_SPACING;
+
+  // show the whole hierarchy: expand every item that has children once, when it first renders.
+  // Collapsing it afterwards is respected (the ref keeps it from re-expanding).
+  const hasAutoExpanded = useRef(false);
+  useEffect(() => {
+    if (!canExpand || isExpanded || hasAutoExpanded.current) return;
+    hasAutoExpanded.current = true;
+    const expand = async () => {
+      setSubIssueHelpers(parentIssueId, "preview_loader", issueId);
+      try {
+        await fetchSubIssues(workspaceSlug, projectId, issueId);
+      } finally {
+        setSubIssueHelpers(parentIssueId, "preview_loader", issueId);
+      }
+      // the helper toggles, so only flip it if the user didn't expand it in the meantime
+      if (!subIssueHelpersByIssueId(parentIssueId).issue_visibility.includes(issueId))
+        setSubIssueHelpers(parentIssueId, "issue_visibility", issueId);
+    };
+    void expand();
+  }, [
+    canExpand,
+    isExpanded,
+    fetchSubIssues,
+    issueId,
+    parentIssueId,
+    projectId,
+    setSubIssueHelpers,
+    subIssueHelpersByIssueId,
+    workspaceSlug,
+  ]);
+
+  const toggleExpanded = async () => {
+    if (!isExpanded) {
+      setSubIssueHelpers(parentIssueId, "preview_loader", issueId);
+      await fetchSubIssues(workspaceSlug, projectId, issueId);
+      setSubIssueHelpers(parentIssueId, "preview_loader", issueId);
+    }
+    setSubIssueHelpers(parentIssueId, "issue_visibility", issueId);
+  };
+
+  if (!issue) return <></>;
 
   const workItemLink = generateWorkItemLink({
     workspaceSlug,
@@ -134,17 +179,15 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
                       <LinkOutline width={14} height={14} className="animate-spin" />
                     </div>
                   ) : (
-                    <div
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      aria-label={issue.name}
                       className="flex h-full w-full cursor-pointer items-center justify-center text-placeholder hover:text-tertiary"
-                      onClick={async (e) => {
+                      onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        if (!subIssueHelpers.issue_visibility.includes(issueId)) {
-                          setSubIssueHelpers(parentIssueId, "preview_loader", issueId);
-                          await fetchSubIssues(workspaceSlug, projectId, issueId);
-                          setSubIssueHelpers(parentIssueId, "preview_loader", issueId);
-                        }
-                        setSubIssueHelpers(parentIssueId, "issue_visibility", issueId);
+                        void toggleExpanded();
                       }}
                     >
                       <ChevronRightOutline
@@ -152,48 +195,54 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
                           "rotate-90": subIssueHelpers.issue_visibility.includes(issue.id),
                         })}
                       />
-                    </div>
+                    </button>
                   )}
                 </>
               )}
             </div>
 
-            <div className="flex w-full cursor-pointer items-center gap-3 truncate">
-              <WithDisplayPropertiesHOC displayProperties={displayProperties || {}} displayPropertyKey="key">
-                <div className="flex-shrink-0">
-                  {projectDetail && (
-                    <IssueIdentifier
-                      projectId={projectDetail.id}
-                      issueTypeId={issue.type_id}
-                      projectIdentifier={projectDetail.identifier}
-                      issueSequenceId={issue.sequence_id}
-                      size="xs"
-                      variant="secondary"
-                    />
-                  )}
-                </div>
-              </WithDisplayPropertiesHOC>
-              <Tooltip label={issue.name} layout="stacked" disabled={isMobile}>
-                <span className="w-0 flex-1 truncate text-body-xs-regular text-primary">{issue.name}</span>
-              </Tooltip>
-            </div>
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+              <div className="flex min-w-48 flex-1 cursor-pointer items-center gap-3 truncate">
+                <WithDisplayPropertiesHOC displayProperties={displayProperties || {}} displayPropertyKey="key">
+                  <div className="flex-shrink-0">
+                    {projectDetail && (
+                      <IssueIdentifier
+                        projectId={projectDetail.id}
+                        issueTypeId={issue.type_id}
+                        projectIdentifier={projectDetail.identifier}
+                        issueSequenceId={issue.sequence_id}
+                        size="xs"
+                        variant="secondary"
+                      />
+                    )}
+                  </div>
+                </WithDisplayPropertiesHOC>
+                <Tooltip label={issue.name} layout="stacked" disabled={isMobile}>
+                  <span className="w-0 flex-1 truncate text-body-xs-regular text-primary">{issue.name}</span>
+                </Tooltip>
+              </div>
 
-            <div
-              className="flex-shrink-0 text-body-xs-regular"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-              }}
-            >
-              <SubIssuesListItemProperties
-                workspaceSlug={workspaceSlug}
-                parentIssueId={parentIssueId}
-                issueId={issueId}
-                canEdit={canEdit}
-                updateSubIssue={subIssueOperations.updateSubIssue}
-                displayProperties={displayProperties}
-                issue={issue}
-              />
+              <div
+                role="presentation"
+                className="ml-auto max-w-full min-w-0 text-body-xs-regular"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") e.stopPropagation();
+                }}
+              >
+                <SubIssuesListItemProperties
+                  workspaceSlug={workspaceSlug}
+                  parentIssueId={parentIssueId}
+                  issueId={issueId}
+                  canEdit={canEdit}
+                  updateSubIssue={subIssueOperations.updateSubIssue}
+                  displayProperties={displayProperties}
+                  issue={issue}
+                />
+              </div>
             </div>
 
             {/* The row's ControlLink activates on click and on Enter/Space, so the menu's own
