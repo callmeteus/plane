@@ -33,6 +33,7 @@ import { useWorkFlowFDragNDrop } from "@/components/workflow";
 import type { TRenderQuickActions } from "../list/list-view-types";
 import type { GroupDropLocation } from "../utils";
 import { getGroupByColumns, isWorkspaceLevel, getApproximateCardHeight } from "../utils";
+import { useTranslation } from "@plane/i18n";
 // components
 import {
   KANBAN_COLLAPSED_COLUMN_WIDTH,
@@ -117,12 +118,14 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
   const { getIsWorkflowWorkItemCreationDisabled } = useWorkFlowFDragNDrop(group_by, sub_group_by);
 
   useGroupByParentDetails(group_by ?? undefined, Object.keys(groupedIssueIds ?? {}));
+  const { t } = useTranslation();
   const list = getGroupByColumns({
     groupBy: group_by as GroupByColumnTypes,
     includeNone: true,
     isWorkspaceLevel: isWorkspaceLevel(storeType),
     isEpic: isEpic,
     groupIds: Object.keys(groupedIssueIds ?? {}),
+    t,
   });
 
   if (!list) return null;

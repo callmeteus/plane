@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# phiếu chống} other {# phiếu chống}}",
       "no_upvotes": "Chưa có phiếu thuận nào",
       "no_downvotes": "Chưa có phiếu chống nào"
+    },
+    "attachment": {
+      "uploaded_on": "{name} đã tải lên vào {date}",
+      "upload_progress": "Tiến trình tải lên",
+      "percent_done": "{progress}% hoàn tất",
+      "invalid_file_error": "Loại hoặc kích thước tệp không hợp lệ (tối đa {size} MB)",
+      "drop_here": "Thả vào đây...",
+      "uploading": "Đang tải lên...",
+      "click_or_drag": "Nhấp hoặc kéo tệp vào đây",
+      "delete_confirm_prefix": "Bạn có chắc chắn muốn xóa tệp đính kèm-",
+      "delete_confirm_suffix": "? Tệp đính kèm này sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác."
+    },
+    "detail": {
+      "save_draft_title": "Lưu bản nháp này?",
+      "save_draft_description": "Bạn có thể lưu mục công việc này vào Bản nháp để quay lại sau.",
+      "work_items_breadcrumb": "Mục công việc",
+      "issues_count_in_project": "Dự án này có {count, plural, one {# mục công việc} other {# mục công việc}}",
+      "link_copied_title": "Đã sao chép liên kết",
+      "layout_link_copied_message": "Đã sao chép liên kết {type, select, EPIC {Epic} other {mục công việc}} vào clipboard.",
+      "saving_status": "Đang lưu...",
+      "saved_status": "Đã lưu",
+      "label_tooltip": "Nhãn: {name}",
+      "labels_tooltip": "Nhãn: {names}",
+      "labels_count": "{count, plural, one {# nhãn} other {# nhãn}}",
+      "search_results_prefix": "Kết quả tìm kiếm cho",
+      "search_results_suffix": "trong dự án:",
+      "delete_confirm_prefix": "Bạn có chắc chắn muốn xóa {type, select, epic {Epic này} other {mục công việc này}}",
+      "delete_confirm_suffix": "? Toàn bộ dữ liệu liên quan đến {type, select, epic {Epic} other {mục công việc}} sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác.",
+      "reactions": {
+        "created_success": "Đã tạo phản ứng thành công",
+        "creation_failed": "Tạo phản ứng thất bại",
+        "removed_success": "Đã xóa phản ứng thành công",
+        "remove_failed": "Xóa phản ứng thất bại"
+      },
+      "parent": {
+        "no_siblings": "Không có mục công việc ngang cấp"
+      },
+      "title_tooltip": "Tiêu đề: {name}",
+      "identifier_copied": "Đã sao chép ID mục công việc vào clipboard",
+      "click_to_copy": "Nhấp để sao chép",
+      "attachments": {
+        "uploading": "Đang tải tệp đính kèm lên...",
+        "uploaded_title": "Đã tải tệp đính kèm lên",
+        "uploaded_message": "Tệp đính kèm đã được tải lên thành công",
+        "upload_failed_title": "Chưa tải được tệp đính kèm lên",
+        "upload_failed_message": "Không thể tải tệp đính kèm lên.",
+        "removed_title": "Đã xóa tệp đính kèm",
+        "removed_message": "Tệp đính kèm đã được xóa thành công",
+        "remove_failed_title": "Chưa xóa được tệp đính kèm",
+        "remove_failed_message": "Không thể xóa tệp đính kèm.",
+        "attach_failed_message": "Không thể đính kèm tệp. Vui lòng thử tải lên lại.",
+        "only_one_file": "Mỗi lần chỉ có thể tải lên một tệp.",
+        "file_too_large": "Tệp phải có dung lượng tối đa {size}MB."
+      },
+      "editor_still_processing": "Trình soạn thảo vẫn đang xử lý thay đổi. Vui lòng đợi trước khi tiếp tục.",
+      "ai": {
+        "title_not_informative": "Tiêu đề mục công việc không đủ thông tin để tạo mô tả. Vui lòng thử với tiêu đề khác.",
+        "rate_limit": "Bạn đã đạt giới hạn {limit} yêu cầu mỗi tháng cho mỗi người dùng.",
+        "generating_response": "Đang tạo phản hồi",
+        "feeling_lucky": "Tôi may mắn quá"
+      },
+      "move_to_project_failed": "Không thể chuyển mục công việc sang dự án. Vui lòng thử lại."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {Đã khôi phục mục công việc.} other {Đã lưu trữ mục công việc.}}",
+      "assignee_added": "đã thêm người được giao mới",
+      "assignee_removed": "đã xóa người được giao",
+      "attachment_added": "đã tải lên tệp đính kèm mới",
+      "attachment_removed": "đã xóa một tệp đính kèm",
+      "cycle_added": "đã thêm mục công việc này vào chu kỳ",
+      "cycle_set": "đã đặt chu kỳ thành",
+      "cycle_removed": "đã xóa mục công việc khỏi chu kỳ",
+      "created_via": "đã tạo mục công việc qua",
+      "created_work_item": "đã tạo mục công việc.",
+      "deleted_work_item": "đã xóa một mục công việc.",
+      "description_updated": "đã cập nhật mô tả",
+      "estimate_set": "đã đặt điểm ước tính thành",
+      "estimate_removed": "đã xóa điểm ước tính",
+      "work_item_deleted": "Mục công việc này đã bị xóa",
+      "label_added": "đã thêm nhãn mới",
+      "label_removed": "đã xóa nhãn",
+      "link_added": "đã thêm",
+      "link_updated": "đã cập nhật",
+      "link_removed": "đã xóa",
+      "link_word": "liên kết",
+      "module_added": "đã thêm mục công việc này vào mô-đun",
+      "module_set": "đã đặt mô-đun thành",
+      "module_removed": "đã xóa mục công việc khỏi mô-đun",
+      "name_set": "đã đặt tên thành {value}.",
+      "parent_set": "đã đặt mục cha thành",
+      "parent_removed": "đã xóa mục cha",
+      "priority_set": "đã đặt ưu tiên thành",
+      "start_date_set": "đã đặt ngày bắt đầu thành",
+      "start_date_removed": "đã xóa ngày bắt đầu",
+      "state_set": "đã đặt trạng thái thành",
+      "due_date_set": "đã đặt ngày hết hạn thành",
+      "due_date_removed": "đã xóa ngày hết hạn",
+      "to": "đến",
+      "from": "từ",
+      "for": "cho",
+      "of": "của",
+      "relation": {
+        "blocking_added": "đã đánh dấu mục công việc này đang chặn mục công việc",
+        "blocking_removed": "đã xóa mục công việc đang bị chặn",
+        "blocked_by_added": "đã đánh dấu mục công việc này đang bị chặn bởi",
+        "blocked_by_removed": "đã xóa mục công việc này khỏi trạng thái bị chặn bởi mục công việc",
+        "duplicate_added": "đã đánh dấu mục công việc này là bản sao của",
+        "duplicate_removed": "đã xóa mục công việc này khỏi danh sách bản sao của",
+        "relates_to_added": "đã đánh dấu mục công việc này có liên quan đến",
+        "relates_to_removed": "đã xóa quan hệ từ"
+      },
+      "inbox": {
+        "declined": "đã từ chối mục công việc này từ Intake.",
+        "snoozed": "đã tạm hoãn mục công việc này.",
+        "accepted": "đã chấp nhận mục công việc này từ Intake.",
+        "declined_duplicate": "đã từ chối mục công việc này từ Intake bằng cách đánh dấu một mục công việc trùng lặp.",
+        "updated_status": "đã cập nhật trạng thái mục công việc trong Intake."
+      }
+    },
+    "links": {
+      "added_time_ago": "Đã thêm {time}",
+      "created_by": "bởi {name}",
+      "toast": {
+        "created_message": "Liên kết đã được tạo thành công",
+        "created_title": "Đã tạo liên kết",
+        "create_failed_message": "Không thể tạo liên kết",
+        "create_failed_title": "Liên kết chưa được tạo",
+        "updated_message": "Liên kết đã được cập nhật thành công",
+        "updated_title": "Đã cập nhật liên kết",
+        "update_failed_message": "Không thể cập nhật liên kết",
+        "update_failed_title": "Liên kết chưa được cập nhật",
+        "removed_message": "Liên kết đã được xóa thành công",
+        "removed_title": "Đã xóa liên kết",
+        "remove_failed_message": "Không thể xóa liên kết",
+        "remove_failed_title": "Liên kết chưa được xóa"
+      },
+      "url_required": "Cần nhập URL",
+      "attach_from_drive": "Đính kèm từ Google Drive",
+      "drive": {
+        "config_missing": "Đặt VITE_GOOGLE_DRIVE_API_KEY và VITE_GOOGLE_DRIVE_APP_ID khi build.",
+        "sign_in_required": "Đăng nhập bằng Google để đính kèm tệp từ Drive.",
+        "open_failed": "Lỗi khi mở Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Xóa bộ lọc",
+        "project_view": {
+          "title": "Các mục công việc trong chế độ xem sẽ hiển thị ở đây",
+          "description": "Mục công việc giúp bạn theo dõi từng phần công việc riêng lẻ. Với mục công việc, bạn có thể theo dõi những gì đang diễn ra, ai đang thực hiện và những gì đã hoàn tất."
+        }
+      },
+      "cycle_add_failed": "Không thể thêm các mục công việc đã chọn vào chu kỳ. Vui lòng thử lại.",
+      "module_added_success": "Đã thêm mục công việc vào mô-đun thành công.",
+      "module_add_failed": "Không thể thêm các mục công việc đã chọn vào mô-đun. Vui lòng thử lại.",
+      "filters": {
+        "sub_group_by": "Nhóm con theo",
+        "dropdown": "Danh sách thả xuống"
+      },
+      "gantt": {
+        "update_dates_failed": "Đã xảy ra lỗi khi cập nhật ngày của mục công việc, vui lòng thử lại sau",
+        "block_from": "Từ {date}",
+        "block_till": "Đến {date}",
+        "block_range": "{start} đến {end}"
+      },
+      "cannot_move_work_item": "Không thể di chuyển mục công việc",
+      "not_allowed_to_move_work_item": "Bạn không có quyền di chuyển mục công việc này",
+      "drag_drop_disabled_for_grouping": "Không thể kéo và thả với nhóm hiện tại",
+      "only_current_project_selectable": "Chỉ có thể chọn mục công việc trong dự án hiện tại.",
+      "kanban": {
+        "drop_to_delete": "Thả vào đây để xóa mục công việc."
+      },
+      "add_existing_work_item": "Thêm mục công việc hiện có",
+      "action_not_available": "Thao tác không khả dụng",
+      "action_not_implemented": "Thao tác {actionName} chưa được triển khai.",
+      "remove_from_cycle": "Xóa khỏi chu kỳ",
+      "remove_from_module": "Xóa khỏi mô-đun",
+      "failed_to_perform_action": "Không thể thực hiện thao tác này",
+      "calendar": {
+        "due_date_before_start_date": "Ngày hết hạn không thể trước ngày bắt đầu của mục công việc.",
+        "week_view": "Chế độ xem theo tuần"
+      },
+      "view_not_found": {
+        "title": "Chế độ xem không tồn tại",
+        "description": "Chế độ xem bạn đang tìm không tồn tại hoặc bạn không có quyền xem."
+      },
+      "go_to_all_work_items": "Đi tới tất cả mục công việc",
+      "save_as": "Lưu thành",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# tệp đính kèm} other {# tệp đính kèm}}",
+        "link_count": "{count, plural, one {# liên kết} other {# liên kết}}",
+        "select_cycle": "Chọn chu kỳ",
+        "select_labels": "Chọn nhãn",
+        "select_modules": "Chọn mô-đun",
+        "sub_work_item_count": "{count, plural, one {# mục công việc con} other {# mục công việc con}}"
+      },
+      "all_epics": "Tất cả Epic",
+      "cycle_completed_drop_error": "Không thể di chuyển mục công việc đến chu kỳ đã hoàn thành"
     }
   },
   "sub_work_item": {

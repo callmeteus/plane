@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# უარყოფითი ხმა} other {# უარყოფითი ხმა}}",
       "no_upvotes": "დადებითი ხმები ჯერ არ არის",
       "no_downvotes": "უარყოფითი ხმები ჯერ არ არის"
+    },
+    "attachment": {
+      "uploaded_on": "{name} აიტვირთა {date}",
+      "upload_progress": "ატვირთვის მიმდინარეობა",
+      "percent_done": "{progress}% დასრულებულია",
+      "invalid_file_error": "ფაილის ტიპი ან ზომა არასწორია (მაქს. {size} MB)",
+      "drop_here": "ჩააგდეთ აქ...",
+      "uploading": "მიმდინარეობს ატვირთვა...",
+      "click_or_drag": "დააწკაპუნეთ ან ჩააგდეთ ფაილი აქ",
+      "delete_confirm_prefix": "დარწმუნებული ხართ, რომ გსურთ დანართის წაშლა-",
+      "delete_confirm_suffix": "? ეს დანართი სამუდამოდ წაიშლება. ამ მოქმედების გაუქმება შეუძლებელია."
+    },
+    "detail": {
+      "save_draft_title": "გსურთ ამ მონახაზის შენახვა?",
+      "save_draft_description": "ამ სამუშაო ელემენტის მონახაზად შენახვა შეგიძლიათ, რათა მოგვიანებით დაუბრუნდეთ მას.",
+      "work_items_breadcrumb": "სამუშაო ელემენტები",
+      "issues_count_in_project": "ამ პროექტში არის {count, plural, one {# სამუშაო ელემენტი} other {# სამუშაო ელემენტი}}",
+      "link_copied_title": "ბმული კოპირებულია",
+      "layout_link_copied_message": "{type, select, EPIC {ეპიკის} other {სამუშაო ელემენტის}} ბმული კოპირებულია ბუფერში.",
+      "saving_status": "მიმდინარეობს შენახვა...",
+      "saved_status": "შენახულია",
+      "label_tooltip": "იარლიყი: {name}",
+      "labels_tooltip": "იარლიყები: {names}",
+      "labels_count": "{count, plural, one {# იარლიყი} other {# იარლიყი}}",
+      "search_results_prefix": "ძიების შედეგები:",
+      "search_results_suffix": "პროექტში:",
+      "delete_confirm_prefix": "დარწმუნებული ხართ, რომ გსურთ {type, select, epic {ეპიკის} other {სამუშაო ელემენტის}} წაშლა",
+      "delete_confirm_suffix": "? ყველა მონაცემი, რომელიც დაკავშირებულია {type, select, epic {ეპიკთან} other {სამუშაო ელემენტთან}}, სამუდამოდ წაიშლება. ამ მოქმედების გაუქმება შეუძლებელია.",
+      "reactions": {
+        "created_success": "რეაქცია წარმატებით შეიქმნა",
+        "creation_failed": "რეაქციის შექმნა ვერ მოხერხდა",
+        "removed_success": "რეაქცია წარმატებით წაიშალა",
+        "remove_failed": "რეაქციის წაშლა ვერ მოხერხდა"
+      },
+      "parent": {
+        "no_siblings": "მოძმე სამუშაო ელემენტები არ არის"
+      },
+      "title_tooltip": "სათაური: {name}",
+      "identifier_copied": "სამუშაო ელემენტის ID კოპირებულია ბუფერში",
+      "click_to_copy": "დააწკაპუნეთ კოპირებისთვის",
+      "attachments": {
+        "uploading": "დანართი იტვირთება...",
+        "uploaded_title": "დანართი აიტვირთა",
+        "uploaded_message": "დანართი წარმატებით აიტვირთა",
+        "upload_failed_title": "დანართის ატვირთვა ვერ მოხერხდა",
+        "upload_failed_message": "დანართის ატვირთვა ვერ მოხერხდა.",
+        "removed_title": "დანართი წაიშალა",
+        "removed_message": "დანართი წარმატებით წაიშალა",
+        "remove_failed_title": "დანართის წაშლა ვერ მოხერხდა",
+        "remove_failed_message": "დანართის წაშლა ვერ მოხერხდა.",
+        "attach_failed_message": "ფაილის დამატება ვერ მოხერხდა. სცადეთ თავიდან ატვირთვა.",
+        "only_one_file": "ერთდროულად შეიძლება მხოლოდ ერთი ფაილის ატვირთვა.",
+        "file_too_large": "ფაილის ზომა არ უნდა აღემატებოდეს {size} MB-ს."
+      },
+      "editor_still_processing": "რედაქტორი ჯერ კიდევ ამუშავებს ცვლილებებს. გთხოვთ, მოიცადოთ შემდეგ ნაბიჯამდე.",
+      "ai": {
+        "title_not_informative": "სამუშაო ელემენტის სათაური არასაკმარისად ინფორმატიულია აღწერის შესაქმნელად. სცადეთ სხვა სათაური.",
+        "rate_limit": "მიღწეულია მომხმარებლის თვიური მაქსიმალური ლიმიტი: {limit} მოთხოვნა.",
+        "generating_response": "პასუხი იქმნება",
+        "feeling_lucky": "ბედს ვენდობი"
+      },
+      "move_to_project_failed": "სამუშაო ელემენტის პროექტში გადატანა ვერ მოხერხდა. სცადეთ თავიდან."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {სამუშაო ელემენტი აღდგენილია.} other {სამუშაო ელემენტი დაარქივდა.}}",
+      "assignee_added": "დაემატა ახალი მინიჭებული",
+      "assignee_removed": "წაიშალა მინიჭებული",
+      "attachment_added": "აიტვირთა ახალი დანართი",
+      "attachment_removed": "წაიშალა დანართი",
+      "cycle_added": "ეს სამუშაო ელემენტი დაემატა ციკლს",
+      "cycle_set": "ციკლად დააყენა",
+      "cycle_removed": "სამუშაო ელემენტი ციკლიდან ამოიღო",
+      "created_via": "სამუშაო ელემენტი შექმნა მეშვეობით",
+      "created_work_item": "სამუშაო ელემენტი შეიქმნა.",
+      "deleted_work_item": "სამუშაო ელემენტი წაიშალა.",
+      "description_updated": "აღწერა განახლდა",
+      "estimate_set": "შეფასების ქულად დააყენა",
+      "estimate_removed": "შეფასების ქულა ამოიშალა",
+      "work_item_deleted": "ეს სამუშაო ელემენტი წაიშალა",
+      "label_added": "დაემატა ახალი იარლიყი",
+      "label_removed": "იარლიყი ამოიშალა",
+      "link_added": "დაამატა",
+      "link_updated": "განაახლა",
+      "link_removed": "ამოიშალა ეს",
+      "link_word": "ბმული",
+      "module_added": "ეს სამუშაო ელემენტი დაემატა მოდულს",
+      "module_set": "მოდულად დააყენა",
+      "module_removed": "სამუშაო ელემენტი მოდულიდან ამოიღო",
+      "name_set": "სახელად დააყენა {value}.",
+      "parent_set": "მშობლად დააყენა",
+      "parent_removed": "მშობელი ამოიშალა",
+      "priority_set": "პრიორიტეტად დააყენა",
+      "start_date_set": "დაწყების თარიღად დააყენა",
+      "start_date_removed": "დაწყების თარიღი ამოიშალა",
+      "state_set": "მდგომარეობად დააყენა",
+      "due_date_set": "ვადის თარიღად დააყენა",
+      "due_date_removed": "ვადის თარიღი ამოიშალა",
+      "to": "ზე",
+      "from": "დან",
+      "for": "თვის",
+      "of": "ის",
+      "relation": {
+        "blocking_added": "მონიშნულია, რომ ეს სამუშაო ელემენტი ბლოკავს",
+        "blocking_removed": "დაბლოკვის სამუშაო ელემენტი ამოიშალა",
+        "blocked_by_added": "მონიშნულია, რომ ეს სამუშაო ელემენტი დაბლოკილია",
+        "blocked_by_removed": "ამ სამუშაო ელემენტის დაბლოკვა ამოიშალა",
+        "duplicate_added": "ეს სამუშაო ელემენტი მონიშნულია როგორც დუბლიკატი",
+        "duplicate_removed": "ეს სამუშაო ელემენტი აღარ ითვლება დუბლიკატად",
+        "relates_to_added": "ეს სამუშაო ელემენტი მონიშნულია როგორც დაკავშირებული",
+        "relates_to_removed": "კავშირი ამოიშალა"
+      },
+      "inbox": {
+        "declined": "ეს სამუშაო ელემენტი Intake-იდან უარყოფილია.",
+        "snoozed": "ეს სამუშაო ელემენტი გადადებულია.",
+        "accepted": "ეს სამუშაო ელემენტი Intake-იდან მიღებულია.",
+        "declined_duplicate": "ეს სამუშაო ელემენტი Intake-იდან უარყოფილია დუბლიკატის მონიშვნით.",
+        "updated_status": "Intake სამუშაო ელემენტის მდგომარეობა განახლდა."
+      }
+    },
+    "links": {
+      "added_time_ago": "დაემატა {time}",
+      "created_by": "ავტორი: {name}",
+      "toast": {
+        "created_message": "ბმული წარმატებით შეიქმნა",
+        "created_title": "ბმული შეიქმნა",
+        "create_failed_message": "ბმულის შექმნა ვერ მოხერხდა",
+        "create_failed_title": "ბმული არ შექმნილა",
+        "updated_message": "ბმული წარმატებით განახლდა",
+        "updated_title": "ბმული განახლდა",
+        "update_failed_message": "ბმულის განახლება ვერ მოხერხდა",
+        "update_failed_title": "ბმული არ განახლებულა",
+        "removed_message": "ბმული წარმატებით წაიშალა",
+        "removed_title": "ბმული წაიშალა",
+        "remove_failed_message": "ბმულის წაშლა ვერ მოხერხდა",
+        "remove_failed_title": "ბმული არ წაშლილა"
+      },
+      "url_required": "URL აუცილებელია",
+      "attach_from_drive": "დანართის დამატება Google Drive-დან",
+      "drive": {
+        "config_missing": "დააკონფიგურირეთ VITE_GOOGLE_DRIVE_API_KEY და VITE_GOOGLE_DRIVE_APP_ID build-ის დროს.",
+        "sign_in_required": "შედით Google-ით, რომ Drive-დან ფაილები დაურთოთ.",
+        "open_failed": "Drive-ის გახსნის შეცდომა"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "ფილტრების გასუფთავება",
+        "project_view": {
+          "title": "ხედის სამუშაო ელემენტები აქ გამოჩნდება",
+          "description": "სამუშაო ელემენტები დაგეხმარებათ ცალკეული სამუშაოს თვალყურის დევნებაში. სამუშაო ელემენტებით თვალს ადევნებთ, რა მიმდინარეობს, ვინ მუშაობს მასზე და რა არის დასრულებული."
+        }
+      },
+      "cycle_add_failed": "არჩეული სამუშაო ელემენტების ციკლში დამატება ვერ მოხერხდა. სცადეთ თავიდან.",
+      "module_added_success": "სამუშაო ელემენტები წარმატებით დაემატა მოდულს.",
+      "module_add_failed": "არჩეული სამუშაო ელემენტების მოდულში დამატება ვერ მოხერხდა. სცადეთ თავიდან.",
+      "filters": {
+        "sub_group_by": "ქვეჯგუფი მიხედვით",
+        "dropdown": "ჩამოსაშლელი"
+      },
+      "gantt": {
+        "update_dates_failed": "სამუშაო ელემენტის თარიღების განახლებისას მოხდა შეცდომა. სცადეთ მოგვიანებით.",
+        "block_from": "{date}-დან",
+        "block_till": "{date}-მდე",
+        "block_range": "{start} – {end}"
+      },
+      "cannot_move_work_item": "სამუშაო ელემენტის გადატანა შეუძლებელია",
+      "not_allowed_to_move_work_item": "ამ სამუშაო ელემენტის გადატანის უფლება არ გაქვთ",
+      "drag_drop_disabled_for_grouping": "გადმოთრევა და ჩაგდება გამორთულია მიმდინარე დაჯგუფებისთვის",
+      "only_current_project_selectable": "არჩევა შესაძლებელია მხოლოდ მიმდინარე პროექტის სამუშაო ელემენტებისთვის.",
+      "kanban": {
+        "drop_to_delete": "აქ ჩააგდეთ სამუშაო ელემენტის წასაშლელად."
+      },
+      "add_existing_work_item": "არსებული სამუშაო ელემენტის დამატება",
+      "action_not_available": "მოქმედება მიუწვდომელია",
+      "action_not_implemented": "{actionName} მოქმედება ჯერ არ არის რეალიზებული.",
+      "remove_from_cycle": "ციკლიდან ამოშლა",
+      "remove_from_module": "მოდულიდან ამოშლა",
+      "failed_to_perform_action": "ამ მოქმედების შესრულება ვერ მოხერხდა",
+      "calendar": {
+        "due_date_before_start_date": "ვადის თარიღი არ შეიძლება იყოს სამუშაო ელემენტის დაწყების თარიღამდე.",
+        "week_view": "კვირის ხედი"
+      },
+      "view_not_found": {
+        "title": "ხედი არ არსებობს",
+        "description": "ხედი, რომელსაც ეძებთ, არ არსებობს ან თქვენ არ გაქვთ მისი ნახვის უფლება."
+      },
+      "go_to_all_work_items": "ყველა სამუშაო ელემენტზე გადასვლა",
+      "save_as": "შენახვა როგორც",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# დანართი} other {# დანართი}}",
+        "link_count": "{count, plural, one {# ბმული} other {# ბმული}}",
+        "select_cycle": "აირჩიეთ ციკლი",
+        "select_labels": "აირჩიეთ იარლიყები",
+        "select_modules": "აირჩიეთ მოდულები",
+        "sub_work_item_count": "{count, plural, one {# ქვე-სამუშაო ელემენტი} other {# ქვე-სამუშაო ელემენტი}}"
+      },
+      "all_epics": "ყველა ეპიკი",
+      "cycle_completed_drop_error": "სამუშაო ერთეულის გადატანა დასრულებულ ციკლებში შეუძლებელია"
     }
   },
   "sub_work_item": {

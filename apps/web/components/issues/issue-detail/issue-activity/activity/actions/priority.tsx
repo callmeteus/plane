@@ -10,6 +10,7 @@ import { PriorityOutline } from "@makeplane/propel/icons";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { IssueActivityBlockComponent, IssueLink } from "./";
+import { useTranslation } from "@plane/i18n";
 
 type TIssuePriorityActivity = { activityId: string; showIssue?: boolean; ends: "top" | "bottom" | undefined };
 
@@ -22,6 +23,7 @@ export const IssuePriorityActivity = observer(function IssuePriorityActivity(pro
 
   const activity = getActivityById(activityId);
 
+  const { t } = useTranslation();
   if (!activity) return <></>;
   return (
     <IssueActivityBlockComponent
@@ -30,9 +32,14 @@ export const IssuePriorityActivity = observer(function IssuePriorityActivity(pro
       ends={ends}
     >
       <>
-        set the priority to <span className="font-medium text-primary">{activity.new_value}</span>
-        {showIssue ? ` for ` : ``}
-        {showIssue && <IssueLink activityId={activityId} />}.
+        {t("issue.activity.priority_set")} <span className="font-medium text-primary">{activity.new_value}</span>
+        {showIssue && (
+          <>
+            {" "}
+            {t("issue.activity.for")} <IssueLink activityId={activityId} />
+          </>
+        )}
+        .
       </>
     </IssueActivityBlockComponent>
   );

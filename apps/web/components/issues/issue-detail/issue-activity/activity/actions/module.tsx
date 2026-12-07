@@ -10,6 +10,7 @@ import { ModuleOutline } from "@makeplane/propel/icons";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { IssueActivityBlockComponent } from "./";
+import { useTranslation } from "@plane/i18n";
 // icons
 
 type TIssueModuleActivity = { activityId: string; ends: "top" | "bottom" | undefined };
@@ -23,6 +24,7 @@ export const IssueModuleActivity = observer(function IssueModuleActivity(props: 
 
   const activity = getActivityById(activityId);
 
+  const { t } = useTranslation();
   if (!activity) return <></>;
   return (
     <IssueActivityBlockComponent
@@ -33,7 +35,7 @@ export const IssueModuleActivity = observer(function IssueModuleActivity(props: 
       <>
         {activity.verb === "created" ? (
           <>
-            <span>added this work item to the module </span>
+            <span>{t("issue.activity.module_added")} </span>
             <a
               href={`/${activity.workspace_detail?.slug}/projects/${activity.project}/modules/${activity.new_identifier}`}
               target="_blank"
@@ -45,7 +47,7 @@ export const IssueModuleActivity = observer(function IssueModuleActivity(props: 
           </>
         ) : activity.verb === "updated" ? (
           <>
-            <span>set the module to </span>
+            <span>{t("issue.activity.module_set")} </span>
             <a
               href={`/${activity.workspace_detail?.slug}/projects/${activity.project}/modules/${activity.new_identifier}`}
               target="_blank"
@@ -57,7 +59,7 @@ export const IssueModuleActivity = observer(function IssueModuleActivity(props: 
           </>
         ) : (
           <>
-            <span>removed the work item from the module </span>
+            <span>{t("issue.activity.module_removed")} </span>
             <a
               href={`/${activity.workspace_detail?.slug}/projects/${activity.project}/modules/${activity.old_identifier}`}
               target="_blank"

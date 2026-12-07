@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# глас „против“} other {# гласа „против“}}",
       "no_upvotes": "Все още няма гласове „за“",
       "no_downvotes": "Все още няма гласове „против“"
+    },
+    "attachment": {
+      "uploaded_on": "{name} качи на {date}",
+      "upload_progress": "Ход на качването",
+      "percent_done": "{progress}% готово",
+      "invalid_file_error": "Невалиден тип или размер на файл (максимум {size} MB)",
+      "drop_here": "Пуснете тук...",
+      "uploading": "Качване...",
+      "click_or_drag": "Щракнете или пуснете файл тук",
+      "delete_confirm_prefix": "Сигурни ли сте, че искате да изтриете прикачения файл-",
+      "delete_confirm_suffix": "? Прикаченият файл ще бъде премахнат окончателно. Това действие не може да бъде отменено."
+    },
+    "detail": {
+      "save_draft_title": "Да запазим ли тази чернова?",
+      "save_draft_description": "Можете да запазите този работен елемент в Чернови, за да се върнете към него по-късно.",
+      "work_items_breadcrumb": "Работни елементи",
+      "issues_count_in_project": "Този проект съдържа {count, plural, one {# работен елемент} other {# работни елемента}}",
+      "link_copied_title": "Връзката е копирана",
+      "layout_link_copied_message": "Връзката към {type, select, EPIC {епиците} other {работните елементи}} е копирана в клипборда.",
+      "saving_status": "Запазване...",
+      "saved_status": "Запазено",
+      "label_tooltip": "Етикет: {name}",
+      "labels_tooltip": "Етикети: {names}",
+      "labels_count": "{count, plural, one {# етикет} other {# етикета}}",
+      "search_results_prefix": "Резултати от търсенето за",
+      "search_results_suffix": "в проекта:",
+      "delete_confirm_prefix": "Сигурни ли сте, че искате да изтриете {type, select, epic {епик} other {работен елемент}}",
+      "delete_confirm_suffix": "? Всички данни, свързани с {type, select, epic {епика} other {работния елемент}}, ще бъдат премахнати окончателно. Това действие не може да бъде отменено.",
+      "reactions": {
+        "created_success": "Реакцията е добавена успешно",
+        "creation_failed": "Добавянето на реакция не успя",
+        "removed_success": "Реакцията е премахната успешно",
+        "remove_failed": "Премахването на реакция не успя"
+      },
+      "parent": {
+        "no_siblings": "Няма сродни работни елементи"
+      },
+      "title_tooltip": "Заглавие: {name}",
+      "identifier_copied": "ID на работния елемент е копиран в клипборда",
+      "click_to_copy": "Щракнете, за да копирате",
+      "attachments": {
+        "uploading": "Качване на прикачен файл...",
+        "uploaded_title": "Прикаченият файл е качен",
+        "uploaded_message": "Прикаченият файл е качен успешно",
+        "upload_failed_title": "Прикаченият файл не е качен",
+        "upload_failed_message": "Прикаченият файл не можа да бъде качен",
+        "removed_title": "Прикаченият файл е премахнат",
+        "removed_message": "Прикаченият файл е премахнат успешно",
+        "remove_failed_title": "Прикаченият файл не е премахнат",
+        "remove_failed_message": "Прикаченият файл не можа да бъде премахнат",
+        "attach_failed_message": "Файлът не можа да бъде прикачен. Опитайте да го качите отново.",
+        "only_one_file": "Едновременно може да се качва само един файл.",
+        "file_too_large": "Файлът трябва да е с размер най-много {size} MB."
+      },
+      "editor_still_processing": "Редакторът още обработва промените. Моля, изчакайте, преди да продължите.",
+      "ai": {
+        "title_not_informative": "Заглавието на работния елемент не е достатъчно информативно за създаване на описание. Моля, опитайте с друго заглавие.",
+        "rate_limit": "Достигнахте максималния брой заявки от {limit} на месец за потребител.",
+        "generating_response": "Генериране на отговор",
+        "feeling_lucky": "Имам късмет"
+      },
+      "move_to_project_failed": "Работният елемент не можа да бъде преместен в проекта. Моля, опитайте отново."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {възстанови работния елемент.} other {архивира работния елемент.}}",
+      "assignee_added": "добави нов изпълнител",
+      "assignee_removed": "премахна изпълнителя",
+      "attachment_added": "качи нов прикачен файл",
+      "attachment_removed": "премахна прикачен файл",
+      "cycle_added": "добави този работен елемент към цикъла",
+      "cycle_set": "зададе цикъл на",
+      "cycle_removed": "премахна работния елемент от цикъла",
+      "created_via": "създаде работния елемент чрез",
+      "created_work_item": "създаде работния елемент.",
+      "deleted_work_item": "изтри работен елемент.",
+      "description_updated": "актуализира описанието",
+      "estimate_set": "зададе оценка на",
+      "estimate_removed": "премахна оценката",
+      "work_item_deleted": "Този работен елемент е изтрит",
+      "label_added": "добави нов етикет",
+      "label_removed": "премахна етикета",
+      "link_added": "добави",
+      "link_updated": "актуализира",
+      "link_removed": "премахна тази",
+      "link_word": "връзка",
+      "module_added": "добави този работен елемент към модула",
+      "module_set": "зададе модул на",
+      "module_removed": "премахна работния елемент от модула",
+      "name_set": "зададе името на {value}.",
+      "parent_set": "зададе родителски работен елемент",
+      "parent_removed": "премахна родителския работен елемент",
+      "priority_set": "зададе приоритет на",
+      "start_date_set": "зададе начална дата на",
+      "start_date_removed": "премахна началната дата",
+      "state_set": "зададе състояние на",
+      "due_date_set": "зададе краен срок на",
+      "due_date_removed": "премахна крайния срок",
+      "to": "на",
+      "from": "от",
+      "for": "за",
+      "of": "за",
+      "relation": {
+        "blocking_added": "отбеляза, че този работен елемент блокира работен елемент",
+        "blocking_removed": "премахна блокиращия работен елемент",
+        "blocked_by_added": "отбеляза, че този работен елемент е блокиран от",
+        "blocked_by_removed": "премахна отбелязването, че този работен елемент е блокиран от",
+        "duplicate_added": "отбеляза този работен елемент като дубликат на",
+        "duplicate_removed": "премахна отбелязването на този работен елемент като дубликат на",
+        "relates_to_added": "отбеляза, че този работен елемент е свързан с",
+        "relates_to_removed": "премахна връзката с"
+      },
+      "inbox": {
+        "declined": "отхвърли този работен елемент от Intake.",
+        "snoozed": "отложи този работен елемент.",
+        "accepted": "прие този работен елемент от Intake.",
+        "declined_duplicate": "отхвърли този работен елемент от Intake, като го отбеляза като дубликат.",
+        "updated_status": "актуализира състоянието на работния елемент в Intake."
+      }
+    },
+    "links": {
+      "added_time_ago": "Добавено {time}",
+      "created_by": "от {name}",
+      "toast": {
+        "created_message": "Връзката е създадена успешно",
+        "created_title": "Връзката е създадена",
+        "create_failed_message": "Връзката не можа да бъде създадена",
+        "create_failed_title": "Връзката не е създадена",
+        "updated_message": "Връзката е актуализирана успешно",
+        "updated_title": "Връзката е актуализирана",
+        "update_failed_message": "Връзката не можа да бъде актуализирана",
+        "update_failed_title": "Връзката не е актуализирана",
+        "removed_message": "Връзката е премахната успешно",
+        "removed_title": "Връзката е премахната",
+        "remove_failed_message": "Връзката не можа да бъде премахната",
+        "remove_failed_title": "Връзката не е премахната"
+      },
+      "url_required": "Изисква се URL",
+      "attach_from_drive": "Прикачи от Google Drive",
+      "drive": {
+        "config_missing": "Задайте VITE_GOOGLE_DRIVE_API_KEY и VITE_GOOGLE_DRIVE_APP_ID по време на компилиране.",
+        "sign_in_required": "Влезте с Google, за да прикачвате файлове от Drive.",
+        "open_failed": "Грешка при отваряне на Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Изчисти филтрите",
+        "project_view": {
+          "title": "Тук ще се показват работните елементи от изгледа",
+          "description": "Работните елементи ви помагат да следите отделните части от работата. С тях следите какво се случва, кой работи по тях и какво е завършено."
+        }
+      },
+      "cycle_add_failed": "Избраните работни елементи не можаха да бъдат добавени към цикъла. Моля, опитайте отново.",
+      "module_added_success": "Работните елементи бяха добавени към модула успешно.",
+      "module_add_failed": "Избраните работни елементи не можаха да бъдат добавени към модула. Моля, опитайте отново.",
+      "filters": {
+        "sub_group_by": "Подгрупиране по",
+        "dropdown": "Падащо меню"
+      },
+      "gantt": {
+        "update_dates_failed": "Грешка при актуализиране на датите на работния елемент. Моля, опитайте по-късно.",
+        "block_from": "От {date}",
+        "block_till": "До {date}",
+        "block_range": "{start} до {end}"
+      },
+      "cannot_move_work_item": "Работният елемент не може да бъде преместен",
+      "not_allowed_to_move_work_item": "Нямате право да преместите този работен елемент",
+      "drag_drop_disabled_for_grouping": "Влачене и пускане е деактивирано за текущото групиране",
+      "only_current_project_selectable": "Могат да се избират само работни елементи от текущия проект.",
+      "kanban": {
+        "drop_to_delete": "Пуснете тук, за да изтриете работния елемент."
+      },
+      "add_existing_work_item": "Добави съществуващ работен елемент",
+      "action_not_available": "Действието не е налично",
+      "action_not_implemented": "Действието {actionName} не е реализирано.",
+      "remove_from_cycle": "Премахни от цикъла",
+      "remove_from_module": "Премахни от модула",
+      "failed_to_perform_action": "Действието не можа да бъде изпълнено",
+      "calendar": {
+        "due_date_before_start_date": "Крайният срок не може да е преди началната дата на работния елемент.",
+        "week_view": "Изглед по седмица"
+      },
+      "view_not_found": {
+        "title": "Изгледът не съществува",
+        "description": "Изгледът, който търсите, не съществува или нямате права да го видите."
+      },
+      "go_to_all_work_items": "Към всички работни елементи",
+      "save_as": "Запази като",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# прикачен файл} other {# прикачени файла}}",
+        "link_count": "{count, plural, one {# връзка} other {# връзки}}",
+        "select_cycle": "Избор на цикъл",
+        "select_labels": "Избор на етикети",
+        "select_modules": "Избор на модули",
+        "sub_work_item_count": "{count, plural, one {# подчинен работен елемент} other {# подчинени работни елемента}}"
+      },
+      "all_epics": "Всички епици",
+      "cycle_completed_drop_error": "Работният елемент не може да бъде преместен в завършени цикли"
     }
   },
   "sub_work_item": {

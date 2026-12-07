@@ -16,6 +16,7 @@ import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // local imports
 import { IssueLinkCreateUpdateModal } from "./create-update-link-modal";
 import { IssueLinkList } from "./links";
+import { useTranslation } from "@plane/i18n";
 
 export type TLinkOperations = {
   create: (data: Partial<TIssueLink>) => Promise<void>;
@@ -35,6 +36,7 @@ export function IssueLinkRoot(props: TIssueLinkRoot) {
   const { workspaceSlug, projectId, issueId, disabled = false } = props;
   // hooks
   const { toggleIssueLinkModal: toggleIssueLinkModalStore, createLink, updateLink, removeLink } = useIssueDetail();
+  const { t } = useTranslation();
   // state
   const [isIssueLinkModal, setIsIssueLinkModal] = useState(false);
   const toggleIssueLinkModal = useCallback(
@@ -52,16 +54,16 @@ export function IssueLinkRoot(props: TIssueLinkRoot) {
           if (!workspaceSlug || !projectId || !issueId) throw new Error("Missing required fields");
           await createLink(workspaceSlug, projectId, issueId, data);
           setToast({
-            message: "The link has been successfully created",
+            message: t("issue.links.toast.created_message"),
             type: "success",
-            title: "Link created",
+            title: t("issue.links.toast.created_title"),
           });
           toggleIssueLinkModal(false);
         } catch (error: any) {
           setToast({
-            message: error?.data?.error ?? "The link could not be created",
+            message: error?.data?.error ?? t("issue.links.toast.create_failed_message"),
             type: "error",
-            title: "Link not created",
+            title: t("issue.links.toast.create_failed_title"),
           });
           throw error;
         }
@@ -71,16 +73,16 @@ export function IssueLinkRoot(props: TIssueLinkRoot) {
           if (!workspaceSlug || !projectId || !issueId) throw new Error("Missing required fields");
           await updateLink(workspaceSlug, projectId, issueId, linkId, data);
           setToast({
-            message: "The link has been successfully updated",
+            message: t("issue.links.toast.updated_message"),
             type: "success",
-            title: "Link updated",
+            title: t("issue.links.toast.updated_title"),
           });
           toggleIssueLinkModal(false);
         } catch (error) {
           setToast({
-            message: "The link could not be updated",
+            message: t("issue.links.toast.update_failed_message"),
             type: "error",
-            title: "Link not updated",
+            title: t("issue.links.toast.update_failed_title"),
           });
           throw error;
         }
@@ -90,21 +92,21 @@ export function IssueLinkRoot(props: TIssueLinkRoot) {
           if (!workspaceSlug || !projectId || !issueId) throw new Error("Missing required fields");
           await removeLink(workspaceSlug, projectId, issueId, linkId);
           setToast({
-            message: "The link has been successfully removed",
+            message: t("issue.links.toast.removed_message"),
             type: "success",
-            title: "Link removed",
+            title: t("issue.links.toast.removed_title"),
           });
           toggleIssueLinkModal(false);
         } catch {
           setToast({
-            message: "The link could not be removed",
+            message: t("issue.links.toast.remove_failed_message"),
             type: "error",
-            title: "Link not removed",
+            title: t("issue.links.toast.remove_failed_title"),
           });
         }
       },
     }),
-    [workspaceSlug, projectId, issueId, createLink, updateLink, removeLink, toggleIssueLinkModal]
+    [workspaceSlug, projectId, issueId, createLink, updateLink, removeLink, toggleIssueLinkModal, t]
   );
 
   const handleOnClose = () => {
@@ -122,7 +124,7 @@ export function IssueLinkRoot(props: TIssueLinkRoot) {
 
       <div className="py-1 text-caption-sm-regular">
         <div className="flex items-center justify-between gap-2">
-          <h4>Links</h4>
+          <h4>{t("common.links")}</h4>
           {!disabled && (
             <button
               type="button"

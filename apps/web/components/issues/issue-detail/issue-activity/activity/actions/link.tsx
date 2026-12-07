@@ -10,6 +10,7 @@ import { ChatOutline } from "@makeplane/propel/icons";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { IssueActivityBlockComponent, IssueLink } from "./";
+import { useTranslation } from "@plane/i18n";
 
 type TIssueLinkActivity = { activityId: string; showIssue?: boolean; ends: "top" | "bottom" | undefined };
 
@@ -22,6 +23,7 @@ export const IssueLinkActivity = observer(function IssueLinkActivity(props: TIss
 
   const activity = getActivityById(activityId);
 
+  const { t } = useTranslation();
   if (!activity) return <></>;
   return (
     <IssueActivityBlockComponent
@@ -32,43 +34,49 @@ export const IssueLinkActivity = observer(function IssueLinkActivity(props: TIss
       <>
         {activity.verb === "created" ? (
           <>
-            <span>added </span>
+            <span>{t("issue.activity.link_added")} </span>
             <a
               href={`${activity.new_value}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
             >
-              link
+              {t("issue.activity.link_word")}
             </a>
           </>
         ) : activity.verb === "updated" ? (
           <>
-            <span>updated the </span>
+            <span>{t("issue.activity.link_updated")} </span>
             <a
               href={`${activity.old_value}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
             >
-              link
+              {t("issue.activity.link_word")}
             </a>
           </>
         ) : (
           <>
-            <span>removed this </span>
+            <span>{t("issue.activity.link_removed")} </span>
             <a
               href={`${activity.old_value}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
             >
-              link
+              {t("issue.activity.link_word")}
             </a>
           </>
         )}
-        {showIssue && (activity.verb === "created" ? ` to ` : ` from `)}
-        {showIssue && <IssueLink activityId={activityId} />}.
+        {showIssue && (
+          <>
+            {" "}
+            {t(activity.verb === "created" ? "issue.activity.to" : "issue.activity.from")}{" "}
+            <IssueLink activityId={activityId} />
+          </>
+        )}
+        .
       </>
     </IssueActivityBlockComponent>
   );

@@ -17,6 +17,7 @@ import { cn } from "@plane/utils";
 // helpers
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
+import { useTranslation } from "@plane/i18n";
 // types
 
 export type TIssueReaction = {
@@ -30,6 +31,7 @@ export type TIssueReaction = {
 
 export const IssueReaction = observer(function IssueReaction(props: TIssueReaction) {
   const { workspaceSlug, projectId, issueId, currentUser, disabled = false, className = "" } = props;
+  const { t } = useTranslation();
   // state
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   // hooks
@@ -50,15 +52,15 @@ export const IssueReaction = observer(function IssueReaction(props: TIssueReacti
           if (!workspaceSlug || !projectId || !issueId) throw new Error("Missing fields");
           await createReaction(workspaceSlug, projectId, issueId, reaction);
           setToast({
-            title: "Success!",
+            title: t("common.success"),
             type: "success",
-            message: "Reaction created successfully",
+            message: t("issue.detail.reactions.created_success"),
           });
         } catch (_error) {
           setToast({
-            title: "Error!",
+            title: t("common.error.label"),
             type: "error",
-            message: "Reaction creation failed",
+            message: t("issue.detail.reactions.creation_failed"),
           });
         }
       },
@@ -67,15 +69,15 @@ export const IssueReaction = observer(function IssueReaction(props: TIssueReacti
           if (!workspaceSlug || !projectId || !issueId || !currentUser?.id) throw new Error("Missing fields");
           await removeReaction(workspaceSlug, projectId, issueId, reaction, currentUser.id);
           setToast({
-            title: "Success!",
+            title: t("common.success"),
             type: "success",
-            message: "Reaction removed successfully",
+            message: t("issue.detail.reactions.removed_success"),
           });
         } catch (_error) {
           setToast({
-            title: "Error!",
+            title: t("common.error.label"),
             type: "error",
-            message: "Reaction remove failed",
+            message: t("issue.detail.reactions.remove_failed"),
           });
         }
       },
@@ -84,7 +86,7 @@ export const IssueReaction = observer(function IssueReaction(props: TIssueReacti
         else await issueReactionOperations.create(reaction);
       },
     }),
-    [workspaceSlug, projectId, issueId, currentUser, createReaction, removeReaction, userReactions]
+    [workspaceSlug, projectId, issueId, currentUser, createReaction, removeReaction, userReactions, t]
   );
 
   const getReactionUsers = (reaction: string): string[] => {
@@ -112,6 +114,7 @@ export const IssueReaction = observer(function IssueReaction(props: TIssueReacti
         reacted: userReactions.includes(reaction),
         users: getReactionUsers(reaction),
       }));
+    // oxlint-disable-next-line eslint-plugin-react-hooks/exhaustive-deps
   }, [reactionIds, userReactions]);
 
   const handleReactionClick = (emoji: string) => {

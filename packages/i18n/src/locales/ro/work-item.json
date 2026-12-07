@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# vot negativ} few {# voturi negative} other {# de voturi negative}}",
       "no_upvotes": "Încă nu există voturi pozitive",
       "no_downvotes": "Încă nu există voturi negative"
+    },
+    "attachment": {
+      "uploaded_on": "{name} a încărcat pe {date}",
+      "upload_progress": "Progres încărcare",
+      "percent_done": "{progress}% finalizat",
+      "invalid_file_error": "Tip sau dimensiune de fișier nepermisă (maximum {size} MB)",
+      "drop_here": "Trageți aici...",
+      "uploading": "Se încarcă...",
+      "click_or_drag": "Faceți clic sau trageți un fișier aici",
+      "delete_confirm_prefix": "Sigur doriți să ștergeți atașamentul-",
+      "delete_confirm_suffix": "? Acest atașament va fi eliminat definitiv. Această acțiune nu poate fi anulată."
+    },
+    "detail": {
+      "save_draft_title": "Salvați această schiță?",
+      "save_draft_description": "Puteți salva această activitate în Schițe, ca să reveniți la ea mai târziu.",
+      "work_items_breadcrumb": "Activități",
+      "issues_count_in_project": "Acest proiect conține {count, plural, one {# activitate} few {# activități} other {# de activități}}",
+      "link_copied_title": "Link copiat",
+      "layout_link_copied_message": "Link-ul către {type, select, EPIC {epice} other {activități}} a fost copiat în clipboard.",
+      "saving_status": "Se salvează...",
+      "saved_status": "Salvat",
+      "label_tooltip": "Etichetă: {name}",
+      "labels_tooltip": "Etichete: {names}",
+      "labels_count": "{count, plural, one {# etichetă} few {# etichete} other {# de etichete}}",
+      "search_results_prefix": "Rezultatele căutării pentru",
+      "search_results_suffix": "în proiect:",
+      "delete_confirm_prefix": "Sigur doriți să ștergeți {type, select, epic {epicul} other {activitatea}}",
+      "delete_confirm_suffix": "? Toate datele legate de {type, select, epic {epicul} other {activitatea}} vor fi șterse definitiv. Această acțiune nu poate fi anulată.",
+      "reactions": {
+        "created_success": "Reacția a fost adăugată cu succes",
+        "creation_failed": "Adăugarea reacției a eșuat",
+        "removed_success": "Reacția a fost eliminată cu succes",
+        "remove_failed": "Eliminarea reacției a eșuat"
+      },
+      "parent": {
+        "no_siblings": "Nu există activități conexe"
+      },
+      "title_tooltip": "Titlu: {name}",
+      "identifier_copied": "ID-ul activității a fost copiat în clipboard",
+      "click_to_copy": "Faceți clic pentru a copia",
+      "attachments": {
+        "uploading": "Se încarcă atașamentul...",
+        "uploaded_title": "Atașament încărcat",
+        "uploaded_message": "Atașamentul a fost încărcat cu succes",
+        "upload_failed_title": "Atașament neîncărcat",
+        "upload_failed_message": "Atașamentul nu a putut fi încărcat",
+        "removed_title": "Atașament eliminat",
+        "removed_message": "Atașamentul a fost eliminat cu succes",
+        "remove_failed_title": "Atașament neeliminat",
+        "remove_failed_message": "Atașamentul nu a putut fi eliminat",
+        "attach_failed_message": "Fișierul nu a putut fi atașat. Încercați să îl încărcați din nou.",
+        "only_one_file": "Se poate încărca un singur fișier odată.",
+        "file_too_large": "Fișierul trebuie să aibă cel mult {size} MB."
+      },
+      "editor_still_processing": "Editorul încă procesează modificările. Așteptați înainte de a continua.",
+      "ai": {
+        "title_not_informative": "Titlul activității nu este suficient de descriptiv pentru a genera descrierea. Încercați cu un alt titlu.",
+        "rate_limit": "Ați atins numărul maxim de solicitări de {limit} pe lună pentru fiecare utilizator.",
+        "generating_response": "Se generează răspunsul",
+        "feeling_lucky": "Am noroc"
+      },
+      "move_to_project_failed": "Activitatea nu a putut fi mutată în proiect. Încercați din nou."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {a restaurat activitatea.} other {a arhivat activitatea.}}",
+      "assignee_added": "a adăugat un responsabil nou",
+      "assignee_removed": "a eliminat responsabilul",
+      "attachment_added": "a încărcat un atașament nou",
+      "attachment_removed": "a eliminat un atașament",
+      "cycle_added": "a adăugat această activitate în ciclu",
+      "cycle_set": "a setat ciclul la",
+      "cycle_removed": "a eliminat activitatea din ciclu",
+      "created_via": "a creat activitatea prin",
+      "created_work_item": "a creat activitatea.",
+      "deleted_work_item": "a șters o activitate.",
+      "description_updated": "a actualizat descrierea",
+      "estimate_set": "a setat punctul de estimare la",
+      "estimate_removed": "a eliminat punctul de estimare",
+      "work_item_deleted": "Această activitate a fost ștearsă",
+      "label_added": "a adăugat o etichetă nouă",
+      "label_removed": "a eliminat eticheta",
+      "link_added": "a adăugat",
+      "link_updated": "a actualizat",
+      "link_removed": "a eliminat acest",
+      "link_word": "link",
+      "module_added": "a adăugat această activitate în modul",
+      "module_set": "a setat modulul la",
+      "module_removed": "a eliminat activitatea din modul",
+      "name_set": "a setat numele la {value}.",
+      "parent_set": "a setat activitatea părinte",
+      "parent_removed": "a eliminat activitatea părinte",
+      "priority_set": "a setat prioritatea la",
+      "start_date_set": "a setat data de început la",
+      "start_date_removed": "a eliminat data de început",
+      "state_set": "a setat starea la",
+      "due_date_set": "a setat data scadentă la",
+      "due_date_removed": "a eliminat data scadentă",
+      "to": "la",
+      "from": "de la",
+      "for": "pentru",
+      "of": "pentru",
+      "relation": {
+        "blocking_added": "a marcat că această activitate blochează activitatea",
+        "blocking_removed": "a eliminat activitatea care blochează",
+        "blocked_by_added": "a marcat că această activitate este blocată de",
+        "blocked_by_removed": "a eliminat marcajul că această activitate este blocată de",
+        "duplicate_added": "a marcat această activitate ca duplicat al",
+        "duplicate_removed": "a eliminat marcajul că această activitate este duplicat al",
+        "relates_to_added": "a marcat că această activitate are legătură cu",
+        "relates_to_removed": "a eliminat legătura cu"
+      },
+      "inbox": {
+        "declined": "a refuzat această activitate din Intake.",
+        "snoozed": "a amânat această activitate.",
+        "accepted": "a acceptat această activitate din Intake.",
+        "declined_duplicate": "a refuzat această activitate din Intake, marcând un duplicat.",
+        "updated_status": "a actualizat starea activității din Intake."
+      }
+    },
+    "links": {
+      "added_time_ago": "Adăugat {time}",
+      "created_by": "de {name}",
+      "toast": {
+        "created_message": "Linkul a fost creat cu succes",
+        "created_title": "Link creat",
+        "create_failed_message": "Linkul nu a putut fi creat",
+        "create_failed_title": "Link necreat",
+        "updated_message": "Linkul a fost actualizat cu succes",
+        "updated_title": "Link actualizat",
+        "update_failed_message": "Linkul nu a putut fi actualizat",
+        "update_failed_title": "Link neactualizat",
+        "removed_message": "Linkul a fost eliminat cu succes",
+        "removed_title": "Link eliminat",
+        "remove_failed_message": "Linkul nu a putut fi eliminat",
+        "remove_failed_title": "Link neeliminat"
+      },
+      "url_required": "Este necesar un URL",
+      "attach_from_drive": "Atașează din Google Drive",
+      "drive": {
+        "config_missing": "Setați VITE_GOOGLE_DRIVE_API_KEY și VITE_GOOGLE_DRIVE_APP_ID la momentul compilării.",
+        "sign_in_required": "Conectați-vă cu Google pentru a atașa fișiere din Drive.",
+        "open_failed": "Eroare la deschiderea Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Șterge filtrele",
+        "project_view": {
+          "title": "Aici vor apărea activitățile din vizualizare",
+          "description": "Activitățile vă ajută să urmăriți părțile individuale ale muncii. Cu ajutorul lor, aflați ce se întâmplă, cine lucrează la ele și ce a fost finalizat."
+        }
+      },
+      "cycle_add_failed": "Activitățile selectate nu au putut fi adăugate în ciclu. Încercați din nou.",
+      "module_added_success": "Activitățile au fost adăugate cu succes în modul.",
+      "module_add_failed": "Activitățile selectate nu au putut fi adăugate în modul. Încercați din nou.",
+      "filters": {
+        "sub_group_by": "Sub-grupare după",
+        "dropdown": "Listă derulantă"
+      },
+      "gantt": {
+        "update_dates_failed": "Eroare la actualizarea datelor activității. Încercați din nou mai târziu.",
+        "block_from": "De la {date}",
+        "block_till": "Până la {date}",
+        "block_range": "{start} până la {end}"
+      },
+      "cannot_move_work_item": "Activitatea nu poate fi mutată",
+      "not_allowed_to_move_work_item": "Nu aveți permisiunea să mutați această activitate",
+      "drag_drop_disabled_for_grouping": "Trageți și plasați este dezactivat pentru gruparea curentă",
+      "only_current_project_selectable": "Pot fi selectate doar activitățile din proiectul curent.",
+      "kanban": {
+        "drop_to_delete": "Trageți aici pentru a șterge activitatea."
+      },
+      "add_existing_work_item": "Adaugă o activitate existentă",
+      "action_not_available": "Acțiune indisponibilă",
+      "action_not_implemented": "Acțiunea {actionName} nu este implementată.",
+      "remove_from_cycle": "Elimină din ciclu",
+      "remove_from_module": "Elimină din modul",
+      "failed_to_perform_action": "Acțiunea nu a putut fi efectuată",
+      "calendar": {
+        "due_date_before_start_date": "Data scadentă nu poate fi înainte de data de început a activității.",
+        "week_view": "Vizualizare pe săptămână"
+      },
+      "view_not_found": {
+        "title": "Vizualizarea nu există",
+        "description": "Vizualizarea pe care o căutați nu există sau nu aveți permisiunea să o vedeți."
+      },
+      "go_to_all_work_items": "Accesați toate activitățile",
+      "save_as": "Salvează ca",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# atașament} few {# atașamente} other {# de atașamente}}",
+        "link_count": "{count, plural, one {# link} few {# linkuri} other {# de linkuri}}",
+        "select_cycle": "Selectați ciclul",
+        "select_labels": "Selectați etichetele",
+        "select_modules": "Selectați modulele",
+        "sub_work_item_count": "{count, plural, one {# sub-activitate} few {# sub-activități} other {# de sub-activități}}"
+      },
+      "all_epics": "Toate Epic-urile",
+      "cycle_completed_drop_error": "Elementul de lucru nu poate fi mutat în cicluri finalizate"
     }
   },
   "sub_work_item": {

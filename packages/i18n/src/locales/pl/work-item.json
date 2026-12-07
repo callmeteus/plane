@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# głos przeciw} few {# głosy przeciw} many {# głosów przeciw} other {# głosu przeciw}}",
       "no_upvotes": "Brak głosów za",
       "no_downvotes": "Brak głosów przeciw"
+    },
+    "attachment": {
+      "uploaded_on": "{name} przesłano {date}",
+      "upload_progress": "Postęp przesyłania",
+      "percent_done": "{progress}% ukończono",
+      "invalid_file_error": "Nieprawidłowy typ lub rozmiar pliku (maksymalnie {size} MB)",
+      "drop_here": "Upuść tutaj...",
+      "uploading": "Przesyłanie...",
+      "click_or_drag": "Kliknij lub przeciągnij plik tutaj",
+      "delete_confirm_prefix": "Czy na pewno chcesz usunąć załącznik-",
+      "delete_confirm_suffix": "? Ten załącznik zostanie trwale usunięty. Tej operacji nie można cofnąć."
+    },
+    "detail": {
+      "save_draft_title": "Zapisać ten szkic?",
+      "save_draft_description": "Możesz zapisać ten element pracy w szkicach, aby wrócić do niego później.",
+      "work_items_breadcrumb": "Elementy pracy",
+      "issues_count_in_project": "W tym projekcie jest {count, plural, one {# element pracy} few {# elementy pracy} many {# elementów pracy} other {# elementu pracy}}",
+      "link_copied_title": "Link skopiowany",
+      "layout_link_copied_message": "Link do {type, select, EPIC {epików} other {elementów pracy}} skopiowany do schowka.",
+      "saving_status": "Zapisywanie...",
+      "saved_status": "Zapisano",
+      "label_tooltip": "Etykieta: {name}",
+      "labels_tooltip": "Etykiety: {names}",
+      "labels_count": "{count, plural, one {# Etykieta} few {# Etykiety} many {# Etykiet} other {# Etykiety}}",
+      "search_results_prefix": "Wyniki wyszukiwania dla",
+      "search_results_suffix": "w projekcie:",
+      "delete_confirm_prefix": "Czy na pewno chcesz usunąć {type, select, epic {epik} other {element pracy}}",
+      "delete_confirm_suffix": "? Wszystkie dane powiązane z {type, select, epic {epikiem} other {elementem pracy}} zostaną trwale usunięte. Tej operacji nie można cofnąć.",
+      "reactions": {
+        "created_success": "Reakcja utworzona pomyślnie",
+        "creation_failed": "Nie udało się utworzyć reakcji",
+        "removed_success": "Reakcja usunięta pomyślnie",
+        "remove_failed": "Nie udało się usunąć reakcji"
+      },
+      "parent": {
+        "no_siblings": "Brak elementów pracy na tym samym poziomie"
+      },
+      "title_tooltip": "Tytuł: {name}",
+      "identifier_copied": "Identyfikator elementu pracy skopiowany do schowka",
+      "click_to_copy": "Kliknij, aby skopiować",
+      "attachments": {
+        "uploading": "Przesyłanie załącznika...",
+        "uploaded_title": "Przesłano załącznik",
+        "uploaded_message": "Załącznik został przesłany pomyślnie",
+        "upload_failed_title": "Nie przesłano załącznika",
+        "upload_failed_message": "Nie udało się przesłać załącznika",
+        "removed_title": "Usunięto załącznik",
+        "removed_message": "Załącznik został usunięty pomyślnie",
+        "remove_failed_title": "Nie usunięto załącznika",
+        "remove_failed_message": "Nie udało się usunąć załącznika",
+        "attach_failed_message": "Nie udało się dołączyć pliku. Spróbuj przesłać go ponownie.",
+        "only_one_file": "Naraz można przesłać tylko jeden plik.",
+        "file_too_large": "Plik może mieć maksymalnie {size} MB."
+      },
+      "editor_still_processing": "Edytor nadal przetwarza zmiany. Poczekaj, zanim przejdziesz dalej.",
+      "ai": {
+        "title_not_informative": "Tytuł elementu pracy jest zbyt ogólny, aby wygenerować opis. Spróbuj z innym tytułem.",
+        "rate_limit": "Osiągnięto maksymalną liczbę żądań: {limit} żądań miesięcznie na użytkownika.",
+        "generating_response": "Generowanie odpowiedzi",
+        "feeling_lucky": "Mam szczęście"
+      },
+      "move_to_project_failed": "Nie udało się przenieść elementu pracy do projektu. Spróbuj ponownie."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {przywrócono element pracy.} other {zarchiwizowano element pracy.}}",
+      "assignee_added": "dodał nową osobę przypisaną",
+      "assignee_removed": "usunął osobę przypisaną",
+      "attachment_added": "przesłał nowy załącznik",
+      "attachment_removed": "usunął załącznik",
+      "cycle_added": "dodał ten element pracy do cyklu",
+      "cycle_set": "ustawił cykl na",
+      "cycle_removed": "usunął element pracy z cyklu",
+      "created_via": "utworzył element pracy za pomocą",
+      "created_work_item": "utworzył element pracy.",
+      "deleted_work_item": "usunął element pracy.",
+      "description_updated": "zaktualizował opis",
+      "estimate_set": "ustawił punkt szacunku na",
+      "estimate_removed": "usunął punkt szacunku",
+      "work_item_deleted": "Ten element pracy został usunięty",
+      "label_added": "dodał nową etykietę",
+      "label_removed": "usunął etykietę",
+      "link_added": "dodał",
+      "link_updated": "zaktualizował",
+      "link_removed": "usunął ten",
+      "link_word": "link",
+      "module_added": "dodał ten element pracy do modułu",
+      "module_set": "ustawił moduł na",
+      "module_removed": "usunął element pracy z modułu",
+      "name_set": "ustawił nazwę na {value}.",
+      "parent_set": "ustawił element nadrzędny na",
+      "parent_removed": "usunął element nadrzędny",
+      "priority_set": "ustawił priorytet na",
+      "start_date_set": "ustawił datę rozpoczęcia na",
+      "start_date_removed": "usunął datę rozpoczęcia",
+      "state_set": "ustawił stan na",
+      "due_date_set": "ustawił termin na",
+      "due_date_removed": "usunął termin",
+      "to": "na",
+      "from": "z",
+      "for": "dla",
+      "of": "z",
+      "relation": {
+        "blocking_added": "oznaczył, że ten element pracy blokuje element pracy",
+        "blocking_removed": "usunął blokujący element pracy",
+        "blocked_by_added": "oznaczył, że ten element pracy jest blokowany przez",
+        "blocked_by_removed": "usunął informację, że ten element pracy jest blokowany przez element pracy",
+        "duplicate_added": "oznaczył ten element pracy jako duplikat elementu",
+        "duplicate_removed": "usunął oznaczenie tego elementu pracy jako duplikatu elementu",
+        "relates_to_added": "oznaczył, że ten element pracy jest powiązany z",
+        "relates_to_removed": "usunął relację z"
+      },
+      "inbox": {
+        "declined": "odrzucił ten element pracy z Intake.",
+        "snoozed": "odłożył ten element pracy.",
+        "accepted": "zaakceptował ten element pracy z Intake.",
+        "declined_duplicate": "odrzucił ten element pracy z Intake, oznaczając zduplikowany element pracy.",
+        "updated_status": "zaktualizował stan elementu pracy w Intake."
+      }
+    },
+    "links": {
+      "added_time_ago": "Dodano {time}",
+      "created_by": "przez {name}",
+      "toast": {
+        "created_message": "Link został utworzony pomyślnie",
+        "created_title": "Utworzono link",
+        "create_failed_message": "Nie udało się utworzyć linku",
+        "create_failed_title": "Nie utworzono linku",
+        "updated_message": "Link został zaktualizowany pomyślnie",
+        "updated_title": "Zaktualizowano link",
+        "update_failed_message": "Nie udało się zaktualizować linku",
+        "update_failed_title": "Nie zaktualizowano linku",
+        "removed_message": "Link został usunięty pomyślnie",
+        "removed_title": "Usunięto link",
+        "remove_failed_message": "Nie udało się usunąć linku",
+        "remove_failed_title": "Nie usunięto linku"
+      },
+      "url_required": "Wymagany jest adres URL",
+      "attach_from_drive": "Dołącz z Google Drive",
+      "drive": {
+        "config_missing": "Ustaw VITE_GOOGLE_DRIVE_API_KEY i VITE_GOOGLE_DRIVE_APP_ID podczas kompilacji.",
+        "sign_in_required": "Zaloguj się przez Google, aby dołączać pliki z Drive.",
+        "open_failed": "Błąd podczas otwierania Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Wyczyść filtry",
+        "project_view": {
+          "title": "Elementy pracy widoku pojawią się tutaj",
+          "description": "Elementy pracy pomagają śledzić poszczególne części pracy. Dzięki nim można sprawdzać, co się dzieje, kto nad tym pracuje i co zostało ukończone."
+        }
+      },
+      "cycle_add_failed": "Nie udało się dodać wybranych elementów pracy do cyklu. Spróbuj ponownie.",
+      "module_added_success": "Elementy pracy zostały pomyślnie dodane do modułu.",
+      "module_add_failed": "Nie udało się dodać wybranych elementów pracy do modułu. Spróbuj ponownie.",
+      "filters": {
+        "sub_group_by": "Podgrupuj według",
+        "dropdown": "Lista rozwijana"
+      },
+      "gantt": {
+        "update_dates_failed": "Wystąpił błąd podczas aktualizowania dat elementu pracy. Spróbuj ponownie później.",
+        "block_from": "Od {date}",
+        "block_till": "Do {date}",
+        "block_range": "{start} do {end}"
+      },
+      "cannot_move_work_item": "Nie można przenieść elementu pracy",
+      "not_allowed_to_move_work_item": "Nie masz uprawnień do przeniesienia tego elementu pracy",
+      "drag_drop_disabled_for_grouping": "Przeciąganie i upuszczanie jest wyłączone dla bieżącego grupowania",
+      "only_current_project_selectable": "Można wybrać tylko elementy pracy z bieżącego projektu.",
+      "kanban": {
+        "drop_to_delete": "Upuść tutaj, aby usunąć element pracy."
+      },
+      "add_existing_work_item": "Dodaj istniejący element pracy",
+      "action_not_available": "Akcja niedostępna",
+      "action_not_implemented": "Akcja {actionName} nie jest zaimplementowana.",
+      "remove_from_cycle": "Usuń z cyklu",
+      "remove_from_module": "Usuń z modułu",
+      "failed_to_perform_action": "Nie udało się wykonać tej akcji",
+      "calendar": {
+        "due_date_before_start_date": "Termin nie może być wcześniejszy niż data rozpoczęcia elementu pracy.",
+        "week_view": "Widok tygodnia"
+      },
+      "view_not_found": {
+        "title": "Widok nie istnieje",
+        "description": "Szukany widok nie istnieje lub nie masz uprawnień do jego wyświetlania."
+      },
+      "go_to_all_work_items": "Przejdź do wszystkich elementów pracy",
+      "save_as": "Zapisz jako",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# załącznik} few {# załączniki} many {# załączników} other {# załącznika}}",
+        "link_count": "{count, plural, one {# link} few {# linki} many {# linków} other {# linka}}",
+        "select_cycle": "Wybierz cykl",
+        "select_labels": "Wybierz etykiety",
+        "select_modules": "Wybierz moduły",
+        "sub_work_item_count": "{count, plural, one {# podrzędny element pracy} few {# podrzędne elementy pracy} many {# podrzędnych elementów pracy} other {# podrzędnego elementu pracy}}"
+      },
+      "all_epics": "Wszystkie Epiki",
+      "cycle_completed_drop_error": "Nie można przenieść elementu pracy do zakończonych cykli"
     }
   },
   "sub_work_item": {

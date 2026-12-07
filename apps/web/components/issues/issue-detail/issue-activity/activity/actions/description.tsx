@@ -10,6 +10,7 @@ import { AlignLeftOutline } from "@makeplane/propel/icons";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { IssueActivityBlockComponent, IssueLink } from "./";
+import { useTranslation } from "@plane/i18n";
 
 type TIssueDescriptionActivity = { activityId: string; showIssue?: boolean; ends: "top" | "bottom" | undefined };
 
@@ -22,6 +23,7 @@ export const IssueDescriptionActivity = observer(function IssueDescriptionActivi
 
   const activity = getActivityById(activityId);
 
+  const { t } = useTranslation();
   if (!activity) return <></>;
   return (
     <IssueActivityBlockComponent
@@ -30,9 +32,14 @@ export const IssueDescriptionActivity = observer(function IssueDescriptionActivi
       ends={ends}
     >
       <>
-        updated the description
-        {showIssue ? ` of ` : ``}
-        {showIssue && <IssueLink activityId={activityId} />}.
+        {t("issue.activity.description_updated")}
+        {showIssue && (
+          <>
+            {" "}
+            {t("issue.activity.of")} <IssueLink activityId={activityId} />
+          </>
+        )}
+        .
       </>
     </IssueActivityBlockComponent>
   );

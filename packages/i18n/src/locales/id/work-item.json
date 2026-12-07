@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# suara turun} other {# suara turun}}",
       "no_upvotes": "Belum ada suara naik",
       "no_downvotes": "Belum ada suara turun"
+    },
+    "attachment": {
+      "uploaded_on": "{name} diunggah pada {date}",
+      "upload_progress": "Progres unggah",
+      "percent_done": "{progress}% selesai",
+      "invalid_file_error": "Jenis atau ukuran file tidak valid (maks. {size} MB)",
+      "drop_here": "Letakkan di sini...",
+      "uploading": "Mengunggah...",
+      "click_or_drag": "Klik atau seret file ke sini",
+      "delete_confirm_prefix": "Anda yakin ingin menghapus lampiran-",
+      "delete_confirm_suffix": "? Lampiran ini akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan."
+    },
+    "detail": {
+      "save_draft_title": "Simpan draf ini?",
+      "save_draft_description": "Anda dapat menyimpan item kerja ini ke Draf agar bisa dilanjutkan nanti.",
+      "work_items_breadcrumb": "Item Kerja",
+      "issues_count_in_project": "Ada {count, plural, one {# item kerja} other {# item kerja}} dalam proyek ini",
+      "link_copied_title": "Tautan disalin",
+      "layout_link_copied_message": "Tautan {type, select, EPIC {epik} other {item kerja}} telah disalin ke clipboard.",
+      "saving_status": "Menyimpan...",
+      "saved_status": "Tersimpan",
+      "label_tooltip": "Label: {name}",
+      "labels_tooltip": "Label: {names}",
+      "labels_count": "{count, plural, one {# Label} other {# Label}}",
+      "search_results_prefix": "Hasil pencarian untuk",
+      "search_results_suffix": "dalam proyek:",
+      "delete_confirm_prefix": "Anda yakin ingin menghapus {type, select, epic {epik} other {item kerja}}",
+      "delete_confirm_suffix": "? Semua data yang terkait dengan {type, select, epic {epik} other {item kerja}} akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
+      "reactions": {
+        "created_success": "Reaksi berhasil dibuat",
+        "creation_failed": "Gagal membuat reaksi",
+        "removed_success": "Reaksi berhasil dihapus",
+        "remove_failed": "Gagal menghapus reaksi"
+      },
+      "parent": {
+        "no_siblings": "Tidak ada item kerja setara"
+      },
+      "title_tooltip": "Judul: {name}",
+      "identifier_copied": "ID item kerja disalin ke clipboard",
+      "click_to_copy": "Klik untuk menyalin",
+      "attachments": {
+        "uploading": "Mengunggah lampiran...",
+        "uploaded_title": "Lampiran diunggah",
+        "uploaded_message": "Lampiran berhasil diunggah",
+        "upload_failed_title": "Lampiran tidak diunggah",
+        "upload_failed_message": "Lampiran tidak dapat diunggah.",
+        "removed_title": "Lampiran dihapus",
+        "removed_message": "Lampiran berhasil dihapus",
+        "remove_failed_title": "Lampiran tidak dihapus",
+        "remove_failed_message": "Lampiran tidak dapat dihapus.",
+        "attach_failed_message": "File tidak dapat dilampirkan. Coba unggah lagi.",
+        "only_one_file": "Hanya satu file yang dapat diunggah dalam satu waktu.",
+        "file_too_large": "Ukuran file maksimal {size} MB."
+      },
+      "editor_still_processing": "Editor masih memproses perubahan. Harap tunggu sebelum melanjutkan.",
+      "ai": {
+        "title_not_informative": "Judul item kerja tidak cukup informatif untuk membuat deskripsi. Coba gunakan judul lain.",
+        "rate_limit": "Anda telah mencapai batas maksimum {limit} permintaan per bulan per pengguna.",
+        "generating_response": "Membuat respons",
+        "feeling_lucky": "Saya beruntung"
+      },
+      "move_to_project_failed": "Gagal memindahkan item kerja ke proyek. Silakan coba lagi."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {memulihkan item kerja.} other {mengarsipkan item kerja.}}",
+      "assignee_added": "menambahkan penugas baru",
+      "assignee_removed": "menghapus penugas",
+      "attachment_added": "mengunggah lampiran baru",
+      "attachment_removed": "menghapus lampiran",
+      "cycle_added": "menambahkan item kerja ini ke siklus",
+      "cycle_set": "mengatur siklus ke",
+      "cycle_removed": "menghapus item kerja dari siklus",
+      "created_via": "membuat item kerja melalui",
+      "created_work_item": "membuat item kerja.",
+      "deleted_work_item": "menghapus item kerja.",
+      "description_updated": "memperbarui deskripsi",
+      "estimate_set": "mengatur poin estimasi ke",
+      "estimate_removed": "menghapus poin estimasi",
+      "work_item_deleted": "Item kerja ini telah dihapus",
+      "label_added": "menambahkan label baru",
+      "label_removed": "menghapus label",
+      "link_added": "menambahkan",
+      "link_updated": "memperbarui",
+      "link_removed": "menghapus",
+      "link_word": "tautan",
+      "module_added": "menambahkan item kerja ini ke modul",
+      "module_set": "mengatur modul ke",
+      "module_removed": "menghapus item kerja dari modul",
+      "name_set": "mengatur nama ke {value}.",
+      "parent_set": "mengatur induk ke",
+      "parent_removed": "menghapus induk",
+      "priority_set": "mengatur prioritas ke",
+      "start_date_set": "mengatur tanggal mulai ke",
+      "start_date_removed": "menghapus tanggal mulai",
+      "state_set": "mengatur status ke",
+      "due_date_set": "mengatur tanggal jatuh tempo ke",
+      "due_date_removed": "menghapus tanggal jatuh tempo",
+      "to": "ke",
+      "from": "dari",
+      "for": "untuk",
+      "of": "dari",
+      "relation": {
+        "blocking_added": "menandai item kerja ini memblokir item kerja",
+        "blocking_removed": "menghapus item kerja yang diblokir",
+        "blocked_by_added": "menandai item kerja ini sedang diblokir oleh",
+        "blocked_by_removed": "menghapus item kerja ini yang diblokir oleh item kerja",
+        "duplicate_added": "menandai item kerja ini sebagai duplikat dari",
+        "duplicate_removed": "menghapus item kerja ini sebagai duplikat dari",
+        "relates_to_added": "menandai bahwa item kerja ini terkait dengan",
+        "relates_to_removed": "menghapus relasi dari"
+      },
+      "inbox": {
+        "declined": "menolak item kerja ini dari Intake.",
+        "snoozed": "menunda item kerja ini.",
+        "accepted": "menerima item kerja ini dari Intake.",
+        "declined_duplicate": "menolak item kerja ini dari Intake dengan menandainya sebagai item kerja duplikat.",
+        "updated_status": "memperbarui status item kerja Intake."
+      }
+    },
+    "links": {
+      "added_time_ago": "Ditambahkan {time}",
+      "created_by": "oleh {name}",
+      "toast": {
+        "created_message": "Tautan berhasil dibuat",
+        "created_title": "Tautan dibuat",
+        "create_failed_message": "Tautan tidak dapat dibuat",
+        "create_failed_title": "Tautan tidak dibuat",
+        "updated_message": "Tautan berhasil diperbarui",
+        "updated_title": "Tautan diperbarui",
+        "update_failed_message": "Tautan tidak dapat diperbarui",
+        "update_failed_title": "Tautan tidak diperbarui",
+        "removed_message": "Tautan berhasil dihapus",
+        "removed_title": "Tautan dihapus",
+        "remove_failed_message": "Tautan tidak dapat dihapus",
+        "remove_failed_title": "Tautan tidak dihapus"
+      },
+      "url_required": "URL wajib diisi",
+      "attach_from_drive": "Lampirkan dari Google Drive",
+      "drive": {
+        "config_missing": "Atur VITE_GOOGLE_DRIVE_API_KEY dan VITE_GOOGLE_DRIVE_APP_ID saat build.",
+        "sign_in_required": "Masuk dengan Google untuk melampirkan file dari Drive.",
+        "open_failed": "Gagal membuka Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Hapus filter",
+        "project_view": {
+          "title": "Item kerja tampilan akan muncul di sini",
+          "description": "Item kerja membantu Anda melacak bagian pekerjaan secara individual. Dengan item kerja, pantau apa yang sedang berjalan, siapa yang mengerjakannya, dan apa yang sudah selesai."
+        }
+      },
+      "cycle_add_failed": "Item kerja yang dipilih tidak dapat ditambahkan ke siklus. Silakan coba lagi.",
+      "module_added_success": "Item kerja berhasil ditambahkan ke modul.",
+      "module_add_failed": "Item kerja yang dipilih tidak dapat ditambahkan ke modul. Silakan coba lagi.",
+      "filters": {
+        "sub_group_by": "Sub-grup berdasarkan",
+        "dropdown": "Dropdown"
+      },
+      "gantt": {
+        "update_dates_failed": "Terjadi kesalahan saat memperbarui tanggal item kerja, silakan coba lagi nanti",
+        "block_from": "Dari {date}",
+        "block_till": "Sampai {date}",
+        "block_range": "{start} sampai {end}"
+      },
+      "cannot_move_work_item": "Tidak dapat memindahkan item kerja",
+      "not_allowed_to_move_work_item": "Anda tidak diizinkan memindahkan item kerja ini",
+      "drag_drop_disabled_for_grouping": "Seret dan lepas dinonaktifkan untuk pengelompokan saat ini",
+      "only_current_project_selectable": "Hanya item kerja dalam proyek saat ini yang dapat dipilih.",
+      "kanban": {
+        "drop_to_delete": "Letakkan di sini untuk menghapus item kerja."
+      },
+      "add_existing_work_item": "Tambahkan item kerja yang sudah ada",
+      "action_not_available": "Tindakan tidak tersedia",
+      "action_not_implemented": "Tindakan {actionName} belum diimplementasikan.",
+      "remove_from_cycle": "Hapus dari siklus",
+      "remove_from_module": "Hapus dari modul",
+      "failed_to_perform_action": "Gagal menjalankan tindakan ini",
+      "calendar": {
+        "due_date_before_start_date": "Tanggal jatuh tempo tidak boleh sebelum tanggal mulai item kerja.",
+        "week_view": "Tampilan mingguan"
+      },
+      "view_not_found": {
+        "title": "Tampilan tidak ada",
+        "description": "Tampilan yang Anda cari tidak ada atau Anda tidak memiliki izin untuk melihatnya."
+      },
+      "go_to_all_work_items": "Buka Semua item kerja",
+      "save_as": "Simpan sebagai",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# lampiran} other {# lampiran}}",
+        "link_count": "{count, plural, one {# tautan} other {# tautan}}",
+        "select_cycle": "Pilih siklus",
+        "select_labels": "Pilih label",
+        "select_modules": "Pilih modul",
+        "sub_work_item_count": "{count, plural, one {# sub-item kerja} other {# sub-item kerja}}"
+      },
+      "all_epics": "Semua Epik",
+      "cycle_completed_drop_error": "Item kerja tidak dapat dipindahkan ke siklus yang sudah selesai"
     }
   },
   "sub_work_item": {

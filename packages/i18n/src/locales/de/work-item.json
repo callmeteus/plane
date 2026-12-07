@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# Runterstimme} other {# Runterstimmen}}",
       "no_upvotes": "Noch keine Hochstimmen",
       "no_downvotes": "Noch keine Runterstimmen"
+    },
+    "attachment": {
+      "uploaded_on": "{name} hochgeladen am {date}",
+      "upload_progress": "Upload-Fortschritt",
+      "percent_done": "{progress}% abgeschlossen",
+      "invalid_file_error": "Ungültiger Dateityp oder ungültige Dateigröße (maximal {size} MB)",
+      "drop_here": "Hier ablegen...",
+      "uploading": "Wird hochgeladen...",
+      "click_or_drag": "Datei hier anklicken oder ablegen",
+      "delete_confirm_prefix": "Sind Sie sicher, dass Sie löschen möchten: Anhang-",
+      "delete_confirm_suffix": "? Dieser Anhang wird dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "detail": {
+      "save_draft_title": "Diesen Entwurf speichern?",
+      "save_draft_description": "Sie können dieses Arbeitselement in den Entwürfen speichern, um später darauf zurückzukommen.",
+      "work_items_breadcrumb": "Arbeitselemente",
+      "issues_count_in_project": "Es gibt {count, plural, one {# Arbeitselement} other {# Arbeitselemente}} in diesem Projekt",
+      "link_copied_title": "Link kopiert",
+      "layout_link_copied_message": "{type, select, EPIC {Epic-Links} other {Arbeitselement-Links}} in die Zwischenablage kopiert.",
+      "saving_status": "Wird gespeichert...",
+      "saved_status": "Gespeichert",
+      "label_tooltip": "Label: {name}",
+      "labels_tooltip": "Labels: {names}",
+      "labels_count": "{count, plural, one {# Label} other {# Labels}}",
+      "search_results_prefix": "Suchergebnisse für",
+      "search_results_suffix": "im Projekt:",
+      "delete_confirm_prefix": "Sind Sie sicher, dass Sie {type, select, epic {dieses Epic} other {dieses Arbeitselement}} löschen möchten",
+      "delete_confirm_suffix": "? Alle Daten zu {type, select, epic {diesem Epic} other {diesem Arbeitselement}} werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "reactions": {
+        "created_success": "Reaktion erfolgreich erstellt",
+        "creation_failed": "Erstellen der Reaktion fehlgeschlagen",
+        "removed_success": "Reaktion erfolgreich entfernt",
+        "remove_failed": "Entfernen der Reaktion fehlgeschlagen"
+      },
+      "parent": {
+        "no_siblings": "Keine Arbeitselemente auf derselben Ebene"
+      },
+      "title_tooltip": "Titel: {name}",
+      "identifier_copied": "ID des Arbeitselements in die Zwischenablage kopiert",
+      "click_to_copy": "Zum Kopieren klicken",
+      "attachments": {
+        "uploading": "Anhang wird hochgeladen...",
+        "uploaded_title": "Anhang hochgeladen",
+        "uploaded_message": "Der Anhang wurde erfolgreich hochgeladen",
+        "upload_failed_title": "Anhang nicht hochgeladen",
+        "upload_failed_message": "Der Anhang konnte nicht hochgeladen werden",
+        "removed_title": "Anhang entfernt",
+        "removed_message": "Der Anhang wurde erfolgreich entfernt",
+        "remove_failed_title": "Anhang nicht entfernt",
+        "remove_failed_message": "Der Anhang konnte nicht entfernt werden",
+        "attach_failed_message": "Die Datei konnte nicht angehängt werden. Bitte erneut hochladen.",
+        "only_one_file": "Es kann jeweils nur eine Datei hochgeladen werden.",
+        "file_too_large": "Die Datei darf höchstens {size} MB groß sein."
+      },
+      "editor_still_processing": "Der Editor verarbeitet noch Änderungen. Bitte warten, bevor Sie fortfahren.",
+      "ai": {
+        "title_not_informative": "Der Titel des Arbeitselements ist nicht aussagekräftig genug, um die Beschreibung zu generieren. Bitte versuchen Sie es mit einem anderen Titel.",
+        "rate_limit": "Sie haben die maximale Anzahl an Anfragen erreicht: {limit} Anfragen pro Monat und Benutzer.",
+        "generating_response": "Antwort wird generiert",
+        "feeling_lucky": "Ich habe Glück"
+      },
+      "move_to_project_failed": "Das Arbeitselement konnte nicht in das Projekt verschoben werden. Bitte versuchen Sie es erneut."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {hat das Arbeitselement wiederhergestellt.} other {hat das Arbeitselement archiviert.}}",
+      "assignee_added": "hat einen neuen Zugewiesenen hinzugefügt",
+      "assignee_removed": "hat den Zugewiesenen entfernt",
+      "attachment_added": "hat einen neuen Anhang hochgeladen",
+      "attachment_removed": "hat einen Anhang entfernt",
+      "cycle_added": "hat dieses Arbeitselement dem Zyklus hinzugefügt",
+      "cycle_set": "hat den Zyklus auf",
+      "cycle_removed": "hat das Arbeitselement aus dem Zyklus entfernt",
+      "created_via": "hat das Arbeitselement erstellt über",
+      "created_work_item": "hat das Arbeitselement erstellt.",
+      "deleted_work_item": "hat ein Arbeitselement gelöscht.",
+      "description_updated": "hat die Beschreibung aktualisiert",
+      "estimate_set": "hat den Schätzpunkt gesetzt auf",
+      "estimate_removed": "hat den Schätzpunkt entfernt",
+      "work_item_deleted": "Dieses Arbeitselement wurde gelöscht",
+      "label_added": "hat ein neues Label hinzugefügt",
+      "label_removed": "hat das Label entfernt",
+      "link_added": "hat",
+      "link_updated": "hat den",
+      "link_removed": "hat diesen",
+      "link_word": "Link",
+      "module_added": "hat dieses Arbeitselement dem Modul hinzugefügt",
+      "module_set": "hat das Modul auf",
+      "module_removed": "hat das Arbeitselement aus dem Modul entfernt",
+      "name_set": "hat den Namen auf {value} gesetzt.",
+      "parent_set": "hat das übergeordnete Element gesetzt auf",
+      "parent_removed": "hat das übergeordnete Element entfernt",
+      "priority_set": "hat die Priorität gesetzt auf",
+      "start_date_set": "hat das Startdatum gesetzt auf",
+      "start_date_removed": "hat das Startdatum entfernt",
+      "state_set": "hat den Status gesetzt auf",
+      "due_date_set": "hat das Fälligkeitsdatum gesetzt auf",
+      "due_date_removed": "hat das Fälligkeitsdatum entfernt",
+      "to": "auf",
+      "from": "von",
+      "for": "für",
+      "of": "von",
+      "relation": {
+        "blocking_added": "markierte, dass dieses Arbeitselement das Arbeitselement blockiert",
+        "blocking_removed": "entfernte das blockierende Arbeitselement",
+        "blocked_by_added": "markierte, dass dieses Arbeitselement blockiert wird von",
+        "blocked_by_removed": "entfernte, dass dieses Arbeitselement blockiert wird von Arbeitselement",
+        "duplicate_added": "markierte dieses Arbeitselement als Duplikat von",
+        "duplicate_removed": "entfernte dieses Arbeitselement als Duplikat von",
+        "relates_to_added": "markierte, dass dieses Arbeitselement verwandt ist mit",
+        "relates_to_removed": "entfernte die Beziehung zu"
+      },
+      "inbox": {
+        "declined": "hat dieses Arbeitselement aus Intake abgelehnt.",
+        "snoozed": "hat dieses Arbeitselement zurückgestellt.",
+        "accepted": "hat dieses Arbeitselement aus Intake angenommen.",
+        "declined_duplicate": "hat dieses Arbeitselement aus Intake abgelehnt, indem ein Duplikat-Arbeitselement markiert wurde.",
+        "updated_status": "hat den Status des Intake-Arbeitselements aktualisiert."
+      }
+    },
+    "links": {
+      "added_time_ago": "Hinzugefügt {time}",
+      "created_by": "von {name}",
+      "toast": {
+        "created_message": "Der Link wurde erfolgreich erstellt",
+        "created_title": "Link erstellt",
+        "create_failed_message": "Der Link konnte nicht erstellt werden",
+        "create_failed_title": "Link nicht erstellt",
+        "updated_message": "Der Link wurde erfolgreich aktualisiert",
+        "updated_title": "Link aktualisiert",
+        "update_failed_message": "Der Link konnte nicht aktualisiert werden",
+        "update_failed_title": "Link nicht aktualisiert",
+        "removed_message": "Der Link wurde erfolgreich entfernt",
+        "removed_title": "Link entfernt",
+        "remove_failed_message": "Der Link konnte nicht entfernt werden",
+        "remove_failed_title": "Link nicht entfernt"
+      },
+      "url_required": "URL ist erforderlich",
+      "attach_from_drive": "Aus Google Drive anhängen",
+      "drive": {
+        "config_missing": "VITE_GOOGLE_DRIVE_API_KEY und VITE_GOOGLE_DRIVE_APP_ID zur Build-Zeit festlegen.",
+        "sign_in_required": "Mit Google anmelden, um Dateien aus Drive anzuhängen.",
+        "open_failed": "Fehler beim Öffnen von Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Filter entfernen",
+        "project_view": {
+          "title": "Arbeitselemente der Ansicht werden hier angezeigt",
+          "description": "Arbeitselemente helfen Ihnen, einzelne Arbeitsschritte nachzuverfolgen. Mit Arbeitselementen behalten Sie im Blick, was passiert, wer daran arbeitet und was erledigt ist."
+        }
+      },
+      "cycle_add_failed": "Die ausgewählten Arbeitselemente konnten nicht zum Zyklus hinzugefügt werden. Bitte versuchen Sie es erneut.",
+      "module_added_success": "Arbeitselemente erfolgreich zum Modul hinzugefügt.",
+      "module_add_failed": "Die ausgewählten Arbeitselemente konnten nicht zum Modul hinzugefügt werden. Bitte versuchen Sie es erneut.",
+      "filters": {
+        "sub_group_by": "Untergruppierung nach",
+        "dropdown": "Dropdown"
+      },
+      "gantt": {
+        "update_dates_failed": "Fehler beim Aktualisieren der Daten des Arbeitselements. Bitte versuchen Sie es später erneut.",
+        "block_from": "Ab {date}",
+        "block_till": "Bis {date}",
+        "block_range": "{start} bis {end}"
+      },
+      "cannot_move_work_item": "Arbeitselement kann nicht verschoben werden",
+      "not_allowed_to_move_work_item": "Sie dürfen dieses Arbeitselement nicht verschieben",
+      "drag_drop_disabled_for_grouping": "Drag & Drop ist für die aktuelle Gruppierung deaktiviert",
+      "only_current_project_selectable": "Nur Arbeitselemente im aktuellen Projekt können ausgewählt werden.",
+      "kanban": {
+        "drop_to_delete": "Hier ablegen, um das Arbeitselement zu löschen."
+      },
+      "add_existing_work_item": "Vorhandenes Arbeitselement hinzufügen",
+      "action_not_available": "Aktion nicht verfügbar",
+      "action_not_implemented": "Die Aktion {actionName} ist nicht implementiert.",
+      "remove_from_cycle": "Aus Zyklus entfernen",
+      "remove_from_module": "Aus Modul entfernen",
+      "failed_to_perform_action": "Diese Aktion konnte nicht ausgeführt werden",
+      "calendar": {
+        "due_date_before_start_date": "Das Fälligkeitsdatum darf nicht vor dem Startdatum des Arbeitselements liegen.",
+        "week_view": "Wochenansicht"
+      },
+      "view_not_found": {
+        "title": "Ansicht ist nicht vorhanden",
+        "description": "Die gesuchte Ansicht existiert nicht oder Sie haben keine Berechtigung, sie anzuzeigen."
+      },
+      "go_to_all_work_items": "Zu allen Arbeitselementen wechseln",
+      "save_as": "Speichern unter",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# Anhang} other {# Anhänge}}",
+        "link_count": "{count, plural, one {# Link} other {# Links}}",
+        "select_cycle": "Zyklus auswählen",
+        "select_labels": "Labels auswählen",
+        "select_modules": "Module auswählen",
+        "sub_work_item_count": "{count, plural, one {# untergeordnetes Arbeitselement} other {# untergeordnete Arbeitselemente}}"
+      },
+      "all_epics": "Alle Epics",
+      "cycle_completed_drop_error": "Arbeitselement kann nicht in abgeschlossene Zyklen verschoben werden"
     }
   },
   "sub_work_item": {

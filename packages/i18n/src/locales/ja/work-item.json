@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {反対票 #件} other {反対票 #件}}",
       "no_upvotes": "まだ賛成票はありません",
       "no_downvotes": "まだ反対票はありません"
+    },
+    "attachment": {
+      "uploaded_on": "{name}は{date}にアップロードされました",
+      "upload_progress": "アップロードの進行状況",
+      "percent_done": "{progress}% 完了",
+      "invalid_file_error": "ファイルの種類またはサイズが無効です（最大{size}MB）",
+      "drop_here": "ここにドロップ...",
+      "uploading": "アップロード中...",
+      "click_or_drag": "ここをクリックするか、ファイルをここにドラッグしてください",
+      "delete_confirm_prefix": "添付ファイル「",
+      "delete_confirm_suffix": "」を削除しますか？この添付ファイルは完全に削除されます。この操作は元に戻せません。"
+    },
+    "detail": {
+      "save_draft_title": "この下書きを保存しますか？",
+      "save_draft_description": "この作業項目を下書きに保存して、後で再開できます。",
+      "work_items_breadcrumb": "作業項目",
+      "issues_count_in_project": "このプロジェクトには{count, plural, one {作業項目#件} other {作業項目#件}}があります",
+      "link_copied_title": "リンクをコピーしました",
+      "layout_link_copied_message": "{type, select, EPIC {エピック} other {作業項目}}のリンクをクリップボードにコピーしました。",
+      "saving_status": "保存中...",
+      "saved_status": "保存済み",
+      "label_tooltip": "ラベル: {name}",
+      "labels_tooltip": "ラベル: {names}",
+      "labels_count": "{count, plural, one {#件のラベル} other {#件のラベル}}",
+      "search_results_prefix": "検索結果：",
+      "search_results_suffix": "プロジェクト内：",
+      "delete_confirm_prefix": "本当に{type, select, epic {このエピック} other {この作業項目}}を削除しますか",
+      "delete_confirm_suffix": "？この{type, select, epic {エピック} other {作業項目}}に関連するすべてのデータが完全に削除されます。この操作は元に戻せません。",
+      "reactions": {
+        "created_success": "リアクションを追加しました",
+        "creation_failed": "リアクションの追加に失敗しました",
+        "removed_success": "リアクションを削除しました",
+        "remove_failed": "リアクションの削除に失敗しました"
+      },
+      "parent": {
+        "no_siblings": "同じ階層の作業項目はありません"
+      },
+      "title_tooltip": "タイトル: {name}",
+      "identifier_copied": "作業項目IDをクリップボードにコピーしました",
+      "click_to_copy": "クリックしてコピー",
+      "attachments": {
+        "uploading": "添付ファイルをアップロード中...",
+        "uploaded_title": "添付ファイルをアップロードしました",
+        "uploaded_message": "添付ファイルが正常にアップロードされました",
+        "upload_failed_title": "添付ファイルをアップロードできませんでした",
+        "upload_failed_message": "添付ファイルをアップロードできませんでした。",
+        "removed_title": "添付ファイルを削除しました",
+        "removed_message": "添付ファイルが正常に削除されました",
+        "remove_failed_title": "添付ファイルを削除できませんでした",
+        "remove_failed_message": "添付ファイルを削除できませんでした。",
+        "attach_failed_message": "ファイルを添付できませんでした。もう一度アップロードしてください。",
+        "only_one_file": "一度にアップロードできるファイルは1つだけです。",
+        "file_too_large": "ファイルのサイズは{size}MB以下にしてください。"
+      },
+      "editor_still_processing": "エディターが変更を処理中です。しばらくお待ちください。",
+      "ai": {
+        "title_not_informative": "作業項目のタイトルが説明の生成に十分な情報を含んでいません。別のタイトルでお試しください。",
+        "rate_limit": "ユーザーごとの月間リクエスト上限（{limit}件）に達しました。",
+        "generating_response": "回答を生成中",
+        "feeling_lucky": "運試し"
+      },
+      "move_to_project_failed": "作業項目をプロジェクトに移動できませんでした。もう一度お試しください。"
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {作業項目を復元しました。} other {作業項目をアーカイブしました。}}",
+      "assignee_added": "担当者を追加しました",
+      "assignee_removed": "担当者を削除しました",
+      "attachment_added": "新しい添付ファイルをアップロードしました",
+      "attachment_removed": "添付ファイルを削除しました",
+      "cycle_added": "この作業項目をサイクルに追加しました",
+      "cycle_set": "サイクルを設定",
+      "cycle_removed": "この作業項目をサイクルから削除しました",
+      "created_via": "次の方法で作業項目を作成",
+      "created_work_item": "作業項目を作成しました。",
+      "deleted_work_item": "作業項目を削除しました。",
+      "description_updated": "説明を更新しました",
+      "estimate_set": "見積もりポイントを設定",
+      "estimate_removed": "見積もりポイントを削除しました",
+      "work_item_deleted": "この作業項目は削除されました",
+      "label_added": "新しいラベルを追加しました",
+      "label_removed": "ラベルを削除しました",
+      "link_added": "追加した",
+      "link_updated": "更新した",
+      "link_removed": "削除した",
+      "link_word": "リンク",
+      "module_added": "この作業項目をモジュールに追加しました",
+      "module_set": "モジュールを設定",
+      "module_removed": "この作業項目をモジュールから削除しました",
+      "name_set": "名前を{value}に設定しました。",
+      "parent_set": "親を設定",
+      "parent_removed": "親を削除しました",
+      "priority_set": "優先度を設定",
+      "start_date_set": "開始日を設定",
+      "start_date_removed": "開始日を削除しました",
+      "state_set": "状態を設定",
+      "due_date_set": "期限日を設定",
+      "due_date_removed": "期限日を削除しました",
+      "to": "に",
+      "from": "から",
+      "for": "の",
+      "of": "の",
+      "relation": {
+        "blocking_added": "この作業項目が次の作業項目をブロックしているとマーク",
+        "blocking_removed": "ブロックしている作業項目を削除しました",
+        "blocked_by_added": "この作業項目が次によってブロックされているとマーク",
+        "blocked_by_removed": "この作業項目が次によるブロックから解除されたとマーク",
+        "duplicate_added": "この作業項目を次の重複としてマーク",
+        "duplicate_removed": "この作業項目を次の重複から削除",
+        "relates_to_added": "この作業項目が次に関連するとマーク",
+        "relates_to_removed": "次との関連を削除"
+      },
+      "inbox": {
+        "declined": "インテイクからこの作業項目を辞退しました。",
+        "snoozed": "この作業項目をスヌーズしました。",
+        "accepted": "インテイクからこの作業項目を承認しました。",
+        "declined_duplicate": "インテイクからこの作業項目を辞退し、重複する作業項目としてマークしました。",
+        "updated_status": "インテイクの作業項目のステータスを更新しました。"
+      }
+    },
+    "links": {
+      "added_time_ago": "{time}に追加",
+      "created_by": "作成者: {name}",
+      "toast": {
+        "created_message": "リンクが正常に作成されました",
+        "created_title": "リンクを作成しました",
+        "create_failed_message": "リンクを作成できませんでした。",
+        "create_failed_title": "リンクを作成できませんでした",
+        "updated_message": "リンクが正常に更新されました",
+        "updated_title": "リンクを更新しました",
+        "update_failed_message": "リンクを更新できませんでした。",
+        "update_failed_title": "リンクを更新できませんでした",
+        "removed_message": "リンクが正常に削除されました",
+        "removed_title": "リンクを削除しました",
+        "remove_failed_message": "リンクを削除できませんでした。",
+        "remove_failed_title": "リンクを削除できませんでした"
+      },
+      "url_required": "URLは必須です",
+      "attach_from_drive": "Google Driveから添付",
+      "drive": {
+        "config_missing": "ビルド時に VITE_GOOGLE_DRIVE_API_KEY と VITE_GOOGLE_DRIVE_APP_ID を設定してください。",
+        "sign_in_required": "ファイルをDriveから添付するには、Googleにサインインしてください。",
+        "open_failed": "Driveを開く際にエラーが発生しました"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "フィルターをクリア",
+        "project_view": {
+          "title": "ビューの作業項目がここに表示されます",
+          "description": "作業項目を使うと、個々の作業を追跡できます。作業項目では、進行中の内容、担当者、完了した内容を把握できます。"
+        }
+      },
+      "cycle_add_failed": "選択した作業項目をサイクルに追加できませんでした。もう一度お試しください。",
+      "module_added_success": "作業項目がモジュールに正常に追加されました。",
+      "module_add_failed": "選択した作業項目をモジュールに追加できませんでした。もう一度お試しください。",
+      "filters": {
+        "sub_group_by": "サブグループの基準",
+        "dropdown": "ドロップダウン"
+      },
+      "gantt": {
+        "update_dates_failed": "作業項目の日付を更新中にエラーが発生しました。しばらくしてから再度お試しください。",
+        "block_from": "{date} から",
+        "block_till": "{date} まで",
+        "block_range": "{start} ～ {end}"
+      },
+      "cannot_move_work_item": "作業項目を移動できません",
+      "not_allowed_to_move_work_item": "この作業項目を移動する権限がありません",
+      "drag_drop_disabled_for_grouping": "現在のグループ化ではドラッグ＆ドロップは無効です",
+      "only_current_project_selectable": "現在のプロジェクト内の作業項目のみ選択できます。",
+      "kanban": {
+        "drop_to_delete": "ここにドロップすると作業項目を削除します。"
+      },
+      "add_existing_work_item": "既存の作業項目を追加",
+      "action_not_available": "このアクションは利用できません",
+      "action_not_implemented": "{actionName} アクションは実装されていません。",
+      "remove_from_cycle": "サイクルから削除",
+      "remove_from_module": "モジュールから削除",
+      "failed_to_perform_action": "このアクションを実行できませんでした",
+      "calendar": {
+        "due_date_before_start_date": "期限日は作業項目の開始日より前にすることはできません。",
+        "week_view": "週表示"
+      },
+      "view_not_found": {
+        "title": "ビューが存在しません",
+        "description": "お探しのビューは存在しないか、表示する権限がありません。"
+      },
+      "go_to_all_work_items": "すべての作業項目に移動",
+      "save_as": "名前を付けて保存",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {#件の添付ファイル} other {#件の添付ファイル}}",
+        "link_count": "{count, plural, one {#件のリンク} other {#件のリンク}}",
+        "select_cycle": "サイクルを選択",
+        "select_labels": "ラベルを選択",
+        "select_modules": "モジュールを選択",
+        "sub_work_item_count": "{count, plural, one {#件のサブ作業項目} other {#件のサブ作業項目}}"
+      },
+      "all_epics": "すべてのエピック",
+      "cycle_completed_drop_error": "完了したサイクルには作業項目を移動できません"
     }
   },
   "sub_work_item": {

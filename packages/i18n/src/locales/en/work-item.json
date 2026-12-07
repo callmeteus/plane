@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# downvote} other {# downvotes}}",
       "no_upvotes": "No upvotes yet",
       "no_downvotes": "No downvotes yet"
+    },
+    "attachment": {
+      "uploaded_on": "{name} uploaded on {date}",
+      "upload_progress": "Upload progress",
+      "percent_done": "{progress}% done",
+      "invalid_file_error": "Invalid file type or size (max {size} MB)",
+      "drop_here": "Drop here...",
+      "uploading": "Uploading...",
+      "click_or_drag": "Click or drag a file here",
+      "delete_confirm_prefix": "Are you sure you want to delete attachment-",
+      "delete_confirm_suffix": "? This attachment will be permanently removed. This action cannot be undone."
+    },
+    "detail": {
+      "save_draft_title": "Save this draft?",
+      "save_draft_description": "You can save this work item to Drafts so you can come back to it later.",
+      "work_items_breadcrumb": "Work Items",
+      "issues_count_in_project": "There are {count, plural, one {# work item} other {# work items}} in this project",
+      "link_copied_title": "Link copied",
+      "layout_link_copied_message": "{type, select, EPIC {Epics} other {Work items}} link copied to clipboard.",
+      "saving_status": "Saving...",
+      "saved_status": "Saved",
+      "label_tooltip": "Label: {name}",
+      "labels_tooltip": "Labels: {names}",
+      "labels_count": "{count, plural, one {# Label} other {# Labels}}",
+      "search_results_prefix": "Search results for",
+      "search_results_suffix": "in project:",
+      "delete_confirm_prefix": "Are you sure you want to delete {type, select, epic {epic} other {work item}}",
+      "delete_confirm_suffix": "? All of the data related to the {type, select, epic {epic} other {work item}} will be permanently removed. This action cannot be undone.",
+      "reactions": {
+        "created_success": "Reaction created successfully",
+        "creation_failed": "Reaction creation failed",
+        "removed_success": "Reaction removed successfully",
+        "remove_failed": "Reaction remove failed"
+      },
+      "parent": {
+        "no_siblings": "No sibling work items"
+      },
+      "title_tooltip": "Title: {name}",
+      "identifier_copied": "Work item ID copied to clipboard",
+      "click_to_copy": "Click to copy",
+      "attachments": {
+        "uploading": "Uploading attachment...",
+        "uploaded_title": "Attachment uploaded",
+        "uploaded_message": "The attachment has been successfully uploaded",
+        "upload_failed_title": "Attachment not uploaded",
+        "upload_failed_message": "The attachment could not be uploaded",
+        "removed_title": "Attachment removed",
+        "removed_message": "The attachment has been successfully removed",
+        "remove_failed_title": "Attachment not removed",
+        "remove_failed_message": "The attachment could not be removed",
+        "attach_failed_message": "File could not be attached. Try uploading again.",
+        "only_one_file": "Only one file can be uploaded at a time.",
+        "file_too_large": "File must be of {size}MB or less in size."
+      },
+      "editor_still_processing": "Editor is still processing changes. Please wait before proceeding.",
+      "ai": {
+        "title_not_informative": "Work item title isn't informative enough to generate the description. Please try with a different title.",
+        "rate_limit": "You have reached the maximum number of requests of {limit} requests per month per user.",
+        "generating_response": "Generating response",
+        "feeling_lucky": "I'm feeling lucky"
+      },
+      "move_to_project_failed": "Failed to move work item to project. Please try again."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {restored the work item.} other {archived the work item.}}",
+      "assignee_added": "added a new assignee",
+      "assignee_removed": "removed the assignee",
+      "attachment_added": "uploaded a new attachment",
+      "attachment_removed": "removed an attachment",
+      "cycle_added": "added this work item to the cycle",
+      "cycle_set": "set the cycle to",
+      "cycle_removed": "removed the work item from the cycle",
+      "created_via": "created the work item via",
+      "created_work_item": "created the work item.",
+      "deleted_work_item": "deleted a work item.",
+      "description_updated": "updated the description",
+      "estimate_set": "set the estimate point to",
+      "estimate_removed": "removed the estimate point",
+      "work_item_deleted": "This work item has been deleted",
+      "label_added": "added a new label",
+      "label_removed": "removed the label",
+      "link_added": "added",
+      "link_updated": "updated the",
+      "link_removed": "removed this",
+      "link_word": "link",
+      "module_added": "added this work item to the module",
+      "module_set": "set the module to",
+      "module_removed": "removed the work item from the module",
+      "name_set": "set the name to {value}.",
+      "parent_set": "set the parent to",
+      "parent_removed": "removed the parent",
+      "priority_set": "set the priority to",
+      "start_date_set": "set the start date to",
+      "start_date_removed": "removed the start date",
+      "state_set": "set the state to",
+      "due_date_set": "set the due date to",
+      "due_date_removed": "removed the due date",
+      "to": "to",
+      "from": "from",
+      "for": "for",
+      "of": "of",
+      "relation": {
+        "blocking_added": "marked this work item is blocking work item",
+        "blocking_removed": "removed the blocking work item",
+        "blocked_by_added": "marked this work item is being blocked by",
+        "blocked_by_removed": "removed this work item being blocked by work item",
+        "duplicate_added": "marked this work item as duplicate of",
+        "duplicate_removed": "removed this work item as a duplicate of",
+        "relates_to_added": "marked that this work item relates to",
+        "relates_to_removed": "removed the relation from"
+      },
+      "inbox": {
+        "declined": "declined this work item from intake.",
+        "snoozed": "snoozed this work item.",
+        "accepted": "accepted this work item from intake.",
+        "declined_duplicate": "declined this work item from intake by marking a duplicate work item.",
+        "updated_status": "updated intake work item status."
+      }
+    },
+    "links": {
+      "added_time_ago": "Added {time}",
+      "created_by": "by {name}",
+      "toast": {
+        "created_message": "The link has been successfully created",
+        "created_title": "Link created",
+        "create_failed_message": "The link could not be created",
+        "create_failed_title": "Link not created",
+        "updated_message": "The link has been successfully updated",
+        "updated_title": "Link updated",
+        "update_failed_message": "The link could not be updated",
+        "update_failed_title": "Link not updated",
+        "removed_message": "The link has been successfully removed",
+        "removed_title": "Link removed",
+        "remove_failed_message": "The link could not be removed",
+        "remove_failed_title": "Link not removed"
+      },
+      "url_required": "URL is required",
+      "attach_from_drive": "Attach from Google Drive",
+      "drive": {
+        "config_missing": "Set VITE_GOOGLE_DRIVE_API_KEY and VITE_GOOGLE_DRIVE_APP_ID at build time.",
+        "sign_in_required": "Sign in with Google to attach files from Drive.",
+        "open_failed": "Error opening Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Clear filters",
+        "project_view": {
+          "title": "View work items will appear here",
+          "description": "Work items help you track individual pieces of work. With work items, keep track of what's going on, who is working on it, and what's done."
+        }
+      },
+      "cycle_add_failed": "Selected work items could not be added to the cycle. Please try again.",
+      "module_added_success": "Work items added to the module successfully.",
+      "module_add_failed": "Selected work items could not be added to the module. Please try again.",
+      "filters": {
+        "sub_group_by": "Sub-group by",
+        "dropdown": "Dropdown"
+      },
+      "gantt": {
+        "update_dates_failed": "Error while updating work item dates, Please try again Later",
+        "block_from": "From {date}",
+        "block_till": "Till {date}",
+        "block_range": "{start} to {end}"
+      },
+      "cannot_move_work_item": "Cannot move work item",
+      "not_allowed_to_move_work_item": "You are not allowed to move this work item",
+      "drag_drop_disabled_for_grouping": "Drag and drop is disabled for the current grouping",
+      "only_current_project_selectable": "Only work items within the current project can be selected.",
+      "kanban": {
+        "drop_to_delete": "Drop here to delete the work item."
+      },
+      "add_existing_work_item": "Add an existing work item",
+      "action_not_available": "Action not available",
+      "action_not_implemented": "{actionName} action is not implemented.",
+      "remove_from_cycle": "Remove from cycle",
+      "remove_from_module": "Remove from module",
+      "failed_to_perform_action": "Failed to perform this action",
+      "calendar": {
+        "due_date_before_start_date": "Due date cannot be before the start date of the work item.",
+        "week_view": "Week view"
+      },
+      "view_not_found": {
+        "title": "View does not exist",
+        "description": "The view you are looking for does not exist or you don't have permission to view it."
+      },
+      "go_to_all_work_items": "Go to All work items",
+      "save_as": "Save as",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# attachment} other {# attachments}}",
+        "link_count": "{count, plural, one {# link} other {# links}}",
+        "select_cycle": "Select cycle",
+        "select_labels": "Select labels",
+        "select_modules": "Select modules",
+        "sub_work_item_count": "{count, plural, one {# sub-work item} other {# sub-work items}}"
+      },
+      "all_epics": "All Epics",
+      "cycle_completed_drop_error": "Work item cannot be moved to completed cycles"
     }
   },
   "sub_work_item": {

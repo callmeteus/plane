@@ -11,6 +11,7 @@ import { useDropzone } from "react-dropzone";
 import { useFileSize } from "@/hooks/use-file-size";
 // types
 import type { TAttachmentOperations } from "../issue-detail-widgets/attachments/helper";
+import { useTranslation } from "@plane/i18n";
 
 type TAttachmentOperationsModal = Pick<TAttachmentOperations, "create">;
 
@@ -26,6 +27,8 @@ export const IssueAttachmentUpload = observer(function IssueAttachmentUpload(pro
   const [isLoading, setIsLoading] = useState(false);
   // file size
   const { maxFileSize } = useFileSize();
+  // translation
+  const { t } = useTranslation();
 
   const onDrop = useCallback(
     (acceptedFiles: File[]) => {
@@ -46,7 +49,7 @@ export const IssueAttachmentUpload = observer(function IssueAttachmentUpload(pro
   });
 
   const fileError =
-    fileRejections.length > 0 ? `Invalid file type or size (max ${maxFileSize / 1024 / 1024} MB)` : null;
+    fileRejections.length > 0 ? t("issue.attachment.invalid_file_error", { size: maxFileSize / 1024 / 1024 }) : null;
 
   return (
     <div
@@ -62,13 +65,13 @@ export const IssueAttachmentUpload = observer(function IssueAttachmentUpload(pro
       <input {...getInputProps()} />
       <span className="flex items-center gap-2">
         {isDragActive ? (
-          <p>Drop here...</p>
+          <p>{t("issue.attachment.drop_here")}</p>
         ) : fileError ? (
           <p className="text-center text-danger-primary">{fileError}</p>
         ) : isLoading ? (
-          <p className="text-center">Uploading...</p>
+          <p className="text-center">{t("issue.attachment.uploading")}</p>
         ) : (
-          <p className="text-center">Click or drag a file here</p>
+          <p className="text-center">{t("issue.attachment.click_or_drag")}</p>
         )}
       </span>
     </div>

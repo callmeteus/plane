@@ -14,6 +14,7 @@ import { Tooltip } from "@makeplane/propel/components/tooltip";
 // components
 import { SIDEBAR_WIDTH } from "@/components/gantt-chart/constants";
 import { getBlockViewDetails } from "@/components/issues/issue-layouts/utils";
+import { useTranslation } from "@plane/i18n";
 // constants
 // hooks
 import { useModule } from "@/hooks/store/use-module";
@@ -36,9 +37,11 @@ export const ModuleGanttBlock = observer(function ModuleGanttBlock(props: Props)
   // hooks
   const { isMobile } = usePlatformOS();
 
+  const { t } = useTranslation();
   const { message, blockStyle } = getBlockViewDetails(
     moduleDetails,
-    MODULE_STATUS.find((s) => s.value === moduleDetails?.status)?.color ?? ""
+    MODULE_STATUS.find((s) => s.value === moduleDetails?.status)?.color ?? "",
+    t
   );
 
   return (
@@ -48,6 +51,7 @@ export const ModuleGanttBlock = observer(function ModuleGanttBlock(props: Props)
       align="start"
       disabled={isMobile}
     >
+      {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events, jsx_a11y/no-static-element-interactions -- pre-existing: the bar is a click target that navigates to the module; converting it to a button is out of scope */}
       <div
         className="relative flex h-full w-full cursor-pointer items-center rounded-sm"
         style={blockStyle}

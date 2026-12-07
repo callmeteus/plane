@@ -10,6 +10,7 @@ import { TextOutline } from "@makeplane/propel/icons";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { IssueActivityBlockComponent } from "./";
+import { useTranslation } from "@plane/i18n";
 
 type TIssueNameActivity = { activityId: string; ends: "top" | "bottom" | undefined };
 
@@ -22,6 +23,7 @@ export const IssueNameActivity = observer(function IssueNameActivity(props: TIss
 
   const activity = getActivityById(activityId);
 
+  const { t } = useTranslation();
   if (!activity) return <></>;
   return (
     <IssueActivityBlockComponent
@@ -29,7 +31,7 @@ export const IssueNameActivity = observer(function IssueNameActivity(props: TIss
       activityId={activityId}
       ends={ends}
     >
-      <>set the name to {activity.new_value}.</>
+      <>{t("issue.activity.name_set", { value: activity.new_value })}</>
     </IssueActivityBlockComponent>
   );
 });

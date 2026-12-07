@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# hlas dole} few {# hlasy dole} many {# hlasu dole} other {# hlasov dole}}",
       "no_upvotes": "Zatiaľ žiadne hlasy hore",
       "no_downvotes": "Zatiaľ žiadne hlasy dole"
+    },
+    "attachment": {
+      "uploaded_on": "{name} nahral(a) {date}",
+      "upload_progress": "Priebeh nahrávania",
+      "percent_done": "{progress} % hotovo",
+      "invalid_file_error": "Neplatný typ alebo veľkosť súboru (maximálne {size} MB)",
+      "drop_here": "Sem pretiahnite...",
+      "uploading": "Nahrávanie...",
+      "click_or_drag": "Kliknite alebo sem pretiahnite súbor",
+      "delete_confirm_prefix": "Naozaj chcete odstrániť prílohu-",
+      "delete_confirm_suffix": "? Táto príloha bude natrvalo odstránená. Túto akciu nie je možné vrátiť späť."
+    },
+    "detail": {
+      "save_draft_title": "Uložiť tento koncept?",
+      "save_draft_description": "Túto pracovnú položku môžete uložiť do konceptov a neskôr sa k nej vrátiť.",
+      "work_items_breadcrumb": "Pracovné položky",
+      "issues_count_in_project": "Tento projekt obsahuje {count, plural, one {# pracovnú položku} few {# pracovné položky} many {# pracovnej položky} other {# pracovných položiek}}",
+      "link_copied_title": "Odkaz skopírovaný",
+      "layout_link_copied_message": "Odkaz na {type, select, EPIC {epiky} other {pracovné položky}} bol skopírovaný do schránky.",
+      "saving_status": "Ukladanie...",
+      "saved_status": "Uložené",
+      "label_tooltip": "Štítok: {name}",
+      "labels_tooltip": "Štítky: {names}",
+      "labels_count": "{count, plural, one {# štítok} few {# štítky} many {# štítku} other {# štítkov}}",
+      "search_results_prefix": "Výsledky vyhľadávania pre",
+      "search_results_suffix": "v projekte:",
+      "delete_confirm_prefix": "Naozaj chcete odstrániť {type, select, epic {epik} other {pracovnú položku}}",
+      "delete_confirm_suffix": "? Všetky údaje súvisiace s {type, select, epic {epikom} other {pracovnou položkou}} budú natrvalo odstránené. Túto akciu nie je možné vrátiť späť.",
+      "reactions": {
+        "created_success": "Reakcia bola úspešne pridaná",
+        "creation_failed": "Pridanie reakcie zlyhalo",
+        "removed_success": "Reakcia bola úspešne odstránená",
+        "remove_failed": "Odstránenie reakcie zlyhalo"
+      },
+      "parent": {
+        "no_siblings": "Žiadne súvisiace pracovné položky"
+      },
+      "title_tooltip": "Názov: {name}",
+      "identifier_copied": "ID pracovnej položky bolo skopírované do schránky",
+      "click_to_copy": "Kliknutím skopírujte",
+      "attachments": {
+        "uploading": "Nahrávanie prílohy...",
+        "uploaded_title": "Príloha nahraná",
+        "uploaded_message": "Príloha bola úspešne nahraná",
+        "upload_failed_title": "Príloha nenahraná",
+        "upload_failed_message": "Prílohu sa nepodarilo nahrať",
+        "removed_title": "Príloha odstránená",
+        "removed_message": "Príloha bola úspešne odstránená",
+        "remove_failed_title": "Príloha nebola odstránená",
+        "remove_failed_message": "Prílohu sa nepodarilo odstrániť",
+        "attach_failed_message": "Súbor sa nepodarilo pripojiť. Skúste nahrať znova.",
+        "only_one_file": "Naraz je možné nahrať iba jeden súbor.",
+        "file_too_large": "Súbor musí mať veľkosť najviac {size} MB."
+      },
+      "editor_still_processing": "Editor ešte spracúva zmeny. Pred pokračovaním počkajte.",
+      "ai": {
+        "title_not_informative": "Názov pracovnej položky nie je dostatočne výstižný na vygenerovanie popisu. Skúste iný názov.",
+        "rate_limit": "Dosiahli ste maximálny počet požiadaviek: {limit} za mesiac na používateľa.",
+        "generating_response": "Generovanie odpovede",
+        "feeling_lucky": "Mám šťastie"
+      },
+      "move_to_project_failed": "Pracovnú položku sa nepodarilo presunúť do projektu. Skúste to znova."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {obnovil(a) pracovnú položku.} other {archivoval(a) pracovnú položku.}}",
+      "assignee_added": "pridal(a) nového priradeného",
+      "assignee_removed": "odstránil(a) priradeného",
+      "attachment_added": "nahral(a) novú prílohu",
+      "attachment_removed": "odstránil(a) prílohu",
+      "cycle_added": "pridal(a) túto pracovnú položku do cyklu",
+      "cycle_set": "nastavil(a) cyklus na",
+      "cycle_removed": "odstránil(a) pracovnú položku z cyklu",
+      "created_via": "vytvoril(a) pracovnú položku prostredníctvom",
+      "created_work_item": "vytvoril(a) pracovnú položku.",
+      "deleted_work_item": "vymazal(a) pracovnú položku.",
+      "description_updated": "aktualizoval(a) popis",
+      "estimate_set": "nastavil(a) bodový odhad na",
+      "estimate_removed": "odstránil(a) bodový odhad",
+      "work_item_deleted": "Táto pracovná položka bola vymazaná",
+      "label_added": "pridal(a) nový štítok",
+      "label_removed": "odstránil(a) štítok",
+      "link_added": "pridal(a)",
+      "link_updated": "aktualizoval(a)",
+      "link_removed": "odstránil(a) tento",
+      "link_word": "odkaz",
+      "module_added": "pridal(a) túto pracovnú položku do modulu",
+      "module_set": "nastavil(a) modul na",
+      "module_removed": "odstránil(a) pracovnú položku z modulu",
+      "name_set": "nastavil(a) názov na {value}.",
+      "parent_set": "nastavil(a) nadradenú položku",
+      "parent_removed": "odstránil(a) nadradenú položku",
+      "priority_set": "nastavil(a) prioritu na",
+      "start_date_set": "nastavil(a) dátum začiatku na",
+      "start_date_removed": "odstránil(a) dátum začiatku",
+      "state_set": "nastavil(a) stav na",
+      "due_date_set": "nastavil(a) termín na",
+      "due_date_removed": "odstránil(a) termín",
+      "to": "na",
+      "from": "z",
+      "for": "pre",
+      "of": "pre",
+      "relation": {
+        "blocking_added": "označil(a), že táto pracovná položka blokuje pracovnú položku",
+        "blocking_removed": "odstránil(a) blokujúcu pracovnú položku",
+        "blocked_by_added": "označil(a), že táto pracovná položka je blokovaná položkou",
+        "blocked_by_removed": "odstránil(a) označenie, že táto pracovná položka je blokovaná položkou",
+        "duplicate_added": "označil(a) túto pracovnú položku ako duplikát",
+        "duplicate_removed": "odstránil(a) označenie, že táto pracovná položka je duplikátom",
+        "relates_to_added": "označil(a), že táto pracovná položka súvisí s",
+        "relates_to_removed": "odstránil(a) vzťah s"
+      },
+      "inbox": {
+        "declined": "odmietol(a) túto pracovnú položku z Intake.",
+        "snoozed": "odložil(a) túto pracovnú položku.",
+        "accepted": "prijal(a) túto pracovnú položku z Intake.",
+        "declined_duplicate": "odmietol(a) túto pracovnú položku z Intake označením duplikátu.",
+        "updated_status": "aktualizoval(a) stav pracovnej položky v Intake."
+      }
+    },
+    "links": {
+      "added_time_ago": "Pridané {time}",
+      "created_by": "autor: {name}",
+      "toast": {
+        "created_message": "Odkaz bol úspešne vytvorený",
+        "created_title": "Odkaz vytvorený",
+        "create_failed_message": "Odkaz sa nepodarilo vytvoriť",
+        "create_failed_title": "Odkaz nebol vytvorený",
+        "updated_message": "Odkaz bol úspešne aktualizovaný",
+        "updated_title": "Odkaz aktualizovaný",
+        "update_failed_message": "Odkaz sa nepodarilo aktualizovať",
+        "update_failed_title": "Odkaz nebol aktualizovaný",
+        "removed_message": "Odkaz bol úspešne odstránený",
+        "removed_title": "Odkaz odstránený",
+        "remove_failed_message": "Odkaz sa nepodarilo odstrániť",
+        "remove_failed_title": "Odkaz nebol odstránený"
+      },
+      "url_required": "Vyžaduje sa URL adresa",
+      "attach_from_drive": "Pripojiť z Google Drive",
+      "drive": {
+        "config_missing": "Pri zostavení nastavte VITE_GOOGLE_DRIVE_API_KEY a VITE_GOOGLE_DRIVE_APP_ID.",
+        "sign_in_required": "Na pripájanie súborov z Drive sa prihláste cez Google.",
+        "open_failed": "Chyba pri otváraní Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Vymazať filtre",
+        "project_view": {
+          "title": "Tu sa zobrazia pracovné položky pohľadu",
+          "description": "Pracovné položky vám pomáhajú sledovať jednotlivé časti práce. Vďaka nim vidíte, čo sa deje, kto na nich pracuje a čo je hotové."
+        }
+      },
+      "cycle_add_failed": "Vybrané pracovné položky sa nepodarilo pridať do cyklu. Skúste to znova.",
+      "module_added_success": "Pracovné položky boli úspešne pridané do modulu.",
+      "module_add_failed": "Vybrané pracovné položky sa nepodarilo pridať do modulu. Skúste to znova.",
+      "filters": {
+        "sub_group_by": "Podskupina podľa",
+        "dropdown": "Rozbaľovací zoznam"
+      },
+      "gantt": {
+        "update_dates_failed": "Pri aktualizácii dátumov pracovnej položky došlo k chybe. Skúste to neskôr.",
+        "block_from": "Od {date}",
+        "block_till": "Do {date}",
+        "block_range": "{start} až {end}"
+      },
+      "cannot_move_work_item": "Pracovnú položku sa nepodarilo presunúť",
+      "not_allowed_to_move_work_item": "Nemáte oprávnenie presunúť túto pracovnú položku",
+      "drag_drop_disabled_for_grouping": "Presúvanie je pre aktuálne zoskupenie vypnuté",
+      "only_current_project_selectable": "Možno vybrať iba pracovné položky aktuálneho projektu.",
+      "kanban": {
+        "drop_to_delete": "Pracovnú položku odstránite pretiahnutím sem."
+      },
+      "add_existing_work_item": "Pridať existujúcu pracovnú položku",
+      "action_not_available": "Akcia nie je dostupná",
+      "action_not_implemented": "Akcia {actionName} nie je implementovaná.",
+      "remove_from_cycle": "Odstrániť z cyklu",
+      "remove_from_module": "Odstrániť z modulu",
+      "failed_to_perform_action": "Túto akciu sa nepodarilo vykonať",
+      "calendar": {
+        "due_date_before_start_date": "Termín nemôže byť skorší ako dátum začiatku pracovnej položky.",
+        "week_view": "Zobrazenie týždňa"
+      },
+      "view_not_found": {
+        "title": "Pohľad neexistuje",
+        "description": "Pohľad, ktorý hľadáte, neexistuje alebo nemáte oprávnenie ho zobraziť."
+      },
+      "go_to_all_work_items": "Prejsť na všetky pracovné položky",
+      "save_as": "Uložiť ako",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# príloha} few {# prílohy} many {# prílohy} other {# príloh}}",
+        "link_count": "{count, plural, one {# odkaz} few {# odkazy} many {# odkazu} other {# odkazov}}",
+        "select_cycle": "Vybrať cyklus",
+        "select_labels": "Vybrať štítky",
+        "select_modules": "Vybrať moduly",
+        "sub_work_item_count": "{count, plural, one {# podriadená pracovná položka} few {# podriadené pracovné položky} many {# podriadenej pracovnej položky} other {# podriadených pracovných položiek}}"
+      },
+      "all_epics": "Všetky epiky",
+      "cycle_completed_drop_error": "Pracovnú položku nie je možné presunúť do dokončených cyklov"
     }
   },
   "sub_work_item": {

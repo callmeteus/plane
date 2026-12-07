@@ -12,6 +12,7 @@ import type { TIssue } from "@plane/types";
 // helpers
 import { Row } from "@plane/blocks/layout";
 import { cn } from "@plane/utils";
+import { useTranslation } from "@plane/i18n";
 // hooks
 import { useAppRouter } from "@/hooks/use-app-router";
 
@@ -21,6 +22,8 @@ type Props = {
 
 export const SpreadsheetSubIssueColumn = observer(function SpreadsheetSubIssueColumn(props: Props) {
   const { issue } = props;
+  // plane hooks
+  const { t } = useTranslation();
   // router
   const router = useAppRouter();
   // hooks
@@ -35,7 +38,7 @@ export const SpreadsheetSubIssueColumn = observer(function SpreadsheetSubIssueCo
     );
   };
 
-  const label = `${subIssueCount} sub-work item${subIssueCount !== 1 ? "s" : ""}`;
+  const label = t("issue.layout.spreadsheet.sub_work_item_count", { count: subIssueCount });
 
   return (
     <Row

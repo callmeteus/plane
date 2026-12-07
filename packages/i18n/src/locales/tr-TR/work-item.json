@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# olumsuz oy} other {# olumsuz oy}}",
       "no_upvotes": "Henüz olumlu oy yok",
       "no_downvotes": "Henüz olumsuz oy yok"
+    },
+    "attachment": {
+      "uploaded_on": "{name}, {date} tarihinde yükledi",
+      "upload_progress": "Yükleme ilerlemesi",
+      "percent_done": "{progress}% tamamlandı",
+      "invalid_file_error": "Geçersiz dosya türü veya boyutu (en fazla {size} MB)",
+      "drop_here": "Buraya bırakın...",
+      "uploading": "Yükleniyor...",
+      "click_or_drag": "Bir dosyayı tıklayın veya buraya sürükleyin",
+      "delete_confirm_prefix": "Şu ek silinsin mi: ek-",
+      "delete_confirm_suffix": "? Bu ek kalıcı olarak kaldırılır. Bu işlem geri alınamaz."
+    },
+    "detail": {
+      "save_draft_title": "Bu taslak kaydedilsin mi?",
+      "save_draft_description": "Bu iş öğesini daha sonra dönebilmeniz için Taslaklar bölümüne kaydedebilirsiniz.",
+      "work_items_breadcrumb": "İş Öğeleri",
+      "issues_count_in_project": "Bu projede {count, plural, one {# iş öğesi} other {# iş öğesi}} var",
+      "link_copied_title": "Bağlantı kopyalandı",
+      "layout_link_copied_message": "{type, select, EPIC {Epiklerin} other {İş öğelerinin}} bağlantısı panoya kopyalandı.",
+      "saving_status": "Kaydediliyor...",
+      "saved_status": "Kaydedildi",
+      "label_tooltip": "Etiket: {name}",
+      "labels_tooltip": "Etiketler: {names}",
+      "labels_count": "{count, plural, one {# Etiket} other {# Etiket}}",
+      "search_results_prefix": "Şu aramanın sonuçları:",
+      "search_results_suffix": "projede:",
+      "delete_confirm_prefix": "{type, select, epic {Epiki} other {İş öğesini}} silmek istediğinizden emin misiniz",
+      "delete_confirm_suffix": "? {type, select, epic {Epikle} other {İş öğesiyle}} ilgili tüm veriler kalıcı olarak kaldırılır. Bu işlem geri alınamaz.",
+      "reactions": {
+        "created_success": "Tepki başarıyla oluşturuldu",
+        "creation_failed": "Tepki oluşturulamadı",
+        "removed_success": "Tepki başarıyla kaldırıldı",
+        "remove_failed": "Tepki kaldırılamadı"
+      },
+      "parent": {
+        "no_siblings": "Kardeş iş öğesi yok"
+      },
+      "title_tooltip": "Başlık: {name}",
+      "identifier_copied": "İş öğesi kimliği panoya kopyalandı",
+      "click_to_copy": "Kopyalamak için tıklayın",
+      "attachments": {
+        "uploading": "Ek yükleniyor...",
+        "uploaded_title": "Ek yüklendi",
+        "uploaded_message": "Ek başarıyla yüklendi",
+        "upload_failed_title": "Ek yüklenmedi",
+        "upload_failed_message": "Ek yüklenemedi",
+        "removed_title": "Ek kaldırıldı",
+        "removed_message": "Ek başarıyla kaldırıldı",
+        "remove_failed_title": "Ek kaldırılmadı",
+        "remove_failed_message": "Ek kaldırılamadı",
+        "attach_failed_message": "Dosya eklenemedi. Lütfen yeniden yüklemeyi deneyin.",
+        "only_one_file": "Aynı anda yalnızca bir dosya yüklenebilir.",
+        "file_too_large": "Dosya boyutu en fazla {size} MB olmalıdır."
+      },
+      "editor_still_processing": "Düzenleyici hâlâ değişiklikleri işliyor. Lütfen devam etmeden önce bekleyin.",
+      "ai": {
+        "title_not_informative": "İş öğesi başlığı açıklama oluşturmak için yeterince açıklayıcı değil. Lütfen farklı bir başlık deneyin.",
+        "rate_limit": "Kullanıcı başına ayda en fazla {limit} istek sınırına ulaştınız.",
+        "generating_response": "Yanıt oluşturuluyor",
+        "feeling_lucky": "Şanslı hissediyorum"
+      },
+      "move_to_project_failed": "İş öğesi projeye taşınamadı. Lütfen tekrar deneyin."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {iş öğesini geri yükledi.} other {iş öğesini arşivledi.}}",
+      "assignee_added": "yeni bir atanan ekledi",
+      "assignee_removed": "atananı kaldırdı",
+      "attachment_added": "yeni bir ek yükledi",
+      "attachment_removed": "bir eki kaldırdı",
+      "cycle_added": "bu iş öğesini döngüye ekledi",
+      "cycle_set": "döngüyü şuna ayarladı",
+      "cycle_removed": "iş öğesini döngüden kaldırdı",
+      "created_via": "iş öğesini şu aracılığıyla oluşturdu",
+      "created_work_item": "iş öğesini oluşturdu.",
+      "deleted_work_item": "bir iş öğesini sildi.",
+      "description_updated": "açıklamayı güncelledi",
+      "estimate_set": "tahmin puanını şuna ayarladı",
+      "estimate_removed": "tahmin puanını kaldırdı",
+      "work_item_deleted": "Bu iş öğesi silindi",
+      "label_added": "yeni bir etiket ekledi",
+      "label_removed": "etiketi kaldırdı",
+      "link_added": "ekledi",
+      "link_updated": "güncelledi",
+      "link_removed": "kaldırdı",
+      "link_word": "bağlantıyı",
+      "module_added": "bu iş öğesini modüle ekledi",
+      "module_set": "modülü şuna ayarladı",
+      "module_removed": "iş öğesini modülden kaldırdı",
+      "name_set": "adı {value} olarak ayarladı.",
+      "parent_set": "üst öğeyi ayarladı",
+      "parent_removed": "üst öğeyi kaldırdı",
+      "priority_set": "önceliği şuna ayarladı",
+      "start_date_set": "başlangıç tarihini şuna ayarladı",
+      "start_date_removed": "başlangıç tarihini kaldırdı",
+      "state_set": "durumu şuna ayarladı",
+      "due_date_set": "bitiş tarihini şuna ayarladı",
+      "due_date_removed": "bitiş tarihini kaldırdı",
+      "to": "şuna",
+      "from": "şundan",
+      "for": "için",
+      "of": "için",
+      "relation": {
+        "blocking_added": "bu iş öğesinin bir iş öğesini engellediğini işaretledi",
+        "blocking_removed": "engelleyen iş öğesini kaldırdı",
+        "blocked_by_added": "bu iş öğesinin şu iş öğesi tarafından engellendiğini işaretledi",
+        "blocked_by_removed": "bu iş öğesinin başka bir iş öğesi tarafından engellendiği bilgisini kaldırdı",
+        "duplicate_added": "bu iş öğesini şunun yinelenen kaydı olarak işaretledi",
+        "duplicate_removed": "bu iş öğesini şunun yinelenen kaydı olarak kaldırdı",
+        "relates_to_added": "bu iş öğesinin şuyla ilişkili olduğunu işaretledi",
+        "relates_to_removed": "şuyla olan ilişkiyi kaldırdı"
+      },
+      "inbox": {
+        "declined": "bu iş öğesini Intake'ten reddetti.",
+        "snoozed": "bu iş öğesini erteledi.",
+        "accepted": "bu iş öğesini Intake'ten kabul etti.",
+        "declined_duplicate": "bu iş öğesini Intake'ten, bir yinelenen iş öğesini işaretleyerek reddetti.",
+        "updated_status": "Intake iş öğesinin durumunu güncelledi."
+      }
+    },
+    "links": {
+      "added_time_ago": "{time} eklendi",
+      "created_by": "{name} tarafından",
+      "toast": {
+        "created_message": "Bağlantı başarıyla oluşturuldu",
+        "created_title": "Bağlantı oluşturuldu",
+        "create_failed_message": "Bağlantı oluşturulamadı",
+        "create_failed_title": "Bağlantı oluşturulmadı",
+        "updated_message": "Bağlantı başarıyla güncellendi",
+        "updated_title": "Bağlantı güncellendi",
+        "update_failed_message": "Bağlantı güncellenemedi",
+        "update_failed_title": "Bağlantı güncellenmedi",
+        "removed_message": "Bağlantı başarıyla kaldırıldı",
+        "removed_title": "Bağlantı kaldırıldı",
+        "remove_failed_message": "Bağlantı kaldırılamadı",
+        "remove_failed_title": "Bağlantı kaldırılmadı"
+      },
+      "url_required": "URL gerekli",
+      "attach_from_drive": "Google Drive'dan ekle",
+      "drive": {
+        "config_missing": "Derleme sırasında VITE_GOOGLE_DRIVE_API_KEY ve VITE_GOOGLE_DRIVE_APP_ID değerlerini ayarlayın.",
+        "sign_in_required": "Drive'dan dosya eklemek için Google ile oturum açın.",
+        "open_failed": "Drive açılırken hata oluştu"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Filtreleri temizle",
+        "project_view": {
+          "title": "Görünümdeki iş öğeleri burada görünecek",
+          "description": "İş öğeleri, işin ayrı parçalarını takip etmenize yardımcı olur. İş öğeleriyle neler olduğunu, kimin üzerinde çalıştığını ve neyin tamamlandığını takip edebilirsiniz."
+        }
+      },
+      "cycle_add_failed": "Seçilen iş öğeleri döngüye eklenemedi. Lütfen tekrar deneyin.",
+      "module_added_success": "Seçilen iş öğeleri modüle başarıyla eklendi.",
+      "module_add_failed": "Seçilen iş öğeleri modüle eklenemedi. Lütfen tekrar deneyin.",
+      "filters": {
+        "sub_group_by": "Alt gruplama ölçütü",
+        "dropdown": "Açılır liste"
+      },
+      "gantt": {
+        "update_dates_failed": "İş öğesi tarihleri güncellenirken hata oluştu. Lütfen daha sonra tekrar deneyin.",
+        "block_from": "{date} tarihinden itibaren",
+        "block_till": "{date} tarihine kadar",
+        "block_range": "{start} - {end}"
+      },
+      "cannot_move_work_item": "İş öğesi taşınamıyor",
+      "not_allowed_to_move_work_item": "Bu iş öğesini taşıma yetkiniz yok",
+      "drag_drop_disabled_for_grouping": "Sürükle ve bırak, geçerli gruplama için devre dışı",
+      "only_current_project_selectable": "Yalnızca mevcut projedeki iş öğeleri seçilebilir.",
+      "kanban": {
+        "drop_to_delete": "İş öğesini silmek için buraya bırakın."
+      },
+      "add_existing_work_item": "Mevcut bir iş öğesi ekle",
+      "action_not_available": "İşlem kullanılamıyor",
+      "action_not_implemented": "{actionName} işlemi uygulanmadı.",
+      "remove_from_cycle": "Döngüden kaldır",
+      "remove_from_module": "Modülden kaldır",
+      "failed_to_perform_action": "Bu işlem gerçekleştirilemedi",
+      "calendar": {
+        "due_date_before_start_date": "Bitiş tarihi, iş öğesinin başlangıç tarihinden önce olamaz.",
+        "week_view": "Hafta görünümü"
+      },
+      "view_not_found": {
+        "title": "Görünüm mevcut değil",
+        "description": "Aradığınız görünüm mevcut değil veya bu görünümü görüntüleme izniniz yok."
+      },
+      "go_to_all_work_items": "Tüm iş öğelerine git",
+      "save_as": "Farklı kaydet",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# ek} other {# ek}}",
+        "link_count": "{count, plural, one {# bağlantı} other {# bağlantı}}",
+        "select_cycle": "Döngü seçin",
+        "select_labels": "Etiketleri seçin",
+        "select_modules": "Modülleri seçin",
+        "sub_work_item_count": "{count, plural, one {# alt iş öğesi} other {# alt iş öğesi}}"
+      },
+      "all_epics": "Tüm Epikler",
+      "cycle_completed_drop_error": "İş öğesi tamamlanmış döngülere taşınamaz"
     }
   },
   "sub_work_item": {

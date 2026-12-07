@@ -17,6 +17,7 @@ import {
 } from "@makeplane/propel/icons";
 // plane imports
 import { useTranslation } from "@plane/i18n";
+import type { TTranslationStore } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 import type { EIssuesStoreType, TIssue } from "@plane/types";
 import type { TContextMenuItem } from "@plane/blocks/context-menu";
@@ -55,12 +56,14 @@ export const stopQuickActionPropagation = (e: React.SyntheticEvent) => {
 // Generic helper function to handle optional function calls gracefully
 // Overload for functions without parameters
 export function handleOptionalAction(
+  t: TTranslationStore["t"],
   optionalFn: (() => void) | (() => Promise<void>) | undefined,
   actionName: string
 ): void;
 
 // Overload for functions with one parameter
 export function handleOptionalAction<T>(
+  t: TTranslationStore["t"],
   optionalFn: ((param: T) => void) | ((param: T) => Promise<void>) | undefined,
   actionName: string,
   param: T
@@ -68,6 +71,7 @@ export function handleOptionalAction<T>(
 
 // Implementation
 export function handleOptionalAction<T>(
+  t: TTranslationStore["t"],
   optionalFn: (() => void) | (() => Promise<void>) | ((param: T) => void) | ((param: T) => Promise<void>) | undefined,
   actionName: string,
   param?: T
@@ -81,8 +85,8 @@ export function handleOptionalAction<T>(
   } else {
     setToast({
       type: "error",
-      title: "Action not available",
-      message: `${actionName} action is not implemented.`,
+      title: t("issue.layout.action_not_available"),
+      message: t("issue.layout.action_not_implemented", { actionName }),
     });
   }
 }
@@ -119,6 +123,8 @@ export interface MenuItemFactoryProps {
 // Common action handlers hook
 export const useIssueActionHandlers = (props: MenuItemFactoryProps) => {
   const { issue, workspaceSlug, projectIdentifier, handleRestore } = props;
+  // plane hooks
+  const { t } = useTranslation();
 
   const workItemLink = useMemo(
     () =>
@@ -136,8 +142,8 @@ export const useIssueActionHandlers = (props: MenuItemFactoryProps) => {
     copyUrlToClipboard(workItemLink).then(() =>
       setToast({
         type: "success",
-        title: "Link copied",
-        message: "Work item link copied to clipboard",
+        title: t("link_copied"),
+        message: t("common.copied_to_clipboard"),
       })
     );
 
@@ -145,7 +151,7 @@ export const useIssueActionHandlers = (props: MenuItemFactoryProps) => {
 
   const handleIssueRestore = async () => {
     if (!handleRestore) {
-      handleOptionalAction(handleRestore, "Restore");
+      handleOptionalAction(t, handleRestore, t("common.actions.restore"));
       return;
     }
     await handleRestore()
@@ -153,15 +159,15 @@ export const useIssueActionHandlers = (props: MenuItemFactoryProps) => {
       .then(() => {
         setToast({
           type: "success",
-          title: "Restore success",
-          message: "Your work item can be found in project work items.",
+          title: t("issue.restore.success.title"),
+          message: t("issue.restore.success.message"),
         });
       })
       .catch(() => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Work item could not be restored. Please try again.",
+          title: t("toast.error"),
+          message: t("issue.restore.failed.message"),
         });
       });
   };
@@ -244,17 +250,17 @@ export const useMenuItemFactory = (props: MenuItemFactoryProps) => {
 
   const createRemoveFromCycleMenuItem = (): TContextMenuItem => ({
     key: "remove-from-cycle",
-    title: "Remove from cycle",
+    title: t("issue.layout.remove_from_cycle"),
     icon: CloseCircleOutline,
-    action: () => handleOptionalAction(handleRemoveFromView, "Remove from cycle"),
+    action: () => handleOptionalAction(t, handleRemoveFromView, t("issue.layout.remove_from_cycle")),
     shouldRender: isEditingAllowed,
   });
 
   const createRemoveFromModuleMenuItem = (): TContextMenuItem => ({
     key: "remove-from-module",
-    title: "Remove from module",
+    title: t("issue.layout.remove_from_module"),
     icon: CloseCircleOutline,
-    action: () => handleOptionalAction(handleRemoveFromView, "Remove from module"),
+    action: () => handleOptionalAction(t, handleRemoveFromView, t("issue.layout.remove_from_module")),
     shouldRender: isEditingAllowed,
   });
 
@@ -263,14 +269,14 @@ export const useMenuItemFactory = (props: MenuItemFactoryProps) => {
     title: t("common.actions.archive"),
     description: isInArchivableGroup ? undefined : t("issue.archive.description"),
     icon: ArchiveOutline,
-    action: () => handleOptionalAction(setArchiveIssueModal, "Archive", true),
+    action: () => handleOptionalAction(t, setArchiveIssueModal, t("common.actions.archive"), true),
     disabled: !isInArchivableGroup,
     shouldRender: isArchivingAllowed,
   });
 
   const createRestoreMenuItem = (): TContextMenuItem => ({
     key: "restore",
-    title: "Restore",
+    title: t("common.actions.restore"),
     icon: RestoreOutline,
     action: actionHandlers.handleIssueRestore,
     shouldRender: isRestoringAllowed,

@@ -73,7 +73,7 @@ export const IssueLinkCreateUpdateModal = observer(function IssueLinkCreateUpdat
 
   const handleDrivePick = async (onChangeUrl: (v: string) => void, onChangeTitle?: (v: string) => void) => {
     if (!driveCfg) {
-      setDriveError("Configure VITE_GOOGLE_DRIVE_API_KEY e VITE_GOOGLE_DRIVE_APP_ID no build.");
+      setDriveError(t("issue.links.drive.config_missing"));
       return;
     }
     setDriveError("");
@@ -83,7 +83,7 @@ export const IssueLinkCreateUpdateModal = observer(function IssueLinkCreateUpdat
       const gapi = (window as any).gapi;
       const token = gapi?.auth?.getAuthInstance()?.currentUser?.get()?.getAuthResponse()?.access_token;
       if (!token) {
-        setDriveError("Entre com o Google para anexar arquivos do Drive.");
+        setDriveError(t("issue.links.drive.sign_in_required"));
         return;
       }
       const file = await abrirDrivePicker(driveCfg, token);
@@ -92,7 +92,7 @@ export const IssueLinkCreateUpdateModal = observer(function IssueLinkCreateUpdat
         onChangeTitle?.(file.name);
       }
     } catch (e) {
-      setDriveError(e instanceof Error ? e.message : "Erro ao abrir o Drive");
+      setDriveError(e instanceof Error ? e.message : t("issue.links.drive.open_failed"));
     } finally {
       setDriveLoading(false);
     }
@@ -147,7 +147,7 @@ export const IssueLinkCreateUpdateModal = observer(function IssueLinkCreateUpdat
                       (title) => setValue("title", title)
                     )
                   }
-                  label="Anexar do Google Drive"
+                  label={t("issue.links.attach_from_drive")}
                 />
                 {driveError && <p className="text-xs text-danger-primary">{driveError}</p>}
               </div>
@@ -155,7 +155,7 @@ export const IssueLinkCreateUpdateModal = observer(function IssueLinkCreateUpdat
                 control={control}
                 name="url"
                 rules={{
-                  required: "URL is required",
+                  required: t("issue.links.url_required"),
                 }}
                 render={({ field: { value, onChange, ref } }) => (
                   <InputField
