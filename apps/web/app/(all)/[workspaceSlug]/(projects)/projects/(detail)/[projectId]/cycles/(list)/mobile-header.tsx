@@ -6,6 +6,7 @@
 
 import type React from "react";
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 // ui
 import type { ISvgIcons } from "@plane/blocks/icons";
 import { GridOutline, ListOutline, TimelineOutline } from "@makeplane/propel/icons";
@@ -20,26 +21,27 @@ import { useProject } from "@/hooks/store/use-project";
 const CYCLE_VIEW_LAYOUTS: {
   key: TCycleLayoutOptions;
   icon: React.FC<ISvgIcons>;
-  title: string;
+  i18n_title: string;
 }[] = [
   {
     key: "list",
     icon: ListOutline,
-    title: "List layout",
+    i18n_title: "project_modules.layout.list",
   },
   {
     key: "board",
     icon: GridOutline,
-    title: "Gallery layout",
+    i18n_title: "project_modules.layout.board",
   },
   {
     key: "gantt",
     icon: TimelineOutline,
-    title: "Timeline layout",
+    i18n_title: "project_modules.layout.timeline",
   },
 ];
 
 export const CyclesListMobileHeader = observer(function CyclesListMobileHeader() {
+  const { t } = useTranslation();
   const { currentProjectDetails } = useProject();
   // hooks
   const { updateDisplayFilters } = useCycleFilter();
@@ -57,7 +59,9 @@ export const CyclesListMobileHeader = observer(function CyclesListMobileHeader()
           >
             <span className="flex items-center gap-2">
               <ListOutline className="h-4 w-4" />
-              <span className="flex flex-grow justify-center text-body-xs-regular text-secondary">Layout</span>
+              <span className="flex flex-grow justify-center text-body-xs-regular text-secondary">
+                {t("common.layout")}
+              </span>
             </span>
           </MenuTrigger>
         </div>
@@ -67,7 +71,7 @@ export const CyclesListMobileHeader = observer(function CyclesListMobileHeader()
             return (
               <MenuItem
                 key={layout.key}
-                label={layout.title}
+                label={t(layout.i18n_title)}
                 icon={<Icon icon={<layout.icon className="size-3" />} />}
                 onClick={() => {
                   updateDisplayFilters(currentProjectDetails!.id, {

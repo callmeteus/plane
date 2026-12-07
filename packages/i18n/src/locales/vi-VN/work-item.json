@@ -472,7 +472,8 @@
       },
       "view_not_found": {
         "title": "Chế độ xem không tồn tại",
-        "description": "Chế độ xem bạn đang tìm không tồn tại hoặc bạn không có quyền xem."
+        "description": "Chế độ xem bạn đang tìm không tồn tại hoặc bạn không có quyền xem.",
+        "view_other_views": "Xem các chế độ xem khác"
       },
       "go_to_all_work_items": "Đi tới tất cả mục công việc",
       "save_as": "Lưu thành",
@@ -486,7 +487,8 @@
       },
       "all_epics": "Tất cả Epic",
       "cycle_completed_drop_error": "Không thể di chuyển mục công việc đến chu kỳ đã hoàn thành"
-    }
+    },
+    "toggle_workspace_level_search": "Bật/tắt tìm kiếm ở cấp không gian làm việc"
   },
   "sub_work_item": {
     "update": {
@@ -551,7 +553,11 @@
     "upgrade_banner": {
       "message": "Thay đổi trạng thái, mức ưu tiên và nhiều thứ khác cho nhiều mục công việc cùng lúc. Tiết kiệm trung bình ba phút cho mỗi thao tác.",
       "cta": "Nâng cấp lên One"
-    }
+    },
+    "select_at_least_one_work_item": "Vui lòng chọn ít nhất một mục công việc.",
+    "delete_success_message": "Đã xóa các mục công việc thành công!",
+    "deleting": "Đang xóa...",
+    "delete_selected": "Xóa các mục công việc đã chọn"
   },
   "recurring_work_items": {
     "settings": {

@@ -493,6 +493,7 @@
       "members": {
         "role_change_failed_title": "您目前還無法變更此角色。"
       }
-    }
+    },
+    "work_items_archived": "此專案中已封存 {count, plural, one {# 個工作事項} other {# 個工作事項}}"
   }
 }

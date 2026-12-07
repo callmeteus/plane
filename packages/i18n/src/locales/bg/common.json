@@ -894,5 +894,30 @@
       "save_as": "Запази като",
       "hide_filters": "Скрий филтрите"
     }
+  },
+  "image_upload": {
+    "title": "Качете изображение",
+    "drag_drop_idle": "Плъзнете и пуснете изображението тук",
+    "drag_drop_active": "Пуснете изображението тук, за да го качите",
+    "too_large": "Изображението не може да е по-голямо от 5 MB.",
+    "invalid_format": "Качете файл във валиден формат.",
+    "preview_alt": "Преглед на изображението",
+    "uploading": "Качване",
+    "not_uploaded_title": "Изображението не е качено",
+    "not_uploaded_message": "Изображението не можа да бъде качено",
+    "tab_images": "Изображения",
+    "tab_upload": "Качване",
+    "search_placeholder": "Търсене на изображения",
+    "select_image": "Избиране на изображение",
+    "select_image_with_description": "Избиране на изображение: {description}",
+    "select_cover_image": "Избиране на корично изображение {index}",
+    "cover_image_alt": "Корично изображение {index}",
+    "supported_formats": "Поддържани файлови формати: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Реално {title}",
+    "ideal_label": "Идеално {title}",
+    "x_axis_label": "Дата",
+    "y_axis_label": "Завършеност"
   }
 }

@@ -894,5 +894,30 @@
       "save_as": "Opslaan als",
       "hide_filters": "Filters verbergen"
     }
+  },
+  "image_upload": {
+    "title": "Afbeelding uploaden",
+    "drag_drop_idle": "Sleep een afbeelding hierheen",
+    "drag_drop_active": "Zet de afbeelding hier neer om te uploaden",
+    "too_large": "De afbeelding mag niet groter zijn dan 5 MB.",
+    "invalid_format": "Upload een bestand in een geldig formaat.",
+    "preview_alt": "Voorbeeld van de afbeelding",
+    "uploading": "Uploaden",
+    "not_uploaded_title": "Afbeelding niet geüpload",
+    "not_uploaded_message": "De afbeelding kon niet worden geüpload",
+    "tab_images": "Afbeeldingen",
+    "tab_upload": "Uploaden",
+    "search_placeholder": "Zoek naar afbeeldingen",
+    "select_image": "Afbeelding selecteren",
+    "select_image_with_description": "Afbeelding selecteren: {description}",
+    "select_cover_image": "Omslagafbeelding {index} selecteren",
+    "cover_image_alt": "Omslagafbeelding {index}",
+    "supported_formats": "Ondersteunde bestandsformaten: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Werkelijk {title}",
+    "ideal_label": "Ideaal {title}",
+    "x_axis_label": "Datum",
+    "y_axis_label": "Voltooiing"
   }
 }

@@ -176,7 +176,9 @@
       "updated_at": "Data modyfikacji"
     },
     "search_placeholder": "Szukaj stron",
-    "create_failed": "Nie udało się utworzyć strony. Spróbuj ponownie."
+    "create_failed": "Nie udało się utworzyć strony. Spróbuj ponownie.",
+    "view_other_pages": "Zobacz inne strony",
+    "create_failed_message": "Nie udało się utworzyć strony. Spróbuj ponownie."
   },
   "page_modals": {
     "delete": {

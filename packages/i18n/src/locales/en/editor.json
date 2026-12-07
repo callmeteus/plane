@@ -60,6 +60,20 @@
       "rewrite": "Rewrite",
       "use_this": "Use this",
       "refine": "Refine"
+    },
+    "assistant": {
+      "empty_task_message": "Please enter some task to get AI assistance.",
+      "use_response": "Use this response",
+      "generate_response": "Generate response",
+      "generate_again": "Generate again",
+      "generating_response": "Generating response...",
+      "content_label": "Content:",
+      "response_label": "Response:",
+      "no_response_message": "No response could be generated. This may be due to insufficient content or task information. Please try again.",
+      "prompt_placeholder_with_content": "Tell AI what action to perform on this content...",
+      "prompt_placeholder": "Ask AI anything...",
+      "generic_error": "Some error occurred. Please try again.",
+      "third_party_consent": "By using this feature, you consent to sharing the message with a 3rd party service."
     }
   },
   "formatting_toolbar": {

@@ -74,7 +74,7 @@ export function TabNavigationOverflowMenu({ overflowItems, isActive, tabPreferen
                   )}
                   <MenuItem
                     icon={<Icon icon={DefaultTabOutline} />}
-                    label={isDefault ? "Clear default" : "Set as default"}
+                    label={isDefault ? t("tab_navigation.clear_default") : t("work_item_types.settings.set_as_default")}
                     onClick={() => onToggleDefault(item.key)}
                   />
                 </MenuSubmenuContent>

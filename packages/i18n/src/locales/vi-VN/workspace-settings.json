@@ -591,6 +591,7 @@
         "title": "Chưa có nhập dữ liệu",
         "description": "Tìm tất cả các lần nhập trước đây và tải xuống chúng tại đây."
       }
-    }
+    },
+    "webhook_updated_successfully": "Đã cập nhật webhook thành công."
   }
 }

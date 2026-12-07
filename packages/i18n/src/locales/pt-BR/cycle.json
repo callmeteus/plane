@@ -56,7 +56,13 @@
       "content": "Tem certeza de que deseja arquivar o ciclo? Os itens arquivados podem ser restaurados depois.",
       "error": "Não foi possível arquivar o ciclo. Tente novamente."
     },
-    "transfer_work_items": "Transferir itens de trabalho"
+    "transfer_work_items": "Transferir itens de trabalho",
+    "not_found": {
+      "title": "O ciclo não existe",
+      "description": "O ciclo que você procura não existe ou foi excluído.",
+      "view_other_cycles": "Ver outros ciclos"
+    },
+    "work_items_in_cycle": "{count, plural, one {# item de trabalho} many {# itens de trabalho} other {# itens de trabalho}} neste ciclo"
   },
   "active_cycle_analytics": {
     "empty_state": {

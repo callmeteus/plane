@@ -60,6 +60,20 @@
       "rewrite": "Umschreiben",
       "use_this": "Übernehmen",
       "refine": "Verfeinern"
+    },
+    "assistant": {
+      "empty_task_message": "Bitte geben Sie eine Aufgabe ein, für die Sie KI-Unterstützung möchten.",
+      "use_response": "Diese Antwort verwenden",
+      "generate_response": "Antwort generieren",
+      "generate_again": "Erneut generieren",
+      "generating_response": "Antwort wird generiert...",
+      "content_label": "Inhalt:",
+      "response_label": "Antwort:",
+      "no_response_message": "Es konnte keine Antwort generiert werden. Möglicherweise fehlen ausreichende Inhalte oder Angaben zur Aufgabe. Bitte versuchen Sie es erneut.",
+      "prompt_placeholder_with_content": "Sagen Sie der KI, welche Aktion sie für diesen Inhalt ausführen soll...",
+      "prompt_placeholder": "Stellen Sie der KI eine Frage...",
+      "generic_error": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+      "third_party_consent": "Mit der Nutzung dieser Funktion stimmen Sie zu, dass die Nachricht an einen Drittanbieter-Dienst weitergegeben wird."
     }
   },
   "formatting_toolbar": {

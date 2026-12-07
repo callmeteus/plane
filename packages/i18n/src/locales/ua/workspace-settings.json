@@ -591,6 +591,7 @@
         "title": "Немає імпортів",
         "description": "Історія імпортів з'явиться тут."
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook успішно оновлено."
   }
 }

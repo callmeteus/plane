@@ -894,5 +894,30 @@
       "save_as": "Zapisz jako",
       "hide_filters": "Ukryj filtry"
     }
+  },
+  "image_upload": {
+    "title": "Prześlij obraz",
+    "drag_drop_idle": "Przeciągnij i upuść obraz tutaj",
+    "drag_drop_active": "Upuść obraz tutaj, aby go przesłać",
+    "too_large": "Obraz nie może być większy niż 5 MB.",
+    "invalid_format": "Prześlij plik w obsługiwanym formacie.",
+    "preview_alt": "Podgląd obrazu",
+    "uploading": "Przesyłanie",
+    "not_uploaded_title": "Nie przesłano obrazu",
+    "not_uploaded_message": "Nie udało się przesłać obrazu",
+    "tab_images": "Obrazy",
+    "tab_upload": "Prześlij",
+    "search_placeholder": "Szukaj obrazów",
+    "select_image": "Wybierz obraz",
+    "select_image_with_description": "Wybierz obraz: {description}",
+    "select_cover_image": "Wybierz obraz w tle {index}",
+    "cover_image_alt": "Obraz w tle {index}",
+    "supported_formats": "Obsługiwane formaty plików: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Rzeczywiste {title}",
+    "ideal_label": "Idealne {title}",
+    "x_axis_label": "Data",
+    "y_axis_label": "Ukończenie"
   }
 }

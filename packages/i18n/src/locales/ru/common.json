@@ -894,5 +894,30 @@
       "save_as": "Сохранить как",
       "hide_filters": "Скрыть фильтры"
     }
+  },
+  "image_upload": {
+    "title": "Загрузить изображение",
+    "drag_drop_idle": "Перетащите изображение сюда",
+    "drag_drop_active": "Отпустите изображение здесь, чтобы загрузить",
+    "too_large": "Размер изображения не может превышать 5 МБ.",
+    "invalid_format": "Загрузите файл допустимого формата.",
+    "preview_alt": "Предпросмотр изображения",
+    "uploading": "Загрузка",
+    "not_uploaded_title": "Изображение не загружено",
+    "not_uploaded_message": "Не удалось загрузить изображение",
+    "tab_images": "Изображения",
+    "tab_upload": "Загрузка",
+    "search_placeholder": "Искать изображения",
+    "select_image": "Выбрать изображение",
+    "select_image_with_description": "Выбрать изображение: {description}",
+    "select_cover_image": "Выбрать обложку {index}",
+    "cover_image_alt": "Обложка {index}",
+    "supported_formats": "Поддерживаемые форматы: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Факт {title}",
+    "ideal_label": "Идеал {title}",
+    "x_axis_label": "Дата",
+    "y_axis_label": "Завершено"
   }
 }

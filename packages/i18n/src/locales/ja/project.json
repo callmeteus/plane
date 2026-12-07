@@ -493,6 +493,7 @@
       "members": {
         "role_change_failed_title": "まだこのロールを変更できません。"
       }
-    }
+    },
+    "work_items_archived": "このプロジェクトにはアーカイブされた作業項目が{count, plural, one {#件} other {#件}}あります"
   }
 }

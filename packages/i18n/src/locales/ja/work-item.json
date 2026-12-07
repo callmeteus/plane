@@ -472,7 +472,8 @@
       },
       "view_not_found": {
         "title": "ビューが存在しません",
-        "description": "お探しのビューは存在しないか、表示する権限がありません。"
+        "description": "お探しのビューは存在しないか、表示する権限がありません。",
+        "view_other_views": "他のビューを表示"
       },
       "go_to_all_work_items": "すべての作業項目に移動",
       "save_as": "名前を付けて保存",
@@ -486,7 +487,8 @@
       },
       "all_epics": "すべてのエピック",
       "cycle_completed_drop_error": "完了したサイクルには作業項目を移動できません"
-    }
+    },
+    "toggle_workspace_level_search": "ワークスペースレベルの検索を切り替え"
   },
   "sub_work_item": {
     "update": {
@@ -551,7 +553,11 @@
     "upgrade_banner": {
       "message": "複数の作業項目の状態や優先度などを一括で変更できます。1回の操作につき平均3分を節約できます。",
       "cta": "One にアップグレード"
-    }
+    },
+    "select_at_least_one_work_item": "作業項目を少なくとも 1 つ選択してください。",
+    "delete_success_message": "作業項目を削除しました！",
+    "deleting": "削除中...",
+    "delete_selected": "選択した作業項目を削除"
   },
   "recurring_work_items": {
     "settings": {

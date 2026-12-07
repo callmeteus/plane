@@ -60,6 +60,20 @@
       "rewrite": "Herschrijven",
       "use_this": "Deze gebruiken",
       "refine": "Verfijnen"
+    },
+    "assistant": {
+      "empty_task_message": "Voer een taak in om AI-hulp te krijgen.",
+      "use_response": "Dit antwoord gebruiken",
+      "generate_response": "Antwoord genereren",
+      "generate_again": "Opnieuw genereren",
+      "generating_response": "Antwoord genereren...",
+      "content_label": "Inhoud:",
+      "response_label": "Antwoord:",
+      "no_response_message": "Er kon geen antwoord worden gegenereerd. Mogelijk ontbreekt er inhoud of taakinformatie. Probeer het opnieuw.",
+      "prompt_placeholder_with_content": "Vertel de AI welke actie er op deze inhoud moet worden uitgevoerd...",
+      "prompt_placeholder": "Stel de AI een vraag...",
+      "generic_error": "Er is een fout opgetreden. Probeer het opnieuw.",
+      "third_party_consent": "Door deze functie te gebruiken, ga je ermee akkoord dat het bericht wordt gedeeld met een externe dienst."
     }
   },
   "formatting_toolbar": {

@@ -176,7 +176,9 @@
       "updated_at": "Data modificării"
     },
     "search_placeholder": "Caută pagini",
-    "create_failed": "Pagina nu a putut fi creată. Încercați din nou."
+    "create_failed": "Pagina nu a putut fi creată. Încercați din nou.",
+    "view_other_pages": "Vedeți alte pagini",
+    "create_failed_message": "Pagina nu a putut fi creată. Încercați din nou."
   },
   "page_modals": {
     "delete": {

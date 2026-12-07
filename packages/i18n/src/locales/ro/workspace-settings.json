@@ -591,6 +591,7 @@
         "title": "Niciun import efectuat",
         "description": "Găsește aici toate importurile anterioare și descarcă-le."
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook-ul a fost actualizat cu succes."
   }
 }

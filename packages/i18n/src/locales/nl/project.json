@@ -493,6 +493,7 @@
       "members": {
         "role_change_failed_title": "Je kunt deze rol nog niet wijzigen."
       }
-    }
+    },
+    "work_items_archived": "{count, plural, one {# gearchiveerd werkitem} other {# gearchiveerde werkitems}} in dit project"
   }
 }

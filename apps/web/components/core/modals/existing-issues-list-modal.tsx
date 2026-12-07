@@ -138,6 +138,8 @@ export function ExistingIssuesListModal(props: Props) {
 
   useEffect(() => {
     handleSearch();
+    // handleSearch is recreated every render; listing it would refetch on every render, so only the inputs below trigger a search
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearchTerm, isOpen, isWorkspaceLevel, projectId, workspaceSlug]);
 
   const filteredIssues = issues.filter((issue) => !shouldHideIssue?.(issue));
@@ -186,7 +188,7 @@ export function ExistingIssuesListModal(props: Props) {
             {workspaceLevelToggle && (
               <>
                 <span className="h-5 border-s border-subtle" aria-hidden />
-                <Tooltip label="Toggle workspace level search" disabled={isMobile}>
+                <Tooltip label={t("issue.toggle_workspace_level_search")} disabled={isMobile}>
                   <div className="flex flex-shrink-0 items-center gap-2 text-body-xs-regular text-secondary">
                     <Switch
                       size="md"

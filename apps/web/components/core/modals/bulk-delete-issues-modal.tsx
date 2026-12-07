@@ -103,8 +103,8 @@ export const BulkDeleteIssuesModal = observer(function BulkDeleteIssuesModal(pro
     if (!data.delete_issue_ids || data.delete_issue_ids.length === 0) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Please select at least one work item.",
+        title: t("toast.error"),
+        message: t("bulk_operations.select_at_least_one_work_item"),
       });
       return;
     }
@@ -115,16 +115,17 @@ export const BulkDeleteIssuesModal = observer(function BulkDeleteIssuesModal(pro
       .then(() => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Work items deleted successfully!",
+          title: t("toast.success"),
+          message: t("bulk_operations.delete_success_message"),
         });
         handleClose();
+        return;
       })
       .catch(() =>
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Something went wrong. Please try again.",
+          title: t("toast.error"),
+          message: t("something_went_wrong_please_try_again"),
         })
       );
   };
@@ -211,7 +212,7 @@ export const BulkDeleteIssuesModal = observer(function BulkDeleteIssuesModal(pro
                 variant="danger"
                 size="md"
                 stretch="auto"
-                label={isSubmitting ? "Deleting..." : "Delete selected work items"}
+                label={isSubmitting ? t("bulk_operations.deleting") : t("bulk_operations.delete_selected")}
                 onClick={() => void handleSubmit(handleDelete)()}
                 loading={isSubmitting}
               />

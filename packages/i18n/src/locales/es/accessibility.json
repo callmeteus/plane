@@ -24,7 +24,8 @@
       "close_project_menu": "Cerrar menú de proyecto",
       "collapse_sidebar": "Colapsar barra lateral",
       "expand_sidebar": "Expandir barra lateral",
-      "edition_badge": "Abrir modal de planes de pago"
+      "edition_badge": "Abrir modal de planes de pago",
+      "toggle_sidebar": "Mostrar u ocultar la barra lateral"
     },
     "auth_forms": {
       "clear_email": "Limpiar correo electrónico",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "Más acciones",
-      "remove": "Eliminar"
+      "remove": "Eliminar",
+      "select_all_in_group": "Seleccionar todo en el grupo",
+      "select_work_item": "Seleccionar elemento de trabajo"
     },
     "color_picker": {
       "open": "Abrir selector de color",

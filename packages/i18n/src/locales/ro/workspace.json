@@ -48,7 +48,8 @@
         "title": "Eroare",
         "message": "Spațiul de lucru nu a putut fi creat. Te rugăm să încerci din nou."
       }
-    }
+    },
+    "creation_disabled_alt": "Crearea spațiilor de lucru este dezactivată"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Schiță ștearsă"
       }
-    }
+    },
+    "page_title": "Ciornă a spațiului de lucru"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Sarcini"
+  },
+  "workspace_invitation": {
+    "description": "Spațiul de lucru este locul în care se pot crea proiecte, colabora la activități și organiza diferite fluxuri de lucru în contul Plane.",
+    "not_found_title": "INVITAȚIE NEGĂSITĂ",
+    "invited_title": "Ați fost invitat în spațiul de lucru {workspace}",
+    "already_member_title": "Sunteți deja membru al spațiului de lucru {workspace}",
+    "inactive_title": "Acest link de invitație nu mai este activ.",
+    "continue_to_home": "Continuați către pagina principală",
+    "sign_in_to_continue": "Conectați-vă pentru a continua",
+    "join_community": "Alăturați-vă comunității noastre de creatori activi",
+    "start_empty_project": "Sau începeți de la un proiect gol",
+    "accept": "Acceptați",
+    "ignore": "Ignorați"
   }
 }

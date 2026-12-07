@@ -48,7 +48,8 @@
         "title": "Hata",
         "message": "Çalışma alanı oluşturulamadı. Lütfen tekrar deneyin."
       }
-    }
+    },
+    "creation_disabled_alt": "Çalışma alanı oluşturma devre dışı"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Taslak silindi"
       }
-    }
+    },
+    "page_title": "Çalışma Alanı Taslağı"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Görevler"
+  },
+  "workspace_invitation": {
+    "description": "Çalışma Alanınız; proje oluşturduğunuz, iş öğeleri üzerinde birlikte çalıştığınız ve Plane hesabınızda farklı iş akışlarını düzenlediğiniz yerdir.",
+    "not_found_title": "DAVETİYE BULUNAMADI",
+    "invited_title": "{workspace} çalışma alanına davet edildiniz",
+    "already_member_title": "Zaten {workspace} çalışma alanının üyesisiniz",
+    "inactive_title": "Bu davet bağlantısı artık etkin değil.",
+    "continue_to_home": "Ana sayfaya devam et",
+    "sign_in_to_continue": "Devam etmek için oturum açın",
+    "join_community": "Etkin içerik üreticilerinden oluşan topluluğumuza katılın",
+    "start_empty_project": "Ya da boş bir projeyle başlayın",
+    "accept": "Kabul et",
+    "ignore": "Yoksay"
   }
 }

@@ -53,6 +53,12 @@
       "added": "Aggiunto {time}",
       "added_by": "Aggiunto {time} da {name}",
       "added_by_bot": "Aggiunto {time} da {name} Bot"
-    }
+    },
+    "not_found": {
+      "title": "Il modulo non esiste",
+      "description": "Il modulo che sta cercando non esiste o è stato eliminato.",
+      "view_other_modules": "Visualizza altri moduli"
+    },
+    "work_items_in_module": "{count, plural, one {# elemento di lavoro} many {# elementi di lavoro} other {# elementi di lavoro}} in questo modulo"
   }
 }

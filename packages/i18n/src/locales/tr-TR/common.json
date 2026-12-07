@@ -894,5 +894,30 @@
       "save_as": "Farklı kaydet",
       "hide_filters": "Filtreleri gizle"
     }
+  },
+  "image_upload": {
+    "title": "Resim yükle",
+    "drag_drop_idle": "Resmi buraya sürükleyip bırakın",
+    "drag_drop_active": "Yüklemek için resmi buraya bırakın",
+    "too_large": "Resim boyutu 5 MB'ı geçemez.",
+    "invalid_format": "Lütfen geçerli bir biçimde dosya yükleyin.",
+    "preview_alt": "Resim önizlemesi",
+    "uploading": "Yükleniyor",
+    "not_uploaded_title": "Resim yüklenmedi",
+    "not_uploaded_message": "Resim yüklenemedi",
+    "tab_images": "Resimler",
+    "tab_upload": "Yükle",
+    "search_placeholder": "Resim ara",
+    "select_image": "Resim seç",
+    "select_image_with_description": "Resim seç: {description}",
+    "select_cover_image": "Kapak resmi {index} seç",
+    "cover_image_alt": "Kapak resmi {index}",
+    "supported_formats": "Desteklenen dosya biçimleri: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Gerçek {title}",
+    "ideal_label": "İdeal {title}",
+    "x_axis_label": "Tarih",
+    "y_axis_label": "Tamamlanma"
   }
 }

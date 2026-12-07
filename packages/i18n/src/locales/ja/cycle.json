@@ -56,7 +56,13 @@
       "content": "サイクルをアーカイブしてもよろしいですか？アーカイブしたものは後から復元できます。",
       "error": "サイクルをアーカイブできませんでした。もう一度お試しください。"
     },
-    "transfer_work_items": "作業項目を転送"
+    "transfer_work_items": "作業項目を転送",
+    "not_found": {
+      "title": "サイクルが存在しません",
+      "description": "お探しのサイクルは存在しないか、削除されています。",
+      "view_other_cycles": "他のサイクルを表示"
+    },
+    "work_items_in_cycle": "このサイクルには作業項目が{count, plural, one {#件} other {#件}}あります"
   },
   "active_cycle_analytics": {
     "empty_state": {

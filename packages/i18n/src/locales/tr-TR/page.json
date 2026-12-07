@@ -176,7 +176,9 @@
       "updated_at": "Değiştirilme tarihi"
     },
     "search_placeholder": "Sayfalarda ara",
-    "create_failed": "Sayfa oluşturulamadı. Lütfen tekrar deneyin."
+    "create_failed": "Sayfa oluşturulamadı. Lütfen tekrar deneyin.",
+    "view_other_pages": "Diğer sayfaları görüntüle",
+    "create_failed_message": "Sayfa oluşturulamadı. Lütfen tekrar deneyin."
   },
   "page_modals": {
     "delete": {

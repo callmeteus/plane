@@ -60,6 +60,20 @@
       "rewrite": "Tulis ulang",
       "use_this": "Gunakan ini",
       "refine": "Perbaiki"
+    },
+    "assistant": {
+      "empty_task_message": "Masukkan tugas untuk mendapatkan bantuan AI.",
+      "use_response": "Gunakan respons ini",
+      "generate_response": "Buat respons",
+      "generate_again": "Buat ulang",
+      "generating_response": "Membuat respons...",
+      "content_label": "Konten:",
+      "response_label": "Respons:",
+      "no_response_message": "Respons tidak dapat dibuat. Konten atau informasi tugas mungkin kurang. Silakan coba lagi.",
+      "prompt_placeholder_with_content": "Beri tahu AI tindakan apa yang harus dilakukan pada konten ini...",
+      "prompt_placeholder": "Tanyakan apa saja kepada AI...",
+      "generic_error": "Terjadi kesalahan. Silakan coba lagi.",
+      "third_party_consent": "Dengan menggunakan fitur ini, Anda menyetujui pembagian pesan dengan layanan pihak ketiga."
     }
   },
   "formatting_toolbar": {

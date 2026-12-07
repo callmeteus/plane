@@ -894,5 +894,30 @@
       "save_as": "另存為",
       "hide_filters": "隱藏篩選器"
     }
+  },
+  "image_upload": {
+    "title": "上傳圖片",
+    "drag_drop_idle": "將圖片拖放到此處",
+    "drag_drop_active": "將圖片放到此處即可上傳",
+    "too_large": "圖片大小不能超過 5 MB。",
+    "invalid_format": "請上傳有效格式的檔案。",
+    "preview_alt": "圖片預覽",
+    "uploading": "正在上傳",
+    "not_uploaded_title": "圖片未上傳",
+    "not_uploaded_message": "無法上傳圖片",
+    "tab_images": "圖片",
+    "tab_upload": "上傳",
+    "search_placeholder": "搜尋圖片",
+    "select_image": "選取圖片",
+    "select_image_with_description": "選取圖片：{description}",
+    "select_cover_image": "選取封面圖片 {index}",
+    "cover_image_alt": "封面圖片 {index}",
+    "supported_formats": "支援的檔案格式：.jpeg、.jpg、.png、.webp"
+  },
+  "progress_chart": {
+    "current_label": "實際{title}",
+    "ideal_label": "理想{title}",
+    "x_axis_label": "日期",
+    "y_axis_label": "完成度"
   }
 }

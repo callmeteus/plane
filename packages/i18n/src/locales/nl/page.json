@@ -176,7 +176,9 @@
       "updated_at": "Datum gewijzigd"
     },
     "search_placeholder": "Pagina's zoeken",
-    "create_failed": "Pagina kon niet worden aangemaakt. Probeer het opnieuw."
+    "create_failed": "Pagina kon niet worden aangemaakt. Probeer het opnieuw.",
+    "view_other_pages": "Andere pagina's bekijken",
+    "create_failed_message": "De pagina kon niet worden aangemaakt. Probeer het opnieuw."
   },
   "page_modals": {
     "delete": {

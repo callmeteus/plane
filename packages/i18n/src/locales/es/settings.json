@@ -153,7 +153,8 @@
         "title": "Aún no hay elementos de trabajo",
         "description": "Suscríbete a los elementos de trabajo que te interesen, rastréalos todos aquí."
       }
-    }
+    },
+    "activity_page_title": "Perfil - Actividad"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Tema personalizado"
       }
-    }
+    },
+    "choose_color_mode": "Elija el modo de color",
+    "light_mode": "Modo claro",
+    "dark_mode": "Modo oscuro",
+    "neutral_color_required": "El color neutro es obligatorio",
+    "brand_color_required": "El color de marca es obligatorio",
+    "enter_valid_hex_code": "Introduzca un código hexadecimal válido",
+    "reloading_to_apply": "Recargando para aplicar los cambios...",
+    "generating": "Generando",
+    "import_config": "Importar configuración",
+    "download_config": "Descargar configuración",
+    "config_imported": "Configuración del tema importada correctamente",
+    "config_import_failed": "No se pudo importar la configuración del tema",
+    "config_downloaded": "Configuración del tema descargada correctamente.",
+    "config_download_failed": "No se pudo descargar la configuración del tema.",
+    "import_error_missing_fields": "Faltan campos obligatorios: primary y background",
+    "import_error_invalid_brand_color": "Formato hexadecimal del color de marca no válido",
+    "import_error_invalid_neutral_color": "Formato hexadecimal del color neutro no válido",
+    "import_error_invalid_theme_mode": "Modo de tema no válido. Debe ser un booleano."
   }
 }

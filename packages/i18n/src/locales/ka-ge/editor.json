@@ -60,6 +60,20 @@
       "rewrite": "Rewrite",
       "use_this": "Use this",
       "refine": "Refine"
+    },
+    "assistant": {
+      "empty_task_message": "შეიყვანეთ დავალება, რომ მიიღოთ AI-ს დახმარება.",
+      "use_response": "ამ პასუხის გამოყენება",
+      "generate_response": "პასუხის შექმნა",
+      "generate_again": "ხელახლა შექმნა",
+      "generating_response": "პასუხი იქმნება...",
+      "content_label": "შინაარსი:",
+      "response_label": "პასუხი:",
+      "no_response_message": "პასუხის შექმნა ვერ მოხერხდა. შესაძლოა შინაარსი ან დავალების ინფორმაცია არასაკმარისია. სცადეთ ხელახლა.",
+      "prompt_placeholder_with_content": "უთხარით AI-ს, რა მოქმედება შეასრულოს ამ შინაარსზე...",
+      "prompt_placeholder": "ჰკითხეთ AI-ს ნებისმიერი რამ...",
+      "generic_error": "მოხდა შეცდომა. სცადეთ ხელახლა.",
+      "third_party_consent": "ამ ფუნქციის გამოყენებით თანხმდებით, რომ შეტყობინება გაზიარდეს მესამე მხარის სერვისთან."
     }
   },
   "formatting_toolbar": {

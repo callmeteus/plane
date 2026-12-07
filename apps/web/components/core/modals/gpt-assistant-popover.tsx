@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import type React from "react";
 import { useEffect, useEffectEvent, useState, useRef } from "react";
 import { Controller, useForm } from "react-hook-form"; // services
@@ -44,6 +45,7 @@ type FormData = {
 };
 
 export function GptAssistantPopover(props: Props) {
+  const { t } = useTranslation();
   const {
     isOpen,
     handleClose,
@@ -91,11 +93,11 @@ export function GptAssistantPopover(props: Props) {
     const errorMessage =
       err?.status === 429
         ? error || "You have reached the maximum number of requests of 50 requests per month per user."
-        : error || "Some error occurred. Please try again.";
+        : error || t("ai_block.assistant.generic_error");
 
     setToast({
       type: "error",
-      title: "Error!",
+      title: t("toast.error"),
       message: errorMessage,
     });
 
@@ -121,8 +123,8 @@ export function GptAssistantPopover(props: Props) {
   const handleInvalidTask = () => {
     setToast({
       type: "error",
-      title: "Error!",
-      message: "Please enter some task to get AI assistance.",
+      title: t("toast.error"),
+      message: t("ai_block.assistant.empty_task_message"),
     });
   };
 
@@ -174,7 +176,7 @@ export function GptAssistantPopover(props: Props) {
       variant="primary"
       size="sm"
       stretch="auto"
-      label="Use this response"
+      label={t("ai_block.assistant.use_response")}
       onClick={() => {
         onResponse(response);
         onClose();
@@ -183,10 +185,10 @@ export function GptAssistantPopover(props: Props) {
   );
 
   const generateResponseButtonText = isSubmitting
-    ? "Generating response..."
+    ? t("ai_block.assistant.generating_response")
     : response === ""
-      ? "Generate response"
-      : "Generate again";
+      ? t("ai_block.assistant.generate_response")
+      : t("ai_block.assistant.generate_again");
 
   return (
     <div className="relative w-min text-left">
@@ -217,7 +219,7 @@ export function GptAssistantPopover(props: Props) {
               <div className="vertical-scroll-enable max-h-72 space-y-4 overflow-y-auto">
                 {prompt && (
                   <div className="text-body-xs-regular">
-                    Content:
+                    {t("ai_block.assistant.content_label")}
                     <RichTextEditor
                       editable={false}
                       id="ai-assistant-content"
@@ -232,7 +234,7 @@ export function GptAssistantPopover(props: Props) {
                 )}
                 {response !== "" && (
                   <div className="page-block-section max-h-[8rem] text-body-xs-regular">
-                    Response:
+                    {t("ai_block.assistant.response_label")}
                     <RichTextEditor
                       editable={false}
                       id="ai-assistant-response"
@@ -246,8 +248,7 @@ export function GptAssistantPopover(props: Props) {
                 )}
                 {invalidResponse && (
                   <div className="text-body-xs-regular text-danger-primary">
-                    No response could be generated. This may be due to insufficient content or task information. Please
-                    try again.
+                    {t("ai_block.assistant.no_response_message")}
                   </div>
                 )}
               </div>
@@ -265,11 +266,12 @@ export function GptAssistantPopover(props: Props) {
                     value={value}
                     onChange={onChange}
                     ref={ref}
-                    placeholder={`${
+                    placeholder={
                       prompt && prompt !== ""
-                        ? "Tell AI what action to perform on this content..."
-                        : "Ask AI anything..."
-                    }`}
+                        ? t("ai_block.assistant.prompt_placeholder_with_content")
+                        : t("ai_block.assistant.prompt_placeholder")
+                    }
+                    // oxlint-disable-next-line jsx-a11y/no-autofocus -- the prompt field is focused only after the user explicitly opens the assistant
                     autoFocus
                   />
                 </InputGroup>
@@ -282,7 +284,7 @@ export function GptAssistantPopover(props: Props) {
                 <>
                   <div className="flex items-center justify-center gap-2 text-body-xs-regular text-tertiary">
                     <WarningCircleOutline className="h-4 w-4" />
-                    <p>By using this feature, you consent to sharing the message with a 3rd party service. </p>
+                    <p>{t("ai_block.assistant.third_party_consent")}</p>
                   </div>
                 </>
               )}

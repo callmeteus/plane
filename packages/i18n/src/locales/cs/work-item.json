@@ -472,7 +472,8 @@
       },
       "view_not_found": {
         "title": "Pohled neexistuje",
-        "description": "Pohled, který hledáte, neexistuje nebo nemáte oprávnění jej zobrazit."
+        "description": "Pohled, který hledáte, neexistuje nebo nemáte oprávnění jej zobrazit.",
+        "view_other_views": "Zobrazit další pohledy"
       },
       "go_to_all_work_items": "Přejít na všechny pracovní položky",
       "save_as": "Uložit jako",
@@ -486,7 +487,8 @@
       },
       "all_epics": "Všechny epiky",
       "cycle_completed_drop_error": "Položku práce nelze přesunout do dokončených cyklů"
-    }
+    },
+    "toggle_workspace_level_search": "Přepnout vyhledávání na úrovni pracovního prostoru"
   },
   "sub_work_item": {
     "update": {
@@ -551,7 +553,11 @@
     "upgrade_banner": {
       "message": "Měňte stav, prioritu a další vlastnosti u více pracovních položek najednou. V průměru ušetříte tři minuty na operaci.",
       "cta": "Upgradovat na One"
-    }
+    },
+    "select_at_least_one_work_item": "Vyberte alespoň jednu pracovní položku.",
+    "delete_success_message": "Pracovní položky byly úspěšně smazány!",
+    "deleting": "Mazání...",
+    "delete_selected": "Smazat vybrané pracovní položky"
   },
   "recurring_work_items": {
     "settings": {

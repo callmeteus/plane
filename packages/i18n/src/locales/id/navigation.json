@@ -32,5 +32,29 @@
     "upgrade_plan": "Tingkatkan paket",
     "plane_pro": "Plane Pro",
     "business": "Bisnis"
+  },
+  "app_rail": {
+    "icon_only": "Hanya ikon",
+    "icon_with_name": "Ikon dengan nama",
+    "dock": "Sematkan App Rail",
+    "undock": "Lepas App Rail"
+  },
+  "tab_navigation": {
+    "clear_default": "Hapus sebagai default",
+    "hide_in_more_menu": "Sembunyikan di menu Lainnya",
+    "default_tab_updated": "Tab default berhasil diperbarui.",
+    "default_tab_update_failed": "Tab default tidak dapat diperbarui. Silakan coba lagi nanti.",
+    "hide_tab_failed": "Tab tidak dapat disembunyikan. Silakan coba lagi nanti.",
+    "something_went_wrong_later": "Terjadi kesalahan. Silakan coba lagi nanti."
+  },
+  "project_actions": {
+    "copy_failed_title": "Gagal menyalin",
+    "copy_failed_message": "Kami tidak dapat menyalin tautan. Silakan coba lagi.",
+    "link_copied_message": "Tautan proyek disalin ke papan klip."
+  },
+  "customize_navigation_dialog": {
+    "description": "Item yang dipilih akan selalu terlihat di sidebar Anda. Anda tetap dapat menemukan item lain kapan saja dari menu Lainnya. Perubahan ini bersifat pribadi dan tidak memengaruhi anggota lain di ruang kerja Anda.",
+    "accordion_description": "Tab fitur akan tampil sebagai item bersarang di bawah proyek dan berfungsi seperti akordeon.",
+    "tabbed_description": "Tab fitur akan tampil sebagai tab horizontal di dalam proyek."
   }
 }

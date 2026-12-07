@@ -591,6 +591,7 @@
         "title": "Žiadne importy",
         "description": "Tu nájdete históriu importov."
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook bol úspešne aktualizovaný."
   }
 }

@@ -153,7 +153,8 @@
         "title": "Все още няма работни елементи",
         "description": "Абонирайте се за работните елементи, които ви интересуват, и ги проследявайте всички тук."
       }
-    }
+    },
+    "activity_page_title": "Профил - Активност"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Персонализирана тема"
       }
-    }
+    },
+    "choose_color_mode": "Изберете цветови режим",
+    "light_mode": "Светъл режим",
+    "dark_mode": "Тъмен режим",
+    "neutral_color_required": "Неутралният цвят е задължителен",
+    "brand_color_required": "Цветът на марката е задължителен",
+    "enter_valid_hex_code": "Въведете валиден hex код",
+    "reloading_to_apply": "Презареждане, за да се приложат промените...",
+    "generating": "Генериране",
+    "import_config": "Импортиране на конфигурация",
+    "download_config": "Изтегляне на конфигурация",
+    "config_imported": "Конфигурацията на темата е импортирана успешно",
+    "config_import_failed": "Конфигурацията на темата не можа да се импортира",
+    "config_downloaded": "Конфигурацията на темата е изтеглена успешно.",
+    "config_download_failed": "Конфигурацията на темата не можа да се изтегли.",
+    "import_error_missing_fields": "Липсват задължителни полета: primary и background",
+    "import_error_invalid_brand_color": "Невалиден hex формат за цвят на марката",
+    "import_error_invalid_neutral_color": "Невалиден hex формат за неутрален цвят",
+    "import_error_invalid_theme_mode": "Невалиден режим на темата. Трябва да е булева стойност."
   }
 }

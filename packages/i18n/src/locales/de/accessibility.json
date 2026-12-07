@@ -24,7 +24,8 @@
       "close_project_menu": "Projekt-Menü schließen",
       "collapse_sidebar": "Seitenleiste einklappen",
       "expand_sidebar": "Seitenleiste ausklappen",
-      "edition_badge": "Modal für kostenpflichtige Pläne öffnen"
+      "edition_badge": "Modal für kostenpflichtige Pläne öffnen",
+      "toggle_sidebar": "Seitenleiste ein- oder ausblenden"
     },
     "auth_forms": {
       "clear_email": "E-Mail löschen",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "Weitere Aktionen",
-      "remove": "Entfernen"
+      "remove": "Entfernen",
+      "select_all_in_group": "Alle in der Gruppe auswählen",
+      "select_work_item": "Arbeitselement auswählen"
     },
     "color_picker": {
       "open": "Farbwähler öffnen",

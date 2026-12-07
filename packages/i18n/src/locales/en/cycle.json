@@ -56,7 +56,13 @@
       "content": "Are you sure you want to archive the cycle? All your archives can be restored later.",
       "error": "Cycle could not be archived. Please try again."
     },
-    "transfer_work_items": "Transfer work items"
+    "transfer_work_items": "Transfer work items",
+    "not_found": {
+      "title": "Cycle does not exist",
+      "description": "The cycle you are looking for does not exist or has been deleted.",
+      "view_other_cycles": "View other cycles"
+    },
+    "work_items_in_cycle": "There are {count, plural, one {# work item} other {# work items}} in this cycle"
   },
   "active_cycle_analytics": {
     "empty_state": {

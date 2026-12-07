@@ -48,7 +48,8 @@
         "title": "Błąd",
         "message": "Nie udało się utworzyć przestrzeni roboczej. Spróbuj ponownie."
       }
-    }
+    },
+    "creation_disabled_alt": "Tworzenie przestrzeni roboczych jest wyłączone"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Szkic usunięto"
       }
-    }
+    },
+    "page_title": "Szkic przestrzeni roboczej"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Zadania"
+  },
+  "workspace_invitation": {
+    "description": "Przestrzeń robocza to miejsce, w którym można tworzyć projekty, współpracować nad elementami pracy i organizować różne strumienie pracy na koncie Plane.",
+    "not_found_title": "ZAPROSZENIE NIE ZOSTAŁO ZNALEZIONE",
+    "invited_title": "Zaproszenie do przestrzeni roboczej {workspace}",
+    "already_member_title": "Członkostwo w przestrzeni roboczej {workspace} już istnieje",
+    "inactive_title": "Ten link do zaproszenia nie jest już aktywny.",
+    "continue_to_home": "Przejdź do strony głównej",
+    "sign_in_to_continue": "Zaloguj się, aby kontynuować",
+    "join_community": "Dołącz do naszej społeczności aktywnych twórców",
+    "start_empty_project": "Lub zacznij od pustego projektu",
+    "accept": "Akceptuj",
+    "ignore": "Ignoruj"
   }
 }

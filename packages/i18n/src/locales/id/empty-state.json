@@ -21,6 +21,17 @@
       "title": "Kesalahan server",
       "description": "Kami tidak dapat terhubung dan mengambil data dari server kami. Jangan khawatir, kami sedang menanganinya.",
       "cta_primary": "Coba muat ulang"
+    },
+    "error_page": {
+      "title": "🚧 Sepertinya terjadi kesalahan!",
+      "description": "Kami mencatat kesalahan ini secara otomatis dan sedang berupaya mengembalikan layanan. Jika masalah berlanjut, silakan hubungi kami. Sementara itu, coba muat ulang halaman.",
+      "contact_support": "Hubungi Dukungan",
+      "status_page": "Halaman Status",
+      "reload": "Muat ulang"
+    },
+    "not_found_page": {
+      "title": "Ups! Terjadi kesalahan.",
+      "description": "Maaf, halaman yang Anda cari tidak dapat ditemukan. Halaman tersebut mungkin telah dihapus, diganti namanya, atau sedang tidak tersedia."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Tambah status",
         "description": "Pilih status yang dilalui item kerja."
       }
+    },
+    "projects": {
+      "title": "Belum ada proyek",
+      "description": "Proyek menjadi fondasi pekerjaan yang berorientasi pada tujuan. Dengan proyek, Anda dapat mengelola tim, tugas, dan semua yang dibutuhkan untuk menyelesaikan pekerjaan.",
+      "learn_more": "Pelajari selengkapnya tentang proyek"
     }
   }
 }

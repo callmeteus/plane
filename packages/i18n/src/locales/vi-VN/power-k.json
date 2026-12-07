@@ -192,6 +192,7 @@
       "miscellaneous": "Khác",
       "preferences": "Tùy chọn",
       "help": "Trợ giúp"
-    }
+    },
+    "commands_search_placeholder": "Tìm kiếm lệnh..."
   }
 }

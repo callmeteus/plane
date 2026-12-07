@@ -24,7 +24,8 @@
       "close_project_menu": "Đóng menu dự án",
       "collapse_sidebar": "Thu gọn thanh bên",
       "expand_sidebar": "Mở rộng thanh bên",
-      "edition_badge": "Mở modal gói trả phí"
+      "edition_badge": "Mở modal gói trả phí",
+      "toggle_sidebar": "Hiện hoặc ẩn thanh bên"
     },
     "auth_forms": {
       "clear_email": "Xóa email",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "Thao tác khác",
-      "remove": "Xóa"
+      "remove": "Xóa",
+      "select_all_in_group": "Chọn tất cả trong nhóm",
+      "select_work_item": "Chọn mục công việc"
     },
     "color_picker": {
       "open": "Mở bộ chọn màu",

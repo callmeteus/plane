@@ -153,7 +153,8 @@
         "title": "作業項目がまだありません",
         "description": "興味のある作業項目を購読して、ここですべてを追跡できます。"
       }
-    }
+    },
+    "activity_page_title": "プロフィール - アクティビティ"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "カスタムテーマ"
       }
-    }
+    },
+    "choose_color_mode": "カラーモードを選択",
+    "light_mode": "ライトモード",
+    "dark_mode": "ダークモード",
+    "neutral_color_required": "ニュートラルカラーは必須です",
+    "brand_color_required": "ブランドカラーは必須です",
+    "enter_valid_hex_code": "有効な 16 進数のカラーコードを入力してください",
+    "reloading_to_apply": "変更を適用するために再読み込みしています...",
+    "generating": "生成中",
+    "import_config": "設定をインポート",
+    "download_config": "設定をダウンロード",
+    "config_imported": "テーマ設定をインポートしました",
+    "config_import_failed": "テーマ設定のインポートに失敗しました",
+    "config_downloaded": "テーマ設定をダウンロードしました。",
+    "config_download_failed": "テーマ設定のダウンロードに失敗しました。",
+    "import_error_missing_fields": "必須項目がありません: primary と background",
+    "import_error_invalid_brand_color": "ブランドカラーの 16 進数形式が無効です",
+    "import_error_invalid_neutral_color": "ニュートラルカラーの 16 進数形式が無効です",
+    "import_error_invalid_theme_mode": "テーマモードが無効です。真偽値（boolean）である必要があります。"
   }
 }

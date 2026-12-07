@@ -472,7 +472,8 @@
       },
       "view_not_found": {
         "title": "보기가 존재하지 않습니다",
-        "description": "찾고 있는 보기가 존재하지 않거나 해당 보기를 볼 권한이 없습니다."
+        "description": "찾고 있는 보기가 존재하지 않거나 해당 보기를 볼 권한이 없습니다.",
+        "view_other_views": "다른 뷰 보기"
       },
       "go_to_all_work_items": "모든 작업 항목으로 이동",
       "save_as": "다른 이름으로 저장",
@@ -486,7 +487,8 @@
       },
       "all_epics": "모든 에픽",
       "cycle_completed_drop_error": "완료된 사이클로는 작업 항목을 이동할 수 없습니다"
-    }
+    },
+    "toggle_workspace_level_search": "워크스페이스 수준 검색 전환"
   },
   "sub_work_item": {
     "update": {
@@ -551,7 +553,11 @@
     "upgrade_banner": {
       "message": "여러 작업 항목의 상태, 우선순위 등을 한 번에 변경할 수 있습니다. 작업당 평균 3분을 절약합니다.",
       "cta": "One으로 업그레이드"
-    }
+    },
+    "select_at_least_one_work_item": "작업 항목을 하나 이상 선택하세요.",
+    "delete_success_message": "작업 항목이 삭제되었습니다!",
+    "deleting": "삭제 중...",
+    "delete_selected": "선택한 작업 항목 삭제"
   },
   "recurring_work_items": {
     "settings": {

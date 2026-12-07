@@ -56,7 +56,13 @@
       "content": "确定要归档此周期吗？所有归档内容之后都可以恢复。",
       "error": "无法归档周期，请重试。"
     },
-    "transfer_work_items": "转移工作项"
+    "transfer_work_items": "转移工作项",
+    "not_found": {
+      "title": "周期不存在",
+      "description": "您要查找的周期不存在或已被删除。",
+      "view_other_cycles": "查看其他周期"
+    },
+    "work_items_in_cycle": "此周期中有 {count, plural, one {# 个工作项} other {# 个工作项}}"
   },
   "active_cycle_analytics": {
     "empty_state": {

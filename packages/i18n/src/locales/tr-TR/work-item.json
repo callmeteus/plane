@@ -472,7 +472,8 @@
       },
       "view_not_found": {
         "title": "Görünüm mevcut değil",
-        "description": "Aradığınız görünüm mevcut değil veya bu görünümü görüntüleme izniniz yok."
+        "description": "Aradığınız görünüm mevcut değil veya bu görünümü görüntüleme izniniz yok.",
+        "view_other_views": "Diğer görünümleri görüntüle"
       },
       "go_to_all_work_items": "Tüm iş öğelerine git",
       "save_as": "Farklı kaydet",
@@ -486,7 +487,8 @@
       },
       "all_epics": "Tüm Epikler",
       "cycle_completed_drop_error": "İş öğesi tamamlanmış döngülere taşınamaz"
-    }
+    },
+    "toggle_workspace_level_search": "Çalışma alanı düzeyinde aramayı aç/kapat"
   },
   "sub_work_item": {
     "update": {
@@ -551,7 +553,11 @@
     "upgrade_banner": {
       "message": "Birden fazla iş öğesinin durumunu, önceliğini ve daha fazlasını tek seferde değiştirin. İşlem başına ortalama üç dakika kazanın.",
       "cta": "One'a yükseltin"
-    }
+    },
+    "select_at_least_one_work_item": "Lütfen en az bir iş öğesi seçin.",
+    "delete_success_message": "İş öğeleri başarıyla silindi!",
+    "deleting": "Siliniyor...",
+    "delete_selected": "Seçili iş öğelerini sil"
   },
   "recurring_work_items": {
     "settings": {

@@ -53,6 +53,12 @@
       "added": "{time} eklendi",
       "added_by": "{name} tarafından {time} eklendi",
       "added_by_bot": "{name} Bot tarafından {time} eklendi"
-    }
+    },
+    "not_found": {
+      "title": "Modül mevcut değil",
+      "description": "Aradığınız modül mevcut değil veya silinmiş.",
+      "view_other_modules": "Diğer modülleri görüntüle"
+    },
+    "work_items_in_module": "Bu modülde {count, plural, one {# iş öğesi} other {# iş öğesi}} var"
   }
 }

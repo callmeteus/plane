@@ -53,6 +53,12 @@
       "added": "Toegevoegd {time}",
       "added_by": "Toegevoegd {time} door {name}",
       "added_by_bot": "Toegevoegd {time} door {name} Bot"
-    }
+    },
+    "not_found": {
+      "title": "Module bestaat niet",
+      "description": "De module die je zoekt bestaat niet of is verwijderd.",
+      "view_other_modules": "Andere modules bekijken"
+    },
+    "work_items_in_module": "{count, plural, one {# werkitem} other {# werkitems}} in deze module"
   }
 }

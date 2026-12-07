@@ -894,5 +894,30 @@
       "save_as": "Зберегти як",
       "hide_filters": "Приховати фільтри"
     }
+  },
+  "image_upload": {
+    "title": "Завантажити зображення",
+    "drag_drop_idle": "Перетягніть зображення сюди",
+    "drag_drop_active": "Відпустіть зображення тут, щоб завантажити",
+    "too_large": "Розмір зображення не може перевищувати 5 МБ.",
+    "invalid_format": "Завантажте файл у дійсному форматі.",
+    "preview_alt": "Попередній перегляд зображення",
+    "uploading": "Завантаження",
+    "not_uploaded_title": "Зображення не завантажено",
+    "not_uploaded_message": "Не вдалося завантажити зображення",
+    "tab_images": "Зображення",
+    "tab_upload": "Завантаження",
+    "search_placeholder": "Шукати зображення",
+    "select_image": "Вибрати зображення",
+    "select_image_with_description": "Вибрати зображення: {description}",
+    "select_cover_image": "Вибрати обкладинку {index}",
+    "cover_image_alt": "Обкладинка {index}",
+    "supported_formats": "Підтримувані формати файлів: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Факт {title}",
+    "ideal_label": "Ідеал {title}",
+    "x_axis_label": "Дата",
+    "y_axis_label": "Завершено"
   }
 }

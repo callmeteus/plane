@@ -60,6 +60,20 @@
       "rewrite": "다시 작성",
       "use_this": "이것 사용",
       "refine": "정제"
+    },
+    "assistant": {
+      "empty_task_message": "AI 지원을 받으려면 작업을 입력하세요.",
+      "use_response": "이 응답 사용",
+      "generate_response": "응답 생성",
+      "generate_again": "다시 생성",
+      "generating_response": "응답 생성 중...",
+      "content_label": "내용:",
+      "response_label": "응답:",
+      "no_response_message": "응답을 생성할 수 없습니다. 내용이나 작업 정보가 충분하지 않을 수 있습니다. 다시 시도해 주세요.",
+      "prompt_placeholder_with_content": "이 콘텐츠에 대해 수행할 작업을 AI에게 알려 주세요...",
+      "prompt_placeholder": "AI에게 무엇이든 물어보세요...",
+      "generic_error": "오류가 발생했습니다. 다시 시도해 주세요.",
+      "third_party_consent": "이 기능을 사용하면 메시지가 제3자 서비스와 공유되는 것에 동의하게 됩니다."
     }
   },
   "formatting_toolbar": {

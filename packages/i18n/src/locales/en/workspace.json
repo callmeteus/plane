@@ -48,7 +48,8 @@
         "title": "Error",
         "message": "Workspace could not be created. Please try again."
       }
-    }
+    },
+    "creation_disabled_alt": "Workspace creation disabled"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Draft deleted"
       }
-    }
+    },
+    "page_title": "Workspace Draft"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Tasks"
+  },
+  "workspace_invitation": {
+    "description": "Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account.",
+    "not_found_title": "INVITATION NOT FOUND",
+    "invited_title": "You have been invited to {workspace}",
+    "already_member_title": "You are already a member of {workspace}",
+    "inactive_title": "This invitation link is not active anymore.",
+    "continue_to_home": "Continue to home",
+    "sign_in_to_continue": "Sign in to continue",
+    "join_community": "Join our community of active creators",
+    "start_empty_project": "Or start from an empty project",
+    "accept": "Accept",
+    "ignore": "Ignore"
   }
 }

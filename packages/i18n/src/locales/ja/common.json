@@ -894,5 +894,30 @@
       "save_as": "名前を付けて保存",
       "hide_filters": "フィルターを非表示"
     }
+  },
+  "image_upload": {
+    "title": "画像をアップロード",
+    "drag_drop_idle": "ここに画像をドラッグ＆ドロップ",
+    "drag_drop_active": "ここに画像をドロップしてアップロード",
+    "too_large": "画像のサイズは 5 MB 以下にしてください。",
+    "invalid_format": "有効な形式のファイルをアップロードしてください。",
+    "preview_alt": "画像のプレビュー",
+    "uploading": "アップロード中",
+    "not_uploaded_title": "画像をアップロードできませんでした",
+    "not_uploaded_message": "画像をアップロードできませんでした",
+    "tab_images": "画像",
+    "tab_upload": "アップロード",
+    "search_placeholder": "画像を検索",
+    "select_image": "画像を選択",
+    "select_image_with_description": "画像を選択: {description}",
+    "select_cover_image": "カバー画像 {index} を選択",
+    "cover_image_alt": "カバー画像 {index}",
+    "supported_formats": "対応ファイル形式: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "実績 {title}",
+    "ideal_label": "理想 {title}",
+    "x_axis_label": "日付",
+    "y_axis_label": "完了率"
   }
 }

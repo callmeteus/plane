@@ -24,7 +24,8 @@
       "close_project_menu": "Close project menu",
       "collapse_sidebar": "Collapse sidebar",
       "expand_sidebar": "Expand sidebar",
-      "edition_badge": "Open paid plans' modal"
+      "edition_badge": "Open paid plans' modal",
+      "toggle_sidebar": "Toggle sidebar"
     },
     "auth_forms": {
       "clear_email": "Clear email",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "More actions",
-      "remove": "Remove"
+      "remove": "Remove",
+      "select_all_in_group": "Select all in group",
+      "select_work_item": "Select work item"
     },
     "color_picker": {
       "open": "Open color picker",

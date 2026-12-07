@@ -591,6 +591,7 @@
         "title": "Nog geen imports",
         "description": "Vind hier al je eerdere imports en download ze."
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook bijgewerkt."
   }
 }

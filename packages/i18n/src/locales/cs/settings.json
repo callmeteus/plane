@@ -153,7 +153,8 @@
         "title": "Žádné odebírané pracovní položky",
         "description": "Odebírejte pracovní položky, které vás zajímají, a sledujte je zde."
       }
-    }
+    },
+    "activity_page_title": "Profil – Aktivita"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Vlastní téma"
       }
-    }
+    },
+    "choose_color_mode": "Zvolte režim barev",
+    "light_mode": "Světlý režim",
+    "dark_mode": "Tmavý režim",
+    "neutral_color_required": "Neutrální barva je povinná",
+    "brand_color_required": "Barva značky je povinná",
+    "enter_valid_hex_code": "Zadejte platný hex kód",
+    "reloading_to_apply": "Načítání stránky pro použití změn...",
+    "generating": "Generování",
+    "import_config": "Importovat konfiguraci",
+    "download_config": "Stáhnout konfiguraci",
+    "config_imported": "Konfigurace motivu byla úspěšně importována",
+    "config_import_failed": "Konfiguraci motivu se nepodařilo importovat",
+    "config_downloaded": "Konfigurace motivu byla úspěšně stažena.",
+    "config_download_failed": "Konfiguraci motivu se nepodařilo stáhnout.",
+    "import_error_missing_fields": "Chybí povinná pole: primary a background",
+    "import_error_invalid_brand_color": "Neplatný formát hex pro barvu značky",
+    "import_error_invalid_neutral_color": "Neplatný formát hex pro neutrální barvu",
+    "import_error_invalid_theme_mode": "Neplatný režim motivu. Musí být logická hodnota."
   }
 }

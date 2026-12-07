@@ -192,6 +192,7 @@
       "miscellaneous": "その他",
       "preferences": "環境設定",
       "help": "ヘルプ"
-    }
+    },
+    "commands_search_placeholder": "コマンドを検索..."
   }
 }

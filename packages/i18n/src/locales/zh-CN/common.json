@@ -894,5 +894,30 @@
       "save_as": "另存为",
       "hide_filters": "隐藏筛选"
     }
+  },
+  "image_upload": {
+    "title": "上传图片",
+    "drag_drop_idle": "将图片拖放到此处",
+    "drag_drop_active": "将图片放到此处即可上传",
+    "too_large": "图片大小不能超过 5 MB。",
+    "invalid_format": "请上传有效格式的文件。",
+    "preview_alt": "图片预览",
+    "uploading": "正在上传",
+    "not_uploaded_title": "图片未上传",
+    "not_uploaded_message": "图片无法上传",
+    "tab_images": "图片",
+    "tab_upload": "上传",
+    "search_placeholder": "搜索图片",
+    "select_image": "选择图片",
+    "select_image_with_description": "选择图片：{description}",
+    "select_cover_image": "选择封面图片 {index}",
+    "cover_image_alt": "封面图片 {index}",
+    "supported_formats": "支持的文件格式：.jpeg、.jpg、.png、.webp"
+  },
+  "progress_chart": {
+    "current_label": "实际{title}",
+    "ideal_label": "理想{title}",
+    "x_axis_label": "日期",
+    "y_axis_label": "完成情况"
   }
 }

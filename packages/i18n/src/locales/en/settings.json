@@ -153,7 +153,8 @@
         "title": "No work items yet",
         "description": "Subscribe to work items you are interested in, track all of them here."
       }
-    }
+    },
+    "activity_page_title": "Profile - Activity"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Custom theme"
       }
-    }
+    },
+    "choose_color_mode": "Choose color mode",
+    "light_mode": "Light mode",
+    "dark_mode": "Dark mode",
+    "neutral_color_required": "Neutral color is required",
+    "brand_color_required": "Brand color is required",
+    "enter_valid_hex_code": "Enter a valid hex code",
+    "reloading_to_apply": "Reloading to apply changes...",
+    "generating": "Generating",
+    "import_config": "Import config",
+    "download_config": "Download config",
+    "config_imported": "Theme configuration imported successfully",
+    "config_import_failed": "Failed to import theme configuration",
+    "config_downloaded": "Theme configuration downloaded successfully.",
+    "config_download_failed": "Failed to download theme configuration.",
+    "import_error_missing_fields": "Missing required fields: primary and background",
+    "import_error_invalid_brand_color": "Invalid brand color hex format",
+    "import_error_invalid_neutral_color": "Invalid neutral color hex format",
+    "import_error_invalid_theme_mode": "Invalid theme mode. Must be a boolean"
   }
 }

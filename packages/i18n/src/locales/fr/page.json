@@ -176,7 +176,9 @@
       "updated_at": "Date de modification"
     },
     "search_placeholder": "Rechercher des pages",
-    "create_failed": "La page n’a pas pu être créée. Veuillez réessayer."
+    "create_failed": "La page n’a pas pu être créée. Veuillez réessayer.",
+    "view_other_pages": "Voir les autres pages",
+    "create_failed_message": "La page n’a pas pu être créée. Veuillez réessayer."
   },
   "page_modals": {
     "delete": {

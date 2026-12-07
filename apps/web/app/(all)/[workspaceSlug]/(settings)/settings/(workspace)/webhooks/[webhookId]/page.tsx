@@ -6,6 +6,7 @@
 
 import { useState } from "react";
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 import useSWR from "swr";
 import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { setToast } from "@plane/blocks/toast";
@@ -25,6 +26,7 @@ import type { Route } from "./+types/page";
 import { WebhookDetailsWorkspaceSettingsHeader } from "./header";
 
 function WebhookDetailsPage({ params }: Route.ComponentProps) {
+  const { t } = useTranslation();
   // states
   const [deleteWebhookModal, setDeleteWebhookModal] = useState(false);
   // router
@@ -64,15 +66,15 @@ function WebhookDetailsPage({ params }: Route.ComponentProps) {
       await updateWebhook(workspaceSlug, formData.id, payload);
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Webhook updated successfully.",
+        title: t("toast.success"),
+        message: t("workspace_settings.webhook_updated_successfully"),
       });
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: error?.error ?? "Something went wrong. Please try again.",
+        title: t("toast.error"),
+        message: error?.error ?? t("something_went_wrong_please_try_again"),
       });
     }
   };

@@ -32,5 +32,29 @@
     "upgrade_plan": "Mettre à niveau",
     "plane_pro": "Plane Pro",
     "business": "Business"
+  },
+  "app_rail": {
+    "icon_only": "Icônes uniquement",
+    "icon_with_name": "Icônes avec nom",
+    "dock": "Ancrer la barre d’applications",
+    "undock": "Détacher la barre d’applications"
+  },
+  "tab_navigation": {
+    "clear_default": "Retirer par défaut",
+    "hide_in_more_menu": "Masquer dans le menu Plus",
+    "default_tab_updated": "Onglet par défaut mis à jour avec succès.",
+    "default_tab_update_failed": "Impossible de mettre à jour l’onglet par défaut. Veuillez réessayer plus tard.",
+    "hide_tab_failed": "Impossible de masquer l’onglet. Veuillez réessayer plus tard.",
+    "something_went_wrong_later": "Une erreur est survenue. Veuillez réessayer plus tard."
+  },
+  "project_actions": {
+    "copy_failed_title": "Échec de la copie",
+    "copy_failed_message": "Impossible de copier le lien. Veuillez réessayer.",
+    "link_copied_message": "Lien du projet copié dans le presse-papiers."
+  },
+  "customize_navigation_dialog": {
+    "description": "Les éléments sélectionnés resteront toujours visibles dans votre barre latérale. Vous pouvez retrouver les autres à tout moment dans le menu Plus. Ces modifications vous sont personnelles et n’affectent personne d’autre dans votre espace de travail.",
+    "accordion_description": "Les onglets des fonctionnalités s’affichent sous forme d’éléments imbriqués sous le projet et fonctionnent comme un accordéon.",
+    "tabbed_description": "Les onglets des fonctionnalités s’affichent sous forme d’onglets horizontaux dans un projet."
   }
 }

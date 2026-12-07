@@ -176,7 +176,9 @@
       "updated_at": "Datum změny"
     },
     "search_placeholder": "Hledat stránky",
-    "create_failed": "Stránku se nepodařilo vytvořit. Zkuste to znovu."
+    "create_failed": "Stránku se nepodařilo vytvořit. Zkuste to znovu.",
+    "view_other_pages": "Zobrazit další stránky",
+    "create_failed_message": "Stránku se nepodařilo vytvořit. Zkuste to prosím znovu."
   },
   "page_modals": {
     "delete": {

@@ -153,7 +153,8 @@
         "title": "Keine abonnierten Arbeitselemente",
         "description": "Abonnieren Sie die Arbeitselemente, die Sie interessieren, und verfolgen Sie sie hier."
       }
-    }
+    },
+    "activity_page_title": "Profil – Aktivität"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Benutzerdefiniertes Theme"
       }
-    }
+    },
+    "choose_color_mode": "Farbmodus wählen",
+    "light_mode": "Heller Modus",
+    "dark_mode": "Dunkler Modus",
+    "neutral_color_required": "Neutrale Farbe ist erforderlich",
+    "brand_color_required": "Markenfarbe ist erforderlich",
+    "enter_valid_hex_code": "Geben Sie einen gültigen Hex-Code ein",
+    "reloading_to_apply": "Die Seite wird neu geladen, um die Änderungen anzuwenden...",
+    "generating": "Wird generiert",
+    "import_config": "Konfiguration importieren",
+    "download_config": "Konfiguration herunterladen",
+    "config_imported": "Theme-Konfiguration erfolgreich importiert",
+    "config_import_failed": "Theme-Konfiguration konnte nicht importiert werden",
+    "config_downloaded": "Theme-Konfiguration erfolgreich heruntergeladen.",
+    "config_download_failed": "Theme-Konfiguration konnte nicht heruntergeladen werden.",
+    "import_error_missing_fields": "Pflichtfelder fehlen: primary und background",
+    "import_error_invalid_brand_color": "Ungültiges Hex-Format für die Markenfarbe",
+    "import_error_invalid_neutral_color": "Ungültiges Hex-Format für die neutrale Farbe",
+    "import_error_invalid_theme_mode": "Ungültiger Designmodus. Der Wert muss ein Boolean sein."
   }
 }

@@ -53,6 +53,12 @@
       "added": "Ditambahkan {time}",
       "added_by": "Ditambahkan {time} oleh {name}",
       "added_by_bot": "Ditambahkan {time} oleh {name} Bot"
-    }
+    },
+    "not_found": {
+      "title": "Modul tidak ada",
+      "description": "Modul yang Anda cari tidak ada atau telah dihapus.",
+      "view_other_modules": "Lihat modul lain"
+    },
+    "work_items_in_module": "{count, plural, one {# item kerja} other {# item kerja}} di modul ini"
   }
 }

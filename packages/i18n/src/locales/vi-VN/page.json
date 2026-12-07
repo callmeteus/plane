@@ -176,7 +176,9 @@
       "updated_at": "Ngày sửa đổi"
     },
     "search_placeholder": "Tìm kiếm trang",
-    "create_failed": "Không thể tạo trang. Vui lòng thử lại."
+    "create_failed": "Không thể tạo trang. Vui lòng thử lại.",
+    "view_other_pages": "Xem các trang khác",
+    "create_failed_message": "Không thể tạo trang. Vui lòng thử lại."
   },
   "page_modals": {
     "delete": {

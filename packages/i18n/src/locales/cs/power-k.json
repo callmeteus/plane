@@ -192,6 +192,7 @@
       "miscellaneous": "Různé",
       "preferences": "Předvolby",
       "help": "Nápověda"
-    }
+    },
+    "commands_search_placeholder": "Hledat příkazy..."
   }
 }

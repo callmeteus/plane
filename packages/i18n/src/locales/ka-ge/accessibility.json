@@ -24,7 +24,8 @@
       "close_project_menu": "პროექტის მენიუს დახურვა",
       "collapse_sidebar": "გვერდითი მენიუს ჩაკეცვა",
       "expand_sidebar": "გვერდითი მენიუს გაშლა",
-      "edition_badge": "გადახდილი გეგმის ფანჯრის გახსნა"
+      "edition_badge": "გადახდილი გეგმის ფანჯრის გახსნა",
+      "toggle_sidebar": "გვერდითი პანელის გამოჩენა/დამალვა"
     },
     "auth_forms": {
       "clear_email": "ელფოსტის გასუფთავება",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "მეტი ქმედება",
-      "remove": "ამოღება"
+      "remove": "ამოღება",
+      "select_all_in_group": "ჯგუფში ყველას არჩევა",
+      "select_work_item": "სამუშაო ელემენტის არჩევა"
     },
     "color_picker": {
       "open": "ფერის ამომრჩევის გახსნა",

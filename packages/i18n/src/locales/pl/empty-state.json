@@ -21,6 +21,17 @@
       "title": "Błąd serwera",
       "description": "Nie możemy się połączyć i pobrać danych z naszego serwera. Nie martw się, pracujemy nad tym.",
       "cta_primary": "Spróbuj przeładować"
+    },
+    "error_page": {
+      "title": "🚧 Wygląda na to, że coś poszło nie tak!",
+      "description": "Automatycznie rejestrujemy te błędy i pracujemy nad przywróceniem działania usługi. Jeśli problem nie ustępuje, prosimy o kontakt. Tymczasem można spróbować odświeżyć stronę.",
+      "contact_support": "Kontakt z pomocą techniczną",
+      "status_page": "Strona statusu",
+      "reload": "Odśwież"
+    },
+    "not_found_page": {
+      "title": "Ups! Coś poszło nie tak.",
+      "description": "Przepraszamy, nie udało się odnaleźć żądanej strony. Mogła zostać usunięta lub przemianowana albo jest chwilowo niedostępna."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Dodaj stany",
         "description": "Wybierz stany, przez które przechodzi element pracy."
       }
+    },
+    "projects": {
+      "title": "Nie ma jeszcze projektów",
+      "description": "Projekty stanowią podstawę pracy zorientowanej na cele. Pozwalają zarządzać zespołami, zadaniami i wszystkim, co potrzebne do wykonania pracy.",
+      "learn_more": "Więcej o projektach"
     }
   }
 }

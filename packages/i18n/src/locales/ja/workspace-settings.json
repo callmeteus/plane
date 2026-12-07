@@ -591,6 +591,7 @@
         "title": "インポートがまだありません",
         "description": "過去のインポートをここで確認し、ダウンロードできます。"
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook が正常に更新されました。"
   }
 }

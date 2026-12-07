@@ -24,7 +24,8 @@
       "close_project_menu": "关闭项目菜单",
       "collapse_sidebar": "折叠侧边栏",
       "expand_sidebar": "展开侧边栏",
-      "edition_badge": "打开付费计划模态框"
+      "edition_badge": "打开付费计划模态框",
+      "toggle_sidebar": "切换侧边栏"
     },
     "auth_forms": {
       "clear_email": "清除邮箱",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "更多操作",
-      "remove": "移除"
+      "remove": "移除",
+      "select_all_in_group": "选择组内全部",
+      "select_work_item": "选择工作项"
     },
     "color_picker": {
       "open": "打开颜色选择器",

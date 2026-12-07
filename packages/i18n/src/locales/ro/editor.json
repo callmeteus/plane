@@ -60,6 +60,20 @@
       "rewrite": "Rescrie",
       "use_this": "Folosește aceasta",
       "refine": "Rafinează"
+    },
+    "assistant": {
+      "empty_task_message": "Introduceți o sarcină pentru a primi ajutor de la AI.",
+      "use_response": "Folosiți acest răspuns",
+      "generate_response": "Generați un răspuns",
+      "generate_again": "Generați din nou",
+      "generating_response": "Se generează răspunsul...",
+      "content_label": "Conținut:",
+      "response_label": "Răspuns:",
+      "no_response_message": "Nu s-a putut genera un răspuns. Este posibil să lipsească informațiile despre conținut sau despre sarcină. Încercați din nou.",
+      "prompt_placeholder_with_content": "Spuneți AI-ului ce acțiune să efectueze asupra acestui conținut...",
+      "prompt_placeholder": "Adresați AI-ului orice întrebare...",
+      "generic_error": "A apărut o eroare. Încercați din nou.",
+      "third_party_consent": "Prin utilizarea acestei funcționalități, sunteți de acord ca mesajul să fie transmis unui serviciu terț."
     }
   },
   "formatting_toolbar": {

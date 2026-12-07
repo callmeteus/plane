@@ -6,6 +6,7 @@
 
 import { useState } from "react";
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 import { useParams } from "next/navigation";
 import { useDropzone } from "react-dropzone";
 // plane imports
@@ -43,6 +44,7 @@ type Props = {
 const fileService = new FileService();
 
 export const WorkspaceImageUploadModal = observer(function WorkspaceImageUploadModal(props: Props) {
+  const { t } = useTranslation();
   const { handleRemove, isOpen, onClose, onSuccess, value } = props;
   // states
   const [image, setImage] = useState<File | null>(null);
@@ -89,8 +91,8 @@ export const WorkspaceImageUploadModal = observer(function WorkspaceImageUploadM
       console.log("error", error);
       setToast({
         type: "error",
-        title: "Error",
-        message: error.error || "Something went wrong",
+        title: t("toast.error"),
+        message: error.error || t("something_went_wrong"),
       });
     } finally {
       setIsImageUploading(false);
@@ -127,7 +129,7 @@ export const WorkspaceImageUploadModal = observer(function WorkspaceImageUploadM
         <DialogMain>
           <DialogHeader>
             <DialogHeading>
-              <DialogTitle>Upload image</DialogTitle>
+              <DialogTitle>{t("image_upload.title")}</DialogTitle>
             </DialogHeading>
           </DialogHeader>
           <DialogBody tabIndex={0}>
@@ -145,11 +147,11 @@ export const WorkspaceImageUploadModal = observer(function WorkspaceImageUploadM
                     {image !== null || (value && value !== "") ? (
                       <>
                         <div className="absolute top-2 right-2 z-40">
-                          <Button type="button" variant="secondary" size="xs" stretch="auto" label="Edit" />
+                          <Button type="button" variant="secondary" size="xs" stretch="auto" label={t("edit")} />
                         </div>
                         <img
                           src={image ? URL.createObjectURL(image) : value ? getFileURL(value) : ""}
-                          alt="image"
+                          alt={t("image_upload.preview_alt")}
                           className="absolute top-0 left-0 h-full w-full rounded-md object-cover"
                         />
                       </>
@@ -157,7 +159,7 @@ export const WorkspaceImageUploadModal = observer(function WorkspaceImageUploadM
                       <div>
                         <UserOutline className="mx-auto h-16 w-16 text-secondary" />
                         <span className="mt-2 block text-body-xs-medium text-secondary">
-                          {isDragActive ? "Drop image here to upload" : "Drag & drop image here"}
+                          {isDragActive ? t("image_upload.drag_drop_active") : t("image_upload.drag_drop_idle")}
                         </span>
                       </div>
                     )}
@@ -168,8 +170,8 @@ export const WorkspaceImageUploadModal = observer(function WorkspaceImageUploadM
                 {fileRejections.length > 0 && (
                   <p className="text-body-xs-regular text-danger-primary">
                     {fileRejections[0].errors[0].code === "file-too-large"
-                      ? "The image size cannot exceed 5 MB."
-                      : "Please upload a file in a valid format."}
+                      ? t("image_upload.too_large")
+                      : t("image_upload.invalid_format")}
                   </p>
                 )}
               </div>
@@ -183,18 +185,22 @@ export const WorkspaceImageUploadModal = observer(function WorkspaceImageUploadM
               variant="danger"
               size="md"
               stretch="auto"
-              label={isRemoving ? "Removing" : "Remove"}
+              label={isRemoving ? t("removing") : t("remove")}
               onClick={handleImageRemove}
               disabled={!value}
               loading={isRemoving}
             />
           </DialogInfo>
-          <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={handleClose} />
+          <Button variant="secondary" size="md" stretch="auto" label={t("cancel")} onClick={handleClose} />
           <Button
             variant="primary"
             size="md"
             stretch="auto"
-            label={isImageUploading ? "Uploading" : "Upload & Save"}
+            label={
+              isImageUploading
+                ? t("image_upload.uploading")
+                : t("workspace_settings.settings.applications.upload_and_save")
+            }
             onClick={handleSubmit}
             disabled={!image}
             loading={isImageUploading}

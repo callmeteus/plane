@@ -21,6 +21,17 @@
       "title": "Eroare de server",
       "description": "Nu ne putem conecta și accesa datele de pe serverul nostru. Nu vă faceți griji, lucrăm la asta.",
       "cta_primary": "Încercați reîncărcarea"
+    },
+    "error_page": {
+      "title": "🚧 Se pare că a apărut o problemă!",
+      "description": "Înregistrăm automat aceste erori și lucrăm la restabilirea serviciului. Dacă problema persistă, nu ezitați să ne contactați. Între timp, încercați să reîncărcați pagina.",
+      "contact_support": "Contactați asistența",
+      "status_page": "Pagina de stare",
+      "reload": "Reîncarcă"
+    },
+    "not_found_page": {
+      "title": "Hopa! Ceva nu a mers bine.",
+      "description": "Ne pare rău, pagina pe care o căutați nu a putut fi găsită. Este posibil să fi fost ștearsă, redenumită sau să fie temporar indisponibilă."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Adaugă stări",
         "description": "Selectează stările prin care progresează elementul de lucru."
       }
+    },
+    "projects": {
+      "title": "Nu există încă proiecte",
+      "description": "Proiectele reprezintă baza muncii orientate spre obiective. Acestea vă permit să gestionați echipele, sarcinile și tot ce este necesar pentru finalizarea lucrului.",
+      "learn_more": "Aflați mai multe despre proiecte"
     }
   }
 }

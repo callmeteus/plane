@@ -176,7 +176,9 @@
       "updated_at": "修改日期"
     },
     "search_placeholder": "搜索页面",
-    "create_failed": "无法创建页面，请重试。"
+    "create_failed": "无法创建页面，请重试。",
+    "view_other_pages": "查看其他页面",
+    "create_failed_message": "无法创建页面，请重试。"
   },
   "page_modals": {
     "delete": {

@@ -894,5 +894,30 @@
       "save_as": "შენახვა როგორც",
       "hide_filters": "ფილტრების დამალვა"
     }
+  },
+  "image_upload": {
+    "title": "სურათის ატვირთვა",
+    "drag_drop_idle": "სურათი ჩააგდეთ აქ",
+    "drag_drop_active": "ატვირთვისთვის სურათი აქ ჩააგდეთ",
+    "too_large": "სურათის ზომა არ უნდა აღემატებოდეს 5 MB-ს.",
+    "invalid_format": "ატვირთეთ ფაილი მხარდაჭერილი ფორმატით.",
+    "preview_alt": "სურათის გადახედვა",
+    "uploading": "იტვირთება",
+    "not_uploaded_title": "სურათი არ აიტვირთა",
+    "not_uploaded_message": "სურათის ატვირთვა ვერ მოხერხდა",
+    "tab_images": "სურათები",
+    "tab_upload": "ატვირთვა",
+    "search_placeholder": "სურათების ძიება",
+    "select_image": "სურათის არჩევა",
+    "select_image_with_description": "სურათის არჩევა: {description}",
+    "select_cover_image": "ყდის სურათის არჩევა {index}",
+    "cover_image_alt": "ყდის სურათი {index}",
+    "supported_formats": "მხარდაჭერილი ფაილის ფორმატები: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "ფაქტობრივი {title}",
+    "ideal_label": "იდეალური {title}",
+    "x_axis_label": "თარიღი",
+    "y_axis_label": "დასრულება"
   }
 }

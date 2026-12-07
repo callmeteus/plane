@@ -32,5 +32,29 @@
     "upgrade_plan": "Plan upgraden",
     "plane_pro": "Plane Pro",
     "business": "Business"
+  },
+  "app_rail": {
+    "icon_only": "Nur Symbole",
+    "icon_with_name": "Symbole mit Namen",
+    "dock": "App-Leiste andocken",
+    "undock": "App-Leiste lösen"
+  },
+  "tab_navigation": {
+    "clear_default": "Standard aufheben",
+    "hide_in_more_menu": "Im Menü „Mehr“ ausblenden",
+    "default_tab_updated": "Standard-Tab erfolgreich aktualisiert.",
+    "default_tab_update_failed": "Der Standard-Tab konnte nicht aktualisiert werden. Bitte versuchen Sie es später erneut.",
+    "hide_tab_failed": "Der Tab konnte nicht ausgeblendet werden. Bitte versuchen Sie es später erneut.",
+    "something_went_wrong_later": "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut."
+  },
+  "project_actions": {
+    "copy_failed_title": "Kopieren fehlgeschlagen",
+    "copy_failed_message": "Der Link konnte nicht kopiert werden. Bitte versuchen Sie es erneut.",
+    "link_copied_message": "Projektlink in die Zwischenablage kopiert."
+  },
+  "customize_navigation_dialog": {
+    "description": "Ausgewählte Elemente bleiben immer in Ihrer Seitenleiste sichtbar. Die übrigen finden Sie jederzeit im Menü „Mehr“. Diese Änderungen gelten nur für Sie und betreffen niemanden sonst in Ihrem Arbeitsbereich.",
+    "accordion_description": "Feature-Tabs erscheinen als verschachtelte Elemente unter dem Projekt und funktionieren wie ein Akkordeon.",
+    "tabbed_description": "Feature-Tabs erscheinen als horizontale Tabs innerhalb eines Projekts."
   }
 }

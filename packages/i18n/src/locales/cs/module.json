@@ -53,6 +53,12 @@
       "added": "Přidáno {time}",
       "added_by": "Přidáno {time} od {name}",
       "added_by_bot": "Přidáno {time} od {name} Bot"
-    }
+    },
+    "not_found": {
+      "title": "Modul neexistuje",
+      "description": "Modul, který hledáte, neexistuje nebo byl smazán.",
+      "view_other_modules": "Zobrazit další moduly"
+    },
+    "work_items_in_module": "{count, plural, one {# pracovní položka} few {# pracovní položky} many {# pracovní položky} other {# pracovních položek}} v tomto modulu"
   }
 }

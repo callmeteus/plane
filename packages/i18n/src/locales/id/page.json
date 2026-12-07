@@ -176,7 +176,9 @@
       "updated_at": "Tanggal diubah"
     },
     "search_placeholder": "Cari halaman",
-    "create_failed": "Halaman tidak dapat dibuat. Silakan coba lagi."
+    "create_failed": "Halaman tidak dapat dibuat. Silakan coba lagi.",
+    "view_other_pages": "Lihat halaman lain",
+    "create_failed_message": "Halaman tidak dapat dibuat. Silakan coba lagi."
   },
   "page_modals": {
     "delete": {

@@ -48,7 +48,8 @@
         "title": "Erro",
         "message": "Não foi possível criar o workspace. Por favor, tente novamente."
       }
-    }
+    },
+    "creation_disabled_alt": "Criação de workspace desativada"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Rascunho excluído"
       }
-    }
+    },
+    "page_title": "Rascunho do workspace"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Tarefas"
+  },
+  "workspace_invitation": {
+    "description": "Seu workspace é onde você vai criar projetos, colaborar nos itens de trabalho e organizar diferentes fluxos de trabalho na sua conta do Plane.",
+    "not_found_title": "CONVITE NÃO ENCONTRADO",
+    "invited_title": "Você foi convidado para {workspace}",
+    "already_member_title": "Você já é membro de {workspace}",
+    "inactive_title": "Este link de convite não está mais ativo.",
+    "continue_to_home": "Continuar para o início",
+    "sign_in_to_continue": "Entre para continuar",
+    "join_community": "Participe da nossa comunidade de criadores ativos",
+    "start_empty_project": "Ou comece com um projeto vazio",
+    "accept": "Aceitar",
+    "ignore": "Ignorar"
   }
 }

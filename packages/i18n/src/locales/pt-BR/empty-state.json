@@ -21,6 +21,17 @@
       "title": "Erro do servidor",
       "description": "Não conseguimos conectar e buscar dados do nosso servidor. Não se preocupe, estamos trabalhando nisso.",
       "cta_primary": "Tentar recarregar"
+    },
+    "error_page": {
+      "title": "🚧 Parece que algo deu errado!",
+      "description": "Registramos esses erros automaticamente e trabalhamos para restabelecer tudo. Se o problema persistir, fique à vontade para entrar em contato. Enquanto isso, tente atualizar a página.",
+      "contact_support": "Entrar em contato com o suporte",
+      "status_page": "Página de status",
+      "reload": "Recarregar"
+    },
+    "not_found_page": {
+      "title": "Ops! Algo deu errado.",
+      "description": "Desculpe, não foi possível encontrar a página que você procura. Ela pode ter sido removida, renomeada ou estar temporariamente indisponível."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Adicionar estados",
         "description": "Selecione os estados pelos quais o item de trabalho progride."
       }
+    },
+    "projects": {
+      "title": "Nenhum projeto ainda",
+      "description": "Os projetos são a base do trabalho orientado a metas. Eles permitem gerenciar equipes, tarefas e tudo o que você precisa para concluir o trabalho.",
+      "learn_more": "Saiba mais sobre projetos"
     }
   }
 }

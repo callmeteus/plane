@@ -21,6 +21,17 @@
       "title": "Server error",
       "description": "We are unable to connect and fetch data from our server. Don't worry, we are working on it.",
       "cta_primary": "Try reloading"
+    },
+    "error_page": {
+      "title": "🚧 Looks like something went wrong!",
+      "description": "We track these errors automatically and working on getting things back up and running. If the problem persists feel free to contact us. In the meantime, try refreshing.",
+      "contact_support": "Contact Support",
+      "status_page": "Status Page",
+      "reload": "Reload"
+    },
+    "not_found_page": {
+      "title": "Oops! Something went wrong.",
+      "description": "Sorry, the page you are looking for cannot be found. It may have been removed, had its name changed, or is temporarily unavailable."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Add states",
         "description": "Select the states through which the work item progresses."
       }
+    },
+    "projects": {
+      "title": "No projects yet",
+      "description": "Projects act as the foundation for goal-driven work. They let you manage your teams, tasks, and everything you need to get things done.",
+      "learn_more": "Learn more about projects"
     }
   }
 }

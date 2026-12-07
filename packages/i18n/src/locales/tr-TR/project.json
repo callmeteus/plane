@@ -493,6 +493,7 @@
       "members": {
         "role_change_failed_title": "Bu rolü henüz değiştiremezsiniz."
       }
-    }
+    },
+    "work_items_archived": "Bu projede arşivlenmiş {count, plural, one {# iş öğesi} other {# iş öğesi}} var"
   }
 }

@@ -591,6 +591,7 @@
         "title": "Keine Importe",
         "description": "Hier finden Sie Ihre Importhistorie."
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook erfolgreich aktualisiert."
   }
 }

@@ -32,5 +32,29 @@
     "upgrade_plan": "プランをアップグレード",
     "plane_pro": "Plane Pro",
     "business": "ビジネス"
+  },
+  "app_rail": {
+    "icon_only": "アイコンのみ",
+    "icon_with_name": "名前付きアイコン",
+    "dock": "アプリレールをドック",
+    "undock": "アプリレールのドックを解除"
+  },
+  "tab_navigation": {
+    "clear_default": "デフォルトを解除",
+    "hide_in_more_menu": "「その他」メニューに非表示",
+    "default_tab_updated": "デフォルトのタブを更新しました。",
+    "default_tab_update_failed": "デフォルトのタブを更新できませんでした。しばらくしてから再度お試しください。",
+    "hide_tab_failed": "タブを非表示にできませんでした。しばらくしてから再度お試しください。",
+    "something_went_wrong_later": "問題が発生しました。しばらくしてから再度お試しください。"
+  },
+  "project_actions": {
+    "copy_failed_title": "コピーに失敗しました",
+    "copy_failed_message": "リンクをコピーできませんでした。もう一度お試しください。",
+    "link_copied_message": "プロジェクトのリンクをクリップボードにコピーしました。"
+  },
+  "customize_navigation_dialog": {
+    "description": "選択した項目は常にサイドバーに表示されます。それ以外の項目は「その他」メニューからいつでも確認できます。これらの変更は個人用であり、ワークスペースの他のメンバーには影響しません。",
+    "accordion_description": "機能タブはプロジェクト配下にネストされた項目として表示され、アコーディオンのように動作します。",
+    "tabbed_description": "機能タブはプロジェクト内に横並びのタブとして表示されます。"
   }
 }

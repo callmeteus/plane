@@ -105,7 +105,7 @@ export const TopNavPowerK = observer(() => {
     return () => {
       setTopNavInputRef(null);
     };
-  }, [setTopNavInputRef]);
+  }, [setTopNavInputRef, inputRef]);
 
   const handleClear = () => {
     setSearchTerm("");
@@ -207,7 +207,9 @@ export const TopNavPowerK = observer(() => {
         return;
       }
     },
-    [searchTerm, activePage, context, shouldShowContextBasedActions, setActivePage, closePanel]
+    // containerRef is a stable ref; its .current is read only when the callback runs
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    [searchTerm, activePage, context, shouldShowContextBasedActions, setActivePage, closePanel, isOpen]
   );
 
   return (
@@ -217,6 +219,7 @@ export const TopNavPowerK = observer(() => {
           "md:w-138.5": isOpen,
         })}
       >
+        {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events -- wrapper only forwards clicks to the input, which keeps keyboard focus */}
         <div
           className={cn(
             "flex h-7 w-full items-center rounded-lg border border-subtle-1 bg-layer-2 p-2 transition-colors duration-200",
@@ -225,6 +228,7 @@ export const TopNavPowerK = observer(() => {
             }
           )}
           onClick={() => inputRef.current?.focus()}
+          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a native button cannot contain the search input rendered inside it
           role="button"
         >
           <SearchOutline className="mr-2 size-3.5 shrink-0 text-placeholder" />
@@ -239,7 +243,7 @@ export const TopNavPowerK = observer(() => {
             onMouseDown={handleMouseDown}
             onFocus={handleFocus}
             onKeyDown={handleKeyDown}
-            placeholder="Search commands..."
+            placeholder={t("power_k.commands_search_placeholder")}
             className="placeholder-text-placeholder min-w-0 flex-1 bg-transparent text-body-xs-regular text-primary outline-none"
           />
           {searchTerm && (

@@ -53,6 +53,12 @@
       "added": "Добавено {time}",
       "added_by": "Добавено {time} от {name}",
       "added_by_bot": "Добавено {time} от {name} Bot"
-    }
+    },
+    "not_found": {
+      "title": "Модулът не съществува",
+      "description": "Модулът, който търсите, не съществува или е изтрит.",
+      "view_other_modules": "Вижте другите модули"
+    },
+    "work_items_in_module": "{count, plural, one {# работен елемент} other {# работни елемента}} в този модул"
   }
 }

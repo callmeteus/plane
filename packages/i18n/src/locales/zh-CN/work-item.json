@@ -472,7 +472,8 @@
       },
       "view_not_found": {
         "title": "视图不存在",
-        "description": "您查找的视图不存在，或您没有查看该视图的权限。"
+        "description": "您查找的视图不存在，或您没有查看该视图的权限。",
+        "view_other_views": "查看其他视图"
       },
       "go_to_all_work_items": "前往所有工作项",
       "save_as": "另存为",
@@ -486,7 +487,8 @@
       },
       "all_epics": "所有史诗",
       "cycle_completed_drop_error": "无法将工作项移动到已完成的周期"
-    }
+    },
+    "toggle_workspace_level_search": "切换工作区级别搜索"
   },
   "sub_work_item": {
     "update": {
@@ -551,7 +553,11 @@
     "upgrade_banner": {
       "message": "一次性更改多个工作项的状态、优先级等。平均每次操作可节省三分钟。",
       "cta": "升级到 One"
-    }
+    },
+    "select_at_least_one_work_item": "请至少选择一个工作项。",
+    "delete_success_message": "工作项已成功删除！",
+    "deleting": "正在删除...",
+    "delete_selected": "删除所选工作项"
   },
   "recurring_work_items": {
     "settings": {

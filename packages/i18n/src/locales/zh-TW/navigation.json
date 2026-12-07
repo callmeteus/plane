@@ -32,5 +32,29 @@
     "upgrade_plan": "升級方案",
     "plane_pro": "平面專業版",
     "business": "商業"
+  },
+  "app_rail": {
+    "icon_only": "僅圖示",
+    "icon_with_name": "圖示與名稱",
+    "dock": "固定應用程式列",
+    "undock": "取消固定應用程式列"
+  },
+  "tab_navigation": {
+    "clear_default": "清除預設值",
+    "hide_in_more_menu": "在「更多」選單中隱藏",
+    "default_tab_updated": "預設分頁已成功更新。",
+    "default_tab_update_failed": "無法更新預設分頁，請稍後再試。",
+    "hide_tab_failed": "無法隱藏分頁，請稍後再試。",
+    "something_went_wrong_later": "發生錯誤，請稍後再試。"
+  },
+  "project_actions": {
+    "copy_failed_title": "複製失敗",
+    "copy_failed_message": "無法複製連結，請再試一次。",
+    "link_copied_message": "專案連結已複製到剪貼簿。"
+  },
+  "customize_navigation_dialog": {
+    "description": "所選項目將一律顯示在側邊欄中。您隨時可以從「更多」選單找到其他項目。這些變更只會影響您個人，不會影響工作區中的其他人。",
+    "accordion_description": "功能分頁將顯示為專案下的巢狀項目，並以手風琴方式展開。",
+    "tabbed_description": "功能分頁將以水平分頁的形式顯示在專案內。"
   }
 }

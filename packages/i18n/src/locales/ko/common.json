@@ -894,5 +894,30 @@
       "save_as": "다른 이름으로 저장",
       "hide_filters": "필터 숨기기"
     }
+  },
+  "image_upload": {
+    "title": "이미지 업로드",
+    "drag_drop_idle": "여기에 이미지를 끌어다 놓으세요",
+    "drag_drop_active": "여기에 이미지를 놓아 업로드하세요",
+    "too_large": "이미지는 5MB를 초과할 수 없습니다.",
+    "invalid_format": "지원되는 형식의 파일을 업로드해 주세요.",
+    "preview_alt": "이미지 미리보기",
+    "uploading": "업로드 중",
+    "not_uploaded_title": "이미지가 업로드되지 않았습니다",
+    "not_uploaded_message": "이미지를 업로드할 수 없습니다",
+    "tab_images": "이미지",
+    "tab_upload": "업로드",
+    "search_placeholder": "이미지 검색",
+    "select_image": "이미지 선택",
+    "select_image_with_description": "이미지 선택: {description}",
+    "select_cover_image": "커버 이미지 {index} 선택",
+    "cover_image_alt": "커버 이미지 {index}",
+    "supported_formats": "지원되는 파일 형식: .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "실제 {title}",
+    "ideal_label": "이상 {title}",
+    "x_axis_label": "날짜",
+    "y_axis_label": "완료"
   }
 }

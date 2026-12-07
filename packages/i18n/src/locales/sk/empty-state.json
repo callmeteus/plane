@@ -21,6 +21,17 @@
       "title": "Chyba servera",
       "description": "Nemôžeme sa pripojiť a načítať údaje z nášho servera. Nebojte sa, pracujeme na tom.",
       "cta_primary": "Skúste znovu načítať"
+    },
+    "error_page": {
+      "title": "🚧 Vyzerá to, že sa niečo pokazilo!",
+      "description": "Tieto chyby automaticky evidujeme a pracujeme na tom, aby všetko znovu fungovalo. Ak problém pretrváva, neváhajte nás kontaktovať. Medzitým skúste stránku znova načítať.",
+      "contact_support": "Kontaktovať podporu",
+      "status_page": "Stránka stavu",
+      "reload": "Znova načítať"
+    },
+    "not_found_page": {
+      "title": "Ups! Niečo sa pokazilo.",
+      "description": "Ospravedlňujeme sa, stránku, ktorú hľadáte, sa nepodarilo nájsť. Mohla byť odstránená, premenovaná alebo je dočasne nedostupná."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Pridať stavy",
         "description": "Vyberte stavy, cez ktoré pracovná položka prechádza."
       }
+    },
+    "projects": {
+      "title": "Zatiaľ žiadne projekty",
+      "description": "Projekty tvoria základ práce zameranej na ciele. Umožňujú spravovať tímy, úlohy a všetko, čo potrebujete na dokončenie práce.",
+      "learn_more": "Viac o projektoch"
     }
   }
 }

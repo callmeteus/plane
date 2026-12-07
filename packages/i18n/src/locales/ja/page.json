@@ -176,7 +176,9 @@
       "updated_at": "更新日"
     },
     "search_placeholder": "ページを検索",
-    "create_failed": "ページを作成できませんでした。もう一度お試しください。"
+    "create_failed": "ページを作成できませんでした。もう一度お試しください。",
+    "view_other_pages": "他のページを表示",
+    "create_failed_message": "ページを作成できませんでした。もう一度お試しください。"
   },
   "page_modals": {
     "delete": {

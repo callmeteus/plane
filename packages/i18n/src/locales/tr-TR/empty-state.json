@@ -21,6 +21,17 @@
       "title": "Sunucu hatası",
       "description": "Sunucumuza bağlanamıyor ve veri alamıyoruz. Endişelenmeyin, üzerinde çalışıyoruz.",
       "cta_primary": "Yeniden yüklemeyi dene"
+    },
+    "error_page": {
+      "title": "🚧 Bir şeyler ters gitmiş gibi görünüyor!",
+      "description": "Bu hataları otomatik olarak kaydediyoruz ve hizmeti yeniden çalışır hale getirmek için çalışıyoruz. Sorun devam ederse bizimle iletişime geçmekten çekinmeyin. Bu arada sayfayı yenilemeyi deneyin.",
+      "contact_support": "Destekle iletişime geçin",
+      "status_page": "Durum sayfası",
+      "reload": "Yeniden yükle"
+    },
+    "not_found_page": {
+      "title": "Hay aksi! Bir sorun oluştu.",
+      "description": "Üzgünüz, aradığınız sayfa bulunamadı. Kaldırılmış, adı değiştirilmiş veya geçici olarak kullanılamıyor olabilir."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Durum ekle",
         "description": "İş öğesinin ilerlediği durumları seçin."
       }
+    },
+    "projects": {
+      "title": "Henüz proje yok",
+      "description": "Projeler, hedef odaklı çalışmanın temelini oluşturur. Ekiplerinizi, görevlerinizi ve işi tamamlamak için ihtiyacınız olan her şeyi yönetmenizi sağlar.",
+      "learn_more": "Projeler hakkında daha fazla bilgi"
     }
   }
 }

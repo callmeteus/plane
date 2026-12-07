@@ -21,6 +21,17 @@
       "title": "Lỗi máy chủ",
       "description": "Chúng tôi không thể kết nối và lấy dữ liệu từ máy chủ của chúng tôi. Đừng lo lắng, chúng tôi đang khắc phục.",
       "cta_primary": "Thử tải lại"
+    },
+    "error_page": {
+      "title": "🚧 Có vẻ như đã xảy ra lỗi!",
+      "description": "Chúng tôi tự động ghi lại các lỗi này và đang nỗ lực khôi phục dịch vụ. Nếu sự cố vẫn tiếp diễn, bạn hãy liên hệ với chúng tôi. Trong lúc chờ, bạn có thể thử tải lại trang.",
+      "contact_support": "Liên hệ hỗ trợ",
+      "status_page": "Trang trạng thái",
+      "reload": "Tải lại"
+    },
+    "not_found_page": {
+      "title": "Rất tiếc! Đã xảy ra lỗi.",
+      "description": "Xin lỗi, không tìm thấy trang bạn đang tìm. Trang có thể đã bị xóa, đổi tên hoặc tạm thời không khả dụng."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Thêm trạng thái",
         "description": "Chọn các trạng thái mà mục công việc sẽ đi qua."
       }
+    },
+    "projects": {
+      "title": "Chưa có dự án nào",
+      "description": "Dự án là nền tảng cho công việc hướng đến mục tiêu. Dự án giúp bạn quản lý nhóm, nhiệm vụ và mọi thứ cần thiết để hoàn thành công việc.",
+      "learn_more": "Tìm hiểu thêm về dự án"
     }
   }
 }

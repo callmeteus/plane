@@ -591,6 +591,7 @@
         "title": "Нет импортов",
         "description": "Здесь отображаются все предыдущие импорты."
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook успешно обновлён."
   }
 }

@@ -176,7 +176,9 @@
       "updated_at": "Data di modifica"
     },
     "search_placeholder": "Cerca pagine",
-    "create_failed": "Impossibile creare la pagina. Riprovi."
+    "create_failed": "Impossibile creare la pagina. Riprovi.",
+    "view_other_pages": "Visualizza altre pagine",
+    "create_failed_message": "Impossibile creare la pagina. Riprovi."
   },
   "page_modals": {
     "delete": {

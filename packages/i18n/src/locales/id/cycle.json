@@ -56,7 +56,13 @@
       "content": "Anda yakin ingin mengarsipkan siklus? Semua arsip Anda dapat dipulihkan nanti.",
       "error": "Siklus tidak dapat diarsipkan. Silakan coba lagi."
     },
-    "transfer_work_items": "Transfer item pekerjaan"
+    "transfer_work_items": "Transfer item pekerjaan",
+    "not_found": {
+      "title": "Siklus tidak ada",
+      "description": "Siklus yang Anda cari tidak ada atau telah dihapus.",
+      "view_other_cycles": "Lihat siklus lain"
+    },
+    "work_items_in_cycle": "{count, plural, one {# item kerja} other {# item kerja}} di siklus ini"
   },
   "active_cycle_analytics": {
     "empty_state": {

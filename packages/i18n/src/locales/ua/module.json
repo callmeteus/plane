@@ -53,6 +53,12 @@
       "added": "Додано {time}",
       "added_by": "Додано {time} користувачем {name}",
       "added_by_bot": "Додано {time} ботом {name}"
-    }
+    },
+    "not_found": {
+      "title": "Модуль не існує",
+      "description": "Модуль, який ви шукаєте, не існує або був видалений.",
+      "view_other_modules": "Переглянути інші модулі"
+    },
+    "work_items_in_module": "{count, plural, one {# робоча одиниця} few {# робочі одиниці} many {# робочих одиниць} other {# робочої одиниці}} у цьому модулі"
   }
 }

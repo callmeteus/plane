@@ -53,6 +53,12 @@
       "added": "{time}に追加",
       "added_by": "{time}に{name}が追加",
       "added_by_bot": "{time}に{name} Botが追加"
-    }
+    },
+    "not_found": {
+      "title": "モジュールが存在しません",
+      "description": "お探しのモジュールは存在しないか、削除されています。",
+      "view_other_modules": "他のモジュールを表示"
+    },
+    "work_items_in_module": "このモジュールには作業項目が{count, plural, one {#件} other {#件}}あります"
   }
 }

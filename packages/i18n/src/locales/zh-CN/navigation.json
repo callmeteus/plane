@@ -32,5 +32,29 @@
     "upgrade_plan": "升级计划",
     "plane_pro": "Plane Pro",
     "business": "商业版"
+  },
+  "app_rail": {
+    "icon_only": "仅图标",
+    "icon_with_name": "图标和名称",
+    "dock": "固定应用栏",
+    "undock": "取消固定应用栏"
+  },
+  "tab_navigation": {
+    "clear_default": "清除默认设置",
+    "hide_in_more_menu": "在“更多”菜单中隐藏",
+    "default_tab_updated": "默认标签页已成功更新。",
+    "default_tab_update_failed": "无法更新默认标签页，请稍后重试。",
+    "hide_tab_failed": "无法隐藏标签页，请稍后重试。",
+    "something_went_wrong_later": "出错了，请稍后重试。"
+  },
+  "project_actions": {
+    "copy_failed_title": "复制失败",
+    "copy_failed_message": "无法复制链接，请重试。",
+    "link_copied_message": "项目链接已复制到剪贴板。"
+  },
+  "customize_navigation_dialog": {
+    "description": "所选项目将始终显示在您的侧边栏中。您仍可随时从“更多”菜单中找到其他项目。这些更改仅对您个人有效，不会影响工作区中的其他人。",
+    "accordion_description": "功能标签页将显示为项目下的嵌套项，并以手风琴方式展开。",
+    "tabbed_description": "功能标签页将以水平标签的形式显示在项目内。"
   }
 }

@@ -493,6 +493,7 @@
       "members": {
         "role_change_failed_title": "Все още не можете да промените тази роля."
       }
-    }
+    },
+    "work_items_archived": "{count, plural, one {# архивиран работен елемент} other {# архивирани работни елемента}} в този проект"
   }
 }

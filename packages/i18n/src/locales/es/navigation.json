@@ -32,5 +32,29 @@
     "upgrade_plan": "Actualizar plan",
     "plane_pro": "Plane Pro",
     "business": "Business"
+  },
+  "app_rail": {
+    "icon_only": "Solo iconos",
+    "icon_with_name": "Iconos con nombre",
+    "dock": "Anclar barra de aplicaciones",
+    "undock": "Desanclar barra de aplicaciones"
+  },
+  "tab_navigation": {
+    "clear_default": "Quitar como predeterminada",
+    "hide_in_more_menu": "Ocultar en el menú Más",
+    "default_tab_updated": "Pestaña predeterminada actualizada correctamente.",
+    "default_tab_update_failed": "No se pudo actualizar la pestaña predeterminada. Inténtelo más tarde.",
+    "hide_tab_failed": "No se pudo ocultar la pestaña. Inténtelo más tarde.",
+    "something_went_wrong_later": "Algo salió mal. Inténtelo más tarde."
+  },
+  "project_actions": {
+    "copy_failed_title": "Error al copiar",
+    "copy_failed_message": "No se pudo copiar el enlace. Inténtelo de nuevo.",
+    "link_copied_message": "Enlace del proyecto copiado al portapapeles."
+  },
+  "customize_navigation_dialog": {
+    "description": "Los elementos seleccionados siempre estarán visibles en su barra lateral. Los demás siguen disponibles en el menú Más. Estos cambios son personales y no afectan a nadie más de su espacio de trabajo.",
+    "accordion_description": "Las pestañas de funciones aparecerán como elementos anidados bajo el proyecto y funcionarán como un acordeón.",
+    "tabbed_description": "Las pestañas de funciones aparecerán como pestañas horizontales dentro de un proyecto."
   }
 }

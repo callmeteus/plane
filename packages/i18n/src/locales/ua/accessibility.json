@@ -24,7 +24,8 @@
       "close_project_menu": "Закрити меню проекту",
       "collapse_sidebar": "Згорнути бічну панель",
       "expand_sidebar": "Розгорнути бічну панель",
-      "edition_badge": "Відкрити модал платних планів"
+      "edition_badge": "Відкрити модал платних планів",
+      "toggle_sidebar": "Показати або приховати бічну панель"
     },
     "auth_forms": {
       "clear_email": "Очистити email",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "Інші дії",
-      "remove": "Вилучити"
+      "remove": "Вилучити",
+      "select_all_in_group": "Вибрати всі в групі",
+      "select_work_item": "Вибрати робочу одиницю"
     },
     "color_picker": {
       "open": "Відкрити вибір кольору",

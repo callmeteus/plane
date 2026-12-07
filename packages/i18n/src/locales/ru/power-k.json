@@ -192,6 +192,7 @@
       "miscellaneous": "Прочее",
       "preferences": "Настройки",
       "help": "Помощь"
-    }
+    },
+    "commands_search_placeholder": "Поиск команд..."
   }
 }

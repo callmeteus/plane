@@ -32,5 +32,29 @@
     "upgrade_plan": "Abonnement upgraden",
     "plane_pro": "Plane Pro",
     "business": "Business"
+  },
+  "app_rail": {
+    "icon_only": "Alleen pictogrammen",
+    "icon_with_name": "Pictogrammen met naam",
+    "dock": "App-balk vastzetten",
+    "undock": "App-balk losmaken"
+  },
+  "tab_navigation": {
+    "clear_default": "Standaard wissen",
+    "hide_in_more_menu": "Verbergen in het meer-menu",
+    "default_tab_updated": "Standaardtabblad bijgewerkt.",
+    "default_tab_update_failed": "Het standaardtabblad kon niet worden bijgewerkt. Probeer het later opnieuw.",
+    "hide_tab_failed": "Het tabblad kon niet worden verborgen. Probeer het later opnieuw.",
+    "something_went_wrong_later": "Er is iets misgegaan. Probeer het later opnieuw."
+  },
+  "project_actions": {
+    "copy_failed_title": "Kopiëren mislukt",
+    "copy_failed_message": "We konden de link niet kopiëren. Probeer het opnieuw.",
+    "link_copied_message": "Projectlink naar het klembord gekopieerd."
+  },
+  "customize_navigation_dialog": {
+    "description": "Geselecteerde items blijven altijd zichtbaar in je zijbalk. De overige vind je altijd via het meer-menu. Deze wijzigingen zijn persoonlijk en hebben geen invloed op anderen in je werkruimte.",
+    "accordion_description": "Functietabs worden getoond als geneste items onder het project en werken als accordeon.",
+    "tabbed_description": "Functietabs worden getoond als horizontale tabbladen binnen een project."
   }
 }

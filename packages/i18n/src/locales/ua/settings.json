@@ -153,7 +153,8 @@
         "title": "Немає підписаних робочих одиниць",
         "description": "Підпишіться на потрібні одиниці, й вони з'являться тут."
       }
-    }
+    },
+    "activity_page_title": "Профіль - Активність"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Користувацька тема"
       }
-    }
+    },
+    "choose_color_mode": "Виберіть колірний режим",
+    "light_mode": "Світлий режим",
+    "dark_mode": "Темний режим",
+    "neutral_color_required": "Нейтральний колір є обов’язковим",
+    "brand_color_required": "Колір бренду є обов’язковим",
+    "enter_valid_hex_code": "Введіть дійсний HEX-код",
+    "reloading_to_apply": "Перезавантаження, щоб застосувати зміни...",
+    "generating": "Створення",
+    "import_config": "Імпортувати конфігурацію",
+    "download_config": "Завантажити конфігурацію",
+    "config_imported": "Конфігурацію теми успішно імпортовано",
+    "config_import_failed": "Не вдалося імпортувати конфігурацію теми",
+    "config_downloaded": "Конфігурацію теми успішно завантажено.",
+    "config_download_failed": "Не вдалося завантажити конфігурацію теми.",
+    "import_error_missing_fields": "Відсутні обов’язкові поля: primary та background",
+    "import_error_invalid_brand_color": "Неправильний формат HEX для кольору бренду",
+    "import_error_invalid_neutral_color": "Неправильний формат HEX для нейтрального кольору",
+    "import_error_invalid_theme_mode": "Неправильний режим теми. Має бути логічне значення (boolean)."
   }
 }

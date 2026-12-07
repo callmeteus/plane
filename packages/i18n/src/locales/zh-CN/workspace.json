@@ -48,7 +48,8 @@
         "title": "错误",
         "message": "工作区创建失败。请重试。"
       }
-    }
+    },
+    "creation_disabled_alt": "工作区创建已禁用"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "草稿已删除"
       }
-    }
+    },
+    "page_title": "工作区草稿"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "任务"
+  },
+  "workspace_invitation": {
+    "description": "工作区是您创建项目、协作处理工作项，并在 Plane 账户中组织各类工作流的地方。",
+    "not_found_title": "未找到邀请",
+    "invited_title": "您已受邀加入 {workspace}",
+    "already_member_title": "您已是 {workspace} 的成员",
+    "inactive_title": "此邀请链接已失效。",
+    "continue_to_home": "继续前往首页",
+    "sign_in_to_continue": "登录以继续",
+    "join_community": "加入我们活跃的创作者社区",
+    "start_empty_project": "或从空白项目开始",
+    "accept": "接受",
+    "ignore": "忽略"
   }
 }

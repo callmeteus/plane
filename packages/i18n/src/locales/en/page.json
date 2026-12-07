@@ -176,7 +176,9 @@
       "updated_at": "Date modified"
     },
     "search_placeholder": "Search pages",
-    "create_failed": "Page could not be created. Please try again."
+    "create_failed": "Page could not be created. Please try again.",
+    "view_other_pages": "View other pages",
+    "create_failed_message": "Page could not be created. Please try again."
   },
   "page_modals": {
     "delete": {

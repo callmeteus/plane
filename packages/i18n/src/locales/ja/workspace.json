@@ -48,7 +48,8 @@
         "title": "エラー",
         "message": "ワークスペースを作成できませんでした。もう一度お試しください。"
       }
-    }
+    },
+    "creation_disabled_alt": "ワークスペースの作成は無効になっています"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "下書きを削除しました"
       }
-    }
+    },
+    "page_title": "ワークスペースの下書き"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "タスク"
+  },
+  "workspace_invitation": {
+    "description": "ワークスペースは、プロジェクトの作成、作業項目での共同作業、Plane アカウント内でのさまざまな作業ストリームの整理を行う場所です。",
+    "not_found_title": "招待が見つかりません",
+    "invited_title": "{workspace} に招待されています",
+    "already_member_title": "すでに {workspace} のメンバーです",
+    "inactive_title": "この招待リンクは無効になっています。",
+    "continue_to_home": "ホームに進む",
+    "sign_in_to_continue": "サインインして続行",
+    "join_community": "アクティブなクリエイターのコミュニティに参加する",
+    "start_empty_project": "または空のプロジェクトから始める",
+    "accept": "承諾",
+    "ignore": "無視"
   }
 }

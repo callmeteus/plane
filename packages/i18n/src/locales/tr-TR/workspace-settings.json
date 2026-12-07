@@ -591,6 +591,7 @@
         "title": "Henüz içe aktarma yok",
         "description": "Tüm önceki içe aktarmalarınızı burada bulabilir ve indirebilirsiniz."
       }
-    }
+    },
+    "webhook_updated_successfully": "Webhook başarıyla güncellendi."
   }
 }

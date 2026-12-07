@@ -56,7 +56,13 @@
       "content": "Möchten Sie den Zyklus wirklich archivieren? Alle Archive können später wiederhergestellt werden.",
       "error": "Der Zyklus konnte nicht archiviert werden. Bitte versuchen Sie es erneut."
     },
-    "transfer_work_items": "Arbeitselemente übertragen"
+    "transfer_work_items": "Arbeitselemente übertragen",
+    "not_found": {
+      "title": "Zyklus existiert nicht",
+      "description": "Der gesuchte Zyklus existiert nicht oder wurde gelöscht.",
+      "view_other_cycles": "Andere Zyklen ansehen"
+    },
+    "work_items_in_cycle": "{count, plural, one {# Arbeitselement} other {# Arbeitselemente}} in diesem Zyklus"
   },
   "active_cycle_analytics": {
     "empty_state": {

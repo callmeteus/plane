@@ -60,6 +60,20 @@
       "rewrite": "Přepsat",
       "use_this": "Použít toto",
       "refine": "Upřesnit"
+    },
+    "assistant": {
+      "empty_task_message": "Zadejte úkol, se kterým potřebujete pomoci s AI.",
+      "use_response": "Použít tuto odpověď",
+      "generate_response": "Vygenerovat odpověď",
+      "generate_again": "Vygenerovat znovu",
+      "generating_response": "Generování odpovědi...",
+      "content_label": "Obsah:",
+      "response_label": "Odpověď:",
+      "no_response_message": "Odpověď nelze vygenerovat. Může být nedostatek obsahu nebo informací o úkolu. Zkuste to prosím znovu.",
+      "prompt_placeholder_with_content": "Řekněte AI, jakou akci má s tímto obsahem provést...",
+      "prompt_placeholder": "Zeptejte se AI na cokoli...",
+      "generic_error": "Došlo k chybě. Zkuste to prosím znovu.",
+      "third_party_consent": "Použitím této funkce souhlasíte se sdílením zprávy se službou třetí strany."
     }
   },
   "formatting_toolbar": {

@@ -53,6 +53,12 @@
       "added": "{time} 추가됨",
       "added_by": "{time} {name}님이 추가",
       "added_by_bot": "{time} {name} Bot 추가됨"
-    }
+    },
+    "not_found": {
+      "title": "모듈이 존재하지 않습니다",
+      "description": "찾으시는 모듈이 존재하지 않거나 삭제되었습니다.",
+      "view_other_modules": "다른 모듈 보기"
+    },
+    "work_items_in_module": "이 모듈의 작업 항목 {count, plural, one {#개} other {#개}}"
   }
 }

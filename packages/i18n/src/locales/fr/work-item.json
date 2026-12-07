@@ -472,7 +472,8 @@
       },
       "view_not_found": {
         "title": "La vue n’existe pas",
-        "description": "La vue que vous recherchez n’existe pas ou vous n’avez pas la permission de la consulter."
+        "description": "La vue que vous recherchez n’existe pas ou vous n’avez pas la permission de la consulter.",
+        "view_other_views": "Voir les autres vues"
       },
       "go_to_all_work_items": "Aller à tous les éléments de travail",
       "save_as": "Enregistrer sous",
@@ -486,7 +487,8 @@
       },
       "all_epics": "Tous les Epics",
       "cycle_completed_drop_error": "Impossible de déplacer l'élément de travail vers des cycles terminés"
-    }
+    },
+    "toggle_workspace_level_search": "Activer ou désactiver la recherche au niveau de l’espace de travail"
   },
   "sub_work_item": {
     "update": {
@@ -551,7 +553,11 @@
     "upgrade_banner": {
       "message": "Modifiez l’état, la priorité et bien plus pour plusieurs éléments de travail à la fois. Économisez en moyenne trois minutes par opération.",
       "cta": "Mettre à niveau vers One"
-    }
+    },
+    "select_at_least_one_work_item": "Veuillez sélectionner au moins un élément de travail.",
+    "delete_success_message": "Éléments de travail supprimés avec succès !",
+    "deleting": "Suppression...",
+    "delete_selected": "Supprimer les éléments de travail sélectionnés"
   },
   "recurring_work_items": {
     "settings": {

@@ -32,5 +32,29 @@
     "upgrade_plan": "Atualizar plano",
     "plane_pro": "Plane Pro",
     "business": "Business"
+  },
+  "app_rail": {
+    "icon_only": "Somente ícones",
+    "icon_with_name": "Ícones com nome",
+    "dock": "Fixar barra de aplicativos",
+    "undock": "Desafixar barra de aplicativos"
+  },
+  "tab_navigation": {
+    "clear_default": "Remover como padrão",
+    "hide_in_more_menu": "Ocultar no menu Mais",
+    "default_tab_updated": "Aba padrão atualizada com sucesso.",
+    "default_tab_update_failed": "Não foi possível atualizar a aba padrão. Tente novamente mais tarde.",
+    "hide_tab_failed": "Não foi possível ocultar a aba. Tente novamente mais tarde.",
+    "something_went_wrong_later": "Algo deu errado. Tente novamente mais tarde."
+  },
+  "project_actions": {
+    "copy_failed_title": "Falha ao copiar",
+    "copy_failed_message": "Não foi possível copiar o link. Tente novamente.",
+    "link_copied_message": "Link do projeto copiado para a área de transferência."
+  },
+  "customize_navigation_dialog": {
+    "description": "Os itens selecionados sempre ficarão visíveis na barra lateral. Você ainda pode encontrar os outros a qualquer momento no menu Mais. Essas alterações são pessoais e não afetam mais ninguém no seu workspace.",
+    "accordion_description": "As abas de recursos aparecerão como itens aninhados em um projeto e funcionarão como um acordeão.",
+    "tabbed_description": "As abas de recursos aparecerão como abas horizontais dentro de um projeto."
   }
 }

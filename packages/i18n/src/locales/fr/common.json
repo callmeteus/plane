@@ -894,5 +894,30 @@
       "save_as": "Enregistrer sous",
       "hide_filters": "Masquer les filtres"
     }
+  },
+  "image_upload": {
+    "title": "Importer une image",
+    "drag_drop_idle": "Glissez-déposez une image ici",
+    "drag_drop_active": "Déposez l’image ici pour l’importer",
+    "too_large": "La taille de l’image ne peut pas dépasser 5 Mo.",
+    "invalid_format": "Veuillez importer un fichier dans un format valide.",
+    "preview_alt": "Aperçu de l’image",
+    "uploading": "Importation",
+    "not_uploaded_title": "Image non importée",
+    "not_uploaded_message": "L’image n’a pas pu être importée",
+    "tab_images": "Images",
+    "tab_upload": "Importer",
+    "search_placeholder": "Rechercher des images",
+    "select_image": "Sélectionner une image",
+    "select_image_with_description": "Sélectionner l’image : {description}",
+    "select_cover_image": "Sélectionner l’image de couverture {index}",
+    "cover_image_alt": "Image de couverture {index}",
+    "supported_formats": "Formats de fichier pris en charge : .jpeg, .jpg, .png, .webp"
+  },
+  "progress_chart": {
+    "current_label": "Réel {title}",
+    "ideal_label": "Idéal {title}",
+    "x_axis_label": "Date",
+    "y_axis_label": "Achèvement"
   }
 }

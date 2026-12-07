@@ -153,7 +153,8 @@
         "title": "Brak subskrybowanych elementów pracy",
         "description": "Subskrybuj interesujące Cię elementy pracy, a pojawią się tutaj."
       }
-    }
+    },
+    "activity_page_title": "Profil - Aktywność"
   },
   "themes": {
     "theme_options": {
@@ -175,6 +176,24 @@
       "custom": {
         "label": "Motyw niestandardowy"
       }
-    }
+    },
+    "choose_color_mode": "Wybierz tryb kolorów",
+    "light_mode": "Tryb jasny",
+    "dark_mode": "Tryb ciemny",
+    "neutral_color_required": "Kolor neutralny jest wymagany",
+    "brand_color_required": "Kolor marki jest wymagany",
+    "enter_valid_hex_code": "Wprowadź prawidłowy kod hex",
+    "reloading_to_apply": "Ponowne ładowanie, aby zastosować zmiany...",
+    "generating": "Generowanie",
+    "import_config": "Importuj konfigurację",
+    "download_config": "Pobierz konfigurację",
+    "config_imported": "Konfiguracja motywu została zaimportowana pomyślnie",
+    "config_import_failed": "Nie udało się zaimportować konfiguracji motywu",
+    "config_downloaded": "Konfiguracja motywu została pobrana pomyślnie.",
+    "config_download_failed": "Nie udało się pobrać konfiguracji motywu.",
+    "import_error_missing_fields": "Brakuje wymaganych pól: primary i background",
+    "import_error_invalid_brand_color": "Nieprawidłowy format hex koloru marki",
+    "import_error_invalid_neutral_color": "Nieprawidłowy format hex koloru neutralnego",
+    "import_error_invalid_theme_mode": "Nieprawidłowy tryb motywu. Wartość musi być logiczna (boolean)."
   }
 }

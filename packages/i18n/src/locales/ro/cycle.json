@@ -56,7 +56,13 @@
       "content": "Sigur doriți să arhivați ciclul? Toate arhivele pot fi restaurate ulterior.",
       "error": "Ciclul nu a putut fi arhivat. Încearcă din nou."
     },
-    "transfer_work_items": "Transferă elemente de lucru"
+    "transfer_work_items": "Transferă elemente de lucru",
+    "not_found": {
+      "title": "Ciclul nu există",
+      "description": "Ciclul pe care îl căutați nu există sau a fost șters.",
+      "view_other_cycles": "Vedeți alte cicluri"
+    },
+    "work_items_in_cycle": "{count, plural, one {# activitate} few {# activități} other {# de activități}} în acest ciclu"
   },
   "active_cycle_analytics": {
     "empty_state": {

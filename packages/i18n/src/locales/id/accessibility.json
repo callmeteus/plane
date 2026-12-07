@@ -24,7 +24,8 @@
       "close_project_menu": "Tutup menu proyek",
       "collapse_sidebar": "Tutup sidebar",
       "expand_sidebar": "Perluas sidebar",
-      "edition_badge": "Buka modal paket berbayar"
+      "edition_badge": "Buka modal paket berbayar",
+      "toggle_sidebar": "Tampilkan atau sembunyikan sidebar"
     },
     "auth_forms": {
       "clear_email": "Hapus email",
@@ -39,7 +40,9 @@
     },
     "common": {
       "more_actions": "Tindakan lainnya",
-      "remove": "Hapus"
+      "remove": "Hapus",
+      "select_all_in_group": "Pilih semua dalam grup",
+      "select_work_item": "Pilih item kerja"
     },
     "color_picker": {
       "open": "Buka pemilih warna",

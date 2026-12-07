@@ -56,7 +56,13 @@
       "content": "დარწმუნებული ხართ, რომ გსურთ ციკლის არქივირება? ყველა არქივი მოგვიანებით აღდგენა შეიძლება.",
       "error": "ციკლის არქივირება ვერ მოხერხდა. სცადეთ ხელახლა."
     },
-    "transfer_work_items": "Transfer work items"
+    "transfer_work_items": "Transfer work items",
+    "not_found": {
+      "title": "ციკლი არ არსებობს",
+      "description": "ციკლი, რომელსაც ეძებთ, არ არსებობს ან წაშლილია.",
+      "view_other_cycles": "სხვა ციკლების ნახვა"
+    },
+    "work_items_in_cycle": "ამ ციკლში {count, plural, one {# სამუშაო ელემენტი} other {# სამუშაო ელემენტი}}"
   },
   "active_cycle_analytics": {
     "empty_state": {

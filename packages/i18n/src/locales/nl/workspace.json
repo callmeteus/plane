@@ -48,7 +48,8 @@
         "title": "Fout",
         "message": "Werkruimte kon niet worden aangemaakt. Probeer het opnieuw."
       }
-    }
+    },
+    "creation_disabled_alt": "Het aanmaken van een werkruimte is uitgeschakeld"
   },
   "workspace_dashboard": {
     "empty_state": {
@@ -301,7 +302,8 @@
       "deleted": {
         "success": "Concept verwijderd"
       }
-    }
+    },
+    "page_title": "Concept van de werkruimte"
   },
   "workspace_pages": {
     "empty_state": {
@@ -403,5 +405,18 @@
   },
   "workspace_tasks": {
     "label": "Taken"
+  },
+  "workspace_invitation": {
+    "description": "Je werkruimte is de plek waar je projecten maakt, samenwerkt aan werkitems en verschillende werkstromen organiseert in je Plane-account.",
+    "not_found_title": "UITNODIGING NIET GEVONDEN",
+    "invited_title": "Je bent uitgenodigd voor {workspace}",
+    "already_member_title": "Je bent al lid van {workspace}",
+    "inactive_title": "Deze uitnodigingslink is niet meer actief.",
+    "continue_to_home": "Doorgaan naar de startpagina",
+    "sign_in_to_continue": "Log in om door te gaan",
+    "join_community": "Word lid van onze community van actieve makers",
+    "start_empty_project": "Of begin met een leeg project",
+    "accept": "Accepteren",
+    "ignore": "Negeren"
   }
 }

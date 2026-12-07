@@ -21,6 +21,17 @@
       "title": "Erreur du serveur",
       "description": "Nous ne sommes pas en mesure de nous connecter et de récupérer les données de notre serveur. Ne vous inquiétez pas, nous y travaillons.",
       "cta_primary": "Essayer de recharger"
+    },
+    "error_page": {
+      "title": "🚧 Un problème est survenu !",
+      "description": "Nous suivons automatiquement ces erreurs et travaillons à rétablir le service. Si le problème persiste, n’hésitez pas à nous contacter. En attendant, essayez d’actualiser la page.",
+      "contact_support": "Contacter le support",
+      "status_page": "Page d’état",
+      "reload": "Recharger"
+    },
+    "not_found_page": {
+      "title": "Oups ! Une erreur est survenue.",
+      "description": "Désolé, la page que vous recherchez est introuvable. Elle a peut-être été supprimée, renommée ou elle est temporairement indisponible."
     }
   },
   "project_empty_state": {
@@ -265,6 +276,11 @@
         "title": "Ajouter des états",
         "description": "Sélectionnez les états par lesquels passe l’élément de travail."
       }
+    },
+    "projects": {
+      "title": "Aucun projet pour le moment",
+      "description": "Les projets constituent la base d’un travail orienté objectifs. Ils vous permettent de gérer vos équipes, vos tâches et tout ce dont vous avez besoin pour avancer.",
+      "learn_more": "En savoir plus sur les projets"
     }
   }
 }
