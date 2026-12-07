@@ -7,7 +7,7 @@
 import { observer } from "mobx-react";
 import Link from "next/link";
 // Base UI directly, not propel's `MenuItem`: the row body is a rich block (logo, role, member count
-// and the active row's two action links) and propel's row builds its content from
+// and the active row's action links) and propel's row builds its content from
 // `label`/`icon`/`trailing`, which cannot hold it.
 import { Menu } from "@base-ui/react/menu";
 import { MembersOutline, SettingsOutline, TickOutline, UserPlusOutline } from "@makeplane/propel/icons";
