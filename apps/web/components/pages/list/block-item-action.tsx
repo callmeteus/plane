@@ -21,6 +21,7 @@ import type { EPageStoreType } from "@/hooks/store";
 import type { TPageInstance } from "@/store/pages/base-page";
 // local imports
 import { PageActions } from "../dropdowns";
+import { useTranslation } from "@plane/i18n";
 
 type Props = {
   page: TPageInstance;
@@ -29,6 +30,8 @@ type Props = {
 };
 
 export const BlockItemAction = observer(function BlockItemAction(props: Props) {
+  // translation
+  const { t } = useTranslation();
   const { page, parentRef, storeType } = props;
   // store hooks
   const { getUserDetails } = useMember();
@@ -44,7 +47,7 @@ export const BlockItemAction = observer(function BlockItemAction(props: Props) {
     <>
       {/* page access */}
       <div className="grid size-(--control-height-sm) cursor-default place-items-center text-icon-secondary [--node-size:var(--control-glyph-sm)]">
-        <Tooltip label={access === 0 ? "Public" : "Private"}>
+        <Tooltip label={access === 0 ? t("common.access.public") : t("common.access.private")}>
           <Icon icon={access === 0 ? GlobeOutline : LockOutline} />
         </Tooltip>
       </div>

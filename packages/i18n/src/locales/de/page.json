@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "Inhaltslimit erreicht, Live-Synchronisierung ist deaktiviert. Neue Seite erstellen oder verschachtelte Seiten verwenden, um die Synchronisierung fortzusetzen."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Formatierungsleiste",
+      "text_fallback": "Text",
+      "color": "Farbe",
+      "text_colors": "Textfarben",
+      "background_colors": "Hintergrundfarben",
+      "remove_text_color": "Textfarbe entfernen",
+      "remove_background_color": "Hintergrundfarbe entfernen"
+    },
+    "options": {
+      "full_width": "Volle Breite",
+      "sticky_toolbar": "Fixierte Werkzeugleiste",
+      "markdown_copied": "Markdown in die Zwischenablage kopiert."
+    },
+    "ai": {
+      "ask_pi": "Pi fragen",
+      "tone_professional": "💼 Professionell",
+      "tone_casual": "😃 Locker",
+      "add_to_next_line": "In die nächste Zeile einfügen",
+      "regenerate": "Antwort neu generieren",
+      "answering": "AI antwortet...",
+      "tell_ai": "Geben Sie AI eine Anweisung...",
+      "replace_selection": "Auswahl ersetzen",
+      "pi_is_writing": "Pi schreibt"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Entsperrt"
+    },
+    "offline": {
+      "label": "Offline",
+      "tooltip": "Sie sind offline. Sie können weiterhin Änderungen vornehmen. Diese werden synchronisiert, sobald Sie wieder online sind."
+    },
+    "syncing": {
+      "label": "Synchronisierung läuft...",
+      "tooltip": "Synchronisierung läuft... Ihre Änderungen werden mit dem Server synchronisiert. Sie können weiterhin Änderungen vornehmen."
+    },
+    "connection_lost": {
+      "label": "Verbindung verloren",
+      "tooltip": "Verbindung verloren. Die Verbindung zum WebSocket-Server ist nicht möglich. Ihre Änderungen werden alle 10 Sekunden synchronisiert und gespeichert."
+    },
+    "copied_link": "Link kopiert"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Erstellungsdatum",
+      "updated_at": "Änderungsdatum"
+    },
+    "search_placeholder": "Seiten durchsuchen",
+    "create_failed": "Seite konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Seite löschen",
+      "description": "Möchten Sie die Seite <0>{name}</0> wirklich löschen? Die Seite wird dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "success": "Seite erfolgreich gelöscht.",
+      "error": "Seite konnte nicht gelöscht werden. Bitte versuchen Sie es erneut."
+    },
+    "export": {
+      "title": "Seite exportieren",
+      "export_format": "Exportformat",
+      "include_content": "Inhalt einschließen",
+      "page_format": "Seitenformat",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "Alles",
+      "content_no_images": "Ohne Bilder",
+      "exporting": "Wird exportiert",
+      "success": "Seite erfolgreich exportiert.",
+      "error": "Seite konnte nicht exportiert werden. Bitte versuchen Sie es später erneut."
+    },
+    "create": {
+      "title": "Seite erstellen",
+      "name_too_long": "Der Name darf höchstens 255 Zeichen lang sein",
+      "submit": "Seite erstellen"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Seite erfolgreich gesperrt.",
+      "error": "Seite konnte nicht gesperrt werden. Bitte versuchen Sie es später erneut."
+    },
+    "unlock": {
+      "success": "Seite erfolgreich entsperrt.",
+      "error": "Seite konnte nicht entsperrt werden. Bitte versuchen Sie es später erneut."
+    },
+    "archive": {
+      "success": "Seite erfolgreich archiviert.",
+      "error": "Seite konnte nicht archiviert werden. Bitte versuchen Sie es später erneut."
+    },
+    "restore": {
+      "success": "Seite erfolgreich wiederhergestellt.",
+      "error": "Seite konnte nicht wiederhergestellt werden. Bitte versuchen Sie es später erneut."
+    },
+    "make_public": {
+      "error": "Seite konnte nicht öffentlich gemacht werden. Bitte versuchen Sie es später erneut."
+    },
+    "make_private": {
+      "error": "Seite konnte nicht privat gemacht werden. Bitte versuchen Sie es später erneut."
+    },
+    "favorite": {
+      "added": "Seite zu Favoriten hinzugefügt.",
+      "add_error": "Seite konnte nicht zu Favoriten hinzugefügt werden. Bitte versuchen Sie es später erneut.",
+      "removed": "Seite aus Favoriten entfernt.",
+      "remove_error": "Seite konnte nicht aus Favoriten entfernt werden. Bitte versuchen Sie es später erneut."
+    },
+    "duplicate": {
+      "success": "Seite erfolgreich dupliziert.",
+      "error": "Seite konnte nicht dupliziert werden. Bitte versuchen Sie es später erneut."
+    },
+    "access": {
+      "marked_public": "Die Seite wurde als öffentlich markiert und in den öffentlichen Bereich verschoben.",
+      "marked_private": "Die Seite wurde als privat markiert und in den privaten Bereich verschoben.",
+      "failed_public": "Die Seite konnte nicht als öffentlich markiert werden. Bitte versuchen Sie es erneut.",
+      "failed_private": "Die Seite konnte nicht als privat markiert werden. Bitte versuchen Sie es erneut."
+    },
+    "realtime": {
+      "deleted": "Seite gelöscht",
+      "deleted_by": "Seite von {name} gelöscht",
+      "fetch_failed": "Seite konnte nicht geladen werden",
+      "save_failed": "Seite konnte nicht gespeichert werden",
+      "default_error": "Ein Fehler ist aufgetreten"
+    }
   }
 }

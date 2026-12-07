@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo } from "react";
 import { useMultipleSelectStore } from "@/hooks/store/use-multiple-select-store";
 //
 import useReloadConfirmations from "./use-reload-confirmation";
+import { useTranslation } from "@plane/i18n";
 
 export type TEntityDetails = {
   entityID: string;
@@ -37,6 +38,8 @@ export type TSelectionHelper = {
 };
 
 export const useMultipleSelect = (props: Props) => {
+  // translation
+  const { t } = useTranslation();
   const { containerRef, disabled, entities } = props;
   // router
   // const router = useAppRouter();
@@ -60,7 +63,7 @@ export const useMultipleSelect = (props: Props) => {
 
   useReloadConfirmations(
     selectedEntityIds && selectedEntityIds.length > 0,
-    "Are you sure you want to leave? Your current bulk operation selections will be lost.",
+    t("common.leave_bulk_selection_confirmation"),
     true,
     () => {
       clearSelection();

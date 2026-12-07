@@ -376,7 +376,9 @@
   "toast": {
     "success": "成功！",
     "error": "エラー！",
-    "warning": "警告！"
+    "warning": "警告！",
+    "permission_denied": "権限がありません",
+    "work_item_update_failed": "作業項目の更新中にエラーが発生しました"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "作成日：{date}",
       "priority": "優先度：{value}"
     },
-    "locked": "ロック中"
+    "locked": "ロック中",
+    "leave_confirmation": "このページを離れてもよろしいですか？保存されていない変更は失われます。",
+    "leave_bulk_selection_confirmation": "このページを離れてもよろしいですか？現在の一括操作の選択内容は失われます。"
   },
   "chart": {
     "x_axis": "エックス アクシス",

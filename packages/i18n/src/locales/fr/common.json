@@ -376,7 +376,9 @@
   "toast": {
     "success": "Succès !",
     "error": "Erreur !",
-    "warning": "Avertissement !"
+    "warning": "Avertissement !",
+    "permission_denied": "Accès refusé",
+    "work_item_update_failed": "Erreur lors de la mise à jour de l’élément de travail"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Créé le {date}",
       "priority": "Priorité : {value}"
     },
-    "locked": "Verrouillé"
+    "locked": "Verrouillé",
+    "leave_confirmation": "Voulez-vous vraiment quitter la page ? Les modifications non enregistrées seront perdues.",
+    "leave_bulk_selection_confirmation": "Voulez-vous vraiment quitter la page ? Votre sélection actuelle pour l’opération groupée sera perdue."
   },
   "chart": {
     "x_axis": "Axe X",

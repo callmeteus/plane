@@ -11,6 +11,7 @@ import type { TInboxIssueFilterMemberKeys } from "@plane/types";
 import { MemberFilterSubmenu } from "@/components/common/filters/member-filter-submenu";
 // hooks
 import { useProjectInbox } from "@/hooks/store/use-project-inbox";
+import { useTranslation } from "@plane/i18n";
 
 type Props = {
   filterKey: TInboxIssueFilterMemberKeys;
@@ -19,7 +20,9 @@ type Props = {
 };
 
 export const FilterMember = observer(function FilterMember(props: Props) {
-  const { filterKey, label = "Members", memberIds } = props;
+  // translation
+  const { t } = useTranslation();
+  const { filterKey, label = t("common.members"), memberIds } = props;
   // hooks
   const { inboxFilters, handleInboxIssueFilters } = useProjectInbox();
   // derived values

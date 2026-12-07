@@ -12,6 +12,8 @@ import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { Button } from "@makeplane/propel/components/button";
+// plane imports
+import { useTranslation } from "@plane/i18n";
 // hooks
 import { usePageOperations } from "@/hooks/use-page-operations";
 // store
@@ -25,6 +27,8 @@ type Props = {
 };
 
 export const PageLockControl = observer(function PageLockControl({ page }: Props) {
+  // translation
+  const { t } = useTranslation();
   // Initial state: if locked, then "locked", otherwise default to "neutral"
   const [displayState, setDisplayState] = useState<LockDisplayState>(page.is_locked ? "locked" : "neutral");
   // derived values
@@ -81,14 +85,14 @@ export const PageLockControl = observer(function PageLockControl({ page }: Props
   return (
     <>
       {displayState === "neutral" && (
-        <Tooltip label="Lock" side="bottom">
+        <Tooltip label={t("power_k.contextual_actions.page.lock")} side="bottom">
           <IconButton
             type="button"
             onClick={toggleLock}
             variant="ghost"
             size="md"
             showTooltip={false}
-            aria-label="Lock"
+            aria-label={t("power_k.contextual_actions.page.lock")}
             icon={<Icon icon={LockedOutline} />}
           />
         </Tooltip>
@@ -96,14 +100,14 @@ export const PageLockControl = observer(function PageLockControl({ page }: Props
 
       {displayState === "locked" && (
         // a click unlocks here, so the tooltip names the action
-        <Tooltip label="Unlock" side="bottom">
+        <Tooltip label={t("power_k.contextual_actions.page.unlock")} side="bottom">
           <Button
             variant="secondary"
             size="md"
             stretch="auto"
             onClick={toggleLock}
             icon={<Icon icon={LockedOutline} />}
-            label="Locked"
+            label={t("common.locked")}
           />
         </Tooltip>
       )}
@@ -115,7 +119,7 @@ export const PageLockControl = observer(function PageLockControl({ page }: Props
           stretch="auto"
           disabled
           icon={<Icon icon={UnlockedOutline} />}
-          label="Unlocked"
+          label={t("page_header.lock.unlocked")}
         />
       )}
     </>

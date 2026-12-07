@@ -376,7 +376,9 @@
   "toast": {
     "success": "Erfolg!",
     "error": "Fehler!",
-    "warning": "Warnung!"
+    "warning": "Warnung!",
+    "permission_denied": "Zugriff verweigert",
+    "work_item_update_failed": "Fehler beim Aktualisieren des Arbeitselements"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Erstellt am {date}",
       "priority": "Priorität: {value}"
     },
-    "locked": "Gesperrt"
+    "locked": "Gesperrt",
+    "leave_confirmation": "Seite wirklich verlassen? Ihre Änderungen werden möglicherweise nicht gespeichert.",
+    "leave_bulk_selection_confirmation": "Seite wirklich verlassen? Ihre aktuelle Auswahl für die Massenbearbeitung geht verloren."
   },
   "chart": {
     "x_axis": "X-Achse",

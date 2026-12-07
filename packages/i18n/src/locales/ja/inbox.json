@@ -31,12 +31,14 @@
         "title": "作業項目を削除",
         "content": "作業項目{value}を削除してもよろしいですか？",
         "success": "作業項目を削除しました"
-      }
+      },
+      "select_duplicate_heading": "作業項目を選択"
     },
     "errors": {
       "snooze_permission": "プロジェクト管理者のみが作業項目をスヌーズ/スヌーズ解除できます",
       "accept_permission": "プロジェクト管理者のみが作業項目を承認できます",
-      "decline_permission": "プロジェクト管理者のみが作業項目を却下できます"
+      "decline_permission": "プロジェクト管理者のみが作業項目を却下できます",
+      "mark_duplicate_permission": "プロジェクト管理者のみ、作業項目を重複としてマークできます"
     },
     "actions": {
       "accept": "承認",
@@ -47,10 +49,13 @@
       "delete": "削除",
       "open": "作業項目を開く",
       "mark_as_duplicate": "重複としてマーク",
-      "move": "{value}をプロジェクトの作業項目に移動"
+      "move": "{value}をプロジェクトの作業項目に移動",
+      "previous_work_item": "前の作業項目",
+      "next_work_item": "次の作業項目"
     },
     "source": {
-      "in-app": "アプリ内"
+      "in-app": "アプリ内",
+      "intake_form_user": "Intake フォームのユーザー"
     },
     "order_by": {
       "created_at": "作成日",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "詳細を表示する作業項目を選択してください。"
-      }
+      },
+      "no_request_closed_yet": "クローズされたリクエストはまだありません"
+    },
+    "toasts": {
+      "created": "作業項目を作成しました。",
+      "delete_failed": "作業項目の削除に失敗しました",
+      "update_failed": "作業項目の更新に失敗しました"
+    },
+    "filters": {
+      "created_by": "作成者",
+      "updated_date": "更新日",
+      "last_updated_date": "最終更新日",
+      "work_item_status": "作業項目のステータス",
+      "remove_filter": "削除: {filter}"
     }
   }
 }

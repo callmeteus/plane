@@ -31,12 +31,14 @@
         "title": "Smazat pracovní položku",
         "content": "Opravdu chcete smazat pracovní položku {value}?",
         "success": "Pracovní položka úspěšně smazána"
-      }
+      },
+      "select_duplicate_heading": "Vyberte pracovní položku"
     },
     "errors": {
       "snooze_permission": "Pouze správci projektu mohou odkládat/zrušit odložení pracovních položek",
       "accept_permission": "Pouze správci projektu mohou přijímat pracovní položky",
-      "decline_permission": "Pouze správci projektu mohou odmítnout pracovní položky"
+      "decline_permission": "Pouze správci projektu mohou odmítnout pracovní položky",
+      "mark_duplicate_permission": "Označit pracovní položky jako duplicitní mohou pouze správci projektu"
     },
     "actions": {
       "accept": "Přijmout",
@@ -47,10 +49,13 @@
       "delete": "Smazat",
       "open": "Otevřít pracovní položku",
       "mark_as_duplicate": "Označit jako duplikát",
-      "move": "Přesunout {value} do pracovních položek projektu"
+      "move": "Přesunout {value} do pracovních položek projektu",
+      "previous_work_item": "Předchozí pracovní položka",
+      "next_work_item": "Další pracovní položka"
     },
     "source": {
-      "in-app": "v aplikaci"
+      "in-app": "v aplikaci",
+      "intake_form_user": "Uživatel formuláře Intake"
     },
     "order_by": {
       "created_at": "Vytvořeno dne",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Vyberte pracovní položku pro zobrazení podrobností."
-      }
+      },
+      "no_request_closed_yet": "Zatím nejsou žádné uzavřené požadavky"
+    },
+    "toasts": {
+      "created": "Pracovní položka byla úspěšně vytvořena.",
+      "delete_failed": "Pracovní položku se nepodařilo smazat",
+      "update_failed": "Pracovní položku se nepodařilo aktualizovat"
+    },
+    "filters": {
+      "created_by": "Vytvořil",
+      "updated_date": "Datum aktualizace",
+      "last_updated_date": "Poslední aktualizace",
+      "work_item_status": "Stav pracovní položky",
+      "remove_filter": "Odebrat: {filter}"
     }
   }
 }

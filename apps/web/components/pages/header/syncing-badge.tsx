@@ -9,24 +9,26 @@ import { CloudOffOutline, DotFilled } from "@makeplane/propel/icons";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { Badge } from "@makeplane/propel/components/badge";
 import { Icon } from "@makeplane/propel/components/icon";
+// plane imports
+import { useTranslation } from "@plane/i18n";
 
 type Props = {
   syncStatus: "syncing" | "synced" | "error";
 };
 
-const BADGE_CONTENT = {
-  syncing: {
-    label: "Syncing...",
-    tooltipLabel: "Syncing... Your changes are being synced with the server. You can continue making changes.",
-  },
-  error: {
-    label: "Connection lost",
-    tooltipLabel:
-      "Connection lost. We're having trouble connecting to the websocket server. Your changes will be synced and saved every 10 seconds.",
-  },
-};
-
 export function PageSyncingBadge({ syncStatus }: Props) {
+  // translation
+  const { t } = useTranslation();
+  const BADGE_CONTENT = {
+    syncing: {
+      label: t("page_header.syncing.label"),
+      tooltipLabel: t("page_header.syncing.tooltip"),
+    },
+    error: {
+      label: t("page_header.connection_lost.label"),
+      tooltipLabel: t("page_header.connection_lost.tooltip"),
+    },
+  };
   const [isVisible, setIsVisible] = useState(syncStatus !== "synced");
 
   // Runs once per status change. The pending hide is cancelled if the status moves on (or the badge

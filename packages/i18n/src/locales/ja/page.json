@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "コンテンツの上限に達したため、リアルタイム同期がオフになっています。新しいページを作成するか、ネストされたページを使用して同期を続けてください。"
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "書式設定ツールバー",
+      "text_fallback": "テキスト",
+      "color": "色",
+      "text_colors": "文字色",
+      "background_colors": "背景色",
+      "remove_text_color": "文字色を削除",
+      "remove_background_color": "背景色を削除"
+    },
+    "options": {
+      "full_width": "全幅",
+      "sticky_toolbar": "固定ツールバー",
+      "markdown_copied": "Markdown をクリップボードにコピーしました。"
+    },
+    "ai": {
+      "ask_pi": "Pi に質問",
+      "tone_professional": "💼 プロフェッショナル",
+      "tone_casual": "😃 カジュアル",
+      "add_to_next_line": "次の行に追加",
+      "regenerate": "回答を再生成",
+      "answering": "AI が回答しています...",
+      "tell_ai": "AI に実行してほしいことを入力...",
+      "replace_selection": "選択範囲を置き換え",
+      "pi_is_writing": "Pi が執筆中"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "ロック解除済み"
+    },
+    "offline": {
+      "label": "オフライン",
+      "tooltip": "現在オフラインです。ページの編集は続けられます。オンラインに戻ると変更が同期されます。"
+    },
+    "syncing": {
+      "label": "同期中...",
+      "tooltip": "同期中... 変更をサーバーと同期しています。編集は続けられます。"
+    },
+    "connection_lost": {
+      "label": "接続が切断されました",
+      "tooltip": "接続が切断されました。WebSocket サーバーに接続できません。変更は10秒ごとに同期され、保存されます。"
+    },
+    "copied_link": "リンクをコピーしました"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "作成日",
+      "updated_at": "更新日"
+    },
+    "search_placeholder": "ページを検索",
+    "create_failed": "ページを作成できませんでした。もう一度お試しください。"
+  },
+  "page_modals": {
+    "delete": {
+      "title": "ページを削除",
+      "description": "ページ <0>{name}</0> を削除してもよろしいですか？ページは完全に削除され、この操作は元に戻せません。",
+      "success": "ページを削除しました。",
+      "error": "ページを削除できませんでした。もう一度お試しください。"
+    },
+    "export": {
+      "title": "ページをエクスポート",
+      "export_format": "エクスポート形式",
+      "include_content": "含めるコンテンツ",
+      "page_format": "ページ形式",
+      "page_format_letter": "レター",
+      "page_format_legal": "リーガル",
+      "page_format_tabloid": "タブロイド",
+      "content_everything": "すべて",
+      "content_no_images": "画像なし",
+      "exporting": "エクスポート中",
+      "success": "ページをエクスポートしました。",
+      "error": "ページをエクスポートできませんでした。しばらくしてから再度お試しください。"
+    },
+    "create": {
+      "title": "ページを作成",
+      "name_too_long": "名前は255文字未満で入力してください",
+      "submit": "ページを作成"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "ページをロックしました。",
+      "error": "ページをロックできませんでした。しばらくしてから再度お試しください。"
+    },
+    "unlock": {
+      "success": "ページのロックを解除しました。",
+      "error": "ページのロックを解除できませんでした。しばらくしてから再度お試しください。"
+    },
+    "archive": {
+      "success": "ページをアーカイブしました。",
+      "error": "ページをアーカイブできませんでした。しばらくしてから再度お試しください。"
+    },
+    "restore": {
+      "success": "ページを復元しました。",
+      "error": "ページを復元できませんでした。しばらくしてから再度お試しください。"
+    },
+    "make_public": {
+      "error": "ページを公開できませんでした。しばらくしてから再度お試しください。"
+    },
+    "make_private": {
+      "error": "ページを非公開にできませんでした。しばらくしてから再度お試しください。"
+    },
+    "favorite": {
+      "added": "ページをお気に入りに追加しました。",
+      "add_error": "ページをお気に入りに追加できませんでした。しばらくしてから再度お試しください。",
+      "removed": "ページをお気に入りから削除しました。",
+      "remove_error": "ページをお気に入りから削除できませんでした。しばらくしてから再度お試しください。"
+    },
+    "duplicate": {
+      "success": "ページを複製しました。",
+      "error": "ページを複製できませんでした。しばらくしてから再度お試しください。"
+    },
+    "access": {
+      "marked_public": "ページは「パブリック」にマークされ、パブリックのセクションに移動しました。",
+      "marked_private": "ページは「プライベート」にマークされ、プライベートのセクションに移動しました。",
+      "failed_public": "ページを「パブリック」にマークできませんでした。もう一度お試しください。",
+      "failed_private": "ページを「プライベート」にマークできませんでした。もう一度お試しください。"
+    },
+    "realtime": {
+      "deleted": "ページを削除しました",
+      "deleted_by": "{name} がページを削除しました",
+      "fetch_failed": "ページを読み込めませんでした",
+      "save_failed": "ページを保存できませんでした",
+      "default_error": "エラーが発生しました"
+    }
   }
 }

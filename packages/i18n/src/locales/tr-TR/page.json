@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "İçerik sınırına ulaşıldı ve canlı senkronizasyon kapalı. Senkronizasyona devam etmek için yeni bir sayfa oluşturun veya iç içe sayfalar kullanın."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Biçimlendirme araç çubuğu",
+      "text_fallback": "Metin",
+      "color": "Renk",
+      "text_colors": "Metin renkleri",
+      "background_colors": "Arka plan renkleri",
+      "remove_text_color": "Metin rengini kaldır",
+      "remove_background_color": "Arka plan rengini kaldır"
+    },
+    "options": {
+      "full_width": "Tam genişlik",
+      "sticky_toolbar": "Sabit araç çubuğu",
+      "markdown_copied": "Markdown panoya kopyalandı."
+    },
+    "ai": {
+      "ask_pi": "Pi'ye sor",
+      "tone_professional": "💼 Profesyonel",
+      "tone_casual": "😃 Samimi",
+      "add_to_next_line": "Sonraki satıra ekle",
+      "regenerate": "Yanıtı yeniden oluştur",
+      "answering": "AI yanıt veriyor...",
+      "tell_ai": "AI'ya ne yapması gerektiğini yazın...",
+      "replace_selection": "Seçimi değiştir",
+      "pi_is_writing": "Pi yazıyor"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Kilit açık"
+    },
+    "offline": {
+      "label": "Çevrimdışı",
+      "tooltip": "Çevrimdışısınız. Sayfayı düzenlemeye devam edebilirsiniz. Çevrimiçi olduğunuzda değişiklikler senkronize edilecek."
+    },
+    "syncing": {
+      "label": "Senkronize ediliyor...",
+      "tooltip": "Senkronize ediliyor... Değişiklikleriniz sunucuyla senkronize ediliyor. Sayfayı düzenlemeye devam edebilirsiniz."
+    },
+    "connection_lost": {
+      "label": "Bağlantı kesildi",
+      "tooltip": "Bağlantı kesildi. WebSocket sunucusuna bağlanılamıyor. Değişiklikler her 10 saniyede bir senkronize edilip kaydedilecek."
+    },
+    "copied_link": "Bağlantı kopyalandı"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Oluşturulma tarihi",
+      "updated_at": "Değiştirilme tarihi"
+    },
+    "search_placeholder": "Sayfalarda ara",
+    "create_failed": "Sayfa oluşturulamadı. Lütfen tekrar deneyin."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Sayfayı sil",
+      "description": "<0>{name}</0> sayfasını silmek istediğinizden emin misiniz? Sayfa kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+      "success": "Sayfa başarıyla silindi.",
+      "error": "Sayfa silinemedi. Lütfen tekrar deneyin."
+    },
+    "export": {
+      "title": "Sayfayı dışa aktar",
+      "export_format": "Dışa aktarma biçimi",
+      "include_content": "Dahil edilecek içerik",
+      "page_format": "Sayfa biçimi",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "Tümü",
+      "content_no_images": "Görseller olmadan",
+      "exporting": "Dışa aktarılıyor",
+      "success": "Sayfa başarıyla dışa aktarıldı.",
+      "error": "Sayfa dışa aktarılamadı. Lütfen daha sonra tekrar deneyin."
+    },
+    "create": {
+      "title": "Sayfa oluştur",
+      "name_too_long": "Adın en fazla 255 karakter olması gerekir",
+      "submit": "Sayfa oluştur"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Sayfa başarıyla kilitlendi.",
+      "error": "Sayfa kilitlenemedi. Lütfen daha sonra tekrar deneyin."
+    },
+    "unlock": {
+      "success": "Sayfanın kilidi başarıyla açıldı.",
+      "error": "Sayfanın kilidi açılamadı. Lütfen daha sonra tekrar deneyin."
+    },
+    "archive": {
+      "success": "Sayfa başarıyla arşivlendi.",
+      "error": "Sayfa arşivlenemedi. Lütfen daha sonra tekrar deneyin."
+    },
+    "restore": {
+      "success": "Sayfa başarıyla geri yüklendi.",
+      "error": "Sayfa geri yüklenemedi. Lütfen daha sonra tekrar deneyin."
+    },
+    "make_public": {
+      "error": "Sayfa herkese açık yapılamadı. Lütfen daha sonra tekrar deneyin."
+    },
+    "make_private": {
+      "error": "Sayfa özel yapılamadı. Lütfen daha sonra tekrar deneyin."
+    },
+    "favorite": {
+      "added": "Sayfa favorilere eklendi.",
+      "add_error": "Sayfa favorilere eklenemedi. Lütfen daha sonra tekrar deneyin.",
+      "removed": "Sayfa favorilerden kaldırıldı.",
+      "remove_error": "Sayfa favorilerden kaldırılamadı. Lütfen daha sonra tekrar deneyin."
+    },
+    "duplicate": {
+      "success": "Sayfa başarıyla çoğaltıldı.",
+      "error": "Sayfa çoğaltılamadı. Lütfen daha sonra tekrar deneyin."
+    },
+    "access": {
+      "marked_public": "Sayfa herkese açık olarak işaretlendi ve Herkese Açık bölümüne taşındı.",
+      "marked_private": "Sayfa özel olarak işaretlendi ve Özel bölümüne taşındı.",
+      "failed_public": "Sayfa herkese açık olarak işaretlenemedi. Lütfen tekrar deneyin.",
+      "failed_private": "Sayfa özel olarak işaretlenemedi. Lütfen tekrar deneyin."
+    },
+    "realtime": {
+      "deleted": "Sayfa silindi",
+      "deleted_by": "Sayfayı silen: {name}",
+      "fetch_failed": "Sayfa yüklenemedi",
+      "save_failed": "Sayfa kaydedilemedi",
+      "default_error": "Bir hata oluştu"
+    }
   }
 }

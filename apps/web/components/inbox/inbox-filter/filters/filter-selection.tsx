@@ -14,8 +14,11 @@ import { FilterLabels } from "./labels";
 import { FilterMember } from "./members";
 import { FilterPriority } from "./priority";
 import { FilterStatus } from "./status";
+import { useTranslation } from "@plane/i18n";
 
 export const InboxIssueFilterSelection = observer(function InboxIssueFilterSelection() {
+  // translation
+  const { t } = useTranslation();
   // hooks
   const {
     project: { projectMemberIds },
@@ -29,15 +32,19 @@ export const InboxIssueFilterSelection = observer(function InboxIssueFilterSelec
       {/* Priority */}
       <FilterPriority />
       {/* assignees */}
-      <FilterMember filterKey="assignees" label="Assignees" memberIds={projectMemberIds ?? []} />
+      <FilterMember filterKey="assignees" label={t("common.assignees")} memberIds={projectMemberIds ?? []} />
       {/* Created By */}
-      <FilterMember filterKey="created_by" label="Created By" memberIds={projectMemberIds ?? []} />
+      <FilterMember
+        filterKey="created_by"
+        label={t("inbox_issue.filters.created_by")}
+        memberIds={projectMemberIds ?? []}
+      />
       {/* Labels */}
       <FilterLabels labels={projectLabels ?? []} />
       {/* Created at */}
-      <FilterDate filterKey="created_at" label="Created date" />
+      <FilterDate filterKey="created_at" label={t("project_modules.order_by.created_at")} />
       {/* Updated at */}
-      <FilterDate filterKey="updated_at" label="Last updated date" />
+      <FilterDate filterKey="updated_at" label={t("inbox_issue.filters.last_updated_date")} />
     </>
   );
 });

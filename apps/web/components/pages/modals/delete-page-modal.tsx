@@ -18,6 +18,7 @@ import type { EPageStoreType } from "@/hooks/store";
 import { usePageStore } from "@/hooks/store";
 // store
 import type { TPageInstance } from "@/store/pages/base-page";
+import { useTranslation } from "@plane/i18n";
 
 type TConfirmPageDeletionProps = {
   isOpen: boolean;
@@ -28,6 +29,8 @@ type TConfirmPageDeletionProps = {
 
 export const DeletePageModal = observer(function DeletePageModal(props: TConfirmPageDeletionProps) {
   const { isOpen, onClose, page, storeType } = props;
+  // translation
+  const { t } = useTranslation();
   // states
   const [isDeleting, setIsDeleting] = useState(false);
   // store hooks
@@ -52,8 +55,8 @@ export const DeletePageModal = observer(function DeletePageModal(props: TConfirm
       handleClose();
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Page deleted successfully.",
+        title: t("toast.success"),
+        message: t("page_modals.delete.success"),
       });
 
       if (routePageId) {
@@ -62,13 +65,16 @@ export const DeletePageModal = observer(function DeletePageModal(props: TConfirm
     } catch {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Page could not be deleted. Please try again.",
+        title: t("toast.error"),
+        message: t("page_modals.delete.error"),
       });
     } finally {
       setIsDeleting(false);
     }
   };
+
+  // the translated sentence marks the page name with <0>…</0>, so the name keeps its own styling
+  const descriptionParts = t("page_modals.delete.description", { name: getPageName(name) }).split(/<0>|<\/0>/);
 
   if (!page || !page.id) return null;
 
@@ -78,12 +84,12 @@ export const DeletePageModal = observer(function DeletePageModal(props: TConfirm
       handleSubmit={handleDelete}
       isSubmitting={isDeleting}
       isOpen={isOpen}
-      title="Delete page"
+      title={t("page_modals.delete.title")}
       content={
         <>
-          Are you sure you want to delete page-{" "}
-          <span className="font-medium break-words break-all text-primary">{getPageName(name)}</span> ? The Page will be
-          deleted permanently. This action cannot be undone.
+          {descriptionParts[0]}
+          <span className="font-medium break-words break-all text-primary">{descriptionParts[1]}</span>
+          {descriptionParts[2]}
         </>
       }
     />

@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "Batas konten tercapai dan sinkronisasi langsung nonaktif. Buat halaman baru atau gunakan halaman bertingkat untuk melanjutkan sinkronisasi."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Bilah alat pemformatan",
+      "text_fallback": "Teks",
+      "color": "Warna",
+      "text_colors": "Warna teks",
+      "background_colors": "Warna latar",
+      "remove_text_color": "Hapus warna teks",
+      "remove_background_color": "Hapus warna latar"
+    },
+    "options": {
+      "full_width": "Lebar penuh",
+      "sticky_toolbar": "Bilah alat tetap",
+      "markdown_copied": "Markdown disalin ke papan klip."
+    },
+    "ai": {
+      "ask_pi": "Tanya Pi",
+      "tone_professional": "💼 Profesional",
+      "tone_casual": "😃 Santai",
+      "add_to_next_line": "Tambahkan di baris berikutnya",
+      "regenerate": "Buat ulang respons",
+      "answering": "AI sedang merespons...",
+      "tell_ai": "Beri tahu AI apa yang harus dilakukan...",
+      "replace_selection": "Ganti pilihan",
+      "pi_is_writing": "Pi sedang menulis"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Terbuka"
+    },
+    "offline": {
+      "label": "Luring",
+      "tooltip": "Sedang luring. Halaman masih dapat diedit. Perubahan akan disinkronkan saat koneksi kembali."
+    },
+    "syncing": {
+      "label": "Menyinkronkan...",
+      "tooltip": "Menyinkronkan... Perubahan sedang disinkronkan dengan server. Halaman masih dapat diedit."
+    },
+    "connection_lost": {
+      "label": "Koneksi terputus",
+      "tooltip": "Koneksi terputus. Tidak dapat terhubung ke server WebSocket. Perubahan akan disinkronkan dan disimpan setiap 10 detik."
+    },
+    "copied_link": "Tautan disalin"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Tanggal dibuat",
+      "updated_at": "Tanggal diubah"
+    },
+    "search_placeholder": "Cari halaman",
+    "create_failed": "Halaman tidak dapat dibuat. Silakan coba lagi."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Hapus halaman",
+      "description": "Yakin ingin menghapus halaman <0>{name}</0>? Halaman akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
+      "success": "Halaman berhasil dihapus.",
+      "error": "Halaman tidak dapat dihapus. Silakan coba lagi."
+    },
+    "export": {
+      "title": "Ekspor halaman",
+      "export_format": "Format ekspor",
+      "include_content": "Sertakan konten",
+      "page_format": "Format halaman",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "Semua",
+      "content_no_images": "Tanpa gambar",
+      "exporting": "Mengekspor",
+      "success": "Halaman berhasil diekspor.",
+      "error": "Halaman tidak dapat diekspor. Silakan coba lagi nanti."
+    },
+    "create": {
+      "title": "Buat halaman",
+      "name_too_long": "Panjang maksimum nama harus kurang dari 255 karakter",
+      "submit": "Buat Halaman"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Halaman berhasil dikunci.",
+      "error": "Halaman tidak dapat dikunci. Silakan coba lagi nanti."
+    },
+    "unlock": {
+      "success": "Halaman berhasil dibuka kuncinya.",
+      "error": "Halaman tidak dapat dibuka kuncinya. Silakan coba lagi nanti."
+    },
+    "archive": {
+      "success": "Halaman berhasil diarsipkan.",
+      "error": "Halaman tidak dapat diarsipkan. Silakan coba lagi nanti."
+    },
+    "restore": {
+      "success": "Halaman berhasil dipulihkan.",
+      "error": "Halaman tidak dapat dipulihkan. Silakan coba lagi nanti."
+    },
+    "make_public": {
+      "error": "Halaman tidak dapat dijadikan publik. Silakan coba lagi nanti."
+    },
+    "make_private": {
+      "error": "Halaman tidak dapat dijadikan pribadi. Silakan coba lagi nanti."
+    },
+    "favorite": {
+      "added": "Halaman ditambahkan ke favorit.",
+      "add_error": "Halaman tidak dapat ditambahkan ke favorit. Silakan coba lagi nanti.",
+      "removed": "Halaman dihapus dari favorit.",
+      "remove_error": "Halaman tidak dapat dihapus dari favorit. Silakan coba lagi nanti."
+    },
+    "duplicate": {
+      "success": "Halaman berhasil diduplikasi.",
+      "error": "Halaman tidak dapat diduplikasi. Silakan coba lagi nanti."
+    },
+    "access": {
+      "marked_public": "Halaman telah ditandai sebagai publik dan dipindahkan ke bagian publik.",
+      "marked_private": "Halaman telah ditandai sebagai pribadi dan dipindahkan ke bagian pribadi.",
+      "failed_public": "Halaman tidak dapat ditandai sebagai publik. Silakan coba lagi.",
+      "failed_private": "Halaman tidak dapat ditandai sebagai pribadi. Silakan coba lagi."
+    },
+    "realtime": {
+      "deleted": "Halaman dihapus",
+      "deleted_by": "Halaman dihapus oleh {name}",
+      "fetch_failed": "Gagal memuat halaman",
+      "save_failed": "Gagal menyimpan halaman",
+      "default_error": "Terjadi kesalahan"
+    }
   }
 }

@@ -25,6 +25,8 @@ import { AI_EDITOR_TASKS, LOADING_TEXTS } from "@plane/constants";
 import type { TTaskPayload } from "@/services/ai.service";
 import { AIService } from "@/services/ai.service";
 import { AskPiMenu } from "./ask-pi-menu";
+import type { TTranslationKeys } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 const aiService = new AIService();
 
 type Props = {
@@ -38,31 +40,36 @@ type Props = {
 const MENU_ITEMS: {
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   key: AI_EDITOR_TASKS;
-  label: string;
+  labelKey: TTranslationKeys;
 }[] = [
   {
     key: AI_EDITOR_TASKS.ASK_ANYTHING,
     icon: AiStar1Outline,
-    label: "Ask Pi",
+    labelKey: "page_editor.ai.ask_pi",
   },
 ];
 
-const TONES_LIST = [
+const TONES_LIST: {
+  key: string;
+  labelKey: TTranslationKeys;
+  casual_score: number;
+  formal_score: number;
+}[] = [
   {
     key: "default",
-    label: "Default",
+    labelKey: "common.default",
     casual_score: 5,
     formal_score: 5,
   },
   {
     key: "professional",
-    label: "💼 Professional",
+    labelKey: "page_editor.ai.tone_professional",
     casual_score: 0,
     formal_score: 10,
   },
   {
     key: "casual",
-    label: "😃 Casual",
+    labelKey: "page_editor.ai.tone_casual",
     casual_score: 10,
     formal_score: 0,
   },
@@ -70,6 +77,8 @@ const TONES_LIST = [
 
 export function EditorAIMenu(props: Props) {
   const { editorRef, isOpen, onClose, workspaceId, workspaceSlug } = props;
+  // translation
+  const { t } = useTranslation();
   // states
   const [activeTask, setActiveTask] = useState<AI_EDITOR_TASKS | null>(null);
   const [response, setResponse] = useState<string | undefined>(undefined);
@@ -113,7 +122,7 @@ export function EditorAIMenu(props: Props) {
   };
   // handle re-generate response
   const handleToneChange = async (key: string) => {
-    const selectedTone = TONES_LIST.find((t) => t.key === key);
+    const selectedTone = TONES_LIST.find((tone) => tone.key === key);
     const selection = editorRef?.getSelectedText();
     if (!selectedTone || !selection || !activeTask) return;
     setResponse(undefined);
@@ -181,7 +190,7 @@ export function EditorAIMenu(props: Props) {
               >
                 <span className="flex flex-shrink-0 items-center gap-2 truncate">
                   <item.icon className="size-3 flex-shrink-0" />
-                  {item.label}
+                  {t(item.labelKey)}
                 </span>
                 <ChevronRightOutline
                   className={cn("pointer-events-none size-3 flex-shrink-0 opacity-0 transition-opacity", {
@@ -236,9 +245,9 @@ export function EditorAIMenu(props: Props) {
                         className="rounded-sm p-1 text-body-xs-medium text-tertiary outline-none hover:bg-layer-1"
                         onClick={() => handleInsertText(false)}
                       >
-                        Replace selection
+                        {t("page_editor.ai.replace_selection")}
                       </button>
-                      <Tooltip label="Add to next line">
+                      <Tooltip label={t("page_editor.ai.add_to_next_line")}>
                         <button
                           type="button"
                           className="grid size-6 flex-shrink-0 place-items-center rounded-sm outline-none hover:bg-layer-1"
@@ -247,7 +256,7 @@ export function EditorAIMenu(props: Props) {
                           <CornerRightDownOutline className="size-4 text-tertiary" />
                         </button>
                       </Tooltip>
-                      <Tooltip label="Re-generate response">
+                      <Tooltip label={t("page_editor.ai.regenerate")}>
                         <button
                           type="button"
                           className="grid size-6 flex-shrink-0 place-items-center rounded-sm outline-none hover:bg-layer-1"
@@ -269,7 +278,7 @@ export function EditorAIMenu(props: Props) {
                   </div>
                 ) : (
                   <p className="text-body-xs-regular text-secondary">
-                    {activeTask ? LOADING_TEXTS[activeTask] : "Pi is writing"}...
+                    {activeTask ? LOADING_TEXTS[activeTask] : t("page_editor.ai.pi_is_writing")}...
                   </p>
                 )}
               </div>
@@ -290,7 +299,7 @@ export function EditorAIMenu(props: Props) {
                       handleToneChange(tone.key);
                     }}
                   >
-                    {tone.label}
+                    {t(tone.labelKey)}
                   </button>
                 ))}
               </div>

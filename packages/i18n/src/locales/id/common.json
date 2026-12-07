@@ -376,7 +376,9 @@
   "toast": {
     "success": "Sukses!",
     "error": "Kesalahan!",
-    "warning": "Peringatan!"
+    "warning": "Peringatan!",
+    "permission_denied": "Izin ditolak",
+    "work_item_update_failed": "Terjadi kesalahan saat memperbarui item kerja"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Dibuat pada {date}",
       "priority": "Prioritas: {value}"
     },
-    "locked": "Terkunci"
+    "locked": "Terkunci",
+    "leave_confirmation": "Yakin ingin meninggalkan halaman ini? Perubahan yang belum disimpan akan hilang.",
+    "leave_bulk_selection_confirmation": "Yakin ingin meninggalkan halaman ini? Pilihan saat ini untuk operasi massal akan hilang."
   },
   "chart": {
     "x_axis": "Sumbu-X",

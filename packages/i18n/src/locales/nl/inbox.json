@@ -31,12 +31,14 @@
         "title": "Werkitem verwijderen",
         "content": "Weet je zeker dat je werkitem {value} wilt verwijderen?",
         "success": "Werkitem succesvol verwijderd"
-      }
+      },
+      "select_duplicate_heading": "Werkitem selecteren"
     },
     "errors": {
       "snooze_permission": "Alleen projectbeheerders kunnen werkitems uitstellen of het uitstel opheffen",
       "accept_permission": "Alleen projectbeheerders kunnen werkitems accepteren",
-      "decline_permission": "Alleen projectbeheerders kunnen werkitems weigeren"
+      "decline_permission": "Alleen projectbeheerders kunnen werkitems weigeren",
+      "mark_duplicate_permission": "Alleen projectbeheerders kunnen werkitems als duplicaat markeren"
     },
     "actions": {
       "accept": "Accepteren",
@@ -47,10 +49,13 @@
       "delete": "Verwijderen",
       "open": "Werkitem openen",
       "mark_as_duplicate": "Als duplicaat markeren",
-      "move": "{value} verplaatsen naar projectwerkitems"
+      "move": "{value} verplaatsen naar projectwerkitems",
+      "previous_work_item": "Vorig werkitem",
+      "next_work_item": "Volgend werkitem"
     },
     "source": {
-      "in-app": "in-app"
+      "in-app": "in-app",
+      "intake_form_user": "Intake-formuliergebruiker"
     },
     "order_by": {
       "created_at": "Aangemaakt op",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Selecteer een werkitem om de details te bekijken."
-      }
+      },
+      "no_request_closed_yet": "Nog geen gesloten aanvragen"
+    },
+    "toasts": {
+      "created": "Werkitem succesvol aangemaakt.",
+      "delete_failed": "Werkitem verwijderen mislukt",
+      "update_failed": "Werkitem bijwerken mislukt"
+    },
+    "filters": {
+      "created_by": "Aangemaakt door",
+      "updated_date": "Datum bijgewerkt",
+      "last_updated_date": "Laatst bijgewerkt",
+      "work_item_status": "Status van werkitem",
+      "remove_filter": "Verwijderen: {filter}"
     }
   }
 }

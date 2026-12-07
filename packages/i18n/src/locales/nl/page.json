@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "Inhoudslimiet bereikt en live-synchronisatie staat uit. Maak een nieuwe pagina aan of gebruik geneste pagina's om te blijven synchroniseren."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Opmaakwerkbalk",
+      "text_fallback": "Tekst",
+      "color": "Kleur",
+      "text_colors": "Tekstkleuren",
+      "background_colors": "Achtergrondkleuren",
+      "remove_text_color": "Tekstkleur verwijderen",
+      "remove_background_color": "Achtergrondkleur verwijderen"
+    },
+    "options": {
+      "full_width": "Volledige breedte",
+      "sticky_toolbar": "Vaste werkbalk",
+      "markdown_copied": "Markdown gekopieerd naar klembord."
+    },
+    "ai": {
+      "ask_pi": "Vraag aan Pi",
+      "tone_professional": "💼 Professioneel",
+      "tone_casual": "😃 Informeel",
+      "add_to_next_line": "Toevoegen op volgende regel",
+      "regenerate": "Antwoord opnieuw genereren",
+      "answering": "AI antwoordt...",
+      "tell_ai": "Vertel AI wat het moet doen...",
+      "replace_selection": "Selectie vervangen",
+      "pi_is_writing": "Pi schrijft"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Ontgrendeld"
+    },
+    "offline": {
+      "label": "Offline",
+      "tooltip": "Geen verbinding. Je kunt de pagina blijven bewerken. Wijzigingen worden gesynchroniseerd zodra de verbinding is hersteld."
+    },
+    "syncing": {
+      "label": "Synchroniseren...",
+      "tooltip": "Synchroniseren... Wijzigingen worden gesynchroniseerd met de server. Je kunt de pagina blijven bewerken."
+    },
+    "connection_lost": {
+      "label": "Verbinding verloren",
+      "tooltip": "Verbinding verloren. Er kan geen verbinding worden gemaakt met de websocketserver. Wijzigingen worden elke 10 seconden gesynchroniseerd en opgeslagen."
+    },
+    "copied_link": "Koppeling gekopieerd"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Datum aangemaakt",
+      "updated_at": "Datum gewijzigd"
+    },
+    "search_placeholder": "Pagina's zoeken",
+    "create_failed": "Pagina kon niet worden aangemaakt. Probeer het opnieuw."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Pagina verwijderen",
+      "description": "Pagina <0>{name}</0> verwijderen? De pagina wordt definitief verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
+      "success": "Pagina succesvol verwijderd.",
+      "error": "Pagina kon niet worden verwijderd. Probeer het opnieuw."
+    },
+    "export": {
+      "title": "Pagina exporteren",
+      "export_format": "Exportformaat",
+      "include_content": "Inhoud opnemen",
+      "page_format": "Paginaformaat",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "Alles",
+      "content_no_images": "Geen afbeeldingen",
+      "exporting": "Bezig met exporteren",
+      "success": "Pagina succesvol geëxporteerd.",
+      "error": "Pagina kon niet worden geëxporteerd. Probeer het later opnieuw."
+    },
+    "create": {
+      "title": "Pagina maken",
+      "name_too_long": "De naam mag maximaal 255 tekens lang zijn",
+      "submit": "Pagina maken"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Pagina succesvol vergrendeld.",
+      "error": "Pagina kon niet worden vergrendeld. Probeer het later opnieuw."
+    },
+    "unlock": {
+      "success": "Pagina succesvol ontgrendeld.",
+      "error": "Pagina kon niet worden ontgrendeld. Probeer het later opnieuw."
+    },
+    "archive": {
+      "success": "Pagina succesvol gearchiveerd.",
+      "error": "Pagina kon niet worden gearchiveerd. Probeer het later opnieuw."
+    },
+    "restore": {
+      "success": "Pagina succesvol hersteld.",
+      "error": "Pagina kon niet worden hersteld. Probeer het later opnieuw."
+    },
+    "make_public": {
+      "error": "Pagina kon niet openbaar worden gemaakt. Probeer het later opnieuw."
+    },
+    "make_private": {
+      "error": "Pagina kon niet privé worden gemaakt. Probeer het later opnieuw."
+    },
+    "favorite": {
+      "added": "Pagina toegevoegd aan favorieten.",
+      "add_error": "Pagina kon niet aan favorieten worden toegevoegd. Probeer het later opnieuw.",
+      "removed": "Pagina verwijderd uit favorieten.",
+      "remove_error": "Pagina kon niet uit favorieten worden verwijderd. Probeer het later opnieuw."
+    },
+    "duplicate": {
+      "success": "Pagina succesvol gedupliceerd.",
+      "error": "Pagina kon niet worden gedupliceerd. Probeer het later opnieuw."
+    },
+    "access": {
+      "marked_public": "De pagina is als openbaar gemarkeerd en naar de openbare sectie verplaatst.",
+      "marked_private": "De pagina is als privé gemarkeerd en naar de privésectie verplaatst.",
+      "failed_public": "De pagina kon niet als openbaar worden gemarkeerd. Probeer het opnieuw.",
+      "failed_private": "De pagina kon niet als privé worden gemarkeerd. Probeer het opnieuw."
+    },
+    "realtime": {
+      "deleted": "Pagina verwijderd",
+      "deleted_by": "Pagina verwijderd door {name}",
+      "fetch_failed": "Pagina laden mislukt",
+      "save_failed": "Pagina opslaan mislukt",
+      "default_error": "Er is een fout opgetreden"
+    }
   }
 }

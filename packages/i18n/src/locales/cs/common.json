@@ -376,7 +376,9 @@
   "toast": {
     "success": "Úspěch!",
     "error": "Chyba!",
-    "warning": "Upozornění!"
+    "warning": "Upozornění!",
+    "permission_denied": "Přístup byl odepřen",
+    "work_item_update_failed": "Chyba při aktualizaci pracovní položky"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Vytvořeno dne {date}",
       "priority": "Priorita: {value}"
     },
-    "locked": "Uzamčeno"
+    "locked": "Uzamčeno",
+    "leave_confirmation": "Opustit tuto stránku? Neuložené změny budou ztraceny.",
+    "leave_bulk_selection_confirmation": "Opustit tuto stránku? Aktuální výběr pro hromadnou operaci bude ztracen."
   },
   "chart": {
     "x_axis": "Osa X",

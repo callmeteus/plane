@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "Osiągnięto limit treści, a synchronizacja na żywo jest wyłączona. Utwórz nową stronę lub użyj zagnieżdżonych stron, aby kontynuować synchronizację."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Pasek narzędzi formatowania",
+      "text_fallback": "Tekst",
+      "color": "Kolor",
+      "text_colors": "Kolory tekstu",
+      "background_colors": "Kolory tła",
+      "remove_text_color": "Usuń kolor tekstu",
+      "remove_background_color": "Usuń kolor tła"
+    },
+    "options": {
+      "full_width": "Pełna szerokość",
+      "sticky_toolbar": "Stały pasek narzędzi",
+      "markdown_copied": "Markdown skopiowano do schowka."
+    },
+    "ai": {
+      "ask_pi": "Zapytaj Pi",
+      "tone_professional": "💼 Profesjonalny",
+      "tone_casual": "😃 Swobodny",
+      "add_to_next_line": "Dodaj w następnym wierszu",
+      "regenerate": "Wygeneruj odpowiedź ponownie",
+      "answering": "AI odpowiada...",
+      "tell_ai": "Napisz, co AI ma zrobić...",
+      "replace_selection": "Zastąp zaznaczenie",
+      "pi_is_writing": "Pi pisze"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Odblokowano"
+    },
+    "offline": {
+      "label": "Offline",
+      "tooltip": "Brak połączenia. Zmiany na stronie można nadal wprowadzać. Zostaną zsynchronizowane po ponownym połączeniu."
+    },
+    "syncing": {
+      "label": "Synchronizowanie...",
+      "tooltip": "Synchronizowanie... Zmiany są synchronizowane z serwerem. Stronę można nadal edytować."
+    },
+    "connection_lost": {
+      "label": "Utracono połączenie",
+      "tooltip": "Utracono połączenie. Nie udaje się połączyć z serwerem WebSocket. Zmiany zostaną zsynchronizowane i zapisane co 10 sekund."
+    },
+    "copied_link": "Skopiowano link"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Data utworzenia",
+      "updated_at": "Data modyfikacji"
+    },
+    "search_placeholder": "Szukaj stron",
+    "create_failed": "Nie udało się utworzyć strony. Spróbuj ponownie."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Usuń stronę",
+      "description": "Usunąć stronę <0>{name}</0>? Strona zostanie trwale usunięta. Tej operacji nie można cofnąć.",
+      "success": "Strona została usunięta.",
+      "error": "Nie udało się usunąć strony. Spróbuj ponownie."
+    },
+    "export": {
+      "title": "Eksportuj stronę",
+      "export_format": "Format eksportu",
+      "include_content": "Uwzględnij zawartość",
+      "page_format": "Format strony",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "Wszystko",
+      "content_no_images": "Bez obrazów",
+      "exporting": "Eksportowanie",
+      "success": "Strona została wyeksportowana.",
+      "error": "Nie udało się wyeksportować strony. Spróbuj ponownie później."
+    },
+    "create": {
+      "title": "Utwórz stronę",
+      "name_too_long": "Nazwa może mieć maksymalnie 255 znaków",
+      "submit": "Utwórz stronę"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Strona została zablokowana.",
+      "error": "Nie udało się zablokować strony. Spróbuj ponownie później."
+    },
+    "unlock": {
+      "success": "Strona została odblokowana.",
+      "error": "Nie udało się odblokować strony. Spróbuj ponownie później."
+    },
+    "archive": {
+      "success": "Strona została zarchiwizowana.",
+      "error": "Nie udało się zarchiwizować strony. Spróbuj ponownie później."
+    },
+    "restore": {
+      "success": "Strona została przywrócona.",
+      "error": "Nie udało się przywrócić strony. Spróbuj ponownie później."
+    },
+    "make_public": {
+      "error": "Nie udało się udostępnić strony publicznie. Spróbuj ponownie później."
+    },
+    "make_private": {
+      "error": "Nie udało się ustawić strony jako prywatnej. Spróbuj ponownie później."
+    },
+    "favorite": {
+      "added": "Strona została dodana do ulubionych.",
+      "add_error": "Nie udało się dodać strony do ulubionych. Spróbuj ponownie później.",
+      "removed": "Strona została usunięta z ulubionych.",
+      "remove_error": "Nie udało się usunąć strony z ulubionych. Spróbuj ponownie później."
+    },
+    "duplicate": {
+      "success": "Strona została zduplikowana.",
+      "error": "Nie udało się zduplikować strony. Spróbuj ponownie później."
+    },
+    "access": {
+      "marked_public": "Strona została oznaczona jako publiczna i przeniesiona do sekcji publicznych.",
+      "marked_private": "Strona została oznaczona jako prywatna i przeniesiona do sekcji prywatnych.",
+      "failed_public": "Nie udało się oznaczyć strony jako publicznej. Spróbuj ponownie.",
+      "failed_private": "Nie udało się oznaczyć strony jako prywatnej. Spróbuj ponownie."
+    },
+    "realtime": {
+      "deleted": "Strona usunięta",
+      "deleted_by": "Strona usunięta przez {name}",
+      "fetch_failed": "Nie udało się wczytać strony",
+      "save_failed": "Nie udało się zapisać strony",
+      "default_error": "Wystąpił błąd"
+    }
   }
 }

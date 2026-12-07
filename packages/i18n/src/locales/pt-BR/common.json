@@ -376,7 +376,9 @@
   "toast": {
     "success": "Sucesso!",
     "error": "Erro!",
-    "warning": "Aviso!"
+    "warning": "Aviso!",
+    "permission_denied": "Permissão negada",
+    "work_item_update_failed": "Erro ao atualizar o item de trabalho"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Criado em {date}",
       "priority": "Prioridade: {value}"
     },
-    "locked": "Bloqueado"
+    "locked": "Bloqueado",
+    "leave_confirmation": "Tem certeza de que deseja sair da página? As alterações não salvas serão perdidas.",
+    "leave_bulk_selection_confirmation": "Tem certeza de que deseja sair da página? A seleção atual da operação em massa será perdida."
   },
   "chart": {
     "x_axis": "Eixo X",

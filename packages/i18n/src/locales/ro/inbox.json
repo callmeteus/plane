@@ -31,12 +31,14 @@
         "title": "Șterge activitatea",
         "content": "Ești sigur că vrei să ștergi activitatea {value}?",
         "success": "Activitatea a fost ștersă cu succes"
-      }
+      },
+      "select_duplicate_heading": "Selectați activitatea"
     },
     "errors": {
       "snooze_permission": "Doar administratorii proiectului pot amâna/dezactiva amânarea activităților",
       "accept_permission": "Doar administratorii proiectului pot accepta activități",
-      "decline_permission": "Doar administratorii proiectului pot respinge activități"
+      "decline_permission": "Doar administratorii proiectului pot respinge activități",
+      "mark_duplicate_permission": "Doar administratorii proiectului pot marca activități ca duplicate"
     },
     "actions": {
       "accept": "Acceptă",
@@ -47,10 +49,13 @@
       "delete": "Șterge",
       "open": "Deschide activitatea",
       "mark_as_duplicate": "Marchează ca duplicat",
-      "move": "Mută {value} în activitățile proiectului"
+      "move": "Mută {value} în activitățile proiectului",
+      "previous_work_item": "Activitatea anterioară",
+      "next_work_item": "Activitatea următoare"
     },
     "source": {
-      "in-app": "în aplicație"
+      "in-app": "în aplicație",
+      "intake_form_user": "Utilizator al formularului Intake"
     },
     "order_by": {
       "created_at": "Creată la",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Selectează o cerere pentru a-i vedea detaliile."
-      }
+      },
+      "no_request_closed_yet": "Nu există încă cereri închise"
+    },
+    "toasts": {
+      "created": "Activitatea a fost creată cu succes.",
+      "delete_failed": "Ștergerea activității a eșuat",
+      "update_failed": "Actualizarea activității a eșuat"
+    },
+    "filters": {
+      "created_by": "Creat de",
+      "updated_date": "Data actualizării",
+      "last_updated_date": "Ultima actualizare",
+      "work_item_status": "Starea activității",
+      "remove_filter": "Elimină: {filter}"
     }
   }
 }

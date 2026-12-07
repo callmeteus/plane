@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "Đã đạt giới hạn nội dung và đồng bộ trực tiếp đã tắt. Tạo trang mới hoặc dùng trang lồng nhau để tiếp tục đồng bộ."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Thanh công cụ định dạng",
+      "text_fallback": "Văn bản",
+      "color": "Màu",
+      "text_colors": "Màu chữ",
+      "background_colors": "Màu nền",
+      "remove_text_color": "Xóa màu chữ",
+      "remove_background_color": "Xóa màu nền"
+    },
+    "options": {
+      "full_width": "Toàn chiều rộng",
+      "sticky_toolbar": "Thanh công cụ cố định",
+      "markdown_copied": "Đã sao chép Markdown vào bộ nhớ tạm."
+    },
+    "ai": {
+      "ask_pi": "Hỏi Pi",
+      "tone_professional": "💼 Chuyên nghiệp",
+      "tone_casual": "😃 Thân mật",
+      "add_to_next_line": "Thêm vào dòng tiếp theo",
+      "regenerate": "Tạo lại phản hồi",
+      "answering": "AI đang trả lời...",
+      "tell_ai": "Nhập yêu cầu cho AI...",
+      "replace_selection": "Thay thế vùng đã chọn",
+      "pi_is_writing": "Pi đang viết"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Đã mở khóa"
+    },
+    "offline": {
+      "label": "Ngoại tuyến",
+      "tooltip": "Hiện đang ngoại tuyến. Có thể tiếp tục chỉnh sửa trang. Các thay đổi sẽ được đồng bộ khi có kết nối trở lại."
+    },
+    "syncing": {
+      "label": "Đang đồng bộ...",
+      "tooltip": "Đang đồng bộ... Các thay đổi đang được đồng bộ với máy chủ. Có thể tiếp tục chỉnh sửa trang."
+    },
+    "connection_lost": {
+      "label": "Mất kết nối",
+      "tooltip": "Mất kết nối. Không thể kết nối tới máy chủ WebSocket. Các thay đổi sẽ được đồng bộ và lưu sau mỗi 10 giây."
+    },
+    "copied_link": "Đã sao chép liên kết"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Ngày tạo",
+      "updated_at": "Ngày sửa đổi"
+    },
+    "search_placeholder": "Tìm kiếm trang",
+    "create_failed": "Không thể tạo trang. Vui lòng thử lại."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Xóa trang",
+      "description": "Xóa trang <0>{name}</0>? Trang sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác.",
+      "success": "Đã xóa trang thành công.",
+      "error": "Không thể xóa trang. Vui lòng thử lại."
+    },
+    "export": {
+      "title": "Xuất trang",
+      "export_format": "Định dạng xuất",
+      "include_content": "Bao gồm nội dung",
+      "page_format": "Định dạng trang",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "Tất cả",
+      "content_no_images": "Không có hình ảnh",
+      "exporting": "Đang xuất",
+      "success": "Đã xuất trang thành công.",
+      "error": "Không thể xuất trang. Vui lòng thử lại sau."
+    },
+    "create": {
+      "title": "Tạo trang",
+      "name_too_long": "Độ dài tối đa của tên phải nhỏ hơn 255 ký tự",
+      "submit": "Tạo trang"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Đã khóa trang thành công.",
+      "error": "Không thể khóa trang. Vui lòng thử lại sau."
+    },
+    "unlock": {
+      "success": "Đã mở khóa trang thành công.",
+      "error": "Không thể mở khóa trang. Vui lòng thử lại sau."
+    },
+    "archive": {
+      "success": "Đã lưu trữ trang thành công.",
+      "error": "Không thể lưu trữ trang. Vui lòng thử lại sau."
+    },
+    "restore": {
+      "success": "Đã khôi phục trang thành công.",
+      "error": "Không thể khôi phục trang. Vui lòng thử lại sau."
+    },
+    "make_public": {
+      "error": "Không thể chuyển trang sang công khai. Vui lòng thử lại sau."
+    },
+    "make_private": {
+      "error": "Không thể chuyển trang sang riêng tư. Vui lòng thử lại sau."
+    },
+    "favorite": {
+      "added": "Đã thêm trang vào mục yêu thích.",
+      "add_error": "Không thể thêm trang vào mục yêu thích. Vui lòng thử lại sau.",
+      "removed": "Đã xóa trang khỏi mục yêu thích.",
+      "remove_error": "Không thể xóa trang khỏi mục yêu thích. Vui lòng thử lại sau."
+    },
+    "duplicate": {
+      "success": "Đã nhân bản trang thành công.",
+      "error": "Không thể nhân bản trang. Vui lòng thử lại sau."
+    },
+    "access": {
+      "marked_public": "Trang đã được đánh dấu là công khai và chuyển sang mục Công khai.",
+      "marked_private": "Trang đã được đánh dấu là riêng tư và chuyển sang mục Riêng tư.",
+      "failed_public": "Không thể đánh dấu trang là công khai. Vui lòng thử lại.",
+      "failed_private": "Không thể đánh dấu trang là riêng tư. Vui lòng thử lại."
+    },
+    "realtime": {
+      "deleted": "Đã xóa trang",
+      "deleted_by": "Trang đã bị xóa bởi {name}",
+      "fetch_failed": "Không thể tải trang",
+      "save_failed": "Không thể lưu trang",
+      "default_error": "Đã xảy ra lỗi"
+    }
   }
 }

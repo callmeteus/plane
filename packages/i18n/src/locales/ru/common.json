@@ -376,7 +376,9 @@
   "toast": {
     "success": "Успех!",
     "error": "Ошибка!",
-    "warning": "Внимание!"
+    "warning": "Внимание!",
+    "permission_denied": "Доступ запрещен",
+    "work_item_update_failed": "Ошибка при обновлении рабочего элемента"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Создано {date}",
       "priority": "Приоритет: {value}"
     },
-    "locked": "Заблокировано"
+    "locked": "Заблокировано",
+    "leave_confirmation": "Покинуть страницу? Несохраненные изменения будут потеряны.",
+    "leave_bulk_selection_confirmation": "Покинуть страницу? Текущий выбор для массовой операции будет потерян."
   },
   "chart": {
     "x_axis": "Ось X",

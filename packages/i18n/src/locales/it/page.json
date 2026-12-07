@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "Limite di contenuto raggiunto e la sincronizzazione in tempo reale è disattivata. Crea una nuova pagina o usa pagine annidate per continuare la sincronizzazione."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Barra degli strumenti di formattazione",
+      "text_fallback": "Testo",
+      "color": "Colore",
+      "text_colors": "Colori del testo",
+      "background_colors": "Colori di sfondo",
+      "remove_text_color": "Rimuovi colore del testo",
+      "remove_background_color": "Rimuovi colore di sfondo"
+    },
+    "options": {
+      "full_width": "Larghezza intera",
+      "sticky_toolbar": "Barra degli strumenti fissa",
+      "markdown_copied": "Markdown copiato negli appunti."
+    },
+    "ai": {
+      "ask_pi": "Chieda a Pi",
+      "tone_professional": "💼 Professionale",
+      "tone_casual": "😃 Informale",
+      "add_to_next_line": "Aggiungi alla riga successiva",
+      "regenerate": "Rigenera la risposta",
+      "answering": "L’AI sta rispondendo...",
+      "tell_ai": "Indichi all’AI cosa deve fare...",
+      "replace_selection": "Sostituisci selezione",
+      "pi_is_writing": "Pi sta scrivendo"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Sbloccata"
+    },
+    "offline": {
+      "label": "Offline",
+      "tooltip": "Lei è offline. Può continuare a modificare la pagina. Le modifiche verranno sincronizzate quando tornerà online."
+    },
+    "syncing": {
+      "label": "Sincronizzazione in corso...",
+      "tooltip": "Sincronizzazione in corso... Le modifiche vengono sincronizzate con il server. Può continuare a modificare la pagina."
+    },
+    "connection_lost": {
+      "label": "Connessione persa",
+      "tooltip": "Connessione persa. Impossibile connettersi al server WebSocket. Le modifiche verranno sincronizzate e salvate ogni 10 secondi."
+    },
+    "copied_link": "Link copiato"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Data di creazione",
+      "updated_at": "Data di modifica"
+    },
+    "search_placeholder": "Cerca pagine",
+    "create_failed": "Impossibile creare la pagina. Riprovi."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Elimina pagina",
+      "description": "Vuole davvero eliminare la pagina <0>{name}</0>? La pagina verrà eliminata definitivamente. Questa azione non può essere annullata.",
+      "success": "Pagina eliminata correttamente.",
+      "error": "Impossibile eliminare la pagina. Riprovi."
+    },
+    "export": {
+      "title": "Esporta pagina",
+      "export_format": "Formato di esportazione",
+      "include_content": "Includi contenuto",
+      "page_format": "Formato pagina",
+      "page_format_letter": "Lettera",
+      "page_format_legal": "Legale",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "Tutto",
+      "content_no_images": "Senza immagini",
+      "exporting": "Esportazione in corso",
+      "success": "Pagina esportata correttamente.",
+      "error": "Impossibile esportare la pagina. Riprovi più tardi."
+    },
+    "create": {
+      "title": "Crea pagina",
+      "name_too_long": "La lunghezza massima del nome deve essere inferiore a 255 caratteri",
+      "submit": "Crea pagina"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Pagina bloccata correttamente.",
+      "error": "Impossibile bloccare la pagina. Riprovi più tardi."
+    },
+    "unlock": {
+      "success": "Pagina sbloccata correttamente.",
+      "error": "Impossibile sbloccare la pagina. Riprovi più tardi."
+    },
+    "archive": {
+      "success": "Pagina archiviata correttamente.",
+      "error": "Impossibile archiviare la pagina. Riprovi più tardi."
+    },
+    "restore": {
+      "success": "Pagina ripristinata correttamente.",
+      "error": "Impossibile ripristinare la pagina. Riprovi più tardi."
+    },
+    "make_public": {
+      "error": "Impossibile rendere pubblica la pagina. Riprovi più tardi."
+    },
+    "make_private": {
+      "error": "Impossibile rendere privata la pagina. Riprovi più tardi."
+    },
+    "favorite": {
+      "added": "Pagina aggiunta ai preferiti.",
+      "add_error": "Impossibile aggiungere la pagina ai preferiti. Riprovi più tardi.",
+      "removed": "Pagina rimossa dai preferiti.",
+      "remove_error": "Impossibile rimuovere la pagina dai preferiti. Riprovi più tardi."
+    },
+    "duplicate": {
+      "success": "Pagina duplicata correttamente.",
+      "error": "Impossibile duplicare la pagina. Riprovi più tardi."
+    },
+    "access": {
+      "marked_public": "La pagina è stata contrassegnata come pubblica e spostata nella sezione pubblica.",
+      "marked_private": "La pagina è stata contrassegnata come privata e spostata nella sezione privata.",
+      "failed_public": "Impossibile contrassegnare la pagina come pubblica. Riprovi.",
+      "failed_private": "Impossibile contrassegnare la pagina come privata. Riprovi."
+    },
+    "realtime": {
+      "deleted": "Pagina eliminata",
+      "deleted_by": "Pagina eliminata da {name}",
+      "fetch_failed": "Impossibile caricare la pagina",
+      "save_failed": "Impossibile salvare la pagina",
+      "default_error": "Si è verificato un errore"
+    }
   }
 }

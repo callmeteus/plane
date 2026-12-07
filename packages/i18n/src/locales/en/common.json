@@ -376,7 +376,9 @@
   "toast": {
     "success": "Success!",
     "error": "Error!",
-    "warning": "Warning!"
+    "warning": "Warning!",
+    "permission_denied": "Permission denied",
+    "work_item_update_failed": "Error while updating work item"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Created on {date}",
       "priority": "Priority: {value}"
     },
-    "locked": "Locked"
+    "locked": "Locked",
+    "leave_confirmation": "Are you sure you want to leave? Changes you made may not be saved.",
+    "leave_bulk_selection_confirmation": "Are you sure you want to leave? Your current bulk operation selections will be lost."
   },
   "chart": {
     "x_axis": "X-axis",

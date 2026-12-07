@@ -31,12 +31,14 @@
         "title": "Usuń element pracy",
         "content": "Czy na pewno chcesz usunąć element pracy {value}?",
         "success": "Element pracy usunięto pomyślnie"
-      }
+      },
+      "select_duplicate_heading": "Wybierz element pracy"
     },
     "errors": {
       "snooze_permission": "Tylko administratorzy projektu mogą odkładać/odkładać ponownie elementy pracy",
       "accept_permission": "Tylko administratorzy projektu mogą akceptować elementy pracy",
-      "decline_permission": "Tylko administratorzy projektu mogą odrzucać elementy pracy"
+      "decline_permission": "Tylko administratorzy projektu mogą odrzucać elementy pracy",
+      "mark_duplicate_permission": "Tylko administratorzy projektu mogą oznaczać elementy pracy jako duplikaty"
     },
     "actions": {
       "accept": "Zaakceptuj",
@@ -47,10 +49,13 @@
       "delete": "Usuń",
       "open": "Otwórz element pracy",
       "mark_as_duplicate": "Oznacz jako duplikat",
-      "move": "Przenieś {value} do elementów pracy projektu"
+      "move": "Przenieś {value} do elementów pracy projektu",
+      "previous_work_item": "Poprzedni element pracy",
+      "next_work_item": "Następny element pracy"
     },
     "source": {
-      "in-app": "w aplikacji"
+      "in-app": "w aplikacji",
+      "intake_form_user": "Użytkownik formularza Intake"
     },
     "order_by": {
       "created_at": "Utworzono dnia",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Wybierz element pracy, aby zobaczyć szczegóły."
-      }
+      },
+      "no_request_closed_yet": "Brak zamkniętych żądań"
+    },
+    "toasts": {
+      "created": "Element pracy został utworzony.",
+      "delete_failed": "Nie udało się usunąć elementu pracy",
+      "update_failed": "Nie udało się zaktualizować elementu pracy"
+    },
+    "filters": {
+      "created_by": "Utworzone przez",
+      "updated_date": "Data aktualizacji",
+      "last_updated_date": "Ostatnia aktualizacja",
+      "work_item_status": "Status elementu pracy",
+      "remove_filter": "Usuń: {filter}"
     }
   }
 }

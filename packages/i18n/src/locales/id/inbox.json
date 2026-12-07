@@ -31,12 +31,14 @@
         "title": "Hapus item kerja",
         "content": "Apakah Anda yakin ingin menghapus item kerja {value}?",
         "success": "Item kerja berhasil dihapus"
-      }
+      },
+      "select_duplicate_heading": "Pilih item kerja"
     },
     "errors": {
       "snooze_permission": "Hanya admin proyek yang bisa menunda/menghapus penundaan item kerja",
       "accept_permission": "Hanya admin proyek yang bisa menerima item kerja",
-      "decline_permission": "Hanya admin proyek yang bisa menolak item kerja"
+      "decline_permission": "Hanya admin proyek yang bisa menolak item kerja",
+      "mark_duplicate_permission": "Hanya admin proyek yang dapat menandai item kerja sebagai duplikat"
     },
     "actions": {
       "accept": "Terima",
@@ -47,10 +49,13 @@
       "delete": "Hapus",
       "open": "Buka item kerja",
       "mark_as_duplicate": "Tandai sebagai duplikat",
-      "move": "Pindahkan {value} ke item kerja proyek"
+      "move": "Pindahkan {value} ke item kerja proyek",
+      "previous_work_item": "Item kerja sebelumnya",
+      "next_work_item": "Item kerja berikutnya"
     },
     "source": {
-      "in-app": "dalam aplikasi"
+      "in-app": "dalam aplikasi",
+      "intake_form_user": "Pengguna formulir Intake"
     },
     "order_by": {
       "created_at": "Dibuat pada",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Pilih item kerja untuk melihat detailnya."
-      }
+      },
+      "no_request_closed_yet": "Belum ada permintaan yang ditutup"
+    },
+    "toasts": {
+      "created": "Item kerja berhasil dibuat.",
+      "delete_failed": "Gagal menghapus item kerja",
+      "update_failed": "Gagal memperbarui item kerja"
+    },
+    "filters": {
+      "created_by": "Dibuat oleh",
+      "updated_date": "Tanggal pembaruan",
+      "last_updated_date": "Terakhir diperbarui",
+      "work_item_status": "Status item kerja",
+      "remove_filter": "Hapus: {filter}"
     }
   }
 }

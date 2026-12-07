@@ -14,18 +14,21 @@ import useSize from "@/hooks/use-window-size";
 // local imports
 import { InboxIssueFilterSelection } from "./filters/filter-selection";
 import { InboxIssueOrderByDropdown } from "./sorting/order-by";
+import { useTranslation } from "@plane/i18n";
 
 const smallButton = <FilterOutline className="size-3" />;
 
-const largeButton = (
-  <Button variant="secondary" size="sm" stretch="auto" render={<span />}>
-    <FilterOutline className="size-3" />
-    <span>Filters</span>
-    <ChevronDownOutline className="size-3" />
-  </Button>
-);
 export function FiltersRoot() {
+  // translation
+  const { t } = useTranslation();
   const windowSize = useSize();
+  const largeButton = (
+    <Button variant="secondary" size="sm" stretch="auto" render={<span />}>
+      <FilterOutline className="size-3" />
+      <span>{t("common.filters")}</span>
+      <ChevronDownOutline className="size-3" />
+    </Button>
+  );
 
   return (
     <div className="relative flex items-center gap-2">

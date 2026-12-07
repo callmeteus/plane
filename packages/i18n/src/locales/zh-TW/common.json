@@ -376,7 +376,9 @@
   "toast": {
     "success": "成功！",
     "error": "錯誤！",
-    "warning": "警告！"
+    "warning": "警告！",
+    "permission_denied": "權限遭拒",
+    "work_item_update_failed": "更新工作事項時發生錯誤"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "建立於 {date}",
       "priority": "優先順序：{value}"
     },
-    "locked": "已鎖定"
+    "locked": "已鎖定",
+    "leave_confirmation": "確定要離開頁面嗎？未儲存的變更將會遺失。",
+    "leave_bulk_selection_confirmation": "確定要離開頁面嗎？目前的批次操作選取內容將會遺失。"
   },
   "chart": {
     "x_axis": "X 軸",

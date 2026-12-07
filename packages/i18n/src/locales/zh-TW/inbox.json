@@ -31,12 +31,14 @@
         "title": "刪除工作事項",
         "content": "您確定要刪除工作事項 {value} 嗎？",
         "success": "工作事項刪除成功"
-      }
+      },
+      "select_duplicate_heading": "選擇工作事項"
     },
     "errors": {
       "snooze_permission": "只有專案管理員可以延後/取消延後工作事項",
       "accept_permission": "只有專案管理員可以接受工作事項",
-      "decline_permission": "只有專案管理員可以拒絕工作事項"
+      "decline_permission": "只有專案管理員可以拒絕工作事項",
+      "mark_duplicate_permission": "只有專案管理員可以將工作事項標記為重複"
     },
     "actions": {
       "accept": "接受",
@@ -47,10 +49,13 @@
       "delete": "刪除",
       "open": "開啟工作事項",
       "mark_as_duplicate": "標記為重複",
-      "move": "將 {value} 移至專案工作事項"
+      "move": "將 {value} 移至專案工作事項",
+      "previous_work_item": "上一個工作事項",
+      "next_work_item": "下一個工作事項"
     },
     "source": {
-      "in-app": "應用程式內"
+      "in-app": "應用程式內",
+      "intake_form_user": "Intake 表單使用者"
     },
     "order_by": {
       "created_at": "建立時間",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "選擇工作事項以檢視其詳細資訊。"
-      }
+      },
+      "no_request_closed_yet": "目前沒有已關閉的請求"
+    },
+    "toasts": {
+      "created": "工作事項建立成功。",
+      "delete_failed": "刪除工作事項失敗",
+      "update_failed": "更新工作事項失敗"
+    },
+    "filters": {
+      "created_by": "建立者",
+      "updated_date": "更新日期",
+      "last_updated_date": "最後更新",
+      "work_item_status": "工作事項狀態",
+      "remove_filter": "移除：{filter}"
     }
   }
 }
