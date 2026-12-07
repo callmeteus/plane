@@ -118,6 +118,10 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
       setSubIssueHelpers(parentIssueId, "preview_loader", issueId);
       try {
         await fetchSubIssues(workspaceSlug, projectId, issueId);
+      } catch (error) {
+        // leave it collapsed; the chevron still lets the user retry
+        console.error(error);
+        return;
       } finally {
         setSubIssueHelpers(parentIssueId, "preview_loader", issueId);
       }
