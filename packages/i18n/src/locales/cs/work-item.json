@@ -506,7 +506,8 @@
         "description": "Chcete-li zobrazit všechny pracovní položky, odstraňte všechny použité filtry.",
         "action": "Odstranit filtry"
       }
-    }
+    },
+    "progress_done": "{progress} % hotovo"
   },
   "issue_relation": {
     "empty_state": {

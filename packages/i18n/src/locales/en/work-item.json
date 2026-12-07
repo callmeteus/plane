@@ -506,7 +506,8 @@
         "description": "To see all work items, clear all applied filters.",
         "action": "Clear filters"
       }
-    }
+    },
+    "progress_done": "{progress}% done"
   },
   "issue_relation": {
     "empty_state": {

@@ -506,7 +506,8 @@
         "description": "Để xem tất cả các mục công việc, hãy xóa tất cả các bộ lọc đã áp dụng.",
         "action": "Xóa bộ lọc"
       }
-    }
+    },
+    "progress_done": "Đã hoàn thành {progress}%"
   },
   "issue_relation": {
     "empty_state": {

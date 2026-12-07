@@ -506,7 +506,8 @@
         "description": "Tüm iş öğelerini görmek için tüm uygulanan filtreleri temizleyin.",
         "action": "Filtreleri temizle"
       }
-    }
+    },
+    "progress_done": "%{progress} tamamlandı"
   },
   "issue_relation": {
     "empty_state": {

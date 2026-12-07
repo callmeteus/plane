@@ -30,6 +30,7 @@ import { WithDisplayPropertiesHOC } from "@/components/issues/issue-layouts/prop
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProject } from "@/hooks/store/use-project";
+import { useProjectState } from "@/hooks/store/use-project-state";
 import useIssuePeekOverviewRedirection from "@/hooks/use-issue-peek-overview-redirection";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // components
@@ -37,6 +38,7 @@ import { IssueIdentifier } from "@/components/issues/issue-detail/issue-identifi
 // local components
 import { SubIssuesListItemProperties } from "./properties";
 import { SubIssuesListRoot } from "./root";
+import { useSubIssueTableColumns } from "./table";
 
 type Props = {
   workspaceSlug: string;
@@ -76,10 +78,8 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
   const { t } = useTranslation();
   const {
     issue: { getIssueById },
-    subIssues: {
-      filters: { getSubIssueFilters },
-    },
   } = useIssueDetail(issueServiceType);
+  const { getStateById } = useProjectState();
   const {
     subIssues: { subIssueHelpersByIssueId, setSubIssueHelpers },
   } = useIssueDetail();
@@ -96,9 +96,13 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
   const subIssueHelpers = subIssueHelpersByIssueId(parentIssueId);
   const subIssueCount = issue?.sub_issues_count ?? 0;
 
-  // derived values
-  const subIssueFilters = getSubIssueFilters(parentIssueId);
-  const displayProperties = subIssueFilters?.displayProperties ?? {};
+  // every row follows the root work item's columns, so nested levels stay aligned
+  const { columns, gridTemplateColumns, displayProperties } = useSubIssueTableColumns(
+    rootIssueId,
+    projectId,
+    issueServiceType
+  );
+  const isDone = ["completed", "cancelled"].includes(getStateById(issue?.state_id)?.group ?? "");
 
   //
   const handleIssuePeekOverview = (workItem: TIssue) => handleRedirection(workspaceSlug, workItem, isMobile);
@@ -171,82 +175,81 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
       >
         {issue && (
           <div
-            className="group relative flex h-full min-h-11 w-full items-center py-1 pr-2 transition-all hover:bg-surface-2"
-            style={{ paddingLeft: `${spacingLeft}px` }}
+            role="row"
+            className="group relative grid min-h-10 w-full items-center border-b border-subtle transition-all hover:bg-layer-1-hover"
+            style={{ gridTemplateColumns }}
           >
-            <div className="flex size-5 flex-shrink-0 items-center justify-center">
-              {/* disable the chevron when current issue is also the root issue*/}
-              {subIssueCount > 0 && !isCurrentIssueRoot && (
-                <>
-                  {subIssueHelpers.preview_loader.includes(issue.id) ? (
-                    <div className="flex h-full w-full cursor-not-allowed items-center justify-center rounded-xs bg-layer-1 transition-all">
-                      <LinkOutline width={14} height={14} className="animate-spin" />
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      aria-expanded={isExpanded}
-                      aria-label={issue.name}
-                      className="flex h-full w-full cursor-pointer items-center justify-center text-placeholder hover:text-tertiary"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        void toggleExpanded();
-                      }}
-                    >
-                      <ChevronRightOutline
-                        className={cn("size-3.5 transition-all", {
-                          "rotate-90": subIssueHelpers.issue_visibility.includes(issue.id),
-                        })}
-                      />
-                    </button>
+            <div className="flex min-w-0 items-center gap-2 py-1 pr-2" style={{ paddingLeft: `${spacingLeft}px` }}>
+              <div className="flex size-5 flex-shrink-0 items-center justify-center">
+                {/* disable the chevron when current issue is also the root issue*/}
+                {subIssueCount > 0 && !isCurrentIssueRoot && (
+                  <>
+                    {subIssueHelpers.preview_loader.includes(issue.id) ? (
+                      <div className="flex h-full w-full cursor-not-allowed items-center justify-center rounded-xs bg-layer-1 transition-all">
+                        <LinkOutline width={14} height={14} className="animate-spin" />
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        aria-label={issue.name}
+                        className="flex h-full w-full cursor-pointer items-center justify-center text-placeholder hover:text-tertiary"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          void toggleExpanded();
+                        }}
+                      >
+                        <ChevronRightOutline
+                          className={cn("size-3.5 transition-all", {
+                            "rotate-90": subIssueHelpers.issue_visibility.includes(issue.id),
+                          })}
+                        />
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+              <WithDisplayPropertiesHOC displayProperties={displayProperties || {}} displayPropertyKey="key">
+                {/* done work items keep their key struck through, so the remaining ones stand out */}
+                <div className={cn("flex-shrink-0", { "line-through": isDone })}>
+                  {projectDetail && (
+                    <IssueIdentifier
+                      projectId={projectDetail.id}
+                      issueTypeId={issue.type_id}
+                      projectIdentifier={projectDetail.identifier}
+                      issueSequenceId={issue.sequence_id}
+                      size="xs"
+                      variant="secondary"
+                    />
                   )}
-                </>
-              )}
+                </div>
+              </WithDisplayPropertiesHOC>
+              <Tooltip label={issue.name} layout="stacked" disabled={isMobile}>
+                <span className="w-0 flex-1 truncate text-body-xs-regular text-primary">{issue.name}</span>
+              </Tooltip>
             </div>
 
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
-              <div className="flex min-w-48 flex-1 cursor-pointer items-center gap-3 truncate">
-                <WithDisplayPropertiesHOC displayProperties={displayProperties || {}} displayPropertyKey="key">
-                  <div className="flex-shrink-0">
-                    {projectDetail && (
-                      <IssueIdentifier
-                        projectId={projectDetail.id}
-                        issueTypeId={issue.type_id}
-                        projectIdentifier={projectDetail.identifier}
-                        issueSequenceId={issue.sequence_id}
-                        size="xs"
-                        variant="secondary"
-                      />
-                    )}
-                  </div>
-                </WithDisplayPropertiesHOC>
-                <Tooltip label={issue.name} layout="stacked" disabled={isMobile}>
-                  <span className="w-0 flex-1 truncate text-body-xs-regular text-primary">{issue.name}</span>
-                </Tooltip>
-              </div>
-
-              <div
-                role="presentation"
-                className="ml-auto max-w-full min-w-0 text-body-xs-regular"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") e.stopPropagation();
-                }}
-              >
-                <SubIssuesListItemProperties
-                  workspaceSlug={workspaceSlug}
-                  parentIssueId={parentIssueId}
-                  issueId={issueId}
-                  canEdit={canEdit}
-                  updateSubIssue={subIssueOperations.updateSubIssue}
-                  displayProperties={displayProperties}
-                  issue={issue}
-                />
-              </div>
+            <div
+              role="presentation"
+              className="contents text-body-xs-regular"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") e.stopPropagation();
+              }}
+            >
+              <SubIssuesListItemProperties
+                workspaceSlug={workspaceSlug}
+                parentIssueId={parentIssueId}
+                issueId={issueId}
+                canEdit={canEdit}
+                updateSubIssue={subIssueOperations.updateSubIssue}
+                columns={columns}
+                issue={issue}
+              />
             </div>
 
             {/* The row's ControlLink activates on click and on Enter/Space, so the menu's own

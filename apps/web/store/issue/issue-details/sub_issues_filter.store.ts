@@ -23,8 +23,9 @@ export const DEFAULT_DISPLAY_PROPERTIES = {
   key: true,
   issue_type: true,
   assignee: true,
-  start_date: true,
-  due_date: true,
+  // the sub-work item table starts with Jira-like columns; dates can be turned on under "Display"
+  start_date: false,
+  due_date: false,
   labels: true,
   priority: true,
   state: true,

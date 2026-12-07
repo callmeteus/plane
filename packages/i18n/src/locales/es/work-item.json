@@ -506,7 +506,8 @@
         "description": "Para ver todos los elementos de trabajo, elimina todos los filtros aplicados.",
         "action": "Eliminar filtros"
       }
-    }
+    },
+    "progress_done": "{progress}% completado"
   },
   "issue_relation": {
     "empty_state": {

@@ -6,22 +6,18 @@
 
 import React from "react";
 import { TooltipProvider } from "@makeplane/propel/components/tooltip";
-import { AttachOutline, LinkOutline, RelationsOutline, SubWorkItemsOutline } from "@makeplane/propel/icons";
+import { AttachOutline, LinkOutline } from "@makeplane/propel/icons";
 // plane imports
 import {
   EntityDetailWidgetToolbar,
   EntityDetailWidgetToolbarGroup,
   EntityDetailWidgetToolbarIconButton,
-  EntityDetailWidgetToolbarMenuButton,
-  EntityDetailWidgetToolbarTextButton,
 } from "@plane/blocks/entity-detail";
 import { useTranslation } from "@plane/i18n";
 import type { TIssueServiceType, TWorkItemWidgets } from "@plane/types";
 // local imports
 import { IssueAttachmentActionButton } from "./attachments";
 import { IssueLinksActionButton } from "./links";
-import { RelationActionButton } from "./relations";
-import { SubIssuesActionButton } from "./sub-issues";
 
 type Props = {
   workspaceSlug: string;
@@ -43,38 +39,6 @@ export function IssueDetailWidgetActionButtons(props: Props) {
   return (
     <TooltipProvider>
       <EntityDetailWidgetToolbar aria-label={t("entity_detail_toolbar")}>
-        {!hideWidgets?.includes("sub-work-items") && (
-          <EntityDetailWidgetToolbarGroup>
-            <SubIssuesActionButton
-              issueId={issueId}
-              customButton={
-                <EntityDetailWidgetToolbarTextButton
-                  icon={<SubWorkItemsOutline className="size-3.5 shrink-0" />}
-                  label={t("issue.add.sub_issue")}
-                  disabled={disabled}
-                />
-              }
-              disabled={disabled}
-              issueServiceType={issueServiceType}
-            />
-          </EntityDetailWidgetToolbarGroup>
-        )}
-        {!hideWidgets?.includes("relations") && (
-          <EntityDetailWidgetToolbarGroup>
-            <RelationActionButton
-              issueId={issueId}
-              customButton={
-                <EntityDetailWidgetToolbarMenuButton
-                  icon={<RelationsOutline className="size-3.5 shrink-0" />}
-                  aria-label={t("issue.add.relation")}
-                  disabled={disabled}
-                />
-              }
-              disabled={disabled}
-              issueServiceType={issueServiceType}
-            />
-          </EntityDetailWidgetToolbarGroup>
-        )}
         {(showLinks || showAttachments) && (
           <EntityDetailWidgetToolbarGroup>
             {showLinks && (
