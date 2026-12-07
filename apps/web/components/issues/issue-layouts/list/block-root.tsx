@@ -46,6 +46,8 @@ type Props = {
   isLastChild?: boolean;
   shouldRenderByDefault?: boolean;
   isEpic?: boolean;
+  /** Expand this work item on its own when it has children (the "Show hierarchy" display option). */
+  autoExpandSubIssues?: boolean;
 };
 
 export const IssueBlockRoot = observer(function IssueBlockRoot(props: Props) {
@@ -67,11 +69,18 @@ export const IssueBlockRoot = observer(function IssueBlockRoot(props: Props) {
     selectionHelpers,
     shouldRenderByDefault,
     isEpic = false,
+    autoExpandSubIssues = false,
   } = props;
   // states
   const [isExpanded, setExpanded] = useState<boolean>(false);
   // lives here, not in IssueBlock, because the block unmounts when it scrolls out of view
   const hasAutoExpandedRef = useRef(false);
+  // turning "Show hierarchy" off folds the trees it opened; turning it back on lets them open again
+  useEffect(() => {
+    if (autoExpandSubIssues || !hasAutoExpandedRef.current) return;
+    hasAutoExpandedRef.current = false;
+    setExpanded(false);
+  }, [autoExpandSubIssues]);
   const [instruction, setInstruction] = useState<"DRAG_OVER" | "DRAG_BELOW" | undefined>(undefined);
   const [isCurrentBlockDragging, setIsCurrentBlockDragging] = useState(false);
   // ref
@@ -161,7 +170,7 @@ export const IssueBlockRoot = observer(function IssueBlockRoot(props: Props) {
           isCurrentBlockDragging={isParentIssueBeingDragged || isCurrentBlockDragging}
           setIsCurrentBlockDragging={setIsCurrentBlockDragging}
           isEpic={isEpic}
-          hasAutoExpandedRef={hasAutoExpandedRef}
+          hasAutoExpandedRef={autoExpandSubIssues ? hasAutoExpandedRef : undefined}
         />
       </RenderIfVisible>
 
@@ -185,6 +194,7 @@ export const IssueBlockRoot = observer(function IssueBlockRoot(props: Props) {
             canDropOverIssue={canDropOverIssue}
             isParentIssueBeingDragged={isParentIssueBeingDragged || isCurrentBlockDragging}
             shouldRenderByDefault={isExpanded}
+            autoExpandSubIssues={autoExpandSubIssues}
           />
         ))}
       {isLastChild && <DropIndicator classNames={"absolute z-[2]"} isVisible={instruction === "DRAG_BELOW"} />}

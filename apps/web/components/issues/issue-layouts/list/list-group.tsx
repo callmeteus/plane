@@ -50,6 +50,7 @@ import type { TRenderQuickActions } from "./list-view-types";
 interface Props {
   groupIssueIds: string[] | undefined;
   listedIssueIds?: Set<string>;
+  autoExpandSubIssues?: boolean;
   group: IGroupByColumn;
   issuesMap: TIssueMap;
   group_by: TIssueGroupByOptions | null;
@@ -78,6 +79,7 @@ export const ListGroup = observer(function ListGroup(props: Props) {
   const {
     groupIssueIds = [],
     listedIssueIds,
+    autoExpandSubIssues = false,
     group,
     issuesMap,
     group_by,
@@ -311,6 +313,7 @@ export const ListGroup = observer(function ListGroup(props: Props) {
             <IssueBlocksList
               issueIds={groupIssueIds}
               listedIssueIds={listedIssueIds}
+              autoExpandSubIssues={autoExpandSubIssues}
               groupId={group.id}
               issuesMap={issuesMap}
               updateIssue={updateIssue}

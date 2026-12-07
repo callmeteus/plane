@@ -69,7 +69,8 @@
       },
       "extra": {
         "show_sub_issues": "顯示子工作事項",
-        "show_empty_groups": "顯示空群組"
+        "show_empty_groups": "顯示空群組",
+        "show_hierarchy": "顯示階層"
       }
     },
     "layouts": {

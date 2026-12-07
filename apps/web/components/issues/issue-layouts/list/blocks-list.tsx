@@ -29,6 +29,8 @@ interface Props {
   isEpic?: boolean;
   /** Every work item listed in the layout: a child whose parent is listed shows nested under it instead. */
   listedIssueIds?: Set<string>;
+  /** Expand work items with children on their own (the "Show hierarchy" display option). */
+  autoExpandSubIssues?: boolean;
 }
 
 /**
@@ -67,6 +69,7 @@ export function IssueBlocksList(props: Props) {
     canDropOverIssue,
     isEpic = false,
     listedIssueIds,
+    autoExpandSubIssues = false,
   } = props;
 
   // the parent renders its children nested (see IssueBlockRoot), so don't repeat them as top-level rows
@@ -95,6 +98,7 @@ export function IssueBlocksList(props: Props) {
             isDragAllowed={isDragAllowed}
             canDropOverIssue={canDropOverIssue}
             isEpic={isEpic}
+            autoExpandSubIssues={autoExpandSubIssues}
           />
         ))}
     </div>
