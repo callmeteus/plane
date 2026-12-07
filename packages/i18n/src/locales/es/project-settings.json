@@ -455,7 +455,8 @@
         "loading": "Actualizando función del proyecto...",
         "success": "Función del proyecto actualizada correctamente.",
         "error": "Algo salió mal al actualizar la función del proyecto. Por favor, inténtalo de nuevo."
-      }
+      },
+      "toggle_aria_label": "Activar o desactivar la función del proyecto"
     },
     "project_updates": {
       "heading": "Actualizaciones del proyecto",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Configuración del proyecto"
   }
 }

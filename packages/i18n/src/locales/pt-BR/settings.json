@@ -37,11 +37,35 @@
         "states": {
           "sending": "Enviando…"
         }
+      },
+      "general": {
+        "first_name_required": "Informe o nome",
+        "first_name_placeholder": "Digite seu nome",
+        "last_name_placeholder": "Digite seu sobrenome",
+        "display_name_required": "O nome de exibição é obrigatório.",
+        "display_name_placeholder": "Digite seu nome de exibição",
+        "email_required": "O e-mail é obrigatório.",
+        "upload_profile_image": "Enviar imagem de perfil",
+        "updating": "Atualizando...",
+        "updated": "Perfil atualizado com sucesso.",
+        "update_error": "Ocorreu um erro ao atualizar seu perfil. Tente novamente.",
+        "picture_deleted": "Foto de perfil excluída com sucesso.",
+        "picture_delete_error": "Ocorreu um erro ao excluir sua foto de perfil. Tente novamente.",
+        "cover_image_error": "Falha ao processar a imagem de capa"
       }
     },
     "preferences": {
       "heading": "Preferências",
-      "description": "Personalize sua experiência no aplicativo do jeito que você trabalha"
+      "description": "Personalize sua experiência no aplicativo do jeito que você trabalha",
+      "select_language": "Selecione um idioma",
+      "first_day_of_week": "Primeiro dia da semana",
+      "first_day_of_week_description": "Isso mudará a aparência de todos os calendários no seu app.",
+      "toasts": {
+        "timezone_updated": "Fuso horário atualizado com sucesso",
+        "timezone_update_error": "Falha ao atualizar o fuso horário",
+        "language_updated": "Idioma atualizado com sucesso",
+        "language_update_error": "Falha ao atualizar o idioma"
+      }
     },
     "notifications": {
       "heading": "Notificações por e-mail",

@@ -78,15 +78,15 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
       await deleteMemberInvitation(workspaceSlug.toString(), invitationDetails.id);
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Invitation removed successfully.",
+        title: t("toast.success"),
+        message: t("workspace_settings.settings.members.toasts.invitation_removed"),
       });
     } catch (err: unknown) {
       const error = err as { error?: string };
       setToast({
         type: "error",
-        title: "Error!",
-        message: error?.error || "Something went wrong. Please try again.",
+        title: t("toast.error"),
+        message: error?.error || t("common.something_went_wrong_please_try_again"),
       });
     }
   };
@@ -164,8 +164,8 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
                   const error = err as { error?: string };
                   setToast({
                     type: "error",
-                    title: "Error!",
-                    message: error?.error || "An error occurred while updating member role. Please try again.",
+                    title: t("toast.error"),
+                    message: error?.error || t("workspace_settings.settings.members.toasts.role_update_error"),
                   });
                 });
               }}

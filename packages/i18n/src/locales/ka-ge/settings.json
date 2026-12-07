@@ -37,11 +37,35 @@
         "states": {
           "sending": "Sending"
         }
+      },
+      "general": {
+        "first_name_required": "გთხოვთ, შეიყვანოთ სახელი",
+        "first_name_placeholder": "შეიყვანეთ თქვენი სახელი",
+        "last_name_placeholder": "შეიყვანეთ თქვენი გვარი",
+        "display_name_required": "გამოსაჩენი სახელი სავალდებულოა.",
+        "display_name_placeholder": "შეიყვანეთ თქვენი გამოსაჩენი სახელი",
+        "email_required": "ელფოსტა სავალდებულოა.",
+        "upload_profile_image": "პროფილის სურათის ატვირთვა",
+        "updating": "მიმდინარეობს განახლება...",
+        "updated": "პროფილი წარმატებით განახლდა.",
+        "update_error": "თქვენი პროფილის განახლებისას მოხდა შეცდომა. გთხოვთ, სცადოთ ისევ.",
+        "picture_deleted": "პროფილის სურათი წარმატებით წაიშალა.",
+        "picture_delete_error": "პროფილის სურათის წაშლისას მოხდა შეცდომა. გთხოვთ, სცადოთ ისევ.",
+        "cover_image_error": "ყდის სურათის დამუშავება ვერ მოხერხდა"
       }
     },
     "preferences": {
       "heading": "პრეფერენციები",
-      "description": "მორგეთ თქვენი აპლიკაციის გამოცდილება თქვენი სამუშაოს მიხედვით"
+      "description": "მორგეთ თქვენი აპლიკაციის გამოცდილება თქვენი სამუშაოს მიხედვით",
+      "select_language": "აირჩიეთ ენა",
+      "first_day_of_week": "კვირის პირველი დღე",
+      "first_day_of_week_description": "ეს შეცვლის თქვენს აპში ყველა კალენდრის იერსახეს.",
+      "toasts": {
+        "timezone_updated": "დროის სარტყელი წარმატებით განახლდა",
+        "timezone_update_error": "დროის სარტყელის განახლება ვერ მოხერხდა",
+        "language_updated": "ენა წარმატებით განახლდა",
+        "language_update_error": "ენის განახლება ვერ მოხერხდა"
+      }
     },
     "notifications": {
       "heading": "ელფოსტის შეტყობინებები",

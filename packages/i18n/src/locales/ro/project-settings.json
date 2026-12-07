@@ -455,7 +455,8 @@
         "loading": "Se actualizează funcționalitatea proiectului...",
         "success": "Funcționalitatea proiectului a fost actualizată cu succes.",
         "error": "Ceva a mers greșit la actualizarea funcționalității proiectului. Vă rugăm să încercați din nou."
-      }
+      },
+      "toggle_aria_label": "Comutați funcția proiectului"
     },
     "project_updates": {
       "heading": "Actualizări proiect",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Setările proiectului"
   }
 }

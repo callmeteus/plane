@@ -54,6 +54,10 @@
       "previous_page": "Mergeți la pagina anterioară",
       "next_page": "Mergeți la pagina următoare",
       "go_to_page": "Mergeți la pagina {page}"
+    },
+    "settings": {
+      "back_to_project": "Înapoi la proiect",
+      "toggle_settings_menu": "Comutați meniul de setări"
     }
   }
 }

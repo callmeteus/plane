@@ -455,7 +455,8 @@
         "loading": "Aktualizace funkce projektu...",
         "success": "Funkce projektu byla úspěšně aktualizována.",
         "error": "Při aktualizaci funkce projektu se něco pokazilo. Zkuste to prosím znovu."
-      }
+      },
+      "toggle_aria_label": "Přepnout funkci projektu"
     },
     "project_updates": {
       "heading": "Aktualizace projektu",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Nastavení projektu"
   }
 }

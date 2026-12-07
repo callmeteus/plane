@@ -32,14 +32,14 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
       try {
         await updateCurrentUser({ user_timezone: value });
         setToast({
-          title: "Success!",
-          message: "Timezone updated successfully",
+          title: t("toast.success"),
+          message: t("account_settings.preferences.toasts.timezone_updated"),
           type: "success",
         });
       } catch (_error) {
         setToast({
-          title: "Error!",
-          message: "Failed to update timezone",
+          title: t("toast.error"),
+          message: t("account_settings.preferences.toasts.timezone_update_error"),
           type: "error",
         });
       }
@@ -49,14 +49,14 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
       try {
         await updateUserProfile({ language: value });
         setToast({
-          title: "Success!",
-          message: "Language updated successfully",
+          title: t("toast.success"),
+          message: t("account_settings.preferences.toasts.language_updated"),
           type: "success",
         });
       } catch (_error) {
         setToast({
-          title: "Error!",
-          message: "Failed to update language",
+          title: t("toast.error"),
+          message: t("account_settings.preferences.toasts.language_update_error"),
           type: "error",
         });
       }
@@ -91,14 +91,14 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
               onValueChange={(value) => {
                 if (value !== null) void handleLanguageChange(value);
               }}
-              placeholder="Select a language"
+              placeholder={t("account_settings.preferences.select_language")}
             />
           }
         />
         <StartOfWeekPreference
           option={{
-            title: "First day of the week",
-            description: "This will change how all calendars in your app look.",
+            title: t("account_settings.preferences.first_day_of_week"),
+            description: t("account_settings.preferences.first_day_of_week_description"),
           }}
         />
       </div>

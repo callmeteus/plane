@@ -37,11 +37,35 @@
         "states": {
           "sending": "发送中…"
         }
+      },
+      "general": {
+        "first_name_required": "请输入名字",
+        "first_name_placeholder": "请输入您的名字",
+        "last_name_placeholder": "请输入您的姓氏",
+        "display_name_required": "显示名称为必填项。",
+        "display_name_placeholder": "请输入您的显示名称",
+        "email_required": "邮箱为必填项。",
+        "upload_profile_image": "上传头像",
+        "updating": "更新中...",
+        "updated": "个人资料更新成功。",
+        "update_error": "更新个人资料时出错，请重试。",
+        "picture_deleted": "个人头像已成功删除。",
+        "picture_delete_error": "删除个人头像时出错，请重试。",
+        "cover_image_error": "处理封面图片失败"
       }
     },
     "preferences": {
       "heading": "偏好设置",
-      "description": "按照您的工作方式自定义您的应用体验"
+      "description": "按照您的工作方式自定义您的应用体验",
+      "select_language": "选择语言",
+      "first_day_of_week": "每周的第一天",
+      "first_day_of_week_description": "这将更改应用中所有日历的显示方式。",
+      "toasts": {
+        "timezone_updated": "时区更新成功",
+        "timezone_update_error": "更新时区失败",
+        "language_updated": "语言更新成功",
+        "language_update_error": "更新语言失败"
+      }
     },
     "notifications": {
       "heading": "邮件通知",

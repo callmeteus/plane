@@ -37,11 +37,35 @@
         "states": {
           "sending": "Đang gửi…"
         }
+      },
+      "general": {
+        "first_name_required": "Vui lòng nhập tên",
+        "first_name_placeholder": "Nhập tên của bạn",
+        "last_name_placeholder": "Nhập họ của bạn",
+        "display_name_required": "Tên hiển thị là bắt buộc.",
+        "display_name_placeholder": "Nhập tên hiển thị của bạn",
+        "email_required": "Email là bắt buộc.",
+        "upload_profile_image": "Tải lên ảnh hồ sơ",
+        "updating": "Đang cập nhật...",
+        "updated": "Đã cập nhật hồ sơ thành công.",
+        "update_error": "Đã xảy ra lỗi khi cập nhật hồ sơ của bạn. Vui lòng thử lại.",
+        "picture_deleted": "Đã xóa ảnh hồ sơ thành công.",
+        "picture_delete_error": "Đã xảy ra lỗi khi xóa ảnh hồ sơ của bạn. Vui lòng thử lại.",
+        "cover_image_error": "Không thể xử lý ảnh bìa"
       }
     },
     "preferences": {
       "heading": "Tùy chọn",
-      "description": "Tùy chỉnh trải nghiệm ứng dụng theo cách bạn làm việc"
+      "description": "Tùy chỉnh trải nghiệm ứng dụng theo cách bạn làm việc",
+      "select_language": "Chọn ngôn ngữ",
+      "first_day_of_week": "Ngày đầu tiên trong tuần",
+      "first_day_of_week_description": "Thao tác này sẽ thay đổi cách hiển thị tất cả lịch trong ứng dụng của bạn.",
+      "toasts": {
+        "timezone_updated": "Đã cập nhật múi giờ thành công",
+        "timezone_update_error": "Không thể cập nhật múi giờ",
+        "language_updated": "Đã cập nhật ngôn ngữ thành công",
+        "language_update_error": "Không thể cập nhật ngôn ngữ"
+      }
     },
     "notifications": {
       "heading": "Thông báo qua email",

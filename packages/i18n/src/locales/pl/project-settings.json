@@ -455,7 +455,8 @@
         "loading": "Aktualizowanie funkcji projektu...",
         "success": "Funkcja projektu zaktualizowana pomyślnie.",
         "error": "Coś poszło nie tak podczas aktualizacji funkcji projektu. Spróbuj ponownie."
-      }
+      },
+      "toggle_aria_label": "Przełącz funkcję projektu"
     },
     "project_updates": {
       "heading": "Aktualizacje projektu",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Ustawienia projektu"
   }
 }

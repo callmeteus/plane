@@ -54,6 +54,10 @@
       "previous_page": "Buka halaman sebelumnya",
       "next_page": "Buka halaman berikutnya",
       "go_to_page": "Buka halaman {page}"
+    },
+    "settings": {
+      "back_to_project": "Kembali ke proyek",
+      "toggle_settings_menu": "Aktifkan/nonaktifkan menu pengaturan"
     }
   }
 }

@@ -455,7 +455,8 @@
         "loading": "Mise à jour de la fonctionnalité du projet...",
         "success": "Fonctionnalité du projet mise à jour avec succès.",
         "error": "Une erreur s'est produite lors de la mise à jour de la fonctionnalité du projet. Veuillez réessayer."
-      }
+      },
+      "toggle_aria_label": "Activer ou désactiver la fonctionnalité du projet"
     },
     "project_updates": {
       "heading": "Mises à jour du projet",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Paramètres du projet"
   }
 }

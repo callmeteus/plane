@@ -37,11 +37,35 @@
         "states": {
           "sending": "Wysyłanie…"
         }
+      },
+      "general": {
+        "first_name_required": "Podaj imię",
+        "first_name_placeholder": "Wpisz imię",
+        "last_name_placeholder": "Wpisz nazwisko",
+        "display_name_required": "Nazwa wyświetlana jest wymagana.",
+        "display_name_placeholder": "Wpisz nazwę wyświetlaną",
+        "email_required": "Adres e-mail jest wymagany.",
+        "upload_profile_image": "Prześlij zdjęcie profilowe",
+        "updating": "Aktualizowanie...",
+        "updated": "Profil został pomyślnie zaktualizowany.",
+        "update_error": "Wystąpił błąd podczas aktualizacji profilu. Spróbuj ponownie.",
+        "picture_deleted": "Zdjęcie profilowe zostało pomyślnie usunięte.",
+        "picture_delete_error": "Wystąpił błąd podczas usuwania zdjęcia profilowego. Spróbuj ponownie.",
+        "cover_image_error": "Nie udało się przetworzyć zdjęcia okładki"
       }
     },
     "preferences": {
       "heading": "Preferencje",
-      "description": "Dostosuj sposób korzystania z aplikacji do swojego stylu pracy"
+      "description": "Dostosuj sposób korzystania z aplikacji do swojego stylu pracy",
+      "select_language": "Wybierz język",
+      "first_day_of_week": "Pierwszy dzień tygodnia",
+      "first_day_of_week_description": "Zmieni to wygląd wszystkich kalendarzy w aplikacji.",
+      "toasts": {
+        "timezone_updated": "Strefa czasowa została pomyślnie zaktualizowana",
+        "timezone_update_error": "Nie udało się zaktualizować strefy czasowej",
+        "language_updated": "Język został pomyślnie zaktualizowany",
+        "language_update_error": "Nie udało się zaktualizować języka"
+      }
     },
     "notifications": {
       "heading": "Powiadomienia e-mail",

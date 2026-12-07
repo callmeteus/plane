@@ -455,7 +455,8 @@
         "loading": "Proje özelliği güncelleniyor...",
         "success": "Proje özelliği başarıyla güncellendi.",
         "error": "Proje özelliği güncellenirken bir şeyler yanlış gitti. Lütfen tekrar deneyin."
-      }
+      },
+      "toggle_aria_label": "Proje özelliğini aç/kapat"
     },
     "project_updates": {
       "heading": "Proje Güncellemeleri",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Proje ayarları"
   }
 }

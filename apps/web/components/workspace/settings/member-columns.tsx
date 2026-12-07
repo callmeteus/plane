@@ -108,6 +108,8 @@ export function NameColumn(props: NameProps) {
 
 export const AccountTypeColumn = observer(function AccountTypeColumn(props: AccountTypeProps) {
   const { rowData, workspaceSlug } = props;
+  // plane hooks
+  const { t } = useTranslation();
   // form info
   const { control } = useForm();
   // store hooks
@@ -128,7 +130,7 @@ export const AccountTypeColumn = observer(function AccountTypeColumn(props: Acco
     <>
       {isSuspended ? (
         <div className="flex w-32">
-          <Badge variant="neutral" size="sm" label="Suspended" />
+          <Badge variant="neutral" size="sm" label={t("workspace_settings.settings.members.suspended")} />
         </div>
       ) : isRoleNonEditable ? (
         <div className="flex w-32">
@@ -138,7 +140,7 @@ export const AccountTypeColumn = observer(function AccountTypeColumn(props: Acco
         <Controller
           name="role"
           control={control}
-          rules={{ required: "Role is required." }}
+          rules={{ required: t("workspace_settings.settings.members.role_required") }}
           render={() => (
             <div className="w-32">
               <Select<TRoleOption>
@@ -153,8 +155,8 @@ export const AccountTypeColumn = observer(function AccountTypeColumn(props: Acco
 
                     setToast({
                       type: "error",
-                      title: "Error!",
-                      message: errorString ?? "An error occurred while updating member role. Please try again.",
+                      title: t("toast.error"),
+                      message: errorString ?? t("workspace_settings.settings.members.toasts.role_update_error"),
                     });
                   });
                 }}

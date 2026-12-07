@@ -37,11 +37,35 @@
         "states": {
           "sending": "Envoi…"
         }
+      },
+      "general": {
+        "first_name_required": "Veuillez saisir le prénom",
+        "first_name_placeholder": "Saisissez votre prénom",
+        "last_name_placeholder": "Saisissez votre nom de famille",
+        "display_name_required": "Le nom d'affichage est obligatoire.",
+        "display_name_placeholder": "Saisissez votre nom d'affichage",
+        "email_required": "L'e-mail est obligatoire.",
+        "upload_profile_image": "Téléverser une image de profil",
+        "updating": "Mise à jour...",
+        "updated": "Profil mis à jour avec succès.",
+        "update_error": "Une erreur s'est produite lors de la mise à jour de votre profil. Veuillez réessayer.",
+        "picture_deleted": "Photo de profil supprimée avec succès.",
+        "picture_delete_error": "Une erreur s'est produite lors de la suppression de votre photo de profil. Veuillez réessayer.",
+        "cover_image_error": "Échec du traitement de l'image de couverture"
       }
     },
     "preferences": {
       "heading": "Préférences",
-      "description": "Personnalisez votre expérience de l’application selon votre façon de travailler"
+      "description": "Personnalisez votre expérience de l’application selon votre façon de travailler",
+      "select_language": "Sélectionnez une langue",
+      "first_day_of_week": "Premier jour de la semaine",
+      "first_day_of_week_description": "Cela modifiera l'apparence de tous les calendriers de votre application.",
+      "toasts": {
+        "timezone_updated": "Fuseau horaire mis à jour avec succès",
+        "timezone_update_error": "Échec de la mise à jour du fuseau horaire",
+        "language_updated": "Langue mise à jour avec succès",
+        "language_update_error": "Échec de la mise à jour de la langue"
+      }
     },
     "notifications": {
       "heading": "Notifications par e-mail",

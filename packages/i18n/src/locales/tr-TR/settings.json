@@ -37,11 +37,35 @@
         "states": {
           "sending": "Gönderiliyor…"
         }
+      },
+      "general": {
+        "first_name_required": "Lütfen adınızı girin",
+        "first_name_placeholder": "Adınızı girin",
+        "last_name_placeholder": "Soyadınızı girin",
+        "display_name_required": "Görünen ad gereklidir.",
+        "display_name_placeholder": "Görünen adınızı girin",
+        "email_required": "E-posta gereklidir.",
+        "upload_profile_image": "Profil resmi yükle",
+        "updating": "Güncelleniyor...",
+        "updated": "Profil başarıyla güncellendi.",
+        "update_error": "Profilinizi güncellerken bir hata oluştu. Lütfen tekrar deneyin.",
+        "picture_deleted": "Profil resmi başarıyla silindi.",
+        "picture_delete_error": "Profil resminizi silerken bir hata oluştu. Lütfen tekrar deneyin.",
+        "cover_image_error": "Kapak resmi işlenemedi"
       }
     },
     "preferences": {
       "heading": "Tercihler",
-      "description": "Uygulama deneyiminizi çalışma şeklinize göre özelleştirin"
+      "description": "Uygulama deneyiminizi çalışma şeklinize göre özelleştirin",
+      "select_language": "Bir dil seçin",
+      "first_day_of_week": "Haftanın ilk günü",
+      "first_day_of_week_description": "Bu, uygulamanızdaki tüm takvimlerin görünümünü değiştirecek.",
+      "toasts": {
+        "timezone_updated": "Saat dilimi başarıyla güncellendi",
+        "timezone_update_error": "Saat dilimi güncellenemedi",
+        "language_updated": "Dil başarıyla güncellendi",
+        "language_update_error": "Dil güncellenemedi"
+      }
     },
     "notifications": {
       "heading": "E-posta bildirimleri",

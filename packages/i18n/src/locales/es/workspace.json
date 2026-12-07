@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "¿Estás seguro de que quieres eliminar esta vista?",
       "content": "Si confirmas, todas las opciones de ordenación, filtro y visualización + el diseño que has elegido para esta vista se eliminarán permanentemente sin posibilidad de restaurarlas."
+    },
+    "actions": {
+      "edit_view": "Editar vista",
+      "delete_view": "Eliminar vista"
+    },
+    "toasts": {
+      "link_copied": "¡Enlace copiado!",
+      "delete_error": "No se pudo eliminar la vista. Inténtelo de nuevo.",
+      "created": "Vista creada correctamente.",
+      "create_error": "No se pudo crear la vista. Inténtelo de nuevo.",
+      "updated": "Vista actualizada correctamente.",
+      "update_error": "No se pudo actualizar la vista. Inténtelo de nuevo."
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "Algo salió mal."
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "Versión: v{version}"
     }
   },
   "instance_workspaces": {

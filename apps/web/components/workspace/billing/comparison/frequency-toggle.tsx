@@ -6,6 +6,7 @@
 
 // plane imports
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 import type { EProductSubscriptionEnum, TBillingFrequency } from "@plane/types";
 import { calculateYearlyDiscount, cn } from "@plane/utils";
 
@@ -19,6 +20,8 @@ type TPlanFrequencyToggleProps = {
 
 export const PlanFrequencyToggle = observer(function PlanFrequencyToggle(props: TPlanFrequencyToggleProps) {
   const { monthlyPrice, yearlyPrice, selectedFrequency, setSelectedFrequency } = props;
+  // plane hooks
+  const { t } = useTranslation();
   // derived values
   const yearlyDiscount = calculateYearlyDiscount(monthlyPrice, yearlyPrice);
 
@@ -35,7 +38,7 @@ export const PlanFrequencyToggle = observer(function PlanFrequencyToggle(props: 
               : "text-tertiary hover:text-secondary"
           )}
         >
-          Monthly
+          {t("workspace_settings.settings.billing_and_plans.monthly")}
         </button>
         <button
           type="button"
@@ -47,7 +50,7 @@ export const PlanFrequencyToggle = observer(function PlanFrequencyToggle(props: 
               : "text-tertiary hover:text-secondary"
           )}
         >
-          Yearly
+          {t("workspace_settings.settings.billing_and_plans.yearly")}
           {yearlyDiscount > 0 && (
             <span className="ml-1.5 rounded-full bg-accent-primary px-1 py-0.5 text-caption-xs-regular text-on-color">
               -{yearlyDiscount}%

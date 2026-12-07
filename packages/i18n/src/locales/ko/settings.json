@@ -37,11 +37,35 @@
         "states": {
           "sending": "전송 중…"
         }
+      },
+      "general": {
+        "first_name_required": "이름을 입력해 주세요",
+        "first_name_placeholder": "이름을 입력하세요",
+        "last_name_placeholder": "성을 입력하세요",
+        "display_name_required": "표시 이름은 필수 항목입니다.",
+        "display_name_placeholder": "표시 이름을 입력하세요",
+        "email_required": "이메일은 필수 항목입니다.",
+        "upload_profile_image": "프로필 이미지 업로드",
+        "updating": "업데이트 중...",
+        "updated": "프로필을 업데이트했습니다.",
+        "update_error": "프로필을 업데이트하는 중 오류가 발생했습니다. 다시 시도해 주세요.",
+        "picture_deleted": "프로필 사진을 삭제했습니다.",
+        "picture_delete_error": "프로필 사진을 삭제하는 중 오류가 발생했습니다. 다시 시도해 주세요.",
+        "cover_image_error": "커버 이미지를 처리하지 못했습니다"
       }
     },
     "preferences": {
       "heading": "환경 설정",
-      "description": "작업 방식에 맞게 앱 환경을 사용자 정의하세요"
+      "description": "작업 방식에 맞게 앱 환경을 사용자 정의하세요",
+      "select_language": "언어 선택",
+      "first_day_of_week": "한 주의 시작 요일",
+      "first_day_of_week_description": "앱의 모든 캘린더 표시 방식이 변경됩니다.",
+      "toasts": {
+        "timezone_updated": "시간대를 업데이트했습니다",
+        "timezone_update_error": "시간대를 업데이트하지 못했습니다",
+        "language_updated": "언어를 업데이트했습니다",
+        "language_update_error": "언어를 업데이트하지 못했습니다"
+      }
     },
     "notifications": {
       "heading": "이메일 알림",

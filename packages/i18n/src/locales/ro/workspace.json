@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "Sunteți sigur că doriți să ștergeți această vizualizare?",
       "content": "Dacă confirmați, toate opțiunile de sortare, filtrare și afișare + aspectul pe care l-ați ales pentru această vizualizare vor fi șterse permanent fără nicio modalitate de a le restaura."
+    },
+    "actions": {
+      "edit_view": "Editează perspectiva",
+      "delete_view": "Șterge perspectiva"
+    },
+    "toasts": {
+      "link_copied": "Link copiat!",
+      "delete_error": "Nu s-a putut șterge perspectiva. Încercați din nou.",
+      "created": "Perspectiva a fost creată cu succes.",
+      "create_error": "Perspectiva nu a putut fi creată. Încercați din nou.",
+      "updated": "Perspectiva a fost actualizată cu succes.",
+      "update_error": "Perspectiva nu a putut fi actualizată. Încercați din nou."
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "Ceva nu a funcționat."
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "Versiune: v{version}"
     }
   },
   "instance_workspaces": {

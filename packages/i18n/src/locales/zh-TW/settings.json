@@ -37,11 +37,35 @@
         "states": {
           "sending": "傳送中…"
         }
+      },
+      "general": {
+        "first_name_required": "請輸入名字",
+        "first_name_placeholder": "請輸入您的名字",
+        "last_name_placeholder": "請輸入您的姓氏",
+        "display_name_required": "顯示名稱為必填。",
+        "display_name_placeholder": "請輸入您的顯示名稱",
+        "email_required": "電子郵件為必填。",
+        "upload_profile_image": "上傳大頭照",
+        "updating": "更新中...",
+        "updated": "個人資料更新成功。",
+        "update_error": "更新個人資料時發生錯誤，請再試一次。",
+        "picture_deleted": "個人大頭照已成功刪除。",
+        "picture_delete_error": "刪除個人大頭照時發生錯誤，請再試一次。",
+        "cover_image_error": "處理封面圖片失敗"
       }
     },
     "preferences": {
       "heading": "偏好設定",
-      "description": "以您工作的方式自訂您的應用程式體驗"
+      "description": "以您工作的方式自訂您的應用程式體驗",
+      "select_language": "選擇語言",
+      "first_day_of_week": "每週的第一天",
+      "first_day_of_week_description": "這將變更應用程式中所有日曆的顯示方式。",
+      "toasts": {
+        "timezone_updated": "時區更新成功",
+        "timezone_update_error": "更新時區失敗",
+        "language_updated": "語言更新成功",
+        "language_update_error": "更新語言失敗"
+      }
     },
     "notifications": {
       "heading": "電子郵件通知",

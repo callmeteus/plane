@@ -54,6 +54,10 @@
       "previous_page": "Đi đến trang trước",
       "next_page": "Đi đến trang tiếp theo",
       "go_to_page": "Đi đến trang {page}"
+    },
+    "settings": {
+      "back_to_project": "Quay lại dự án",
+      "toggle_settings_menu": "Bật/tắt menu cài đặt"
     }
   }
 }

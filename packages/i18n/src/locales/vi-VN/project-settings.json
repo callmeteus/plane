@@ -455,7 +455,8 @@
         "loading": "Đang cập nhật tính năng dự án...",
         "success": "Đã cập nhật tính năng dự án thành công.",
         "error": "Đã xảy ra lỗi khi cập nhật tính năng dự án. Vui lòng thử lại."
-      }
+      },
+      "toggle_aria_label": "Bật/tắt tính năng dự án"
     },
     "project_updates": {
       "heading": "Cập nhật dự án",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Cài đặt dự án"
   }
 }

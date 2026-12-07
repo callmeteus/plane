@@ -37,11 +37,35 @@
         "states": {
           "sending": "Wird gesendet…"
         }
+      },
+      "general": {
+        "first_name_required": "Bitte geben Sie den Vornamen ein",
+        "first_name_placeholder": "Geben Sie Ihren Vornamen ein",
+        "last_name_placeholder": "Geben Sie Ihren Nachnamen ein",
+        "display_name_required": "Anzeigename ist erforderlich.",
+        "display_name_placeholder": "Geben Sie Ihren Anzeigenamen ein",
+        "email_required": "E-Mail ist erforderlich.",
+        "upload_profile_image": "Profilbild hochladen",
+        "updating": "Wird aktualisiert...",
+        "updated": "Profil erfolgreich aktualisiert.",
+        "update_error": "Beim Aktualisieren Ihres Profils ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+        "picture_deleted": "Profilbild erfolgreich gelöscht.",
+        "picture_delete_error": "Beim Löschen Ihres Profilbilds ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+        "cover_image_error": "Titelbild konnte nicht verarbeitet werden"
       }
     },
     "preferences": {
       "heading": "Einstellungen",
-      "description": "Passen Sie Ihre App-Erfahrung an Ihre Arbeitsweise an"
+      "description": "Passen Sie Ihre App-Erfahrung an Ihre Arbeitsweise an",
+      "select_language": "Sprache auswählen",
+      "first_day_of_week": "Erster Tag der Woche",
+      "first_day_of_week_description": "Dies ändert das Aussehen aller Kalender in Ihrer App.",
+      "toasts": {
+        "timezone_updated": "Zeitzone erfolgreich aktualisiert",
+        "timezone_update_error": "Zeitzone konnte nicht aktualisiert werden",
+        "language_updated": "Sprache erfolgreich aktualisiert",
+        "language_update_error": "Sprache konnte nicht aktualisiert werden"
+      }
     },
     "notifications": {
       "heading": "E-Mail-Benachrichtigungen",

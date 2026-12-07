@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "Czy na pewno chcesz usunąć ten widok?",
       "content": "Jeśli potwierdzisz, wszystkie opcje sortowania, filtrowania i wyświetlania + układ, który wybrałeś dla tego widoku, zostaną trwale usunięte bez możliwości przywrócenia."
+    },
+    "actions": {
+      "edit_view": "Edytuj widok",
+      "delete_view": "Usuń widok"
+    },
+    "toasts": {
+      "link_copied": "Link skopiowany!",
+      "delete_error": "Nie udało się usunąć widoku. Spróbuj ponownie.",
+      "created": "Widok został pomyślnie utworzony.",
+      "create_error": "Nie udało się utworzyć widoku. Spróbuj ponownie.",
+      "updated": "Widok został pomyślnie zaktualizowany.",
+      "update_error": "Nie udało się zaktualizować widoku. Spróbuj ponownie."
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "Coś poszło nie tak."
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "Wersja: v{version}"
     }
   },
   "instance_workspaces": {
