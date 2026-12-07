@@ -2,7 +2,7 @@
   "product_tour": {
     "workitems": {
       "step_zero": {
-        "title": "Bem-vindo ao seu espaço de trabalho",
+        "title": "Bem-vindo ao seu workspace",
         "description": "Para ajudá-lo a começar, criamos um Projeto Demo para você. Vamos adicionar seu primeiro item de trabalho."
       },
       "step_one": {
@@ -73,7 +73,7 @@
       },
       "step_one": {
         "title": "Tornar página Pública ou Privada",
-        "description": "As páginas podem ser definidas como públicas, visíveis para todos no seu espaço de trabalho, ou privadas, acessíveis apenas para você."
+        "description": "As páginas podem ser definidas como públicas, visíveis para todos no seu workspace, ou privadas, acessíveis apenas para você."
       },
       "step_two": {
         "title": "Use o comando /",
@@ -119,7 +119,7 @@
     "navigation": {
       "modal": {
         "title": "Navegação, reimaginada",
-        "sub_title": "Seu espaço de trabalho agora é mais fácil de explorar com uma navegação mais inteligente e simplificada.",
+        "sub_title": "Seu workspace agora é mais fácil de explorar com uma navegação mais inteligente e simplificada.",
         "highlight_1": "Estrutura simplificada do painel esquerdo para descoberta mais rápida",
         "highlight_2": "Pesquisa global aprimorada para pular para qualquer coisa instantaneamente",
         "highlight_3": "Agrupamento de categorias mais inteligente para clareza e foco",
@@ -149,7 +149,7 @@
     },
     "seed_data": {
       "title": "Aqui está seu projeto demo",
-      "description": "Os projetos permitem que você gerencie suas equipes, tarefas e tudo o que precisa para realizar as coisas dentro do seu espaço de trabalho."
+      "description": "Os projetos permitem que você gerencie suas equipes, tarefas e tudo o que precisa para realizar as coisas dentro do seu workspace."
     }
   },
   "get_started": {
@@ -184,7 +184,7 @@
       "description": "Convide colegas de equipe e comece a construir juntos."
     },
     "integrations_section": {
-      "title": "Potencialize seu espaço de trabalho",
+      "title": "Potencialize seu workspace",
       "more_integrations": "Navegar por mais integrações"
     },
     "switch_to_plane_section": {

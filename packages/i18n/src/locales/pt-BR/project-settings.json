@@ -394,7 +394,7 @@
         },
         "in_app": {
           "title": "No aplicativo",
-          "description": "Receba novos itens de trabalho de membros e convidados do seu espaço de trabalho sem perturbar os existentes."
+          "description": "Receba novos itens de trabalho de membros e convidados do seu workspace sem perturbar os existentes."
         },
         "email": {
           "title": "E-mail",
@@ -403,11 +403,11 @@
         },
         "form": {
           "title": "Formulários",
-          "description": "Permita que pessoas fora do seu espaço de trabalho criem possíveis novos itens de trabalho por meio de um formulário dedicado e seguro.",
+          "description": "Permita que pessoas fora do seu workspace criem possíveis novos itens de trabalho por meio de um formulário dedicado e seguro.",
           "fieldName": "URL do formulário padrão",
           "create_forms": "Criar formulários usando tipos de itens de trabalho",
           "manage_forms": "Gerenciar formulários",
-          "manage_forms_tooltip": "Peça ao administrador do espaço de trabalho para gerenciar.",
+          "manage_forms_tooltip": "Peça ao administrador do workspace para gerenciar.",
           "create_form": "Criar formulário",
           "edit_form": "Editar detalhes do formulário",
           "form_title": "Título do formulário",

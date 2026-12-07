@@ -213,12 +213,12 @@
     },
     "tokens": {
       "title": "Ainda não há token Pessoal",
-      "description": "Gere tokens de API seguros para conectar seu espaço de trabalho com sistemas e aplicativos externos.",
+      "description": "Gere tokens de API seguros para conectar seu workspace com sistemas e aplicativos externos.",
       "cta_primary": "Adicionar token de API"
     },
     "workspace_tokens": {
       "title": "Ainda não há tokens de acesso",
-      "description": "Gere tokens de API seguros para conectar seu espaço de trabalho com sistemas e aplicativos externos.",
+      "description": "Gere tokens de API seguros para conectar seu workspace com sistemas e aplicativos externos.",
       "cta_primary": "Adicionar token de acesso"
     },
     "webhooks": {

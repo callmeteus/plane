@@ -9,7 +9,7 @@
       "cant_set_default_inactive_message": "Ative este tipo antes de defini-lo como padrão",
       "set_default_confirmation": {
         "title": "Definir como tipo de item de trabalho padrão",
-        "description": "Definir {name} como padrão irá importá-lo para todos os projetos neste espaço de trabalho. Todos os novos itens de trabalho usarão este tipo por padrão.",
+        "description": "Definir {name} como padrão irá importá-lo para todos os projetos neste workspace. Todos os novos itens de trabalho usarão este tipo por padrão.",
         "confirm_button": "Definir como padrão"
       },
       "properties": {
@@ -19,7 +19,7 @@
         "add_button": "Adicionar nova propriedade",
         "project": {
           "add_button": {
-            "import_from_workspace": "Importar do espaço de trabalho"
+            "import_from_workspace": "Importar do workspace"
           }
         },
         "dropdown": {
@@ -195,7 +195,7 @@
           "validation_success_with_refs": "A fórmula é válida! Retorna {resultType} ({count} campo(s) referenciado(s))",
           "error": {
             "empty": "Por favor, insira uma fórmula",
-            "missing_context": "Contexto de espaço de trabalho, projeto ou tipo de item de trabalho ausente",
+            "missing_context": "Contexto de workspace, projeto ou tipo de item de trabalho ausente",
             "validation_failed": "Falha na validação"
           },
           "picker": {
@@ -244,11 +244,11 @@
         "project": {
           "add_button": {
             "create_new": "Criar novo",
-            "import_from_workspace": "Importar do espaço de trabalho"
+            "import_from_workspace": "Importar do workspace"
           },
           "banner": {
-            "with_access": "Habilite os tipos de item de trabalho para importar tipos do nível do espaço de trabalho",
-            "without_access": "Os tipos de item de trabalho estão desabilitados. Entre em contato com o administrador do espaço de trabalho para habilitá-los nas configurações do espaço de trabalho."
+            "with_access": "Habilite os tipos de item de trabalho para importar tipos do nível do workspace",
+            "without_access": "Os tipos de item de trabalho estão desabilitados. Entre em contato com o administrador do workspace para habilitá-los nas configurações do workspace."
           }
         }
       },

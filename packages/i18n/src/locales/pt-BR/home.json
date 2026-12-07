@@ -14,9 +14,9 @@
         "cta": "Convidar"
       },
       "configure_workspace": {
-        "title": "Configure seu espaço de trabalho.",
+        "title": "Configure seu workspace.",
         "description": "Ative ou desative recursos ou vá além disso.",
-        "cta": "Configurar este espaço de trabalho"
+        "cta": "Configurar este workspace"
       },
       "personalize_account": {
         "title": "Personalize o Plane.",

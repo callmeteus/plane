@@ -176,10 +176,10 @@
   },
   "sentry_integration": {
     "name": "Sentry",
-    "description": "Conecte seu espaço de trabalho Sentry com o Plane.",
-    "connected_sentry_workspaces": "Espaços de trabalho Sentry conectados",
+    "description": "Conecte seu workspace Sentry com o Plane.",
+    "connected_sentry_workspaces": "Workspaces Sentry conectados",
     "connected_on": "Conectado em {date}",
-    "disconnect_workspace": "Desconectar espaço de trabalho {name}",
+    "disconnect_workspace": "Desconectar workspace {name}",
     "state_mapping": {
       "title": "Mapeamento de estado",
       "description": "Mapeie os estados de incidente do Sentry para os estados do seu projeto. Configure quais estados usar quando um incidente do Sentry é resolvido ou não resolvido.",
@@ -306,7 +306,7 @@
     "generic_error": "Ocorreu um erro inesperado ao processar sua solicitação",
     "connection_not_found": "A conexão solicitada não pôde ser encontrada",
     "multiple_connections_found": "Várias conexões foram encontradas quando apenas uma era esperada",
-    "cannot_create_multiple_connections": "Você já conectou sua organização a um espaço de trabalho. Por favor, desconecte a conexão existente antes de conectar uma nova.",
+    "cannot_create_multiple_connections": "Você já conectou sua organização a um workspace. Por favor, desconecte a conexão existente antes de conectar uma nova.",
     "installation_not_found": "A instalação solicitada não pôde ser encontrada",
     "user_not_found": "O usuário solicitado não pôde ser encontrado",
     "error_fetching_token": "Falha ao buscar token de autenticação",

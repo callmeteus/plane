@@ -369,7 +369,7 @@
   "project": {
     "members_import": {
       "title": "Importar membros do CSV",
-      "description": "Carregue um CSV com colunas: Email e Função (5=Convidado, 15=Membro, 20=Admin). Os usuários já devem ser membros do espaço de trabalho.",
+      "description": "Carregue um CSV com colunas: Email e Função (5=Convidado, 15=Membro, 20=Admin). Os usuários já devem ser membros do workspace.",
       "download_sample": "Baixar CSV de exemplo",
       "dropzone": {
         "active": "Solte o arquivo CSV aqui",
