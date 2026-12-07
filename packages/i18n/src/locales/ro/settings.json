@@ -37,11 +37,35 @@
         "states": {
           "sending": "Se trimite…"
         }
+      },
+      "general": {
+        "first_name_required": "Introduceți prenumele",
+        "first_name_placeholder": "Introduceți prenumele dumneavoastră",
+        "last_name_placeholder": "Introduceți numele de familie dumneavoastră",
+        "display_name_required": "Numele afișat este obligatoriu.",
+        "display_name_placeholder": "Introduceți numele afișat dumneavoastră",
+        "email_required": "E-mailul este obligatoriu.",
+        "upload_profile_image": "Încărcați imaginea de profil",
+        "updating": "Se actualizează...",
+        "updated": "Profilul a fost actualizat cu succes.",
+        "update_error": "A apărut o eroare la actualizarea profilului dumneavoastră. Încercați din nou.",
+        "picture_deleted": "Imaginea de profil a fost ștearsă cu succes.",
+        "picture_delete_error": "A apărut o eroare la ștergerea imaginii de profil. Încercați din nou.",
+        "cover_image_error": "Nu s-a putut procesa imaginea de copertă"
       }
     },
     "preferences": {
       "heading": "Preferințe",
-      "description": "Personalizează experiența aplicației așa cum lucrezi"
+      "description": "Personalizează experiența aplicației așa cum lucrezi",
+      "select_language": "Selectați o limbă",
+      "first_day_of_week": "Prima zi a săptămânii",
+      "first_day_of_week_description": "Aceasta va schimba aspectul tuturor calendarelor din aplicație.",
+      "toasts": {
+        "timezone_updated": "Fusul orar a fost actualizat cu succes",
+        "timezone_update_error": "Nu s-a putut actualiza fusul orar",
+        "language_updated": "Limba a fost actualizată cu succes",
+        "language_update_error": "Nu s-a putut actualiza limba"
+      }
     },
     "notifications": {
       "heading": "Notificări prin e-mail",

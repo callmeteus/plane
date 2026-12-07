@@ -54,6 +54,10 @@
       "previous_page": "Önceki sayfaya git",
       "next_page": "Sonraki sayfaya git",
       "go_to_page": "{page}. sayfaya git"
+    },
+    "settings": {
+      "back_to_project": "Projeye dön",
+      "toggle_settings_menu": "Ayarlar menüsünü aç/kapat"
     }
   }
 }

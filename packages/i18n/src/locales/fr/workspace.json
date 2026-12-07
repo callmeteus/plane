@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "Êtes-vous sûr de vouloir supprimer cette vue ?",
       "content": "Si vous confirmez, toutes les options de tri, de filtrage et d’affichage et la mise en page que vous avez choisie pour cette vue seront définitivement supprimées sans possibilité de les restaurer."
+    },
+    "actions": {
+      "edit_view": "Modifier la vue",
+      "delete_view": "Supprimer la vue"
+    },
+    "toasts": {
+      "link_copied": "Lien copié !",
+      "delete_error": "Échec de la suppression de la vue. Veuillez réessayer.",
+      "created": "Vue créée avec succès.",
+      "create_error": "La vue n'a pas pu être créée. Veuillez réessayer.",
+      "updated": "Vue mise à jour avec succès.",
+      "update_error": "La vue n'a pas pu être mise à jour. Veuillez réessayer."
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "Une erreur s'est produite."
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "Version : v{version}"
     }
   },
   "instance_workspaces": {

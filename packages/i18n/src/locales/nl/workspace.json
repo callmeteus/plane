@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "Weet je zeker dat je deze weergave wilt verwijderen?",
       "content": "Als je bevestigt, worden alle sorteer-, filter- en weergaveopties plus de gekozen lay-out voor deze weergave permanent verwijderd zonder dat ze kunnen worden hersteld."
+    },
+    "actions": {
+      "edit_view": "Weergave bewerken",
+      "delete_view": "Weergave verwijderen"
+    },
+    "toasts": {
+      "link_copied": "Link gekopieerd!",
+      "delete_error": "Weergave verwijderen mislukt. Probeer het opnieuw.",
+      "created": "Weergave succesvol aangemaakt.",
+      "create_error": "Weergave kon niet worden aangemaakt. Probeer het opnieuw.",
+      "updated": "Weergave succesvol bijgewerkt.",
+      "update_error": "Weergave kon niet worden bijgewerkt. Probeer het opnieuw."
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "Er ging iets mis."
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "Versie: v{version}"
     }
   },
   "instance_workspaces": {

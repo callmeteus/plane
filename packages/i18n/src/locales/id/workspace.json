@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "Apakah Anda yakin ingin menghapus tampilan ini?",
       "content": "Jika Anda mengonfirmasi, semua opsi pengurutan, filter, dan tampilan + tata letak yang telah Anda pilih untuk tampilan ini akan dihapus secara permanen tanpa cara untuk memulihkannya."
+    },
+    "actions": {
+      "edit_view": "Edit tampilan",
+      "delete_view": "Hapus tampilan"
+    },
+    "toasts": {
+      "link_copied": "Tautan disalin!",
+      "delete_error": "Gagal menghapus tampilan. Silakan coba lagi.",
+      "created": "Tampilan berhasil dibuat.",
+      "create_error": "Tampilan tidak dapat dibuat. Silakan coba lagi.",
+      "updated": "Tampilan berhasil diperbarui.",
+      "update_error": "Tampilan tidak dapat diperbarui. Silakan coba lagi."
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "Terjadi kesalahan."
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "Versi: v{version}"
     }
   },
   "instance_workspaces": {

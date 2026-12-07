@@ -38,8 +38,8 @@ export const DefaultWorkspaceViewQuickActions = observer(function DefaultWorkspa
       await copyUrlToClipboard(viewLink);
       setToast({
         type: "success",
-        title: "Link Copied!",
-        message: "View link copied to clipboard.",
+        title: t("workspace_views.toasts.link_copied"),
+        message: t("entity.link_copied_to_clipboard", { entity: t("common.view") }),
       });
     } catch (error) {
       console.error("Failed to copy the view link:", error);

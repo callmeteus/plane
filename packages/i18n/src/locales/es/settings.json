@@ -37,11 +37,35 @@
         "states": {
           "sending": "Enviando…"
         }
+      },
+      "general": {
+        "first_name_required": "Introduzca el nombre",
+        "first_name_placeholder": "Introduzca su nombre",
+        "last_name_placeholder": "Introduzca sus apellidos",
+        "display_name_required": "El nombre para mostrar es obligatorio.",
+        "display_name_placeholder": "Introduzca su nombre para mostrar",
+        "email_required": "El correo electrónico es obligatorio.",
+        "upload_profile_image": "Subir imagen de perfil",
+        "updating": "Actualizando...",
+        "updated": "Perfil actualizado correctamente.",
+        "update_error": "Se produjo un error al actualizar su perfil. Inténtelo de nuevo.",
+        "picture_deleted": "Foto de perfil eliminada correctamente.",
+        "picture_delete_error": "Se produjo un error al eliminar su foto de perfil. Inténtelo de nuevo.",
+        "cover_image_error": "No se pudo procesar la imagen de portada"
       }
     },
     "preferences": {
       "heading": "Preferencias",
-      "description": "Personaliza tu experiencia de la aplicación según tu forma de trabajar"
+      "description": "Personaliza tu experiencia de la aplicación según tu forma de trabajar",
+      "select_language": "Seleccione un idioma",
+      "first_day_of_week": "Primer día de la semana",
+      "first_day_of_week_description": "Esto cambiará el aspecto de todos los calendarios de su aplicación.",
+      "toasts": {
+        "timezone_updated": "Zona horaria actualizada correctamente",
+        "timezone_update_error": "No se pudo actualizar la zona horaria",
+        "language_updated": "Idioma actualizado correctamente",
+        "language_update_error": "No se pudo actualizar el idioma"
+      }
     },
     "notifications": {
       "heading": "Notificaciones por correo electrónico",

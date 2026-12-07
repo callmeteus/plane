@@ -30,7 +30,10 @@ export const WorkspaceEditionBadge = observer(function WorkspaceEditionBadge() {
         isOpen={isPaidPlanPurchaseModalOpen}
         handleClose={() => setIsPaidPlanPurchaseModalOpen(false)}
       />
-      <Tooltip label={`Version: v${packageJson.version}`} disabled={isMobile}>
+      <Tooltip
+        label={t("workspace.edition_badge.version_tooltip", { version: packageJson.version })}
+        disabled={isMobile}
+      >
         <Button
           variant="tertiary"
           size="md"

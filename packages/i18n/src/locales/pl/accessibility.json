@@ -54,6 +54,10 @@
       "previous_page": "Przejdź do poprzedniej strony",
       "next_page": "Przejdź do następnej strony",
       "go_to_page": "Przejdź do strony {page}"
+    },
+    "settings": {
+      "back_to_project": "Wróć do projektu",
+      "toggle_settings_menu": "Przełącz menu ustawień"
     }
   }
 }

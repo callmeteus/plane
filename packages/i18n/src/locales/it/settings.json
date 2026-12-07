@@ -37,11 +37,35 @@
         "states": {
           "sending": "Invio…"
         }
+      },
+      "general": {
+        "first_name_required": "Inserisca il nome",
+        "first_name_placeholder": "Inserisca il suo nome",
+        "last_name_placeholder": "Inserisca il suo cognome",
+        "display_name_required": "Il nome visualizzato è obbligatorio.",
+        "display_name_placeholder": "Inserisca il suo nome visualizzato",
+        "email_required": "L'email è obbligatoria.",
+        "upload_profile_image": "Carica immagine del profilo",
+        "updating": "Aggiornamento in corso...",
+        "updated": "Profilo aggiornato con successo.",
+        "update_error": "Si è verificato un errore durante l'aggiornamento del suo profilo. Riprovi.",
+        "picture_deleted": "Immagine del profilo eliminata con successo.",
+        "picture_delete_error": "Si è verificato un errore durante l'eliminazione della sua immagine del profilo. Riprovi.",
+        "cover_image_error": "Impossibile elaborare l'immagine di copertina"
       }
     },
     "preferences": {
       "heading": "Preferenze",
-      "description": "Personalizza la tua esperienza dell'app al modo in cui lavori"
+      "description": "Personalizza la tua esperienza dell'app al modo in cui lavori",
+      "select_language": "Selezioni una lingua",
+      "first_day_of_week": "Primo giorno della settimana",
+      "first_day_of_week_description": "Questo modificherà l'aspetto di tutti i calendari nella sua app.",
+      "toasts": {
+        "timezone_updated": "Fuso orario aggiornato con successo",
+        "timezone_update_error": "Impossibile aggiornare il fuso orario",
+        "language_updated": "Lingua aggiornata con successo",
+        "language_update_error": "Impossibile aggiornare la lingua"
+      }
     },
     "notifications": {
       "heading": "Notifiche via email",

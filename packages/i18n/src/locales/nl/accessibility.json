@@ -54,6 +54,10 @@
       "previous_page": "Ga naar de vorige pagina",
       "next_page": "Ga naar de volgende pagina",
       "go_to_page": "Ga naar pagina {page}"
+    },
+    "settings": {
+      "back_to_project": "Terug naar project",
+      "toggle_settings_menu": "Instellingen-menu in- of uitschakelen"
     }
   }
 }

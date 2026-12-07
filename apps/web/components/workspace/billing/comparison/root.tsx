@@ -6,11 +6,12 @@
 
 import { observer } from "mobx-react";
 // plane imports
+import { useTranslation } from "@plane/i18n";
 import type { EProductSubscriptionEnum, TBillingFrequency } from "@plane/types";
 // components
 import { PlansComparisonBase, shouldRenderPlanDetail } from "@/components/workspace/billing/comparison/base";
 import type { TPlanePlans } from "@/components/workspace/billing/comparison/plans";
-import { PLANE_PLANS } from "@/components/workspace/billing/comparison/plans";
+import { getPlanePlans } from "@/components/workspace/billing/comparison/plans";
 // plane web imports
 import { PlanDetail } from "./plan-detail";
 
@@ -29,7 +30,8 @@ export const PlansComparison = observer(function PlansComparison(props: TPlansCo
     setIsCompareAllFeaturesSectionOpen,
   } = props;
   // plan details
-  const { planDetails } = PLANE_PLANS;
+  const { t } = useTranslation();
+  const { planDetails } = getPlanePlans(t);
 
   return (
     <PlansComparisonBase

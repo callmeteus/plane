@@ -455,7 +455,8 @@
         "loading": "Projektfunktion wird aktualisiert...",
         "success": "Projektfunktion erfolgreich aktualisiert.",
         "error": "Beim Aktualisieren der Projektfunktion ist etwas schiefgelaufen. Bitte versuchen Sie es erneut."
-      }
+      },
+      "toggle_aria_label": "Projektfunktion umschalten"
     },
     "project_updates": {
       "heading": "Projektaktualisierungen",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Projekteinstellungen"
   }
 }

@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "Ste si istí, že chcete vymazať toto zobrazenie?",
       "content": "Ak potvrdíte, všetky možnosti triedenia, filtrovania a zobrazenia + rozloženie, ktoré ste vybrali pre toto zobrazenie, budú natrvalo vymazané bez možnosti obnovenia."
+    },
+    "actions": {
+      "edit_view": "Upraviť zobrazenie",
+      "delete_view": "Odstrániť zobrazenie"
+    },
+    "toasts": {
+      "link_copied": "Odkaz skopírovaný!",
+      "delete_error": "Zobrazenie sa nepodarilo odstrániť. Skúste to prosím znova.",
+      "created": "Zobrazenie bolo úspešne vytvorené.",
+      "create_error": "Zobrazenie sa nepodarilo vytvoriť. Skúste to prosím znova.",
+      "updated": "Zobrazenie bolo úspešne aktualizované.",
+      "update_error": "Zobrazenie sa nepodarilo aktualizovať. Skúste to prosím znova."
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "Niečo sa pokazilo."
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "Verzia: v{version}"
     }
   },
   "instance_workspaces": {

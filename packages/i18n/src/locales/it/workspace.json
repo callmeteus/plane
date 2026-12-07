@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "Sei sicuro di voler eliminare questa visualizzazione?",
       "content": "Se confermi, tutte le opzioni di ordinamento, filtro e visualizzazione + il layout che hai scelto per questa visualizzazione saranno eliminate permanentemente senza possibilità di ripristinarle."
+    },
+    "actions": {
+      "edit_view": "Modifica visualizzazione",
+      "delete_view": "Elimina visualizzazione"
+    },
+    "toasts": {
+      "link_copied": "Link copiato!",
+      "delete_error": "Impossibile eliminare la visualizzazione. Riprovi.",
+      "created": "Visualizzazione creata con successo.",
+      "create_error": "Impossibile creare la visualizzazione. Riprovi.",
+      "updated": "Visualizzazione aggiornata con successo.",
+      "update_error": "Impossibile aggiornare la visualizzazione. Riprovi."
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "Qualcosa è andato storto."
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "Versione: v{version}"
     }
   },
   "instance_workspaces": {

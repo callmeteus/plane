@@ -5,6 +5,7 @@
  */
 
 import { ChatOutline, MailOutline } from "@makeplane/propel/icons";
+import { useTranslation, type TTranslationStore } from "@plane/i18n";
 import { EProductSubscriptionEnum } from "@plane/types";
 // plane imports
 import { cn } from "@plane/utils";
@@ -55,28 +56,47 @@ function ForumIcon({ className }: { className?: string }) {
 }
 
 export function ComingSoonBadge({ className }: { className?: string }) {
+  const { t } = useTranslation();
   return (
     <span
       className={cn(
-        "w-fit rounded-sm bg-accent-primary px-1.5 py-0.5 text-caption-2xs-semibold whitespace-nowrap text-on-color",
+        "w-fit rounded-sm bg-accent-primary px-1.5 py-0.5 text-caption-2xs-semibold whitespace-nowrap text-on-color uppercase",
         className
       )}
     >
-      COMING SOON
+      {t("common.coming_soon")}
     </span>
   );
 }
 
 export const PLANS_LIST: TPlanePlans[] = ["free", "one", "pro", "business", "enterprise"];
 
-export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
+// the translated sentence marks the link text with <0>…</0>
+function renderSlaDescription(t: TTranslationStore["t"]) {
+  const [before, linkText = "", after = ""] = t(
+    "workspace_settings.settings.billing_and_plans.comparison.sla_description"
+  ).split(/<0>|<\/0>/);
+  return (
+    <>
+      {before}
+      <a href="https://plane.so/talk-to-sales" target="_blank" rel="noopener noreferrer" className="underline">
+        {linkText}
+      </a>
+      {after}
+    </>
+  );
+}
+
+export const getPlansComparisonList = (t: TTranslationStore["t"]): TPlansComparisonDetails[] => [
   {
     id: "project-work-tracking",
-    title: "Project + work tracking",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.project_work_tracking"),
     features: [
       {
-        title: "Projects",
-        description: "Add projects to house work items, cycles, and modules.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.projects"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.add_projects_to_house_work_items_cycles_and_modules"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -86,8 +106,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Work items",
-        description: "Add work via work items, set properties for tracking, and add to\ncycles or modules.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.work_items"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.add_work_via_work_items_set_properties_for_tracking_and_add_to_cycles_1gyv50"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -97,8 +119,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Comments",
-        description: "Respond to work items, @mention members, and brainstorm\ntogether without leaving Plane.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.comments"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.respond_to_work_items_mention_members_and_brainstorm_together_without_rls6h5"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -108,8 +132,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Cycles",
-        description: "Track work in timeboxes with differing frequency.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.cycles"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.track_work_in_timeboxes_with_differing_frequency"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -119,8 +145,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Modules",
-        description: "Group replicable work in modules with their own\nleads.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.modules"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.group_replicable_work_in_modules_with_their_own_leads"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -130,9 +158,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Intake",
-        description:
-          "See suggestions and feedback from viewers and\nguests before you decide to add them to your\nproject.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.intake"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.see_suggestions_and_feedback_from_viewers_and_guests_before_you_decide_ls6r"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -142,57 +171,65 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Estimates",
-        description: "Measure effort in points in a system that works for\nyou.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.estimates"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.measure_effort_in_points_in_a_system_that_works_for_you"
+        ),
         cloud: {
-          free: "Basic",
-          one: "Basic",
-          pro: "Advanced",
-          business: "Advanced",
-          enterprise: "Advanced",
+          free: t("workspace_settings.settings.billing_and_plans.comparison.basic"),
+          one: t("workspace_settings.settings.billing_and_plans.comparison.basic"),
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.advanced"),
+          business: t("workspace_settings.settings.billing_and_plans.comparison.advanced"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.advanced"),
         },
       },
     ],
   },
   {
     id: "project-work-management",
-    title: "Project + work management",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.project_work_management"),
     features: [
       {
-        title: "Bulk Ops",
-        description: "Add several work items to cycles or modules, transfer\nthem, or edit their properties.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.bulk_ops"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.add_several_work_items_to_cycles_or_modules_transfer_them_or_edit_thei_eyttf0"
+        ),
         cloud: {
           free: false,
-          one: "Limited props",
-          pro: "All props",
+          one: t("workspace_settings.settings.billing_and_plans.comparison.limited_props"),
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.all_props"),
           business: (
             <span className="flex flex-col items-end gap-1 lg:items-center">
               <ComingSoonBadge />
-              Work item transfers and conversions
+              {t("workspace_settings.settings.billing_and_plans.comparison.work_item_transfers_and_conversions")}
             </span>
           ),
           enterprise: (
             <span className="flex flex-col items-end gap-1 lg:items-center">
               <ComingSoonBadge />
-              Work item transfers and conversions
+              {t("workspace_settings.settings.billing_and_plans.comparison.work_item_transfers_and_conversions")}
             </span>
           ),
         },
       },
       {
-        title: "Time Tracking + Worklogs",
-        description: "Track time per work item, see aggregated reports, and\nfilter by need.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.time_tracking_worklogs"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.track_time_per_work_item_see_aggregated_reports_and_filter_by_need"
+        ),
         cloud: {
           free: false,
-          one: "Basic",
-          pro: "Historical timesheets",
-          business: "Historical timesheets\nand approvals",
-          enterprise: "Historical timesheets\nand approvals",
+          one: t("workspace_settings.settings.billing_and_plans.comparison.basic"),
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.historical_timesheets"),
+          business: t("workspace_settings.settings.billing_and_plans.comparison.historical_timesheets_and_approvals"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.historical_timesheets_and_approvals"),
         },
       },
       {
-        title: "Active Cycles",
-        description: "See all running cycles across all projects, or soon, in\na single project.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.active_cycles"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.see_all_running_cycles_across_all_projects_or_soon_in_a_single_project"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -202,8 +239,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Work item Types",
-        description: "Create your own work item types with your own\nproperties.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.work_item_types"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.create_your_own_work_item_types_with_your_own_properties"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -213,42 +252,27 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Custom Properties",
-        description: "Create your own properties and apply them to your\nworkspace or project.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.custom_properties"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.create_your_own_properties_and_apply_them_to_your_workspace_or_project"
+        ),
         cloud: {
           free: false,
           one: false,
-          pro: "Project-level\ncustom properties",
-          business: "Workspace-level\nproperties and roll-ups",
-          enterprise: "Workspace-level\nproperties and roll-ups",
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.project_level_custom_properties"),
+          business: t(
+            "workspace_settings.settings.billing_and_plans.comparison.workspace_level_properties_and_roll_ups"
+          ),
+          enterprise: t(
+            "workspace_settings.settings.billing_and_plans.comparison.workspace_level_properties_and_roll_ups"
+          ),
         },
       },
       {
-        title: "Dependencies in Gantt",
-        description: "Adjust timelines for dependent work items visually on\nour Gantt layout.",
-        cloud: {
-          free: false,
-          one: false,
-          pro: true,
-          business: true,
-          enterprise: true,
-        },
-      },
-      {
-        title: "Work item Transfers",
-        description: "Move a work item from a project or a cycle to\nanother.",
-        cloud: {
-          free: false,
-          one: false,
-          pro: true,
-          business: true,
-          enterprise: true,
-        },
-      },
-      {
-        title: "Auto-transfer Cycle Work items",
-        description:
-          "Transfer incomplete work items from a completed cycle\nto the next cycle or to the default project state. ",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.dependencies_in_gantt"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.adjust_timelines_for_dependent_work_items_visually_on_our_gantt_layout"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -258,8 +282,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Epics",
-        description: "Organize long-term work in epics that house work items,\ncycles, and modules.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.work_item_transfers"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.move_a_work_item_from_a_project_or_a_cycle_to_another"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -269,8 +295,36 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Initiatives",
-        description: "Create initiatives to roll up several epics.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.auto_transfer_cycle_work_items"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.transfer_incomplete_work_items_from_a_completed_cycle_to_the_next_cycl_7m2c5m"
+        ),
+        cloud: {
+          free: false,
+          one: false,
+          pro: true,
+          business: true,
+          enterprise: true,
+        },
+      },
+      {
+        title: t("workspace_settings.settings.billing_and_plans.comparison.epics"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.organize_long_term_work_in_epics_that_house_work_items_cycles_and_modu_1amff7"
+        ),
+        cloud: {
+          free: false,
+          one: false,
+          pro: true,
+          business: true,
+          enterprise: true,
+        },
+      },
+      {
+        title: t("workspace_settings.settings.billing_and_plans.comparison.initiatives"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.create_initiatives_to_roll_up_several_epics"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -281,9 +335,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Checkpoints",
-        description:
-          "Add markers to Projects, Epics and Initiatives to keep your\nteam on track and report on progress.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.checkpoints"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.add_markers_to_projects_epics_and_initiatives_to_keep_your_team_on_tra_1403ng"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -294,8 +349,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Module Overview",
-        description: "Like Cycle Overviews, see relevant details and\nprogress charts for each module.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.module_overview"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.like_cycle_overviews_see_relevant_details_and_progress_charts_for_each_1cwr79"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -305,14 +362,16 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Auto-assignment In Modules",
-        description: "Choose assignment rules for work items in a\nmodule including Linear, Round Robin, or Capacity.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.auto_assignment_in_modules"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.choose_assignment_rules_for_work_items_in_a_module_including_linear_ro_1g324i"
+        ),
         cloud: {
           free: false,
           one: false,
-          pro: "Linear",
-          business: "Round-robin and Capacity",
-          enterprise: "Round-robin and Capacity",
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.linear"),
+          business: t("workspace_settings.settings.billing_and_plans.comparison.round_robin_and_capacity"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.round_robin_and_capacity"),
         },
       },
       // {
@@ -328,9 +387,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       //   },
       // },
       {
-        title: "Public, Private, and Secret projects",
-        description:
-          "Public projects are visible and accessible to\neveryone. Private ones are visible but need approval\nto join. Secret projects aren't visible or accessible.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.public_private_and_secret_projects"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.public_projects_are_visible_and_accessible_to_everyone_private_ones_ar_1loqmp"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -340,9 +400,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "State Of Projects",
-        description:
-          "See all projects laid across states that highlight\nthose that need attention and those on track.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.state_of_projects"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.see_all_projects_laid_across_states_that_highlight_those_that_need_att_1bsuxi"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -365,9 +426,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       //   },
       // },
       {
-        title: "Pre-defined work item Templates",
-        description:
-          "Choose from our available work item templates that\ncustomize work item types and properties for several\nuse cases.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.pre_defined_work_item_templates"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.choose_from_our_available_work_item_templates_that_customize_work_item_1fz07o"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -378,8 +440,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Teamspace Cycles",
-        description: "See multiple cycles in multiple projects at once.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.teamspace_cycles"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.see_multiple_cycles_in_multiple_projects_at_once"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -389,8 +453,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Project Templates",
-        description: "Save states, workflows, automation, and other project\nsettings into templates.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.project_templates"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.save_states_workflows_automation_and_other_project_settings_into_templ_14r7ci"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -400,8 +466,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Baselines And Deviations",
-        description: "Declare baselines for how your projects progress\nand zoom in on deviations.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.baselines_and_deviations"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.declare_baselines_for_how_your_projects_progress_and_zoom_in_on_deviat_1bnrxp"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -411,8 +479,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Scheduled Comms",
-        description: "Schedule reports, notifications, and messages to\nthird-party tools.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.scheduled_comms"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.schedule_reports_notifications_and_messages_to_third_party_tools"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -422,8 +492,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Intake Assignees",
-        description: "Assign approved Intake work items to a member by\ndefault.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.intake_assignees"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.assign_approved_intake_work_items_to_a_member_by_default"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -433,8 +505,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Custom SLAs",
-        description: "Set SLA matrices for time-sensitive work items.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.custom_slas"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.set_sla_matrices_for_time_sensitive_work_items"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -444,8 +518,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Intake Forms",
-        description: "Take Intake work items from externally accessible web\nforms.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.intake_forms"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.take_intake_work_items_from_externally_accessible_web_forms"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -455,8 +531,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Emails For Intake",
-        description: "Get an email address for reporting work items\ndirectly into a project's Intake.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.emails_for_intake"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_an_email_address_for_reporting_work_items_directly_into_a_project_1f60ln"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -470,12 +548,13 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "visualization",
-    title: "Visualization",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.visualization"),
     features: [
       {
-        title: "Layouts",
-        description:
-          "Choose from the List, the Board, the Calendar, the\nGantt, or the Spreadsheet layout for your work items.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.layouts"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.choose_from_the_list_the_board_the_calendar_the_gantt_or_the_spreadshe_16xcak"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -485,8 +564,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Views",
-        description: "Save sort, filter, and display options on a layout to a\nview.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.views"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.save_sort_filter_and_display_options_on_a_layout_to_a_view"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -496,8 +577,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Shared Views",
-        description: "Choose a few members to share a view with.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.shared_views"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.choose_a_few_members_to_share_a_view_with"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -507,8 +590,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Publish Views",
-        description: "Put a view on the Internet and let your customers\ninteract with them.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.publish_views"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.put_a_view_on_the_internet_and_let_your_customers_interact_with_them"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -518,8 +603,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Dashboards and Widgets",
-        description: "Create your own dashboards with custom widgets\nand data types.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.dashboards_and_widgets"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.create_your_own_dashboards_with_custom_widgets_and_data_types"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -532,12 +619,13 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "analytics-reports",
-    title: "Analytics + reports",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.analytics_reports"),
     features: [
       {
-        title: "Progress Charts",
-        description:
-          "Track progress in cycles, modules, and overviews\nthroughout Plane without switching to dashboards\nor Analytics.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.progress_charts"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.track_progress_in_cycles_modules_and_overviews_throughout_plane_withou_17u4k6"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -547,8 +635,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Cycle Reports",
-        description: "Get on-demand cycle reports during and after a\ncycle. Revisit reports anytime from permalinks.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.cycle_reports"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_on_demand_cycle_reports_during_and_after_a_cycle_revisit_reports_a_1479yq"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -558,8 +648,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Insights",
-        description: "Hindsight, On-demand insights, Foresights.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.insights"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.hindsight_on_demand_insights_foresights"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -582,8 +674,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       //   },
       // },
       {
-        title: "Advanced Pages Analytics",
-        description: "See who's viewing, sharing, and commenting on\nyour pages along with other useful info.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.advanced_pages_analytics"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.see_who_s_viewing_sharing_and_commenting_on_your_pages_along_with_othe_n805ok"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -594,8 +688,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Custom Reports",
-        description: "Generate reports by any dimension and metric\nacross your project or workspace.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.custom_reports"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.generate_reports_by_any_dimension_and_metric_across_your_project_or_wo_exjmee"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -609,11 +705,13 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "navigation",
-    title: "Navigation",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.navigation"),
     features: [
       {
-        title: "Power K",
-        description: "Access a keyboard-first gateway to almost anything\nin Plane.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.power_k"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.access_a_keyboard_first_gateway_to_almost_anything_in_plane"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -655,9 +753,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       //   },
       // },
       {
-        title: "PQL",
-        description:
-          "Write Plane Query Language in search with support\nfor Boolean operators. Soon, you can write natural\nlanguage queries.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.pql"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.write_plane_query_language_in_search_with_support_for_boolean_operator_1yoque"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -670,52 +769,62 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "workspace-user-management",
-    title: "Workspace and user management",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.workspace_and_user_management"),
     features: [
       {
-        title: "Member limit",
-        description: "Number of seats that can use project and work management features",
-        selfHostedDescription: "Number of users that our standard infra supports\nIncrease infra to get more users",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.member_limit"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.number_of_seats_that_can_use_project_and_work_management_features"
+        ),
+        selfHostedDescription: t(
+          "workspace_settings.settings.billing_and_plans.comparison.number_of_users_that_our_standard_infra_supports_increase_infra_to_get_v7yzjz"
+        ),
         cloud: {
           free: "12",
           one: "",
-          pro: "Unlimited",
-          business: "Unlimited",
-          enterprise: "Unlimited",
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.unlimited"),
+          business: t("workspace_settings.settings.billing_and_plans.comparison.unlimited"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.unlimited"),
         },
         "self-hosted": {
           free: "~50",
           one: "~50",
           pro: "~200",
           business: "~200",
-          enterprise: "Unlimited",
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.unlimited"),
         },
       },
       {
-        title: "Roles",
-        description: "Choose from one of four pre-defined roles or create\ncustom ones with RBAC.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.roles"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.choose_from_one_of_four_pre_defined_roles_or_create_custom_ones_with_r_134xwx"
+        ),
         cloud: {
-          free: "Basic",
-          one: "Basic",
-          pro: "Pre-defined roles",
-          business: "RBAC",
-          enterprise: "GAC",
+          free: t("workspace_settings.settings.billing_and_plans.comparison.basic"),
+          one: t("workspace_settings.settings.billing_and_plans.comparison.basic"),
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.pre_defined_roles"),
+          business: t("workspace_settings.settings.billing_and_plans.comparison.rbac"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.gac"),
         },
       },
       {
-        title: "Guests",
-        description: "Let some users see everything or just their work items in\na project.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.guests"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.let_some_users_see_everything_or_just_their_work_items_in_a_project"
+        ),
         cloud: {
           free: false,
-          one: "5 per paid member",
-          pro: "5 per paid member",
-          business: "5 per paid member",
-          enterprise: "5 per paid member",
+          one: t("workspace_settings.settings.billing_and_plans.comparison.5_per_paid_member"),
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.5_per_paid_member"),
+          business: t("workspace_settings.settings.billing_and_plans.comparison.5_per_paid_member"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.5_per_paid_member"),
         },
       },
       {
-        title: "Approvals",
-        description: "Set workspace, project, and work item type approvals to\ndesignated admins.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.approvals"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.set_workspace_project_and_work_item_type_approvals_to_designated_admin_1r4amo"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -726,8 +835,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Admin Interface",
-        description: "Get an admin overview to manage workspace and\nproject settings.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.admin_interface"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_an_admin_overview_to_manage_workspace_and_project_settings"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -737,8 +848,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Workspace Activity Logs",
-        description: "See filterable activity logs for your entire\nworkspace.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.workspace_activity_logs"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.see_filterable_activity_logs_for_your_entire_workspace"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -748,8 +861,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "API-enabled Audit Logs",
-        description: "See a full-workspace audit log and use APIs to flag\nPlane activity in compliance systems.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.api_enabled_audit_logs"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.see_a_full_workspace_audit_log_and_use_apis_to_flag_plane_activity_in_511g6a"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -763,11 +878,13 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "automations-workflows",
-    title: "Automations and workflows",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.automations_and_workflows"),
     features: [
       {
-        title: "Trigger And Action",
-        description: "Choose a trigger and a corresponding action per\nautomation flow.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.trigger_and_action"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.choose_a_trigger_and_a_corresponding_action_per_automation_flow"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -777,8 +894,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Decisions And Loops Automation",
-        description: "Use actions as triggers indefinitely in an\nautomation flow.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.decisions_and_loops_automation"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.use_actions_as_triggers_indefinitely_in_an_automation_flow"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -789,25 +908,29 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Number of automations",
-        description: "Total number of automation flows in your\nworkspace",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.number_of_automations"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.total_number_of_automation_flows_in_your_workspace"
+        ),
         cloud: {
           free: false,
           one: false,
           pro: "5,000",
           business: "10,000",
-          enterprise: "Unlimited",
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.unlimited"),
         },
       },
     ],
   },
   {
     id: "knowledge-management",
-    title: "Knowledge management",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.knowledge_management"),
     features: [
       {
-        title: "Pages",
-        description: "Build knowledge bases for your teams which are\naccessible & shareable.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.pages"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.build_knowledge_bases_for_your_teams_which_are_accessible_shareable"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -817,8 +940,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Real-time Collab",
-        description: "Edit a page together with members in your project,\nteam, or workspace.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.real_time_collab"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.edit_a_page_together_with_members_in_your_project_team_or_workspace"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -828,8 +953,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Work item Embeds",
-        description: "Embed work items from any project you are a member\nof.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.work_item_embeds"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.embed_work_items_from_any_project_you_are_a_member_of"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -839,8 +966,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Link-to-work items",
-        description: "Link pages in work items in a separate section in work item\ndetails.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.link_to_work_items"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.link_pages_in_work_items_in_a_separate_section_in_work_item_details"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -850,9 +979,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Publish",
-        description:
-          "Put your pages on the web for external users and let\nthem comment without signing into your workspace.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.publish"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.put_your_pages_on_the_web_for_external_users_and_let_them_comment_with_x5dscr"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -862,8 +992,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Wiki",
-        description: "Create company-wide wikis or knowledge bases\nwithout creating a project.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.wiki"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.create_company_wide_wikis_or_knowledge_bases_without_creating_a_projec_7i8yen"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -873,19 +1005,23 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Exports",
-        description: "Export page content into PDFs or Word-compatible\ndocs.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.exports"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.export_page_content_into_pdfs_or_word_compatible_docs"
+        ),
         cloud: {
           free: false,
           one: false,
-          pro: "One download\nat a time",
-          business: "Queued downloads",
-          enterprise: "Queued downloads",
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.one_download_at_a_time"),
+          business: t("workspace_settings.settings.billing_and_plans.comparison.queued_downloads"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.queued_downloads"),
         },
       },
       {
-        title: "Templates",
-        description: "Use pages as templates for your project, team, or\nworkspace.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.templates"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.use_pages_as_templates_for_your_project_team_or_workspace"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -895,20 +1031,23 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Versions",
-        description: "See restorable version of edits to your pages.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.versions"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.see_restorable_version_of_edits_to_your_pages"
+        ),
         cloud: {
           free: false,
           one: false,
-          pro: "2 days",
-          business: "3 months",
-          enterprise: "Unlimited",
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.2_days"),
+          business: t("workspace_settings.settings.billing_and_plans.comparison.3_months"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.unlimited"),
         },
       },
       {
-        title: "Databases + Formulas",
-        description:
-          "Put databases and formulas into a page without\nworrying about losing text, images, or other content\ntypes.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.databases_formulas"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.put_databases_and_formulas_into_a_page_without_worrying_about_losing_t_10kx6e"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -919,56 +1058,67 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Nested Pages",
-        description: "Pages inside a page, organize your pages\nas you see fit for the progressive\ndisclosure.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.nested_pages"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.pages_inside_a_page_organize_your_pages_as_you_see_fit_for_the_progres_drs76w"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
           one: false,
           pro: false,
-          business: "Word-compatible + other format downloads",
-          enterprise: "Word-compatible + other format downloads",
+          business: t(
+            "workspace_settings.settings.billing_and_plans.comparison.word_compatible_other_format_downloads"
+          ),
+          enterprise: t(
+            "workspace_settings.settings.billing_and_plans.comparison.word_compatible_other_format_downloads"
+          ),
         },
       },
     ],
   },
   {
     id: "importers",
-    title: "Importers",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.importers"),
     features: [
       {
-        title: "Jira",
-        description: "Import your work items and members from Jira.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.jira"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.import_your_work_items_and_members_from_jira"
+        ),
         cloud: {
-          free: "Without custom props",
-          one: "Without custom props",
-          pro: "With custom props",
-          business: "With custom props",
-          enterprise: "With custom props",
+          free: t("workspace_settings.settings.billing_and_plans.comparison.without_custom_props"),
+          one: t("workspace_settings.settings.billing_and_plans.comparison.without_custom_props"),
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.with_custom_props"),
+          business: t("workspace_settings.settings.billing_and_plans.comparison.with_custom_props"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.with_custom_props"),
         },
       },
       {
-        title: "GitHub",
-        description: "Import your work items and members from GitHub.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.github"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.import_your_work_items_and_members_from_github"
+        ),
         cloud: {
-          free: "Without custom props",
-          one: "Without custom props",
-          pro: "With custom props",
-          business: "With custom props",
-          enterprise: "With custom props",
+          free: t("workspace_settings.settings.billing_and_plans.comparison.without_custom_props"),
+          one: t("workspace_settings.settings.billing_and_plans.comparison.without_custom_props"),
+          pro: t("workspace_settings.settings.billing_and_plans.comparison.with_custom_props"),
+          business: t("workspace_settings.settings.billing_and_plans.comparison.with_custom_props"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.with_custom_props"),
         },
       },
     ],
   },
   {
     id: "integrations",
-    title: "Integrations",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.integrations"),
     comingSoon: true,
     features: [
       {
-        title: "GitHub",
-        description:
-          "Sync Plane work items and states to GitHub work items and\nstates. Update GitHub automatically with activity\nfrom Plane and vice-versa.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.github"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.sync_plane_work_items_and_states_to_github_work_items_and_states_updat_q3zhrs"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -978,8 +1128,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Slack",
-        description: "Get Plane activity in Slack and use / commands in\nSlack to make changes in Plane.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.slack"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_plane_activity_in_slack_and_use_commands_in_slack_to_make_changes_hncale"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -989,8 +1141,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Zapier",
-        description: "Run if-then-else automations using Zapier.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.zapier"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.run_if_then_else_automations_using_zapier"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -1000,8 +1154,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Zendesk",
-        description: "Create Plane work items from Zendesk tickets.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.zendesk"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.create_plane_work_items_from_zendesk_tickets"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -1011,8 +1167,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Freshdesk",
-        description: "Create Plane work items from Freshdesk tickets.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.freshdesk"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.create_plane_work_items_from_freshdesk_tickets"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -1025,40 +1183,42 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "storage",
-    title: "Storage",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.storage"),
     cloudOnly: true,
     features: [
       {
-        title: "Space",
-        description: "Total storage allowed per workspace",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.space"),
+        description: t("workspace_settings.settings.billing_and_plans.comparison.total_storage_allowed_per_workspace"),
         cloud: {
           free: "5GB",
           one: false,
           pro: "1 TB",
           business: "5 TB",
-          enterprise: "Custom",
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.custom"),
         },
       },
       {
-        title: "Max file size",
-        description: "Limit for uploads to your workspace",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.max_file_size"),
+        description: t("workspace_settings.settings.billing_and_plans.comparison.limit_for_uploads_to_your_workspace"),
         cloud: {
           free: "5 MB",
           one: false,
           pro: "100 MB",
           business: "200 MB",
-          enterprise: "Custom",
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.custom"),
         },
       },
     ],
   },
   {
     id: "security",
-    title: "Security",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.security"),
     features: [
       {
-        title: "SAML",
-        description: "Get the officially supported SAML implementation\nand make Plane secure with any IdP.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.saml"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_the_officially_supported_saml_implementation_and_make_plane_secure_kk0bzo"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -1068,8 +1228,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "OIDC",
-        description: "Get the officially supported OIDC implementation\nand make Plane secure with any IdP.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.oidc"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_the_officially_supported_oidc_implementation_and_make_plane_secure_1r48oe"
+        ),
         selfHostedOnly: true,
         cloud: {
           free: false,
@@ -1080,9 +1242,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Domain Security",
-        description:
-          "Choose other domains that can authenticate into\nyour Plane workspace or restrict all but one domain.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.domain_security"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.choose_other_domains_that_can_authenticate_into_your_plane_workspace_o_twsjh6"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -1092,8 +1255,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Two-factor authentication and passkeys",
-        description: "Secure your Plane workspace with device-\ndependent two-factor authentication and passkeys. ",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.two_factor_authentication_and_passkeys"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.secure_your_plane_workspace_with_device_dependent_two_factor_authentic_wa5ieo"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -1103,8 +1268,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Password Policy",
-        description: "Set custom password policies in line with your\ncompliance requirements.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.password_policy"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.set_custom_password_policies_in_line_with_your_compliance_requirements"
+        ),
         cloud: {
           free: false,
           one: false,
@@ -1114,8 +1281,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "LDAP",
-        description: "Get our official LDAP implementation and secure\nyour Plane workspace with your LDAP server.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.ldap"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_our_official_ldap_implementation_and_secure_your_plane_workspace_w_13t04j"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -1129,12 +1298,14 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "self-hosted",
-    title: "Self-hosted",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.self_hosted"),
     selfHostedOnly: true,
     features: [
       {
-        title: "God Mode",
-        description: "Manage your self-hosted Plane instance better with\nan instance admin interface.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.god_mode"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.manage_your_self_hosted_plane_instance_better_with_an_instance_admin_i_nfa80w"
+        ),
         cloud: {
           free: true,
           one: true,
@@ -1144,8 +1315,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "One-click Deployment",
-        description: "Install and deploy your self-hosted Plane to any\nprivate cloud with a single-line command.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.one_click_deployment"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.install_and_deploy_your_self_hosted_plane_to_any_private_cloud_with_a_1l4asu"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -1155,8 +1328,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Digital Ocean Marketplace app",
-        description: "Get our Digital Ocean-compatible app on their\nmarketplace.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.digital_ocean_marketplace_app"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_our_digital_ocean_compatible_app_on_their_marketplace"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -1166,8 +1341,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Heroku Platform app",
-        description: "Get our Heroku Platform-compatible app and deploy\nto Heroku easily.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.heroku_platform_app"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_our_heroku_platform_compatible_app_and_deploy_to_heroku_easily"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -1177,8 +1354,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "AWS AMI",
-        description: "Get our AMI-compatible app from the AWS\nmarketplace.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.aws_ami"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_our_ami_compatible_app_from_the_aws_marketplace"
+        ),
         cloud: {
           free: false,
           one: true,
@@ -1188,8 +1367,10 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Private deployments",
-        description: "Get our hosted Cloud app on a private Cloud\nmanaged by us.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.private_deployments"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_our_hosted_cloud_app_on_a_private_cloud_managed_by_us"
+        ),
         comingSoon: true,
         cloud: {
           free: false,
@@ -1203,11 +1384,13 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "support",
-    title: "Support",
+    title: t("workspace_settings.settings.billing_and_plans.comparison.support"),
     features: [
       {
-        title: "Channels",
-        description: "Get access to one or more Support channels\nby your plan.",
+        title: t("workspace_settings.settings.billing_and_plans.comparison.channels"),
+        description: t(
+          "workspace_settings.settings.billing_and_plans.comparison.get_access_to_one_or_more_support_channels_by_your_plan"
+        ),
         cloud: {
           free: (
             <>
@@ -1227,21 +1410,13 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
               <ChatOutline className="size-4 flex-shrink-0" />
             </div>
           ),
-          business: "Full-suite\nprofessional services",
-          enterprise: "Full-suite\nprofessional services",
+          business: t("workspace_settings.settings.billing_and_plans.comparison.full_suite_professional_services"),
+          enterprise: t("workspace_settings.settings.billing_and_plans.comparison.full_suite_professional_services"),
         },
       },
       {
-        title: "SLA",
-        description: (
-          <>
-            Get business-friendly SLAs with higher plans. SLAs are by priority of work item and tiers{" "}
-            <a href="https://plane.so/talk-to-sales" target="_blank" rel="noopener noreferrer" className="underline">
-              can be requested
-            </a>
-            .
-          </>
-        ),
+        title: t("workspace_settings.settings.billing_and_plans.comparison.sla"),
+        description: renderSlaDescription(t),
         cloud: {
           free: false,
           one: false,
@@ -1254,11 +1429,11 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
 ];
 
-export const PLANE_PLANS: PlanePlans = {
+export const getPlanePlans = (t: TTranslationStore["t"]): PlanePlans => ({
   planDetails: {
     free: {
       id: EProductSubscriptionEnum.FREE,
-      name: "Free",
+      name: t("workspace_settings.settings.billing_and_plans.comparison.free"),
       monthlyPrice: 0,
       yearlyPrice: 0,
       isActive: true,
@@ -1268,9 +1443,9 @@ export const PLANE_PLANS: PlanePlans = {
       name: "One",
       monthlyPrice: 799,
       yearlyPrice: 799,
-      monthlyPriceSecondaryDescription: "per workspace",
-      yearlyPriceSecondaryDescription: "per workspace",
-      buttonCTA: "Upgrade",
+      monthlyPriceSecondaryDescription: t("workspace_settings.settings.billing_and_plans.comparison.per_workspace"),
+      yearlyPriceSecondaryDescription: t("workspace_settings.settings.billing_and_plans.comparison.per_workspace"),
+      buttonCTA: t("common.upgrade"),
       isActive: false,
     },
     pro: {
@@ -1278,34 +1453,59 @@ export const PLANE_PLANS: PlanePlans = {
       name: "Pro",
       monthlyPrice: 8,
       yearlyPrice: 6,
-      monthlyPriceSecondaryDescription: "billed monthly",
-      yearlyPriceSecondaryDescription: "billed yearly",
-      buttonCTA: "Upgrade",
+      monthlyPriceSecondaryDescription: t("workspace_settings.settings.billing_and_plans.comparison.billed_monthly"),
+      yearlyPriceSecondaryDescription: t("workspace_settings.settings.billing_and_plans.comparison.billed_yearly"),
+      buttonCTA: t("common.upgrade"),
       isActive: true,
     },
     business: {
       id: EProductSubscriptionEnum.BUSINESS,
       name: "Business",
-      monthlyPriceSecondaryDescription: "billed monthly",
-      yearlyPriceSecondaryDescription: "billed yearly",
-      buttonCTA: "Talk to Sales",
+      monthlyPriceSecondaryDescription: t("workspace_settings.settings.billing_and_plans.comparison.billed_monthly"),
+      yearlyPriceSecondaryDescription: t("workspace_settings.settings.billing_and_plans.comparison.billed_yearly"),
+      buttonCTA: t("common.upgrade_cta.talk_to_sales"),
       isActive: false,
     },
     enterprise: {
       id: EProductSubscriptionEnum.ENTERPRISE,
       name: "Enterprise",
-      monthlyPriceSecondaryDescription: "billed monthly",
-      yearlyPriceSecondaryDescription: "billed yearly",
-      buttonCTA: "Talk to Sales",
+      monthlyPriceSecondaryDescription: t("workspace_settings.settings.billing_and_plans.comparison.billed_monthly"),
+      yearlyPriceSecondaryDescription: t("workspace_settings.settings.billing_and_plans.comparison.billed_yearly"),
+      buttonCTA: t("common.upgrade_cta.talk_to_sales"),
       isActive: false,
     },
   },
   planHighlights: {
-    free: ["Upto 12 users", "Pages", "Unlimited projects", "Unlimited cycles and modules"],
-    one: ["Upto 50 users", "OIDC and SAML", "Active cycles", "Limited time tracking"],
-    pro: ["Unlimited users", "Custom work items + Properties", "Work item templates", "Full Time Tracking"],
-    business: ["RBAC", "Project Templates", "Baselines And Deviations", "Custom Reports"],
-    enterprise: ["Private + managed deployments", "GAC", "LDAP support", "Databases + Formulas"],
+    free: [
+      t("workspace_settings.settings.billing_and_plans.comparison.upto_12_users"),
+      t("workspace_settings.settings.billing_and_plans.comparison.pages"),
+      t("workspace_settings.settings.billing_and_plans.comparison.unlimited_projects"),
+      t("workspace_settings.settings.billing_and_plans.comparison.unlimited_cycles_and_modules"),
+    ],
+    one: [
+      t("workspace_settings.settings.billing_and_plans.comparison.upto_50_users"),
+      t("workspace_settings.settings.billing_and_plans.comparison.oidc_and_saml"),
+      t("workspace_settings.settings.billing_and_plans.comparison.active_cycles_ovhluy"),
+      t("workspace_settings.settings.billing_and_plans.comparison.limited_time_tracking"),
+    ],
+    pro: [
+      t("workspace_settings.settings.billing_and_plans.comparison.unlimited_users"),
+      t("workspace_settings.settings.billing_and_plans.comparison.custom_work_items_properties"),
+      t("workspace_settings.settings.billing_and_plans.comparison.work_item_templates"),
+      t("workspace_settings.settings.billing_and_plans.comparison.full_time_tracking"),
+    ],
+    business: [
+      t("workspace_settings.settings.billing_and_plans.comparison.rbac"),
+      t("workspace_settings.settings.billing_and_plans.comparison.project_templates"),
+      t("workspace_settings.settings.billing_and_plans.comparison.baselines_and_deviations"),
+      t("workspace_settings.settings.billing_and_plans.comparison.custom_reports"),
+    ],
+    enterprise: [
+      t("workspace_settings.settings.billing_and_plans.comparison.private_managed_deployments"),
+      t("workspace_settings.settings.billing_and_plans.comparison.gac"),
+      t("workspace_settings.settings.billing_and_plans.comparison.ldap_support"),
+      t("workspace_settings.settings.billing_and_plans.comparison.databases_formulas"),
+    ],
   },
-  planComparison: PLANS_COMPARISON_LIST,
-};
+  planComparison: getPlansComparisonList(t),
+});

@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "Bạn có chắc chắn muốn xóa chế độ xem này không?",
       "content": "Nếu bạn xác nhận, tất cả các tùy chọn sắp xếp, lọc và hiển thị + bố cục mà bạn đã chọn cho chế độ xem này sẽ bị xóa vĩnh viễn mà không có cách nào khôi phục."
+    },
+    "actions": {
+      "edit_view": "Chỉnh sửa chế độ xem",
+      "delete_view": "Xóa chế độ xem"
+    },
+    "toasts": {
+      "link_copied": "Đã sao chép liên kết!",
+      "delete_error": "Không thể xóa chế độ xem. Vui lòng thử lại.",
+      "created": "Đã tạo chế độ xem thành công.",
+      "create_error": "Không thể tạo chế độ xem. Vui lòng thử lại.",
+      "updated": "Đã cập nhật chế độ xem thành công.",
+      "update_error": "Không thể cập nhật chế độ xem. Vui lòng thử lại."
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "Đã xảy ra lỗi."
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "Phiên bản: v{version}"
     }
   },
   "instance_workspaces": {

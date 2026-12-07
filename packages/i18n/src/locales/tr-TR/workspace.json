@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "Bu görünümü silmek istediğinizden emin misiniz?",
       "content": "Onaylarsanız, bu görünüm için seçtiğiniz tüm sıralama, filtreleme ve görüntüleme seçenekleri + düzen kalıcı olarak silinecek ve geri yükleme imkanı olmayacaktır."
+    },
+    "actions": {
+      "edit_view": "Görünümü düzenle",
+      "delete_view": "Görünümü sil"
+    },
+    "toasts": {
+      "link_copied": "Bağlantı kopyalandı!",
+      "delete_error": "Görünüm silinemedi. Lütfen tekrar deneyin.",
+      "created": "Görünüm başarıyla oluşturuldu.",
+      "create_error": "Görünüm oluşturulamadı. Lütfen tekrar deneyin.",
+      "updated": "Görünüm başarıyla güncellendi.",
+      "update_error": "Görünüm güncellenemedi. Lütfen tekrar deneyin."
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "Bir şeyler ters gitti."
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "Sürüm: v{version}"
     }
   },
   "instance_workspaces": {

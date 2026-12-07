@@ -37,11 +37,35 @@
         "states": {
           "sending": "Sending"
         }
+      },
+      "general": {
+        "first_name_required": "Please enter first name",
+        "first_name_placeholder": "Enter your first name",
+        "last_name_placeholder": "Enter your last name",
+        "display_name_required": "Display name is required.",
+        "display_name_placeholder": "Enter your display name",
+        "email_required": "Email is required.",
+        "upload_profile_image": "Upload profile image",
+        "updating": "Updating...",
+        "updated": "Profile updated successfully.",
+        "update_error": "There was some error in updating your profile. Please try again.",
+        "picture_deleted": "Profile picture deleted successfully.",
+        "picture_delete_error": "There was some error in deleting your profile picture. Please try again.",
+        "cover_image_error": "Failed to process cover image"
       }
     },
     "preferences": {
       "heading": "Preferences",
-      "description": "Customize your app experience the way you work"
+      "description": "Customize your app experience the way you work",
+      "select_language": "Select a language",
+      "first_day_of_week": "First day of the week",
+      "first_day_of_week_description": "This will change how all calendars in your app look.",
+      "toasts": {
+        "timezone_updated": "Timezone updated successfully",
+        "timezone_update_error": "Failed to update timezone",
+        "language_updated": "Language updated successfully",
+        "language_update_error": "Failed to update language"
+      }
     },
     "notifications": {
       "heading": "Email notifications",

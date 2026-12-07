@@ -54,6 +54,10 @@
       "previous_page": "Přejít na předchozí stránku",
       "next_page": "Přejít na další stránku",
       "go_to_page": "Přejít na stránku {page}"
+    },
+    "settings": {
+      "back_to_project": "Zpět na projekt",
+      "toggle_settings_menu": "Přepnout nabídku nastavení"
     }
   }
 }

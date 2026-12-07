@@ -455,7 +455,8 @@
         "loading": "Memperbarui fitur proyek...",
         "success": "Fitur proyek berhasil diperbarui.",
         "error": "Terjadi kesalahan saat memperbarui fitur proyek. Silakan coba lagi."
-      }
+      },
+      "toggle_aria_label": "Aktifkan/nonaktifkan fitur proyek"
     },
     "project_updates": {
       "heading": "Pembaruan Proyek",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Pengaturan proyek"
   }
 }

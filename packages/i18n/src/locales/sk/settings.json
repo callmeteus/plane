@@ -37,11 +37,35 @@
         "states": {
           "sending": "Odosielanie…"
         }
+      },
+      "general": {
+        "first_name_required": "Zadajte prosím krstné meno",
+        "first_name_placeholder": "Zadajte krstné meno",
+        "last_name_placeholder": "Zadajte priezvisko",
+        "display_name_required": "Zobrazované meno je povinné.",
+        "display_name_placeholder": "Zadajte zobrazované meno",
+        "email_required": "E-mail je povinný.",
+        "upload_profile_image": "Nahrať profilový obrázok",
+        "updating": "Aktualizácia...",
+        "updated": "Profil bol úspešne aktualizovaný.",
+        "update_error": "Pri aktualizácii profilu nastala chyba. Skúste to prosím znova.",
+        "picture_deleted": "Profilový obrázok bol úspešne odstránený.",
+        "picture_delete_error": "Pri odstraňovaní profilového obrázka nastala chyba. Skúste to prosím znova.",
+        "cover_image_error": "Titulný obrázok sa nepodarilo spracovať"
       }
     },
     "preferences": {
       "heading": "Predvoľby",
-      "description": "Prispôsobte si aplikáciu spôsobu, akým pracujete"
+      "description": "Prispôsobte si aplikáciu spôsobu, akým pracujete",
+      "select_language": "Vyberte jazyk",
+      "first_day_of_week": "Prvý deň v týždni",
+      "first_day_of_week_description": "Týmto sa zmení vzhľad všetkých kalendárov vo vašej aplikácii.",
+      "toasts": {
+        "timezone_updated": "Časové pásmo bolo úspešne aktualizované",
+        "timezone_update_error": "Časové pásmo sa nepodarilo aktualizovať",
+        "language_updated": "Jazyk bol úspešne aktualizovaný",
+        "language_update_error": "Jazyk sa nepodarilo aktualizovať"
+      }
     },
     "notifications": {
       "heading": "E-mailové oznámenia",

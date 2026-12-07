@@ -37,11 +37,35 @@
         "states": {
           "sending": "送信中…"
         }
+      },
+      "general": {
+        "first_name_required": "名を入力してください",
+        "first_name_placeholder": "名を入力",
+        "last_name_placeholder": "姓を入力してください",
+        "display_name_required": "表示名は必須です。",
+        "display_name_placeholder": "表示名を入力してください",
+        "email_required": "メールアドレスは必須です。",
+        "upload_profile_image": "プロフィール画像をアップロード",
+        "updating": "更新中……",
+        "updated": "プロフィールを更新しました。",
+        "update_error": "プロフィールの更新中にエラーが発生しました。もう一度お試しください。",
+        "picture_deleted": "プロフィール画像を削除しました。",
+        "picture_delete_error": "プロフィール画像の削除中にエラーが発生しました。もう一度お試しください。",
+        "cover_image_error": "カバー画像の処理に失敗しました"
       }
     },
     "preferences": {
       "heading": "環境設定",
-      "description": "あなたの働き方に合わせてアプリの体験をカスタマイズします"
+      "description": "あなたの働き方に合わせてアプリの体験をカスタマイズします",
+      "select_language": "言語を選択",
+      "first_day_of_week": "週の最初の曜日",
+      "first_day_of_week_description": "アプリ内のすべてのカレンダーの表示が変わります。",
+      "toasts": {
+        "timezone_updated": "タイムゾーンを更新しました",
+        "timezone_update_error": "タイムゾーンの更新に失敗しました",
+        "language_updated": "言語を更新しました",
+        "language_update_error": "言語の更新に失敗しました"
+      }
     },
     "notifications": {
       "heading": "メール通知",

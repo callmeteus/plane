@@ -37,11 +37,35 @@
         "states": {
           "sending": "Verzenden"
         }
+      },
+      "general": {
+        "first_name_required": "Voer je voornaam in",
+        "first_name_placeholder": "Voer je voornaam in",
+        "last_name_placeholder": "Voer je achternaam in",
+        "display_name_required": "Weergavenaam is verplicht.",
+        "display_name_placeholder": "Voer je weergavenaam in",
+        "email_required": "E-mailadres is verplicht.",
+        "upload_profile_image": "Profielafbeelding uploaden",
+        "updating": "Bijwerken...",
+        "updated": "Profiel succesvol bijgewerkt.",
+        "update_error": "Er is een fout opgetreden bij het bijwerken van je profiel. Probeer het opnieuw.",
+        "picture_deleted": "Profielfoto succesvol verwijderd.",
+        "picture_delete_error": "Er is een fout opgetreden bij het verwijderen van je profielfoto. Probeer het opnieuw.",
+        "cover_image_error": "Omslagafbeelding verwerken mislukt"
       }
     },
     "preferences": {
       "heading": "Voorkeuren",
-      "description": "Pas je app-ervaring aan zoals jij werkt"
+      "description": "Pas je app-ervaring aan zoals jij werkt",
+      "select_language": "Kies een taal",
+      "first_day_of_week": "Eerste dag van de week",
+      "first_day_of_week_description": "Dit verandert hoe alle kalenders in je app eruitzien.",
+      "toasts": {
+        "timezone_updated": "Tijdzone succesvol bijgewerkt",
+        "timezone_update_error": "Tijdzone bijwerken mislukt",
+        "language_updated": "Taal succesvol bijgewerkt",
+        "language_update_error": "Taal bijwerken mislukt"
+      }
     },
     "notifications": {
       "heading": "E-mailmeldingen",

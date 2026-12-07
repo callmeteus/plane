@@ -455,7 +455,8 @@
         "loading": "Aggiornamento funzionalità progetto...",
         "success": "Funzionalità progetto aggiornata con successo.",
         "error": "Qualcosa è andato storto durante l'aggiornamento della funzionalità progetto. Riprova."
-      }
+      },
+      "toggle_aria_label": "Attiva/disattiva funzionalità del progetto"
     },
     "project_updates": {
       "heading": "Aggiornamenti del progetto",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Impostazioni del progetto"
   }
 }

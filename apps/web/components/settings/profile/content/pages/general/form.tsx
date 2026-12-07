@@ -99,8 +99,8 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
       .then(() => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Profile picture deleted successfully.",
+          title: t("toast.success"),
+          message: t("account_settings.profile.general.picture_deleted"),
         });
         setValue("avatar_url", "");
         return;
@@ -108,8 +108,8 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
       .catch(() => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: "There was some error in deleting your profile picture. Please try again.",
+          title: t("toast.error"),
+          message: t("account_settings.profile.general.picture_delete_error"),
         });
       })
       .finally(() => {
@@ -141,7 +141,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
       setToast({
         type: "error",
         title: t("toast.error"),
-        message: error instanceof Error ? error.message : "Failed to process cover image",
+        message: error instanceof Error ? error.message : t("account_settings.profile.general.cover_image_error"),
       });
       setIsLoading(false);
       return;
@@ -177,14 +177,14 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
       .finally(() => setIsLoading(false));
 
     setPromiseToast(updatePromise, {
-      loading: "Updating...",
+      loading: t("account_settings.profile.general.updating"),
       success: {
-        title: "Success!",
-        message: () => `Profile updated successfully.`,
+        title: t("toast.success"),
+        message: () => t("account_settings.profile.general.updated"),
       },
       error: {
-        title: "Error!",
-        message: () => `There was some error in updating your profile. Please try again.`,
+        title: t("toast.error"),
+        message: () => t("account_settings.profile.general.update_error"),
       },
     });
   };
@@ -216,7 +216,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
             <CoverImage
               src={userCover}
               className="absolute inset-0 size-full"
-              alt={currentUser?.first_name ?? "Cover image"}
+              alt={currentUser?.first_name ?? t("cover_image")}
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/70" />
             <div className="absolute inset-x-4 bottom-4 z-5 flex h-10 items-end justify-between gap-2">
@@ -225,7 +225,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                   type="button"
                   className="flex shrink-0 rounded-full"
                   onClick={() => setIsImageUploadModalOpen(true)}
-                  aria-label="Upload profile image"
+                  aria-label={t("account_settings.profile.general.upload_profile_image")}
                 >
                   <Avatar
                     size="xl"
@@ -258,7 +258,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
               control={control}
               name="first_name"
               rules={{
-                required: "Please enter first name",
+                required: t("account_settings.profile.general.first_name_required"),
                 validate: validatePersonName,
               }}
               render={({ field: { value, onChange, ref } }) => (
@@ -274,7 +274,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                   onChange={onChange}
                   ref={ref}
                   error={errors.first_name?.message}
-                  placeholder="Enter your first name"
+                  placeholder={t("account_settings.profile.general.first_name_placeholder")}
                   maxLength={50}
                   autoComplete="on"
                 />
@@ -298,7 +298,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                   onChange={onChange}
                   ref={ref}
                   error={errors.last_name?.message}
-                  placeholder="Enter your last name"
+                  placeholder={t("account_settings.profile.general.last_name_placeholder")}
                   maxLength={50}
                   autoComplete="on"
                 />
@@ -308,7 +308,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
               control={control}
               name="display_name"
               rules={{
-                required: "Display name is required.",
+                required: t("account_settings.profile.general.display_name_required"),
                 validate: validateDisplayName,
               }}
               render={({ field: { value, onChange, ref } }) => (
@@ -324,7 +324,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                   onChange={onChange}
                   ref={ref}
                   error={errors?.display_name?.message}
-                  placeholder="Enter your display name"
+                  placeholder={t("account_settings.profile.general.display_name_placeholder")}
                   maxLength={50}
                 />
               )}
@@ -334,7 +334,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                 control={control}
                 name="email"
                 rules={{
-                  required: "Email is required.",
+                  required: t("account_settings.profile.general.email_required"),
                 }}
                 render={({ field: { value, ref } }) => (
                   <InputField
@@ -348,7 +348,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                     value={value}
                     ref={ref}
                     error={errors.email?.message}
-                    placeholder="Enter your email"
+                    placeholder={t("account_settings.profile.change_email_modal.form.email.placeholder")}
                     autoComplete="on"
                     disabled
                   />

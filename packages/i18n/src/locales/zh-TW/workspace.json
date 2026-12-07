@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "您確定要刪除此視圖嗎？",
       "content": "如果您確認，您為此視圖選擇的所有排序、篩選和顯示選項 + 布局將被永久刪除，無法恢復。"
+    },
+    "actions": {
+      "edit_view": "編輯視圖",
+      "delete_view": "刪除視圖"
+    },
+    "toasts": {
+      "link_copied": "連結已複製！",
+      "delete_error": "刪除視圖失敗，請再試一次。",
+      "created": "視圖建立成功。",
+      "create_error": "無法建立視圖，請再試一次。",
+      "updated": "視圖更新成功。",
+      "update_error": "無法更新視圖，請再試一次。"
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "發生錯誤。"
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "版本：v{version}"
     }
   },
   "instance_workspaces": {

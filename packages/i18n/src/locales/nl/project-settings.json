@@ -455,7 +455,8 @@
         "loading": "Projectfunctie bijwerken...",
         "success": "Projectfunctie succesvol bijgewerkt.",
         "error": "Er is iets misgegaan bij het bijwerken van de projectfunctie. Probeer het opnieuw."
-      }
+      },
+      "toggle_aria_label": "Projectfunctie in- of uitschakelen"
     },
     "project_updates": {
       "heading": "Projectupdates",
@@ -548,6 +549,7 @@
           }
         }
       }
-    }
+    },
+    "label": "Projectinstellingen"
   }
 }

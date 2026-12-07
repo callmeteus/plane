@@ -266,6 +266,18 @@
     "delete_view": {
       "title": "このビューを削除してもよろしいですか？",
       "content": "削除すると、このビューの並べ替え、フィルター、表示オプション、レイアウトがすべて完全に削除されます。この操作は元に戻せません。"
+    },
+    "actions": {
+      "edit_view": "ビューを編集",
+      "delete_view": "ビューを削除"
+    },
+    "toasts": {
+      "link_copied": "リンクをコピーしました！",
+      "delete_error": "ビューを削除できませんでした。もう一度お試しください。",
+      "created": "ビューを作成しました。",
+      "create_error": "ビューを作成できませんでした。もう一度お試しください。",
+      "updated": "ビューを更新しました。",
+      "update_error": "ビューを更新できませんでした。もう一度お試しください。"
     }
   },
   "workspace_draft_issues": {
@@ -378,6 +390,9 @@
           "message": "問題が発生しました。"
         }
       }
+    },
+    "edition_badge": {
+      "version_tooltip": "バージョン: v{version}"
     }
   },
   "instance_workspaces": {

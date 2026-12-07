@@ -37,11 +37,35 @@
         "states": {
           "sending": "Mengirim…"
         }
+      },
+      "general": {
+        "first_name_required": "Harap masukkan nama depan",
+        "first_name_placeholder": "Masukkan nama depan Anda",
+        "last_name_placeholder": "Masukkan nama belakang Anda",
+        "display_name_required": "Nama tampilan wajib diisi.",
+        "display_name_placeholder": "Masukkan nama tampilan Anda",
+        "email_required": "Email wajib diisi.",
+        "upload_profile_image": "Unggah gambar profil",
+        "updating": "Memperbarui...",
+        "updated": "Profil berhasil diperbarui.",
+        "update_error": "Terjadi kesalahan saat memperbarui profil Anda. Silakan coba lagi.",
+        "picture_deleted": "Foto profil berhasil dihapus.",
+        "picture_delete_error": "Terjadi kesalahan saat menghapus foto profil Anda. Silakan coba lagi.",
+        "cover_image_error": "Gagal memproses gambar sampul"
       }
     },
     "preferences": {
       "heading": "Preferensi",
-      "description": "Sesuaikan pengalaman aplikasi Anda dengan cara kerja Anda"
+      "description": "Sesuaikan pengalaman aplikasi Anda dengan cara kerja Anda",
+      "select_language": "Pilih bahasa",
+      "first_day_of_week": "Hari pertama dalam seminggu",
+      "first_day_of_week_description": "Ini akan mengubah tampilan semua kalender di aplikasi Anda.",
+      "toasts": {
+        "timezone_updated": "Zona waktu berhasil diperbarui",
+        "timezone_update_error": "Gagal memperbarui zona waktu",
+        "language_updated": "Bahasa berhasil diperbarui",
+        "language_update_error": "Gagal memperbarui bahasa"
+      }
     },
     "notifications": {
       "heading": "Notifikasi email",

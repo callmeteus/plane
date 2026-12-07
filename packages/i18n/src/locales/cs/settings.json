@@ -37,11 +37,35 @@
         "states": {
           "sending": "Odesílání…"
         }
+      },
+      "general": {
+        "first_name_required": "Zadejte prosím křestní jméno",
+        "first_name_placeholder": "Zadejte křestní jméno",
+        "last_name_placeholder": "Zadejte příjmení",
+        "display_name_required": "Zobrazované jméno je povinné.",
+        "display_name_placeholder": "Zadejte zobrazované jméno",
+        "email_required": "E-mail je povinný.",
+        "upload_profile_image": "Nahrát profilový obrázek",
+        "updating": "Aktualizace...",
+        "updated": "Profil byl úspěšně aktualizován.",
+        "update_error": "Při aktualizaci profilu došlo k chybě. Zkuste to prosím znovu.",
+        "picture_deleted": "Profilový obrázek byl úspěšně smazán.",
+        "picture_delete_error": "Při mazání profilového obrázku došlo k chybě. Zkuste to prosím znovu.",
+        "cover_image_error": "Titulní obrázek se nepodařilo zpracovat"
       }
     },
     "preferences": {
       "heading": "Předvolby",
-      "description": "Přizpůsobte si prostředí aplikace podle toho, jak pracujete"
+      "description": "Přizpůsobte si prostředí aplikace podle toho, jak pracujete",
+      "select_language": "Vyberte jazyk",
+      "first_day_of_week": "První den v týdnu",
+      "first_day_of_week_description": "Tím se změní vzhled všech kalendářů ve vaší aplikaci.",
+      "toasts": {
+        "timezone_updated": "Časové pásmo bylo úspěšně aktualizováno",
+        "timezone_update_error": "Časové pásmo se nepodařilo aktualizovat",
+        "language_updated": "Jazyk byl úspěšně aktualizován",
+        "language_update_error": "Jazyk se nepodařilo aktualizovat"
+      }
     },
     "notifications": {
       "heading": "E-mailová oznámení",

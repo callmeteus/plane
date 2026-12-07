@@ -54,6 +54,10 @@
       "previous_page": "转到上一页",
       "next_page": "转到下一页",
       "go_to_page": "转到第 {page} 页"
+    },
+    "settings": {
+      "back_to_project": "返回项目",
+      "toggle_settings_menu": "切换设置菜单"
     }
   }
 }
