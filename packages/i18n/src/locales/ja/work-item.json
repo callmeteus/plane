@@ -428,7 +428,9 @@
         "config_missing": "ビルド時に VITE_GOOGLE_DRIVE_API_KEY と VITE_GOOGLE_DRIVE_APP_ID を設定してください。",
         "sign_in_required": "ファイルをDriveから添付するには、Googleにサインインしてください。",
         "open_failed": "Driveを開く際にエラーが発生しました"
-      }
+      },
+      "show_preview": "プレビューを表示",
+      "hide_preview": "プレビューを非表示"
     },
     "layout": {
       "empty_state": {

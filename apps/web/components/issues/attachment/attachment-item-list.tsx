@@ -100,7 +100,7 @@ export const IssueAttachmentItemList = observer(function IssueAttachmentItemList
       });
       return;
     },
-    [createAttachment, maxFileSize, workspaceSlug, handleFetchPropertyActivities]
+    [createAttachment, maxFileSize, workspaceSlug, handleFetchPropertyActivities, t]
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -112,8 +112,8 @@ export const IssueAttachmentItemList = observer(function IssueAttachmentItemList
 
   return (
     <>
-      {uploadStatus?.map((uploadStatus) => (
-        <IssueAttachmentsUploadItem key={uploadStatus.id} uploadStatus={uploadStatus} />
+      {uploadStatus?.map((status) => (
+        <IssueAttachmentsUploadItem key={status.id} uploadStatus={status} />
       ))}
       {issueAttachments && (
         <>
@@ -141,14 +141,17 @@ export const IssueAttachmentItemList = observer(function IssueAttachmentItemList
                 </div>
               </div>
             )}
-            {issueAttachments?.map((attachmentId) => (
-              <IssueAttachmentsListItem
-                key={attachmentId}
-                attachmentId={attachmentId}
-                disabled={disabled}
-                issueServiceType={issueServiceType}
-              />
-            ))}
+            {/* Jira-like cards: image attachments show a thumbnail, other files their type icon */}
+            <div className="flex flex-wrap gap-3 py-1">
+              {issueAttachments?.map((attachmentId) => (
+                <IssueAttachmentsListItem
+                  key={attachmentId}
+                  attachmentId={attachmentId}
+                  disabled={disabled}
+                  issueServiceType={issueServiceType}
+                />
+              ))}
+            </div>
           </div>
         </>
       )}

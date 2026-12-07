@@ -428,7 +428,9 @@
         "config_missing": "Задайте VITE_GOOGLE_DRIVE_API_KEY и VITE_GOOGLE_DRIVE_APP_ID по време на компилиране.",
         "sign_in_required": "Влезте с Google, за да прикачвате файлове от Drive.",
         "open_failed": "Грешка при отваряне на Drive"
-      }
+      },
+      "show_preview": "Показване на преглед",
+      "hide_preview": "Скриване на прегледа"
     },
     "layout": {
       "empty_state": {

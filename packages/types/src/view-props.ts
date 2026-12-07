@@ -83,6 +83,7 @@ export type TIssueParams =
   | "type"
   | "sub_issue"
   | "show_empty_groups"
+  | "show_hierarchy"
   | "cursor"
   | "per_page"
   | "issue_type"

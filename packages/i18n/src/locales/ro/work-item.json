@@ -428,7 +428,9 @@
         "config_missing": "Setați VITE_GOOGLE_DRIVE_API_KEY și VITE_GOOGLE_DRIVE_APP_ID la momentul compilării.",
         "sign_in_required": "Conectați-vă cu Google pentru a atașa fișiere din Drive.",
         "open_failed": "Eroare la deschiderea Drive"
-      }
+      },
+      "show_preview": "Afișează previzualizarea",
+      "hide_preview": "Ascunde previzualizarea"
     },
     "layout": {
       "empty_state": {

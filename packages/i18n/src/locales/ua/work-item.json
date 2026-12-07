@@ -428,7 +428,9 @@
         "config_missing": "Задайте VITE_GOOGLE_DRIVE_API_KEY і VITE_GOOGLE_DRIVE_APP_ID під час збирання.",
         "sign_in_required": "Увійдіть через Google, щоб прикріпити файли з Drive.",
         "open_failed": "Помилка під час відкриття Drive"
-      }
+      },
+      "show_preview": "Показати попередній перегляд",
+      "hide_preview": "Сховати попередній перегляд"
     },
     "layout": {
       "empty_state": {
