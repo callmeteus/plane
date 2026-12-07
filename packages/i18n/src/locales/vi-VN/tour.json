@@ -191,5 +191,148 @@
       "title": "Khám phá lý do các nhóm chuyển sang Plane",
       "description": "So sánh Plane với các công cụ bạn sử dụng hôm nay và xem sự khác biệt."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "Bạn đã được mời!",
+      "description": "Hãy chấp nhận lời mời để cộng tác cùng nhóm của bạn.",
+      "select_workspace": "Chọn lời mời vào không gian làm việc",
+      "continue_to_workspace": "Tiếp tục đến không gian làm việc",
+      "create_own_workspace": "Tạo không gian làm việc của riêng bạn",
+      "empty": "Không tìm thấy lời mời nào",
+      "sent_successfully": "Đã gửi lời mời thành công."
+    },
+    "invite_members": {
+      "title": "Mời thành viên trong nhóm",
+      "description": "Làm việc trên Plane hiệu quả hơn khi có nhóm của bạn. Hãy mời họ ngay để khai thác tối đa Plane."
+    },
+    "invalid_email": "ID email không hợp lệ",
+    "not_email_address": "Đây không giống một địa chỉ email.",
+    "add_another": "Thêm một người khác",
+    "do_it_later": "Tôi sẽ làm sau",
+    "skip": "Bỏ qua",
+    "select_one": "Chọn một",
+    "select_one_or_more": "Chọn một hoặc nhiều",
+    "profile": {
+      "title": "Tạo hồ sơ của bạn.",
+      "description": "Đây là cách bạn sẽ hiển thị trên Plane.",
+      "change_image": "Đổi ảnh",
+      "upload_image": "Tải ảnh lên",
+      "choose_image": "Chọn ảnh",
+      "name_max_length": "Tên không được quá 50 ký tự.",
+      "name_placeholder": "Nhập họ và tên đầy đủ",
+      "first_name_required": "Tên là bắt buộc",
+      "first_name_max_length": "Tên không được quá 50 ký tự.",
+      "last_name_required": "Họ là bắt buộc",
+      "last_name_max_length": "Họ không được quá 50 ký tự.",
+      "new_password": "Mật khẩu mới...",
+      "role_label": "Bạn đang đảm nhận vai trò nào? Chọn một.",
+      "domain_label": "Lĩnh vực chuyên môn của bạn là gì? Chọn một hoặc nhiều.",
+      "select_at_least_one": "Vui lòng chọn ít nhất một tùy chọn",
+      "marketing_consent": "Tôi đồng ý nhận thông tin tiếp thị từ Plane",
+      "role_options": {
+        "individual_contributor": "Cá nhân đóng góp",
+        "senior_leader": "Trưởng nhóm cấp cao",
+        "manager": "Quản lý",
+        "executive": "Lãnh đạo",
+        "freelancer": "Freelancer",
+        "student": "Sinh viên"
+      },
+      "domain_options": {
+        "engineering": "Kỹ thuật",
+        "product": "Sản phẩm",
+        "marketing": "Tiếp thị",
+        "sales": "Kinh doanh",
+        "operations": "Vận hành",
+        "legal": "Pháp lý",
+        "finance": "Tài chính",
+        "human_resources": "Nhân sự",
+        "project": "Dự án",
+        "other": "Khác"
+      }
+    },
+    "password": {
+      "do_not_match": "Mật khẩu không khớp",
+      "match": "Mật khẩu khớp"
+    },
+    "toast": {
+      "profile_completed": "Đã hoàn tất thiết lập hồ sơ!",
+      "profile_failed": "Thiết lập hồ sơ thất bại. Vui lòng thử lại!",
+      "user_details_failed": "Cập nhật thông tin người dùng thất bại. Vui lòng thử lại!",
+      "failed": "Thất bại",
+      "finish_failed": "Không thể hoàn tất thiết lập ban đầu. Vui lòng thử lại sau."
+    },
+    "role": {
+      "title": "Vai trò của bạn là gì?",
+      "description": "Hãy thiết lập Plane phù hợp với cách bạn làm việc.",
+      "options": {
+        "product_manager": "Quản lý sản phẩm",
+        "engineering_manager": "Quản lý kỹ thuật",
+        "designer": "Nhà thiết kế",
+        "developer": "Lập trình viên",
+        "founder_executive": "Người sáng lập/Lãnh đạo",
+        "operations_manager": "Quản lý vận hành",
+        "others": "Khác"
+      }
+    },
+    "usecase": {
+      "title": "Điều gì đưa bạn đến với Plane?",
+      "description": "Hãy cho chúng tôi biết mục tiêu và quy mô nhóm của bạn.",
+      "options": {
+        "roadmaps": "Lập kế hoạch và theo dõi lộ trình sản phẩm",
+        "sprints": "Quản lý các sprint kỹ thuật",
+        "cross_functional": "Điều phối các dự án liên chức năng",
+        "replace_tool": "Thay thế công cụ hiện tại",
+        "exploring": "Chỉ đang tìm hiểu"
+      }
+    },
+    "workspace": {
+      "create_title": "Tạo không gian làm việc",
+      "join_or_create_title": "Chấp nhận lời mời hoặc tạo không gian làm việc",
+      "description": "Toàn bộ công việc của bạn, được hợp nhất.",
+      "name_placeholder": "Nhập tên không gian làm việc",
+      "join_existing": "Tham gia một không gian làm việc hiện có",
+      "create_new": "Tạo không gian làm việc mới",
+      "creation_restricted": "Có vẻ bạn chưa có lời mời vào không gian làm việc nào, và quản trị viên hệ thống đã hạn chế việc tạo không gian làm việc mới. Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn, sau đó quay lại màn hình này để tham gia."
+    },
+    "switch_account": {
+      "title": "Đổi tài khoản",
+      "switching": "Đang đổi tài khoản...",
+      "wrong_email": "Địa chỉ email không đúng?",
+      "description": "Nếu bạn đăng ký nhầm bằng <0>{email}</0>, bạn có thể đổi sang tài khoản khác tại đây."
+    },
+    "tour": {
+      "welcome_title": "Chào mừng bạn đến với Plane, {first_name} {last_name}!",
+      "welcome_description": "Chúng tôi rất vui vì bạn đã quyết định dùng thử Plane. Giờ đây bạn có thể dễ dàng quản lý các dự án của mình. Hãy bắt đầu bằng việc tạo một dự án.",
+      "take_tour": "Bắt đầu tour giới thiệu sản phẩm",
+      "skip": "Không, cảm ơn. Tôi sẽ tự khám phá",
+      "create_first_project": "Tạo dự án đầu tiên",
+      "sidebar": {
+        "title": "Bắt đầu thôi!",
+        "subtitle": "Tận dụng tối đa Plane."
+      },
+      "steps": {
+        "work_items": {
+          "title": "Lập kế hoạch với các mục công việc",
+          "description": "Mục công việc là khối xây dựng cơ bản của Plane. Hầu hết các khái niệm trong Plane đều gắn với mục công việc và thuộc tính của chúng."
+        },
+        "cycles": {
+          "title": "Tiến xa hơn với chu kỳ",
+          "description": "Chu kỳ giúp bạn và nhóm tiến nhanh hơn, tương tự như các sprint thường dùng trong phát triển linh hoạt."
+        },
+        "modules": {
+          "title": "Chia nhỏ thành mô-đun",
+          "description": "Mô-đun chia dự án lớn của bạn thành các dự án hoặc tính năng nhỏ hơn, giúp bạn tổ chức tốt hơn."
+        },
+        "views": {
+          "title": "Chế độ xem",
+          "description": "Tạo bộ lọc tùy chỉnh để chỉ hiển thị các mục công việc quan trọng với bạn. Lưu và chia sẻ bộ lọc chỉ với vài cú nhấp chuột."
+        },
+        "pages": {
+          "title": "Ghi chép bằng trang",
+          "description": "Dùng Trang để nhanh chóng ghi lại các mục công việc khi đang họp hoặc vào đầu ngày."
+        }
+      }
+    }
   }
 }

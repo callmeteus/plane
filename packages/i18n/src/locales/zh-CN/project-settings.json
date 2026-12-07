@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "{groupKey} 组中没有状态",
         "description": "请创建一个新状态"
-      }
+      },
+      "toast": {
+        "created_success": "状态创建成功。",
+        "name_exists": "已存在同名状态。请使用其他名称重试。",
+        "create_failed": "无法创建状态，请重试。",
+        "updated": "状态更新成功。",
+        "update_name_exists": "已存在另一个同名状态。请使用其他名称重试。",
+        "update_failed": "无法更新状态，请重试。",
+        "delete_has_work_items": "此状态包含工作项。请先将这些工作项移到其他状态，然后再删除此状态。",
+        "delete_failed": "无法删除状态，请重试。"
+      },
+      "delete": {
+        "title": "删除状态",
+        "confirm_description": "您确定要删除状态 <0>{name}</0> 吗？与该状态相关的所有数据都将被永久删除，且无法撤销。",
+        "cannot_delete_default": "无法删除默认状态。",
+        "cannot_empty_group": "分组不能为空。"
+      },
+      "mark_as_default": "设为默认",
+      "marking_as_default": "正在设为默认"
     },
     "labels": {
       "heading": "标签",

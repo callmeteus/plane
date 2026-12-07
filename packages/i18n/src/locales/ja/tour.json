@@ -191,5 +191,148 @@
       "title": "チームがPlaneに切り替える理由を発見",
       "description": "今日使用しているツールとPlaneを比較して、違いを確認してください。"
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "招待されました！",
+      "description": "チームと協力するため、招待を承諾してください。",
+      "select_workspace": "ワークスペースへの招待を選択",
+      "continue_to_workspace": "ワークスペースに進む",
+      "create_own_workspace": "自分のワークスペースを作成",
+      "empty": "招待が見つかりません",
+      "sent_successfully": "招待を送信しました。"
+    },
+    "invite_members": {
+      "title": "チームメンバーを招待",
+      "description": "Planeはチームと一緒に使うとより効果的です。今すぐ招待して、Planeの可能性を最大限に活用しましょう。"
+    },
+    "invalid_email": "無効なメールアドレスです",
+    "not_email_address": "メールアドレスではないようです。",
+    "add_another": "もう1つ追加",
+    "do_it_later": "後で行います",
+    "skip": "スキップ",
+    "select_one": "1つ選択してください",
+    "select_one_or_more": "1つ以上選択してください",
+    "profile": {
+      "title": "プロフィールを作成してください。",
+      "description": "Planeでのあなたの表示は次のようになります。",
+      "change_image": "画像を変更",
+      "upload_image": "画像をアップロード",
+      "choose_image": "画像を選択",
+      "name_max_length": "名前は50文字以内で入力してください。",
+      "name_placeholder": "フルネームを入力してください",
+      "first_name_required": "名は必須です",
+      "first_name_max_length": "名は50文字以内で入力してください。",
+      "last_name_required": "姓は必須です",
+      "last_name_max_length": "姓は50文字以内で入力してください。",
+      "new_password": "新しいパスワード...",
+      "role_label": "どの役割で業務に携わっていますか？1つ選択してください。",
+      "domain_label": "専門分野は何ですか？1つ以上選択してください。",
+      "select_at_least_one": "少なくとも1つの項目を選択してください",
+      "marketing_consent": "Planeからのマーケティングに関するご連絡を受け取ることに同意します",
+      "role_options": {
+        "individual_contributor": "個人の貢献者",
+        "senior_leader": "シニアリーダー",
+        "manager": "マネージャー",
+        "executive": "エグゼクティブ",
+        "freelancer": "フリーランス",
+        "student": "学生"
+      },
+      "domain_options": {
+        "engineering": "エンジニアリング",
+        "product": "プロダクト",
+        "marketing": "マーケティング",
+        "sales": "営業",
+        "operations": "オペレーション",
+        "legal": "法務",
+        "finance": "財務",
+        "human_resources": "人事",
+        "project": "プロジェクト",
+        "other": "その他"
+      }
+    },
+    "password": {
+      "do_not_match": "パスワードが一致しません",
+      "match": "パスワードが一致しています"
+    },
+    "toast": {
+      "profile_completed": "プロフィールの設定が完了しました！",
+      "profile_failed": "プロフィールの設定に失敗しました。もう一度お試しください！",
+      "user_details_failed": "ユーザー情報の更新に失敗しました。もう一度お試しください！",
+      "failed": "失敗",
+      "finish_failed": "オンボーディングを完了できませんでした。しばらくしてから再度お試しください。"
+    },
+    "role": {
+      "title": "あなたの役割は何ですか？",
+      "description": "業務のスタイルに合わせてPlaneを設定しましょう。",
+      "options": {
+        "product_manager": "プロダクトマネージャー",
+        "engineering_manager": "エンジニアリングマネージャー",
+        "designer": "デザイナー",
+        "developer": "開発者",
+        "founder_executive": "創業者/エグゼクティブ",
+        "operations_manager": "オペレーションマネージャー",
+        "others": "その他"
+      }
+    },
+    "usecase": {
+      "title": "Planeを使おうと思ったきっかけは何ですか？",
+      "description": "目標とチームの規模を教えてください。",
+      "options": {
+        "roadmaps": "プロダクトロードマップを計画・追跡する",
+        "sprints": "エンジニアリングのスプリントを管理する",
+        "cross_functional": "部門横断的なプロジェクトを調整する",
+        "replace_tool": "現在のツールを置き換える",
+        "exploring": "まずは見て回るだけ"
+      }
+    },
+    "workspace": {
+      "create_title": "ワークスペースを作成",
+      "join_or_create_title": "招待を承諾するか、ワークスペースを作成してください",
+      "description": "すべての業務を、ひとつに。",
+      "name_placeholder": "ワークスペース名を入力",
+      "join_existing": "既存のワークスペースに参加",
+      "create_new": "新しいワークスペースを作成",
+      "creation_restricted": "ワークスペースへの招待がなく、インスタンス管理者によって新しいワークスペースの作成が制限されているようです。ワークスペースのオーナーまたは管理者に招待を依頼し、この画面に戻って参加してください。"
+    },
+    "switch_account": {
+      "title": "アカウントを切り替え",
+      "switching": "切り替え中...",
+      "wrong_email": "メールアドレスが間違っていますか？",
+      "description": "誤って <0>{email}</0> で登録した場合は、ここから別のアカウントに切り替えられます。"
+    },
+    "tour": {
+      "welcome_title": "Planeへようこそ、{first_name} {last_name}さん",
+      "welcome_description": "Planeをお試しいただきありがとうございます。これで簡単にプロジェクトを管理できます。まずはプロジェクトを作成しましょう。",
+      "take_tour": "製品ツアーを開始",
+      "skip": "いいえ、自分で確認します",
+      "create_first_project": "最初のプロジェクトを作成",
+      "sidebar": {
+        "title": "始めましょう！",
+        "subtitle": "Planeをさらに活用しましょう。"
+      },
+      "steps": {
+        "work_items": {
+          "title": "作業項目で計画を立てる",
+          "description": "作業項目はPlaneの基本的な構成要素です。Planeの概念の多くは、作業項目とそのプロパティに関連しています。"
+        },
+        "cycles": {
+          "title": "サイクルで前進する",
+          "description": "サイクルは、アジャイル開発でよく使われるスプリントと同様に、あなたとチームがより速く前進する助けになります。"
+        },
+        "modules": {
+          "title": "モジュールに分割する",
+          "description": "モジュールを使うと、大きな作業をプロジェクトや機能といった小さな単位に分けて、より整理しやすくなります。"
+        },
+        "views": {
+          "title": "ビュー",
+          "description": "カスタムフィルターを作成して、自分にとって重要な作業項目だけを表示できます。フィルターは数回のクリックで保存・共有できます。"
+        },
+        "pages": {
+          "title": "ページでドキュメントを作成",
+          "description": "会議中や一日の始まりに、ページを使って作業項目をすばやくメモできます。"
+        }
+      }
+    }
   }
 }

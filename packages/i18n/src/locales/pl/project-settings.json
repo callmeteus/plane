@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "Brak stanów w grupie {groupKey}",
         "description": "Utwórz nowy stan"
-      }
+      },
+      "toast": {
+        "created_success": "Status został utworzony.",
+        "name_exists": "Status o tej nazwie już istnieje. Spróbuj użyć innej nazwy.",
+        "create_failed": "Nie udało się utworzyć statusu. Spróbuj ponownie.",
+        "updated": "Status został zaktualizowany.",
+        "update_name_exists": "Inny status o tej nazwie już istnieje. Spróbuj użyć innej nazwy.",
+        "update_failed": "Nie udało się zaktualizować statusu. Spróbuj ponownie.",
+        "delete_has_work_items": "Ten status zawiera elementy pracy. Aby go usunąć, przenieś je do innego statusu.",
+        "delete_failed": "Nie udało się usunąć statusu. Spróbuj ponownie."
+      },
+      "delete": {
+        "title": "Usuń status",
+        "confirm_description": "Czy na pewno chcesz usunąć status <0>{name}</0>? Wszystkie dane związane z tym statusem zostaną trwale usunięte. Tej operacji nie można cofnąć.",
+        "cannot_delete_default": "Nie można usunąć domyślnego statusu.",
+        "cannot_empty_group": "Grupa nie może być pusta."
+      },
+      "mark_as_default": "Ustaw jako domyślny",
+      "marking_as_default": "Ustawianie jako domyślny"
     },
     "labels": {
       "heading": "Etykiety",

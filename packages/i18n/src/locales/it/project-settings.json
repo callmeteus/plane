@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "Nessuno stato disponibile per il gruppo {groupKey}",
         "description": "Crea un nuovo stato"
-      }
+      },
+      "toast": {
+        "created_success": "Stato creato con successo.",
+        "name_exists": "Esiste già uno stato con questo nome. Riprovi con un altro nome.",
+        "create_failed": "Impossibile creare lo stato. Riprovi.",
+        "updated": "Stato aggiornato con successo.",
+        "update_name_exists": "Esiste già un altro stato con lo stesso nome. Riprovi con un altro nome.",
+        "update_failed": "Impossibile aggiornare lo stato. Riprovi.",
+        "delete_has_work_items": "Questo stato contiene alcuni elementi di lavoro. Li sposti in un altro stato per eliminarlo.",
+        "delete_failed": "Impossibile eliminare lo stato. Riprovi."
+      },
+      "delete": {
+        "title": "Elimina stato",
+        "confirm_description": "Vuole davvero eliminare lo stato <0>{name}</0>? Tutti i dati relativi allo stato verranno rimossi in modo permanente. Questa azione non può essere annullata.",
+        "cannot_delete_default": "Non è possibile eliminare lo stato predefinito.",
+        "cannot_empty_group": "Un gruppo non può essere vuoto."
+      },
+      "mark_as_default": "Imposta come predefinito",
+      "marking_as_default": "Impostazione come predefinito in corso"
     },
     "labels": {
       "heading": "Etichette",

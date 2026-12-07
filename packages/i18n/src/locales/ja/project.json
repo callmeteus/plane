@@ -413,6 +413,86 @@
           "message": "問題が発生しました。"
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "{name} をアーカイブ",
+      "restore_title": "{name} を復元",
+      "archive_description": "このプロジェクトと、その作業項目、サイクル、モジュール、ページはアーカイブされます。作業項目は検索に表示されなくなります。プロジェクトを復元できるのはプロジェクト管理者のみです。",
+      "restore_description": "プロジェクトを復元すると有効になり、プロジェクトのすべてのメンバーに表示されるようになります。続行してもよろしいですか？",
+      "archive_success_message": "{name} をアーカイブしました",
+      "archive_failed": "プロジェクトをアーカイブできませんでした。もう一度お試しください。",
+      "restore_success_message": "あなたのプロジェクトで {name} を確認できます。",
+      "restore_failed": "プロジェクトを復元できませんでした。もう一度お試しください。",
+      "restoring": "復元中"
+    },
+    "member_remove": {
+      "leave_title": "プロジェクトから退出しますか？",
+      "remove_title": "{name} を削除しますか？",
+      "leave_description": "<0>{name}</0> プロジェクトから退出してもよろしいですか？再度招待された場合や、プロジェクトが公開されている場合は、再び参加できます。",
+      "remove_description": "メンバー <0>{name}</0> を削除してもよろしいですか？このメンバーはこのプロジェクトへのアクセス権を失います。この操作は元に戻せません。",
+      "leaving": "退出中...",
+      "removing": "削除中..."
+    },
+    "member_list": {
+      "leave_failed_title": "まだこのプロジェクトから退出できません。",
+      "remove_failed_title": "まだこのプロジェクトからメンバーを削除できません。"
+    },
+    "card": {
+      "adding_to_favorites": "プロジェクトをお気に入りに追加中...",
+      "added_to_favorites": "プロジェクトをお気に入りに追加しました。",
+      "removing_from_favorites": "プロジェクトをお気に入りから削除中...",
+      "removed_from_favorites": "プロジェクトをお気に入りから削除しました。",
+      "link_copied": "プロジェクトのリンクをクリップボードにコピーしました。"
+    },
+    "filters": {
+      "access": "アクセス"
+    },
+    "form": {
+      "identifier": "識別子",
+      "name_max_length": "プロジェクト名は255文字未満にしてください"
+    },
+    "integration": {
+      "logo_alt": "{name} のロゴ",
+      "repository_synced": "{repository} をプロジェクトと正常に同期しました。",
+      "repository_sync_failed": "リポジトリをプロジェクトと同期できませんでした。もう一度お試しください。",
+      "select_repository": "リポジトリを選択"
+    },
+    "invite": {
+      "members_added": "メンバーを追加しました。",
+      "select_member_required": "メンバーを選択してください",
+      "select_role": "ロールを選択",
+      "select_role_required": "ロールを選択してください"
+    },
+    "join": {
+      "title": "プロジェクトに参加しますか？",
+      "description": "プロジェクト <0>{name}</0> に参加してもよろしいですか？続行するには、下の「プロジェクトに参加」ボタンをクリックしてください。",
+      "button": "プロジェクトに参加",
+      "joining": "参加中..."
+    },
+    "publish": {
+      "kanban": "ボード",
+      "allow_comments": "コメントを許可",
+      "allow_reactions": "リアクションを許可",
+      "allow_voting": "投票を許可",
+      "anyone_with_link": "リンクを知っている人は誰でもアクセスできます",
+      "live_on_web": "このプロジェクトはウェブで公開されました",
+      "publishing": "公開中",
+      "unpublish": "公開を停止",
+      "unpublishing": "公開を停止中",
+      "update_settings": "設定を更新",
+      "toast": {
+        "settings_updated": "公開設定を更新しました！",
+        "unpublish_failed": "プロジェクトの公開を停止中にエラーが発生しました。",
+        "select_layout": "プロジェクトを公開するには、少なくとも1つのビューレイアウトを選択してください。",
+        "link_copied": "公開したページのリンクをコピーしました。"
+      }
+    },
+    "settings": {
+      "guest_access": "ゲストへのアクセス",
+      "pro_feature": "Proの機能",
+      "members": {
+        "role_change_failed_title": "まだこのロールを変更できません。"
+      }
     }
   }
 }

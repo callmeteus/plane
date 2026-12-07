@@ -191,5 +191,148 @@
       "title": "Entdecken Sie, warum Teams zu Plane wechseln",
       "description": "Vergleichen Sie Plane mit den Tools, die Sie heute verwenden, und sehen Sie den Unterschied."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "Sie wurden eingeladen!",
+      "description": "Nehmen Sie die Einladungen an, um mit Ihrem Team zusammenzuarbeiten.",
+      "select_workspace": "Arbeitsbereich-Einladung auswählen",
+      "continue_to_workspace": "Weiter zum Arbeitsbereich",
+      "create_own_workspace": "Eigenen Arbeitsbereich erstellen",
+      "empty": "Keine Einladungen gefunden",
+      "sent_successfully": "Einladungen erfolgreich gesendet."
+    },
+    "invite_members": {
+      "title": "Teammitglieder einladen",
+      "description": "Die Arbeit in Plane funktioniert am besten mit Ihrem Team. Laden Sie sie jetzt ein, um das volle Potenzial von Plane zu nutzen."
+    },
+    "invalid_email": "Ungültige E-Mail-Adresse",
+    "not_email_address": "Das sieht nicht nach einer E-Mail-Adresse aus.",
+    "add_another": "Weitere hinzufügen",
+    "do_it_later": "Später erledigen",
+    "skip": "Überspringen",
+    "select_one": "Eine auswählen",
+    "select_one_or_more": "Eine oder mehrere auswählen",
+    "profile": {
+      "title": "Profil erstellen.",
+      "description": "So werden Sie in Plane angezeigt.",
+      "change_image": "Bild ändern",
+      "upload_image": "Bild hochladen",
+      "choose_image": "Bild auswählen",
+      "name_max_length": "Der Name darf höchstens 50 Zeichen lang sein.",
+      "name_placeholder": "Vollständigen Namen eingeben",
+      "first_name_required": "Vorname ist erforderlich",
+      "first_name_max_length": "Der Vorname darf höchstens 50 Zeichen lang sein.",
+      "last_name_required": "Nachname ist erforderlich",
+      "last_name_max_length": "Der Nachname darf höchstens 50 Zeichen lang sein.",
+      "new_password": "Neues Passwort...",
+      "role_label": "Woran arbeiten Sie gerade? Wählen Sie eine Option aus.",
+      "domain_label": "Welche Fachgebiete decken Sie ab? Wählen Sie eine oder mehrere Optionen aus.",
+      "select_at_least_one": "Bitte wählen Sie mindestens eine Option aus",
+      "marketing_consent": "Ich stimme Marketingmitteilungen von Plane zu",
+      "role_options": {
+        "individual_contributor": "Einzelbeitragender",
+        "senior_leader": "Senior-Führungskraft",
+        "manager": "Manager",
+        "executive": "Führungskraft",
+        "freelancer": "Freiberufler",
+        "student": "Student"
+      },
+      "domain_options": {
+        "engineering": "Entwicklung",
+        "product": "Produkt",
+        "marketing": "Marketing",
+        "sales": "Vertrieb",
+        "operations": "Betrieb",
+        "legal": "Recht",
+        "finance": "Finanzen",
+        "human_resources": "Personalwesen",
+        "project": "Projekt",
+        "other": "Sonstiges"
+      }
+    },
+    "password": {
+      "do_not_match": "Passwörter stimmen nicht überein",
+      "match": "Passwörter stimmen überein"
+    },
+    "toast": {
+      "profile_completed": "Profileinrichtung abgeschlossen!",
+      "profile_failed": "Profileinrichtung fehlgeschlagen. Bitte versuchen Sie es erneut!",
+      "user_details_failed": "Aktualisierung der Benutzerdaten fehlgeschlagen. Bitte versuchen Sie es erneut!",
+      "failed": "Fehlgeschlagen",
+      "finish_failed": "Onboarding konnte nicht abgeschlossen werden. Bitte versuchen Sie es später erneut."
+    },
+    "role": {
+      "title": "Welche Rolle haben Sie?",
+      "description": "Richten wir Plane passend zu Ihrer Arbeitsweise ein.",
+      "options": {
+        "product_manager": "Produktmanager",
+        "engineering_manager": "Engineering-Manager",
+        "designer": "Designer",
+        "developer": "Entwickler",
+        "founder_executive": "Gründer/Führungskraft",
+        "operations_manager": "Operations-Manager",
+        "others": "Sonstige"
+      }
+    },
+    "usecase": {
+      "title": "Was führt Sie zu Plane?",
+      "description": "Erzählen Sie uns von Ihren Zielen und der Größe Ihres Teams.",
+      "options": {
+        "roadmaps": "Produkt-Roadmaps planen und nachverfolgen",
+        "sprints": "Engineering-Sprints verwalten",
+        "cross_functional": "Bereichsübergreifende Projekte koordinieren",
+        "replace_tool": "Unser aktuelles Tool ersetzen",
+        "exploring": "Nur erkunden"
+      }
+    },
+    "workspace": {
+      "create_title": "Arbeitsbereich erstellen",
+      "join_or_create_title": "Einladungen annehmen oder Arbeitsbereich erstellen",
+      "description": "Ihre gesamte Arbeit, an einem Ort.",
+      "name_placeholder": "Namen des Arbeitsbereichs eingeben",
+      "join_existing": "Einem bestehenden Arbeitsbereich beitreten",
+      "create_new": "Neuen Arbeitsbereich erstellen",
+      "creation_restricted": "Sie haben anscheinend keine Einladungen zu einem Arbeitsbereich, und die Instanzverwaltung hat die Erstellung neuer Arbeitsbereiche eingeschränkt. Bitten Sie einen Inhaber oder Administrator eines Arbeitsbereichs, Sie einzuladen, und kehren Sie dann zu diesem Bildschirm zurück, um beizutreten."
+    },
+    "switch_account": {
+      "title": "Konto wechseln",
+      "switching": "Konto wird gewechselt...",
+      "wrong_email": "Falsche E-Mail-Adresse?",
+      "description": "Wenn Sie sich versehentlich mit <0>{email}</0> registriert haben, können Sie hier zu einem anderen Konto wechseln."
+    },
+    "tour": {
+      "welcome_title": "Willkommen bei Plane, {first_name} {last_name}",
+      "welcome_description": "Schön, dass Sie Plane ausprobieren möchten. Jetzt können Sie Ihre Projekte mühelos verwalten. Erstellen Sie zuerst ein Projekt.",
+      "take_tour": "Produkt-Tour starten",
+      "skip": "Nein danke, ich schaue mich selbst um",
+      "create_first_project": "Erstellen Sie Ihr erstes Projekt",
+      "sidebar": {
+        "title": "Los geht's!",
+        "subtitle": "Holen Sie mehr aus Plane heraus."
+      },
+      "steps": {
+        "work_items": {
+          "title": "Mit Arbeitselementen planen",
+          "description": "Das Arbeitselement ist der Grundbaustein von Plane. Die meisten Konzepte in Plane sind mit Arbeitselementen und ihren Eigenschaften verknüpft."
+        },
+        "cycles": {
+          "title": "Mit Zyklen vorankommen",
+          "description": "Zyklen helfen Ihnen und Ihrem Team, schneller voranzukommen, ähnlich wie die Sprints, die in der agilen Entwicklung häufig verwendet werden."
+        },
+        "modules": {
+          "title": "In Module aufteilen",
+          "description": "Module zerlegen Ihr großes Vorhaben in Projekte oder Funktionen, damit Sie besser organisiert arbeiten können."
+        },
+        "views": {
+          "title": "Ansichten",
+          "description": "Erstellen Sie benutzerdefinierte Filter, um nur die Arbeitselemente anzuzeigen, die für Sie wichtig sind. Speichern und teilen Sie Ihre Filter mit wenigen Klicks."
+        },
+        "pages": {
+          "title": "Mit Seiten dokumentieren",
+          "description": "Nutzen Sie Seiten, um während eines Meetings oder zu Beginn des Tages schnell Arbeitselemente festzuhalten."
+        }
+      }
+    }
   }
 }

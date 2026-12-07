@@ -191,5 +191,148 @@
       "title": "Ontdek waarom teams overstappen op Plane",
       "description": "Vergelijk Plane met de tools die je nu gebruikt en zie het verschil."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "Je bent uitgenodigd!",
+      "description": "Accepteer de uitnodigingen om samen met je team te werken.",
+      "select_workspace": "Werkruimte-uitnodiging selecteren",
+      "continue_to_workspace": "Doorgaan naar de werkruimte",
+      "create_own_workspace": "Maak je eigen werkruimte",
+      "empty": "Geen uitnodigingen gevonden",
+      "sent_successfully": "Uitnodigingen succesvol verzonden."
+    },
+    "invite_members": {
+      "title": "Nodig je teamgenoten uit",
+      "description": "Werken in Plane gaat het beste met je team. Nodig ze nu uit om het volle potentieel van Plane te benutten."
+    },
+    "invalid_email": "Ongeldig e-mailadres",
+    "not_email_address": "Dit lijkt niet op een e-mailadres.",
+    "add_another": "Nog een toevoegen",
+    "do_it_later": "Ik doe het later",
+    "skip": "Overslaan",
+    "select_one": "Kies er één",
+    "select_one_or_more": "Kies er een of meer",
+    "profile": {
+      "title": "Maak je profiel aan.",
+      "description": "Zo word je getoond in Plane.",
+      "change_image": "Afbeelding wijzigen",
+      "upload_image": "Afbeelding uploaden",
+      "choose_image": "Afbeelding kiezen",
+      "name_max_length": "De naam mag maximaal 50 tekens bevatten.",
+      "name_placeholder": "Voer je volledige naam in",
+      "first_name_required": "Voornaam is verplicht",
+      "first_name_max_length": "De voornaam mag maximaal 50 tekens bevatten.",
+      "last_name_required": "Achternaam is verplicht",
+      "last_name_max_length": "De achternaam mag maximaal 50 tekens bevatten.",
+      "new_password": "Nieuw wachtwoord...",
+      "role_label": "Aan welke rol werk je? Kies er één.",
+      "domain_label": "Wat is je vakgebied? Kies er een of meer.",
+      "select_at_least_one": "Selecteer minstens één optie",
+      "marketing_consent": "Ik ga akkoord met marketingcommunicatie van Plane",
+      "role_options": {
+        "individual_contributor": "Individuele bijdrager",
+        "senior_leader": "Senior leider",
+        "manager": "Manager",
+        "executive": "Directeur",
+        "freelancer": "Freelancer",
+        "student": "Student"
+      },
+      "domain_options": {
+        "engineering": "Engineering",
+        "product": "Product",
+        "marketing": "Marketing",
+        "sales": "Sales",
+        "operations": "Operations",
+        "legal": "Juridisch",
+        "finance": "Financiën",
+        "human_resources": "Human resources",
+        "project": "Project",
+        "other": "Overig"
+      }
+    },
+    "password": {
+      "do_not_match": "Wachtwoorden komen niet overeen",
+      "match": "Wachtwoorden komen overeen"
+    },
+    "toast": {
+      "profile_completed": "Profielinstelling voltooid!",
+      "profile_failed": "Profielinstelling mislukt. Probeer het opnieuw!",
+      "user_details_failed": "Gebruikersgegevens bijwerken mislukt. Probeer het opnieuw!",
+      "failed": "Mislukt",
+      "finish_failed": "Onboarding kon niet worden voltooid. Probeer het later opnieuw."
+    },
+    "role": {
+      "title": "Wat is je rol?",
+      "description": "Laten we Plane instellen op basis van hoe jij werkt.",
+      "options": {
+        "product_manager": "Productmanager",
+        "engineering_manager": "Engineering manager",
+        "designer": "Designer",
+        "developer": "Developer",
+        "founder_executive": "Oprichter/Directeur",
+        "operations_manager": "Operations manager",
+        "others": "Overige"
+      }
+    },
+    "usecase": {
+      "title": "Wat brengt je naar Plane?",
+      "description": "Vertel ons over je doelen en de grootte van je team.",
+      "options": {
+        "roadmaps": "Productroadmaps plannen en bijhouden",
+        "sprints": "Engineering-sprints beheren",
+        "cross_functional": "Interdisciplinaire projecten coördineren",
+        "replace_tool": "Ons huidige hulpmiddel vervangen",
+        "exploring": "Gewoon aan het verkennen"
+      }
+    },
+    "workspace": {
+      "create_title": "Maak je werkruimte",
+      "join_or_create_title": "Uitnodigingen accepteren of een werkruimte maken",
+      "description": "Al je werk, samen.",
+      "name_placeholder": "Voer de naam van de werkruimte in",
+      "join_existing": "Deelnemen aan een bestaande werkruimte",
+      "create_new": "Nieuwe werkruimte maken",
+      "creation_restricted": "Het lijkt erop dat je geen uitnodigingen voor een werkruimte hebt en dat de beheerder van de instantie het maken van nieuwe werkruimten heeft beperkt. Vraag een eigenaar of beheerder van een werkruimte om je uit te nodigen en kom dan terug naar dit scherm om je aan te sluiten."
+    },
+    "switch_account": {
+      "title": "Account wisselen",
+      "switching": "Wisselen...",
+      "wrong_email": "Verkeerd e-mailadres?",
+      "description": "Als je je per ongeluk hebt aangemeld met <0>{email}</0>, kun je hier naar een ander account wisselen."
+    },
+    "tour": {
+      "welcome_title": "Welkom bij Plane, {first_name} {last_name}",
+      "welcome_description": "Fijn dat je Plane wilt proberen. Je kunt nu moeiteloos je projecten beheren. Begin met het aanmaken van een project.",
+      "take_tour": "Start de producttour",
+      "skip": "Nee bedankt, ik kijk zelf wel rond",
+      "create_first_project": "Maak je eerste project aan",
+      "sidebar": {
+        "title": "Aan de slag!",
+        "subtitle": "Haal meer uit Plane."
+      },
+      "steps": {
+        "work_items": {
+          "title": "Plannen met werkitems",
+          "description": "Het werkitem is de bouwsteen van Plane. De meeste concepten in Plane zijn gekoppeld aan werkitems en hun eigenschappen."
+        },
+        "cycles": {
+          "title": "Vooruitgang boeken met cycli",
+          "description": "Cycli helpen jou en je team sneller vooruitgang te boeken, net als de sprints die vaak in agile ontwikkeling worden gebruikt."
+        },
+        "modules": {
+          "title": "Opdelen in modules",
+          "description": "Modules delen je grote project op in kleinere projecten of functies, zodat je beter georganiseerd kunt werken."
+        },
+        "views": {
+          "title": "Weergaven",
+          "description": "Maak aangepaste filters om alleen de werkitems te tonen die voor jou belangrijk zijn. Sla je filters op en deel ze met een paar klikken."
+        },
+        "pages": {
+          "title": "Documenteren met pagina's",
+          "description": "Gebruik pagina's om snel werkitems vast te leggen tijdens een vergadering of aan het begin van de dag."
+        }
+      }
+    }
   }
 }

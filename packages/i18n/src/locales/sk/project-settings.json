@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "Žiadne stavy pre skupinu {groupKey}",
         "description": "Vytvorte nový stav"
-      }
+      },
+      "toast": {
+        "created_success": "Stav bol úspešne vytvorený.",
+        "name_exists": "Stav s týmto názvom už existuje. Skúste prosím iný názov.",
+        "create_failed": "Stav sa nepodarilo vytvoriť. Skúste to prosím znova.",
+        "updated": "Stav bol úspešne aktualizovaný.",
+        "update_name_exists": "Iný stav s týmto názvom už existuje. Skúste prosím iný názov.",
+        "update_failed": "Stav sa nepodarilo aktualizovať. Skúste to prosím znova.",
+        "delete_has_work_items": "Tento stav obsahuje pracovné položky. Ak chcete stav odstrániť, presuňte ich do iného stavu.",
+        "delete_failed": "Stav sa nepodarilo odstrániť. Skúste to prosím znova."
+      },
+      "delete": {
+        "title": "Odstrániť stav",
+        "confirm_description": "Naozaj chcete odstrániť stav <0>{name}</0>? Všetky údaje súvisiace so stavom budú natrvalo odstránené. Túto akciu nie je možné vrátiť späť.",
+        "cannot_delete_default": "Predvolený stav nie je možné odstrániť.",
+        "cannot_empty_group": "Skupina nemôže byť prázdna."
+      },
+      "mark_as_default": "Nastaviť ako predvolený",
+      "marking_as_default": "Nastavovanie ako predvolený"
     },
     "labels": {
       "heading": "Štítky",

@@ -413,6 +413,86 @@
           "message": "Er is iets misgegaan."
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "{name} archiveren",
+      "restore_title": "{name} herstellen",
+      "archive_description": "Dit project en de bijbehorende werkitems, cycli, modules en pagina's worden gearchiveerd. De werkitems verschijnen niet meer in zoekresultaten. Alleen projectbeheerders kunnen het project herstellen.",
+      "restore_description": "Door een project te herstellen, wordt het geactiveerd en zichtbaar voor alle leden van het project. Weet je zeker dat je wilt doorgaan?",
+      "archive_success_message": "{name} is succesvol gearchiveerd",
+      "archive_failed": "Het project kon niet worden gearchiveerd. Probeer het opnieuw.",
+      "restore_success_message": "Je vindt {name} in je projecten.",
+      "restore_failed": "Het project kon niet worden hersteld. Probeer het opnieuw.",
+      "restoring": "Herstellen"
+    },
+    "member_remove": {
+      "leave_title": "Project verlaten?",
+      "remove_title": "{name} verwijderen?",
+      "leave_description": "Weet je zeker dat je het project <0>{name}</0> wilt verlaten? Je kunt je opnieuw aansluiten als je opnieuw wordt uitgenodigd of als het project openbaar is.",
+      "remove_description": "Weet je zeker dat je het lid <0>{name}</0> wilt verwijderen? Dit lid heeft daarna geen toegang meer tot dit project. Deze actie kan niet ongedaan worden gemaakt.",
+      "leaving": "Verlaten...",
+      "removing": "Verwijderen..."
+    },
+    "member_list": {
+      "leave_failed_title": "Je kunt dit project nog niet verlaten.",
+      "remove_failed_title": "Je kunt dit lid nog niet uit het project verwijderen."
+    },
+    "card": {
+      "adding_to_favorites": "Project wordt aan favorieten toegevoegd...",
+      "added_to_favorites": "Project toegevoegd aan favorieten.",
+      "removing_from_favorites": "Project wordt uit favorieten verwijderd...",
+      "removed_from_favorites": "Project verwijderd uit favorieten.",
+      "link_copied": "Projectlink gekopieerd naar het klembord."
+    },
+    "filters": {
+      "access": "Toegang"
+    },
+    "form": {
+      "identifier": "Identificatie",
+      "name_max_length": "De projectnaam moet minder dan 255 tekens bevatten"
+    },
+    "integration": {
+      "logo_alt": "{name}-logo",
+      "repository_synced": "{repository} is succesvol gesynchroniseerd met het project.",
+      "repository_sync_failed": "De repository kon niet met het project worden gesynchroniseerd. Probeer het opnieuw.",
+      "select_repository": "Repository selecteren"
+    },
+    "invite": {
+      "members_added": "Leden succesvol toegevoegd.",
+      "select_member_required": "Selecteer een lid",
+      "select_role": "Rol selecteren",
+      "select_role_required": "Selecteer een rol"
+    },
+    "join": {
+      "title": "Deelnemen aan project?",
+      "description": "Weet je zeker dat je aan het project <0>{name}</0> wilt deelnemen? Klik hieronder op de knop 'Deelnemen aan project' om door te gaan.",
+      "button": "Deelnemen aan project",
+      "joining": "Deelnemen..."
+    },
+    "publish": {
+      "kanban": "Bord",
+      "allow_comments": "Opmerkingen toestaan",
+      "allow_reactions": "Reacties toestaan",
+      "allow_voting": "Stemmen toestaan",
+      "anyone_with_link": "Iedereen met de link heeft toegang",
+      "live_on_web": "Dit project staat nu live op het web",
+      "publishing": "Publiceren bezig",
+      "unpublish": "Publicatie ongedaan maken",
+      "unpublishing": "Publicatie ongedaan maken bezig",
+      "update_settings": "Instellingen bijwerken",
+      "toast": {
+        "settings_updated": "Publicatie-instellingen succesvol bijgewerkt!",
+        "unpublish_failed": "Er is iets misgegaan bij het ongedaan maken van de publicatie van het project.",
+        "select_layout": "Selecteer minstens één weergave om het project te publiceren.",
+        "link_copied": "Link van de gepubliceerde pagina succesvol gekopieerd."
+      }
+    },
+    "settings": {
+      "guest_access": "Gasttoegang",
+      "pro_feature": "Pro-functie",
+      "members": {
+        "role_change_failed_title": "Je kunt deze rol nog niet wijzigen."
+      }
     }
   }
 }

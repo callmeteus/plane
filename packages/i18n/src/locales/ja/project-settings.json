@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "{groupKey}グループのステータスがありません",
         "description": "新しいステータスを作成してください"
-      }
+      },
+      "toast": {
+        "created_success": "ステートを作成しました。",
+        "name_exists": "同じ名前のステートがすでに存在します。別の名前で再度お試しください。",
+        "create_failed": "ステートを作成できませんでした。もう一度お試しください。",
+        "updated": "ステートを更新しました。",
+        "update_name_exists": "同じ名前の別のステートが存在します。別の名前で再度お試しください。",
+        "update_failed": "ステートを更新できませんでした。もう一度お試しください。",
+        "delete_has_work_items": "このステートには作業項目が含まれています。このステートを削除するには、作業項目を別のステートに移動してください。",
+        "delete_failed": "ステートを削除できませんでした。もう一度お試しください。"
+      },
+      "delete": {
+        "title": "ステートを削除",
+        "confirm_description": "ステート <0>{name}</0> を削除してもよろしいですか？このステートに関連するすべてのデータが完全に削除されます。この操作は元に戻せません。",
+        "cannot_delete_default": "デフォルトのステートは削除できません。",
+        "cannot_empty_group": "グループを空にすることはできません。"
+      },
+      "mark_as_default": "デフォルトに設定",
+      "marking_as_default": "デフォルトに設定中"
     },
     "labels": {
       "heading": "ラベル",

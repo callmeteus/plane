@@ -22,7 +22,7 @@ import { EUserProjectRoles, EUserWorkspaceRoles } from "@plane/types";
 
 interface IRoleOption {
   value: string;
-  label: string;
+  i18n_label: string;
 }
 
 type Props = {
@@ -32,16 +32,16 @@ type Props = {
 };
 
 const PROJECT_ROLE_OPTIONS: IRoleOption[] = [
-  { value: String(EUserProjectRoles.ADMIN), label: "Admin" },
-  { value: String(EUserProjectRoles.MEMBER), label: "Member" },
-  { value: String(EUserProjectRoles.GUEST), label: "Guest" },
+  { value: String(EUserProjectRoles.ADMIN), i18n_label: "role_details.admin.title" },
+  { value: String(EUserProjectRoles.MEMBER), i18n_label: "role_details.member.title" },
+  { value: String(EUserProjectRoles.GUEST), i18n_label: "role_details.guest.title" },
 ];
 
 const WORKSPACE_ROLE_OPTIONS: IRoleOption[] = [
-  { value: String(EUserWorkspaceRoles.ADMIN), label: "Admin" },
-  { value: String(EUserWorkspaceRoles.MEMBER), label: "Member" },
-  { value: String(EUserWorkspaceRoles.GUEST), label: "Guest" },
-  { value: "suspended", label: "Suspended" },
+  { value: String(EUserWorkspaceRoles.ADMIN), i18n_label: "role_details.admin.title" },
+  { value: String(EUserWorkspaceRoles.MEMBER), i18n_label: "role_details.member.title" },
+  { value: String(EUserWorkspaceRoles.GUEST), i18n_label: "role_details.guest.title" },
+  { value: "suspended", i18n_label: "workspace_settings.settings.members.suspended" },
 ];
 
 // Dropdown component for member list filters
@@ -73,11 +73,13 @@ export const MemberListFiltersDropdown = observer(function MemberListFiltersDrop
       </div>
       <MenuContent side="bottom" align="start">
         <MenuGroup>
-          <MenuLabel meta={appliedFiltersCount > 0 ? String(appliedFiltersCount) : undefined}>Roles</MenuLabel>
+          <MenuLabel meta={appliedFiltersCount > 0 ? String(appliedFiltersCount) : undefined}>
+            {t("workspace_settings.settings.billing_and_plans.comparison.roles")}
+          </MenuLabel>
           {roleOptions.map((role) => (
             <MenuCheckboxItem
               key={`role-${role.value}`}
-              label={role.label}
+              label={t(role.i18n_label)}
               checked={appliedFilterSet.has(role.value)}
               onCheckedChange={() => handleUpdate(role.value)}
             />

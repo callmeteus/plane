@@ -191,5 +191,148 @@
       "title": "팀이 Plane으로 전환하는 이유 알아보기",
       "description": "오늘 사용하는 도구와 Plane을 비교하고 차이점을 확인하세요."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "초대받으셨습니다!",
+      "description": "팀과 함께 협업하려면 초대를 수락하세요.",
+      "select_workspace": "워크스페이스 초대 선택",
+      "continue_to_workspace": "워크스페이스로 계속",
+      "create_own_workspace": "나만의 워크스페이스 만들기",
+      "empty": "초대를 찾을 수 없습니다",
+      "sent_successfully": "초대를 성공적으로 보냈습니다."
+    },
+    "invite_members": {
+      "title": "팀원 초대하기",
+      "description": "Plane은 팀과 함께할 때 가장 효과적입니다. 지금 초대해서 Plane의 잠재력을 최대한 활용해 보세요."
+    },
+    "invalid_email": "잘못된 이메일 ID입니다",
+    "not_email_address": "이메일 주소처럼 보이지 않습니다.",
+    "add_another": "다른 항목 추가",
+    "do_it_later": "나중에 할게요",
+    "skip": "건너뛰기",
+    "select_one": "하나를 선택하세요",
+    "select_one_or_more": "하나 이상 선택하세요",
+    "profile": {
+      "title": "프로필을 만들어 보세요.",
+      "description": "Plane에서 이렇게 표시돼요.",
+      "change_image": "이미지 변경",
+      "upload_image": "이미지 업로드",
+      "choose_image": "이미지 선택",
+      "name_max_length": "이름은 50자 이내여야 합니다.",
+      "name_placeholder": "전체 이름을 입력하세요",
+      "first_name_required": "이름은 필수입니다",
+      "first_name_max_length": "이름은 50자 이내여야 합니다.",
+      "last_name_required": "성은 필수입니다",
+      "last_name_max_length": "성은 50자 이내여야 합니다.",
+      "new_password": "새 비밀번호...",
+      "role_label": "어떤 역할로 일하고 계신가요? 하나를 선택하세요.",
+      "domain_label": "어떤 분야의 전문성을 가지고 계신가요? 하나 이상 선택하세요.",
+      "select_at_least_one": "하나 이상의 옵션을 선택하세요",
+      "marketing_consent": "Plane의 마케팅 정보 수신에 동의합니다",
+      "role_options": {
+        "individual_contributor": "개인 기여자",
+        "senior_leader": "시니어 리더",
+        "manager": "매니저",
+        "executive": "임원",
+        "freelancer": "프리랜서",
+        "student": "학생"
+      },
+      "domain_options": {
+        "engineering": "엔지니어링",
+        "product": "프로덕트",
+        "marketing": "마케팅",
+        "sales": "영업",
+        "operations": "운영",
+        "legal": "법무",
+        "finance": "재무",
+        "human_resources": "인사",
+        "project": "프로젝트",
+        "other": "기타"
+      }
+    },
+    "password": {
+      "do_not_match": "비밀번호가 일치하지 않습니다",
+      "match": "비밀번호가 일치합니다"
+    },
+    "toast": {
+      "profile_completed": "프로필 설정이 완료되었습니다!",
+      "profile_failed": "프로필 설정에 실패했습니다. 다시 시도하세요!",
+      "user_details_failed": "사용자 정보 업데이트에 실패했습니다. 다시 시도하세요!",
+      "failed": "실패",
+      "finish_failed": "온보딩을 완료하지 못했습니다. 나중에 다시 시도하세요."
+    },
+    "role": {
+      "title": "담당하고 계신 역할은 무엇인가요?",
+      "description": "업무 방식에 맞게 Plane을 설정해 볼까요?",
+      "options": {
+        "product_manager": "프로덕트 매니저",
+        "engineering_manager": "엔지니어링 매니저",
+        "designer": "디자이너",
+        "developer": "개발자",
+        "founder_executive": "창업자/임원",
+        "operations_manager": "운영 매니저",
+        "others": "기타"
+      }
+    },
+    "usecase": {
+      "title": "Plane을 사용하게 된 이유는 무엇인가요?",
+      "description": "목표와 팀 규모를 알려 주세요.",
+      "options": {
+        "roadmaps": "프로덕트 로드맵 계획 및 추적",
+        "sprints": "엔지니어링 스프린트 관리",
+        "cross_functional": "부서 간 프로젝트 조율",
+        "replace_tool": "현재 도구 대체하기",
+        "exploring": "그냥 둘러보는 중이에요"
+      }
+    },
+    "workspace": {
+      "create_title": "워크스페이스 만들기",
+      "join_or_create_title": "초대를 수락하거나 워크스페이스를 만드세요",
+      "description": "모든 업무를 한곳에서.",
+      "name_placeholder": "워크스페이스 이름 입력",
+      "join_existing": "기존 워크스페이스 참여",
+      "create_new": "새 워크스페이스 만들기",
+      "creation_restricted": "워크스페이스 초대가 없고, 인스턴스 관리자가 새 워크스페이스 생성을 제한한 것 같습니다. 워크스페이스 소유자나 관리자에게 초대를 요청한 뒤 이 화면으로 돌아와 참여하세요."
+    },
+    "switch_account": {
+      "title": "계정 전환",
+      "switching": "전환 중...",
+      "wrong_email": "잘못된 이메일 주소인가요?",
+      "description": "실수로 <0>{email}</0> 계정에 가입했다면 여기에서 다른 계정으로 전환할 수 있습니다."
+    },
+    "tour": {
+      "welcome_title": "Plane에 오신 것을 환영합니다, {first_name} {last_name}님",
+      "welcome_description": "Plane을 선택해 주셔서 감사합니다. 이제 쉽게 프로젝트를 관리할 수 있어요. 프로젝트를 만들어 시작해 보세요.",
+      "take_tour": "제품 투어 시작하기",
+      "skip": "괜찮아요. 직접 둘러볼게요",
+      "create_first_project": "첫 프로젝트 만들기",
+      "sidebar": {
+        "title": "시작해 볼까요!",
+        "subtitle": "Plane을 최대한 활용해 보세요."
+      },
+      "steps": {
+        "work_items": {
+          "title": "작업 항목으로 계획 세우기",
+          "description": "작업 항목은 Plane의 기본 구성 요소예요. Plane의 대부분의 개념은 작업 항목과 그 속성에 연결되어 있어요."
+        },
+        "cycles": {
+          "title": "사이클로 진행하기",
+          "description": "사이클은 애자일 개발에서 흔히 쓰는 스프린트처럼, 여러분과 팀이 더 빠르게 나아갈 수 있도록 도와줘요."
+        },
+        "modules": {
+          "title": "모듈로 나누기",
+          "description": "모듈을 사용하면 큰 작업을 프로젝트나 기능 같은 작은 단위로 나눠서 더 체계적으로 관리할 수 있어요."
+        },
+        "views": {
+          "title": "보기",
+          "description": "나에게 중요한 작업 항목만 보이도록 사용자 지정 필터를 만들어 보세요. 몇 번의 클릭으로 필터를 저장하고 공유할 수 있어요."
+        },
+        "pages": {
+          "title": "페이지로 문서 작성하기",
+          "description": "회의 중이거나 하루를 시작할 때 페이지에 작업 항목을 빠르게 적어 두세요."
+        }
+      }
+    }
   }
 }

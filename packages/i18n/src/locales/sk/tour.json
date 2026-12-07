@@ -191,5 +191,148 @@
       "title": "Objavte, prečo tímy prechádzajú na Plane",
       "description": "Porovnajte Plane s nástrojmi, ktoré dnes používate a uvidíte rozdiel."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "Bola vám odoslaná pozvánka!",
+      "description": "Prijmite pozvánky a spolupracujte so svojím tímom.",
+      "select_workspace": "Vyberte pozvánku do pracovného priestoru",
+      "continue_to_workspace": "Pokračovať do pracovného priestoru",
+      "create_own_workspace": "Vytvoriť vlastný pracovný priestor",
+      "empty": "Nenašli sa žiadne pozvánky",
+      "sent_successfully": "Pozvánky boli úspešne odoslané."
+    },
+    "invite_members": {
+      "title": "Pozvite členov tímu",
+      "description": "Práca v Plane je najefektívnejšia so spoločným tímom. Pozvite kolegov ešte teraz a naplno využite možnosti Plane."
+    },
+    "invalid_email": "Neplatné ID e-mailu",
+    "not_email_address": "Toto nevyzerá ako e-mailová adresa.",
+    "add_another": "Pridať ďalší",
+    "do_it_later": "Urobím to neskôr",
+    "skip": "Preskočiť",
+    "select_one": "Vyberte jednu možnosť",
+    "select_one_or_more": "Vyberte jednu alebo viac možností",
+    "profile": {
+      "title": "Vytvorte si svoj profil.",
+      "description": "Takto sa zobrazíte v Plane.",
+      "change_image": "Zmeniť obrázok",
+      "upload_image": "Nahrať obrázok",
+      "choose_image": "Vybrať obrázok",
+      "name_max_length": "Názov môže mať najviac 50 znakov.",
+      "name_placeholder": "Zadajte celé meno",
+      "first_name_required": "Meno je povinné",
+      "first_name_max_length": "Meno môže mať najviac 50 znakov.",
+      "last_name_required": "Priezvisko je povinné",
+      "last_name_max_length": "Priezvisko môže mať najviac 50 znakov.",
+      "new_password": "Nové heslo...",
+      "role_label": "Akú rolu zastávate? Vyberte jednu.",
+      "domain_label": "Aká je vaša odbornosť? Vyberte jednu alebo viac.",
+      "select_at_least_one": "Vyberte aspoň jednu možnosť",
+      "marketing_consent": "Súhlasím s prijímaním marketingových správ od Plane",
+      "role_options": {
+        "individual_contributor": "Individuálny prispievateľ",
+        "senior_leader": "Senior vedúci",
+        "manager": "Manažér",
+        "executive": "Vedúci pracovník",
+        "freelancer": "Freelancer",
+        "student": "Študent"
+      },
+      "domain_options": {
+        "engineering": "Vývoj",
+        "product": "Produkt",
+        "marketing": "Marketing",
+        "sales": "Predaj",
+        "operations": "Prevádzka",
+        "legal": "Právo",
+        "finance": "Financie",
+        "human_resources": "Ľudské zdroje",
+        "project": "Projekt",
+        "other": "Iné"
+      }
+    },
+    "password": {
+      "do_not_match": "Heslá sa nezhodujú",
+      "match": "Heslá sa zhodujú"
+    },
+    "toast": {
+      "profile_completed": "Nastavenie profilu dokončené!",
+      "profile_failed": "Nastavenie profilu zlyhalo. Skúste to prosím znova!",
+      "user_details_failed": "Aktualizácia údajov používateľa zlyhala. Skúste to prosím znova!",
+      "failed": "Zlyhalo",
+      "finish_failed": "Úvodné nastavenie sa nepodarilo dokončiť. Skúste to prosím neskôr."
+    },
+    "role": {
+      "title": "Aká je vaša rola?",
+      "description": "Nastavíme Plane podľa toho, ako pracujete.",
+      "options": {
+        "product_manager": "Product manager",
+        "engineering_manager": "Engineering manager",
+        "designer": "Dizajnér",
+        "developer": "Vývojár",
+        "founder_executive": "Zakladateľ/vedúci",
+        "operations_manager": "Operations manager",
+        "others": "Ostatní"
+      }
+    },
+    "usecase": {
+      "title": "Čo vás priviedlo k Plane?",
+      "description": "Povedzte nám svoje ciele a veľkosť tímu.",
+      "options": {
+        "roadmaps": "Plánovať a sledovať produktové roadmapy",
+        "sprints": "Spravovať vývojové šprinty",
+        "cross_functional": "Koordinovať medzifunkčné projekty",
+        "replace_tool": "Nahradiť náš súčasný nástroj",
+        "exploring": "Iba sa obzerám"
+      }
+    },
+    "workspace": {
+      "create_title": "Vytvorte pracovný priestor",
+      "join_or_create_title": "Prijmite pozvánky alebo vytvorte pracovný priestor",
+      "description": "Celá vaša práca na jednom mieste.",
+      "name_placeholder": "Zadajte názov pracovného priestoru",
+      "join_existing": "Pripojiť sa k existujúcemu pracovnému priestoru",
+      "create_new": "Vytvoriť nový pracovný priestor",
+      "creation_restricted": "Zdá sa, že nemáte žiadne pozvánky do pracovného priestoru a správca inštancie obmedzil vytváranie nových pracovných priestorov. Požiadajte vlastníka alebo správcu pracovného priestoru, aby vás pozval, a potom sa na tejto obrazovke vráťte a pripojte sa."
+    },
+    "switch_account": {
+      "title": "Prepnúť účet",
+      "switching": "Prepínanie účtu...",
+      "wrong_email": "Nesprávna e-mailová adresa?",
+      "description": "Ak ste sa omylom zaregistrovali s <0>{email}</0>, môžete tu prepnúť na iný účet."
+    },
+    "tour": {
+      "welcome_title": "Vitajte v Plane, {first_name} {last_name}!",
+      "welcome_description": "Tešíme sa, že ste sa rozhodli vyskúšať Plane. Teraz môžete ľahko spravovať svoje projekty. Začnite vytvorením projektu.",
+      "take_tour": "Spustiť prehliadku produktu",
+      "skip": "Nie, ďakujem. Preskúmam to sám",
+      "create_first_project": "Vytvorte prvý projekt",
+      "sidebar": {
+        "title": "Poďme na to!",
+        "subtitle": "Využite Plane naplno."
+      },
+      "steps": {
+        "work_items": {
+          "title": "Plánujte s pracovnými položkami",
+          "description": "Pracovná položka je základným stavebným kameňom Plane. Väčšina pojmov v Plane súvisí s pracovnými položkami a ich vlastnosťami."
+        },
+        "cycles": {
+          "title": "Postupujte vpred s cyklami",
+          "description": "Cykly vám a vášmu tímu pomôžu postupovať rýchlejšie, podobne ako šprinty bežne používané v agilnom vývoji."
+        },
+        "modules": {
+          "title": "Rozdeľte na moduly",
+          "description": "Moduly rozdelia váš veľký projekt na menšie projekty alebo funkcie, aby ste mohli lepšie organizovať prácu."
+        },
+        "views": {
+          "title": "Pohľady",
+          "description": "Vytvorte si vlastné filtre, ktoré zobrazia len pracovné položky, na ktorých vám záleží. Filtre uložte a zdieľajte niekoľkými kliknutiami."
+        },
+        "pages": {
+          "title": "Dokumentujte pomocou stránok",
+          "description": "Použite stránky na rýchle poznámky k pracovným položkám počas stretnutia alebo na začiatku dňa."
+        }
+      }
+    }
   }
 }

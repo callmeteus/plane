@@ -101,13 +101,14 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
     const payload = { ...formData };
 
     await bulkAddMembersToProject(workspaceSlug.toString(), projectId.toString(), payload)
+      // oxlint-disable-next-line promise/always-return
       .then(() => {
         if (onSuccess) onSuccess();
         onClose();
         setToast({
-          title: "Success!",
+          title: t("toast.success"),
           type: "success",
-          message: "Members added successfully.",
+          message: t("project.invite.members_added"),
         });
       })
       .catch((error) => {
@@ -199,14 +200,14 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                       <Controller
                         control={control}
                         name={`members.${index}.member_id`}
-                        rules={{ required: "Please select a member" }}
+                        rules={{ required: t("project.invite.select_member_required") }}
                         render={({ field: { value, onChange } }) => (
                           <MemberSelect
                             value={value || null}
                             onChange={(val: string) => handleMemberChange(index, val, onChange)}
                             variant="select-lg"
                             memberIds={uninvitedPeople}
-                            placeholder="Select co-worker"
+                            placeholder={t("project_settings.members.invite_members.select_co_worker")}
                           />
                         )}
                       />
@@ -222,7 +223,7 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                         <Controller
                           name={`members.${index}.role`}
                           control={control}
-                          rules={{ required: "Select Role" }}
+                          rules={{ required: t("project.invite.select_role_required") }}
                           render={({ field: { value, onChange } }) => {
                             const roleOptions = getRoleOptions(watch(`members.${index}.member_id`));
                             return (
@@ -233,17 +234,17 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                                   onChange={(key) => onChange(parseInt(key))}
                                   getOptionValue={(role) => String(role.key)}
                                   getOptionLabel={(role) => role.label}
-                                  placeholder="Select role"
+                                  placeholder={t("project.invite.select_role")}
                                   showSearch={false}
                                   pinSelected={false}
                                 >
                                   <Select.Trigger<TRoleOption>
                                     variant="pill-md"
                                     appendIcon={<ChevronDownOutline />}
-                                    tooltip={{ emptyContent: "Select role" }}
+                                    tooltip={{ emptyContent: t("project.invite.select_role") }}
                                   >
                                     <span className="min-w-0 grow truncate text-left capitalize">
-                                      {value ? ROLE[value] : "Select role"}
+                                      {value ? ROLE[value] : t("project.invite.select_role")}
                                     </span>
                                   </Select.Trigger>
                                 </Select>

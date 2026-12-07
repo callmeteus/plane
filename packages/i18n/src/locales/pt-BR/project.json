@@ -413,6 +413,86 @@
           "message": "Algo deu errado."
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "Arquivar {name}",
+      "restore_title": "Restaurar {name}",
+      "archive_description": "Este projeto e os seus itens de trabalho, ciclos, módulos e páginas serão arquivados. Os itens de trabalho não aparecerão na busca. Apenas administradores do projeto podem restaurá-lo.",
+      "restore_description": "Restaurar um projeto o ativa e a torna visível para todos os membros do projeto. Tem certeza de que deseja continuar?",
+      "archive_success_message": "{name} foi arquivado com sucesso",
+      "archive_failed": "Não foi possível arquivar o projeto. Tente novamente.",
+      "restore_success_message": "Você pode encontrar {name} nos seus projetos.",
+      "restore_failed": "Não foi possível restaurar o projeto. Tente novamente.",
+      "restoring": "Restaurando"
+    },
+    "member_remove": {
+      "leave_title": "Sair do projeto?",
+      "remove_title": "Remover {name}?",
+      "leave_description": "Tem certeza de que deseja sair do projeto <0>{name}</0>? Você poderá entrar novamente se for convidado ou se o projeto for público.",
+      "remove_description": "Tem certeza de que deseja remover o membro <0>{name}</0>? Ele não terá mais acesso a este projeto. Esta ação não pode ser desfeita.",
+      "leaving": "Saindo...",
+      "removing": "Removendo..."
+    },
+    "member_list": {
+      "leave_failed_title": "Você ainda não pode sair deste projeto.",
+      "remove_failed_title": "Você ainda não pode remover o membro deste projeto."
+    },
+    "card": {
+      "adding_to_favorites": "Adicionando projeto aos favoritos...",
+      "added_to_favorites": "Projeto adicionado aos favoritos.",
+      "removing_from_favorites": "Removendo projeto dos favoritos...",
+      "removed_from_favorites": "Projeto removido dos favoritos.",
+      "link_copied": "Link do projeto copiado para a área de transferência."
+    },
+    "filters": {
+      "access": "Acesso"
+    },
+    "form": {
+      "identifier": "Identificador",
+      "name_max_length": "O nome do projeto deve ter menos de 255 caracteres"
+    },
+    "integration": {
+      "logo_alt": "Logo de {name}",
+      "repository_synced": "{repository} sincronizado com o projeto com sucesso.",
+      "repository_sync_failed": "Não foi possível sincronizar o repositório com o projeto. Tente novamente.",
+      "select_repository": "Selecionar repositório"
+    },
+    "invite": {
+      "members_added": "Membros adicionados com sucesso.",
+      "select_member_required": "Selecione um membro",
+      "select_role": "Selecionar função",
+      "select_role_required": "Selecione uma função"
+    },
+    "join": {
+      "title": "Entrar no projeto?",
+      "description": "Tem certeza de que deseja entrar no projeto <0>{name}</0>? Clique no botão 'Entrar no projeto' abaixo para continuar.",
+      "button": "Entrar no projeto",
+      "joining": "Entrando..."
+    },
+    "publish": {
+      "kanban": "Quadro",
+      "allow_comments": "Permitir comentários",
+      "allow_reactions": "Permitir reações",
+      "allow_voting": "Permitir votação",
+      "anyone_with_link": "Qualquer pessoa com o link pode acessar",
+      "live_on_web": "Este projeto agora está disponível na web",
+      "publishing": "Publicando",
+      "unpublish": "Cancelar publicação",
+      "unpublishing": "Cancelando publicação",
+      "update_settings": "Atualizar configurações",
+      "toast": {
+        "settings_updated": "Configurações de publicação atualizadas com sucesso!",
+        "unpublish_failed": "Algo deu errado ao cancelar a publicação do projeto.",
+        "select_layout": "Selecione pelo menos um layout de visualização para publicar o projeto.",
+        "link_copied": "Link da página publicada copiado com sucesso."
+      }
+    },
+    "settings": {
+      "guest_access": "Acesso de convidado",
+      "pro_feature": "Recurso Pro",
+      "members": {
+        "role_change_failed_title": "Você ainda não pode alterar esta função."
+      }
     }
   }
 }

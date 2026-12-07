@@ -413,6 +413,86 @@
           "message": "Terjadi kesalahan."
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "Arsipkan {name}",
+      "restore_title": "Pulihkan {name}",
+      "archive_description": "Proyek ini beserta item kerja, siklus, modul, dan halamannya akan diarsipkan. Item kerjanya tidak akan muncul dalam pencarian. Hanya admin proyek yang dapat memulihkan proyek.",
+      "restore_description": "Memulihkan proyek akan mengaktifkannya dan membuatnya terlihat oleh semua anggota proyek. Apakah Anda yakin ingin melanjutkan?",
+      "archive_success_message": "{name} berhasil diarsipkan",
+      "archive_failed": "Proyek tidak dapat diarsipkan. Silakan coba lagi.",
+      "restore_success_message": "Anda dapat menemukan {name} di proyek Anda.",
+      "restore_failed": "Proyek tidak dapat dipulihkan. Silakan coba lagi.",
+      "restoring": "Memulihkan"
+    },
+    "member_remove": {
+      "leave_title": "Keluar dari proyek?",
+      "remove_title": "Hapus {name}?",
+      "leave_description": "Apakah Anda yakin ingin keluar dari proyek <0>{name}</0>? Anda dapat bergabung kembali jika diundang lagi atau jika proyeknya publik.",
+      "remove_description": "Apakah Anda yakin ingin menghapus anggota <0>{name}</0>? Anggota tersebut tidak akan lagi memiliki akses ke proyek ini. Tindakan ini tidak dapat dibatalkan.",
+      "leaving": "Keluar...",
+      "removing": "Menghapus..."
+    },
+    "member_list": {
+      "leave_failed_title": "Anda belum dapat keluar dari proyek ini.",
+      "remove_failed_title": "Anda belum dapat menghapus anggota ini dari proyek."
+    },
+    "card": {
+      "adding_to_favorites": "Menambahkan proyek ke favorit...",
+      "added_to_favorites": "Proyek ditambahkan ke favorit.",
+      "removing_from_favorites": "Menghapus proyek dari favorit...",
+      "removed_from_favorites": "Proyek dihapus dari favorit.",
+      "link_copied": "Tautan proyek disalin ke papan klip."
+    },
+    "filters": {
+      "access": "Akses"
+    },
+    "form": {
+      "identifier": "Pengidentifikasi",
+      "name_max_length": "Nama proyek harus kurang dari 255 karakter"
+    },
+    "integration": {
+      "logo_alt": "Logo {name}",
+      "repository_synced": "{repository} berhasil disinkronkan dengan proyek.",
+      "repository_sync_failed": "Repositori tidak dapat disinkronkan dengan proyek. Silakan coba lagi.",
+      "select_repository": "Pilih repositori"
+    },
+    "invite": {
+      "members_added": "Anggota berhasil ditambahkan.",
+      "select_member_required": "Silakan pilih anggota",
+      "select_role": "Pilih peran",
+      "select_role_required": "Silakan pilih peran"
+    },
+    "join": {
+      "title": "Bergabung dengan proyek?",
+      "description": "Apakah Anda yakin ingin bergabung dengan proyek <0>{name}</0>? Klik tombol 'Bergabung dengan proyek' di bawah untuk melanjutkan.",
+      "button": "Bergabung dengan proyek",
+      "joining": "Bergabung..."
+    },
+    "publish": {
+      "kanban": "Papan",
+      "allow_comments": "Izinkan komentar",
+      "allow_reactions": "Izinkan reaksi",
+      "allow_voting": "Izinkan voting",
+      "anyone_with_link": "Siapa pun yang memiliki tautan dapat mengakses",
+      "live_on_web": "Proyek ini sekarang tersedia di web",
+      "publishing": "Menerbitkan",
+      "unpublish": "Batalkan penerbitan",
+      "unpublishing": "Membatalkan penerbitan",
+      "update_settings": "Perbarui pengaturan",
+      "toast": {
+        "settings_updated": "Pengaturan penerbitan berhasil diperbarui!",
+        "unpublish_failed": "Terjadi kesalahan saat membatalkan penerbitan proyek.",
+        "select_layout": "Pilih setidaknya satu tata letak tampilan untuk menerbitkan proyek.",
+        "link_copied": "Tautan halaman yang diterbitkan berhasil disalin."
+      }
+    },
+    "settings": {
+      "guest_access": "Akses tamu",
+      "pro_feature": "Fitur Pro",
+      "members": {
+        "role_change_failed_title": "Anda belum dapat mengubah peran ini."
+      }
     }
   }
 }

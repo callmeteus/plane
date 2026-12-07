@@ -142,7 +142,7 @@ const InviteMemberInput = observer(function InviteMemberInput(props: InviteMembe
               rules={{
                 pattern: {
                   value: emailRegex,
-                  message: "Invalid Email ID",
+                  message: t("onboarding.invalid_email"),
                 },
               }}
               render={({ field: { value, onChange, ref } }) => (
@@ -262,18 +262,19 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
           role: email.role,
         })),
       })
+      // oxlint-disable-next-line promise/always-return
       .then(async () => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Invitations sent successfully.",
+          title: t("toast.success"),
+          message: t("onboarding.invitations.sent_successfully"),
         });
         await nextStep();
       })
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
+          title: t("toast.error"),
           message: err?.error,
         });
       });
@@ -307,8 +308,8 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
       }}
     >
       <CommonOnboardingHeader
-        title="Invite your teammates"
-        description="Work in plane happens best with your team. Invite them now to use Plane to its potential."
+        title={t("onboarding.invite_members.title")}
+        description={t("onboarding.invite_members.description")}
       />
       <div className="flex w-full flex-col gap-6">
         <div className="flex flex-col gap-3">
@@ -350,7 +351,7 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
               onClick={appendField}
               icon={<Icon icon={AddOutline} />}
               iconPosition="start"
-              label="Add another"
+              label={t("onboarding.add_another")}
             />
           </div>
         </div>
@@ -362,9 +363,9 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
             stretch="full"
             disabled={isInvitationDisabled || !isValid || isSubmitting}
             loading={isSubmitting}
-            label="Continue"
+            label={t("common.continue")}
           />
-          <Button variant="ghost" size="lg" stretch="full" onClick={nextStep} label="I’ll do it later" />
+          <Button variant="ghost" size="lg" stretch="full" onClick={nextStep} label={t("onboarding.do_it_later")} />
         </div>
       </div>
     </form>

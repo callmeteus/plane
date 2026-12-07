@@ -35,10 +35,15 @@ export const StateQuickActions = observer(function StateQuickActions(props: TSta
   // derived values
   const isDeleteDisabled = !!state.default || totalStates === 1;
   const deleteDisabledReason = state.default
-    ? "Cannot delete the default state."
+    ? t("project_settings.states.delete.cannot_delete_default")
     : totalStates === 1
-      ? "Cannot have an empty group."
+      ? t("project_settings.states.delete.cannot_empty_group")
       : undefined;
+
+  // the translated sentence marks the state name with <0>…</0>
+  const confirmDescriptionParts = t("project_settings.states.delete.confirm_description", {
+    name: state?.name ?? "",
+  }).split(/<0>|<\/0>/);
 
   const handleMarkAsDefault = async () => {
     if (state.default || isMarkingAsDefault) return;
@@ -61,11 +66,11 @@ export const StateQuickActions = observer(function StateQuickActions(props: TSta
       const errorStatus = error as { status: number; data: { error: string } };
       setToast({
         type: "error",
-        title: "Error!",
+        title: t("toast.error"),
         message:
           errorStatus.status === 400
-            ? "This state contains some work items within it, please move them to some other state to delete this state."
-            : "State could not be deleted. Please try again.",
+            ? t("project_settings.states.toast.delete_has_work_items")
+            : t("project_settings.states.toast.delete_failed"),
       });
     } finally {
       setIsDeleting(false);
@@ -79,11 +84,12 @@ export const StateQuickActions = observer(function StateQuickActions(props: TSta
         handleSubmit={handleDeleteState}
         isSubmitting={isDeleting}
         isOpen={isDeleteModalOpen}
-        title="Delete State"
+        title={t("project_settings.states.delete.title")}
         content={
           <>
-            Are you sure you want to delete state- <span className="font-medium text-primary">{state?.name}</span>? All
-            of the data related to the state will be permanently removed. This action cannot be undone.
+            {confirmDescriptionParts[0]}
+            <span className="font-medium text-primary">{confirmDescriptionParts[1]}</span>
+            {confirmDescriptionParts[2]}
           </>
         }
       />
@@ -104,7 +110,11 @@ export const StateQuickActions = observer(function StateQuickActions(props: TSta
           {!state.default && (
             <MenuItem
               icon={<Icon icon={DefaultTabOutline} />}
-              label={isMarkingAsDefault ? "Marking as default" : "Mark as default"}
+              label={
+                isMarkingAsDefault
+                  ? t("project_settings.states.marking_as_default")
+                  : t("project_settings.states.mark_as_default")
+              }
               disabled={isMarkingAsDefault}
               onClick={() => void handleMarkAsDefault()}
             />

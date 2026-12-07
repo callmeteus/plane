@@ -413,6 +413,86 @@
           "message": "出了些问题。"
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "归档 {name}",
+      "restore_title": "恢复 {name}",
+      "archive_description": "此项目及其工作项、周期、模块和页面将被归档。其工作项将不会出现在搜索结果中。只有项目管理员可以恢复该项目。",
+      "restore_description": "恢复项目将激活该项目，并让项目的所有成员都能看到它。您确定要继续吗？",
+      "archive_success_message": "{name} 已成功归档",
+      "archive_failed": "无法归档项目，请重试。",
+      "restore_success_message": "您可以在您的项目中找到 {name}。",
+      "restore_failed": "无法恢复项目，请重试。",
+      "restoring": "恢复中"
+    },
+    "member_remove": {
+      "leave_title": "退出项目？",
+      "remove_title": "移除 {name}？",
+      "leave_description": "您确定要退出项目 <0>{name}</0> 吗？如果再次受到邀请，或者该项目是公开的，您可以重新加入。",
+      "remove_description": "您确定要移除成员 <0>{name}</0> 吗？该成员将无法再访问此项目。此操作无法撤销。",
+      "leaving": "正在退出...",
+      "removing": "正在移除..."
+    },
+    "member_list": {
+      "leave_failed_title": "您目前还无法退出此项目。",
+      "remove_failed_title": "您目前还无法将该成员从项目中移除。"
+    },
+    "card": {
+      "adding_to_favorites": "正在将项目添加到收藏...",
+      "added_to_favorites": "项目已添加到收藏。",
+      "removing_from_favorites": "正在将项目从收藏中移除...",
+      "removed_from_favorites": "项目已从收藏中移除。",
+      "link_copied": "项目链接已复制到剪贴板。"
+    },
+    "filters": {
+      "access": "访问权限"
+    },
+    "form": {
+      "identifier": "标识符",
+      "name_max_length": "项目名称应少于 255 个字符"
+    },
+    "integration": {
+      "logo_alt": "{name} 徽标",
+      "repository_synced": "{repository} 已成功与项目同步。",
+      "repository_sync_failed": "无法将仓库与项目同步，请重试。",
+      "select_repository": "选择仓库"
+    },
+    "invite": {
+      "members_added": "成员已成功添加。",
+      "select_member_required": "请选择成员",
+      "select_role": "选择角色",
+      "select_role_required": "请选择角色"
+    },
+    "join": {
+      "title": "加入项目？",
+      "description": "您确定要加入项目 <0>{name}</0> 吗？请点击下方的“加入项目”按钮继续。",
+      "button": "加入项目",
+      "joining": "正在加入..."
+    },
+    "publish": {
+      "kanban": "看板",
+      "allow_comments": "允许评论",
+      "allow_reactions": "允许回应",
+      "allow_voting": "允许投票",
+      "anyone_with_link": "拥有链接的任何人都可以访问",
+      "live_on_web": "此项目现已在网络上发布",
+      "publishing": "正在发布",
+      "unpublish": "取消发布",
+      "unpublishing": "正在取消发布",
+      "update_settings": "更新设置",
+      "toast": {
+        "settings_updated": "发布设置已成功更新！",
+        "unpublish_failed": "取消发布项目时出错。",
+        "select_layout": "请至少选择一种视图布局以发布项目。",
+        "link_copied": "已成功复制已发布页面的链接。"
+      }
+    },
+    "settings": {
+      "guest_access": "访客访问权限",
+      "pro_feature": "Pro 功能",
+      "members": {
+        "role_change_failed_title": "您目前还无法更改此角色。"
+      }
     }
   }
 }

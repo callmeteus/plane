@@ -191,5 +191,148 @@
       "title": "Temukan mengapa tim beralih ke Plane",
       "description": "Bandingkan Plane dengan alat yang Anda gunakan hari ini dan lihat perbedaannya."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "Anda telah diundang!",
+      "description": "Terima undangan untuk berkolaborasi dengan tim Anda.",
+      "select_workspace": "Pilih undangan ruang kerja",
+      "continue_to_workspace": "Lanjut ke ruang kerja",
+      "create_own_workspace": "Buat ruang kerja Anda sendiri",
+      "empty": "Undangan tidak ditemukan",
+      "sent_successfully": "Undangan berhasil dikirim."
+    },
+    "invite_members": {
+      "title": "Undang anggota tim",
+      "description": "Bekerja di Plane lebih efektif bersama tim Anda. Undang mereka sekarang untuk memanfaatkan Plane secara maksimal."
+    },
+    "invalid_email": "ID email tidak valid",
+    "not_email_address": "Ini tidak terlihat seperti alamat email.",
+    "add_another": "Tambah lagi",
+    "do_it_later": "Nanti saja",
+    "skip": "Lewati",
+    "select_one": "Pilih satu",
+    "select_one_or_more": "Pilih satu atau lebih",
+    "profile": {
+      "title": "Buat profil Anda.",
+      "description": "Begini tampilan Anda di Plane.",
+      "change_image": "Ubah gambar",
+      "upload_image": "Unggah gambar",
+      "choose_image": "Pilih gambar",
+      "name_max_length": "Nama maksimal 50 karakter.",
+      "name_placeholder": "Masukkan nama lengkap Anda",
+      "first_name_required": "Nama depan wajib diisi",
+      "first_name_max_length": "Nama depan maksimal 50 karakter.",
+      "last_name_required": "Nama belakang wajib diisi",
+      "last_name_max_length": "Nama belakang maksimal 50 karakter.",
+      "new_password": "Kata sandi baru...",
+      "role_label": "Apa peran Anda saat ini? Pilih satu.",
+      "domain_label": "Apa bidang keahlian Anda? Pilih satu atau lebih.",
+      "select_at_least_one": "Pilih setidaknya satu opsi",
+      "marketing_consent": "Saya setuju menerima komunikasi pemasaran dari Plane",
+      "role_options": {
+        "individual_contributor": "Kontributor individu",
+        "senior_leader": "Pemimpin senior",
+        "manager": "Manajer",
+        "executive": "Eksekutif",
+        "freelancer": "Freelancer",
+        "student": "Mahasiswa"
+      },
+      "domain_options": {
+        "engineering": "Teknik",
+        "product": "Produk",
+        "marketing": "Pemasaran",
+        "sales": "Penjualan",
+        "operations": "Operasional",
+        "legal": "Hukum",
+        "finance": "Keuangan",
+        "human_resources": "Sumber daya manusia",
+        "project": "Proyek",
+        "other": "Lainnya"
+      }
+    },
+    "password": {
+      "do_not_match": "Kata sandi tidak cocok",
+      "match": "Kata sandi cocok"
+    },
+    "toast": {
+      "profile_completed": "Pengaturan profil selesai!",
+      "profile_failed": "Pengaturan profil gagal. Silakan coba lagi!",
+      "user_details_failed": "Pembaruan detail pengguna gagal. Silakan coba lagi!",
+      "failed": "Gagal",
+      "finish_failed": "Gagal menyelesaikan onboarding. Silakan coba lagi nanti."
+    },
+    "role": {
+      "title": "Apa peran Anda?",
+      "description": "Mari atur Plane sesuai cara kerja Anda.",
+      "options": {
+        "product_manager": "Product manager",
+        "engineering_manager": "Engineering manager",
+        "designer": "Desainer",
+        "developer": "Pengembang",
+        "founder_executive": "Pendiri/Eksekutif",
+        "operations_manager": "Operations manager",
+        "others": "Lainnya"
+      }
+    },
+    "usecase": {
+      "title": "Apa yang membawa Anda ke Plane?",
+      "description": "Ceritakan tujuan dan ukuran tim Anda.",
+      "options": {
+        "roadmaps": "Merencanakan dan melacak roadmap produk",
+        "sprints": "Mengelola sprint engineering",
+        "cross_functional": "Mengoordinasikan proyek lintas fungsi",
+        "replace_tool": "Mengganti alat kami saat ini",
+        "exploring": "Hanya menjelajah"
+      }
+    },
+    "workspace": {
+      "create_title": "Buat ruang kerja Anda",
+      "join_or_create_title": "Terima undangan atau buat ruang kerja",
+      "description": "Semua pekerjaan Anda, menjadi satu.",
+      "name_placeholder": "Masukkan nama ruang kerja",
+      "join_existing": "Gabung ke ruang kerja yang sudah ada",
+      "create_new": "Buat ruang kerja baru",
+      "creation_restricted": "Sepertinya Anda tidak memiliki undangan ke ruang kerja dan admin instans telah membatasi pembuatan ruang kerja baru. Minta pemilik atau admin ruang kerja untuk mengundang Anda, lalu kembali ke layar ini untuk bergabung."
+    },
+    "switch_account": {
+      "title": "Ganti akun",
+      "switching": "Mengganti akun...",
+      "wrong_email": "Alamat email salah?",
+      "description": "Jika Anda tidak sengaja mendaftar dengan <0>{email}</0>, Anda dapat beralih ke akun lain dari sini."
+    },
+    "tour": {
+      "welcome_title": "Selamat datang di Plane, {first_name} {last_name}!",
+      "welcome_description": "Kami senang Anda memutuskan untuk mencoba Plane. Sekarang Anda dapat mengelola proyek dengan mudah. Mulailah dengan membuat proyek.",
+      "take_tour": "Mulai tur produk",
+      "skip": "Tidak, terima kasih. Saya akan menjelajah sendiri",
+      "create_first_project": "Buat proyek pertama Anda",
+      "sidebar": {
+        "title": "Mari mulai!",
+        "subtitle": "Manfaatkan Plane sepenuhnya."
+      },
+      "steps": {
+        "work_items": {
+          "title": "Rencanakan dengan item kerja",
+          "description": "Item kerja adalah blok bangunan dasar Plane. Sebagian besar konsep di Plane terkait dengan item kerja dan propertinya."
+        },
+        "cycles": {
+          "title": "Maju dengan siklus",
+          "description": "Siklus membantu Anda dan tim bergerak lebih cepat, mirip dengan sprint yang umum digunakan dalam pengembangan agile."
+        },
+        "modules": {
+          "title": "Pecah menjadi modul",
+          "description": "Modul membagi pekerjaan besar Anda menjadi proyek atau fitur yang lebih kecil agar lebih mudah diatur."
+        },
+        "views": {
+          "title": "Tampilan",
+          "description": "Buat filter khusus untuk menampilkan hanya item kerja yang penting bagi Anda. Simpan dan bagikan filter hanya dengan beberapa klik."
+        },
+        "pages": {
+          "title": "Dokumentasikan dengan halaman",
+          "description": "Gunakan Halaman untuk mencatat item kerja dengan cepat saat rapat atau di awal hari."
+        }
+      }
+    }
   }
 }

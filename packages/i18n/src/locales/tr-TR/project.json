@@ -413,6 +413,86 @@
           "message": "Bir şeyler ters gitti."
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "{name} arşivle",
+      "restore_title": "{name} geri yükle",
+      "archive_description": "Bu proje ve iş öğeleri, döngüleri, modülleri ve sayfaları arşivlenecek. İş öğeleri aramada görünmeyecek. Projeyi yalnızca proje yöneticileri geri yükleyebilir.",
+      "restore_description": "Projeyi geri yüklemek projeyi etkinleştirir ve projenin tüm üyelerine görünür hale getirir. Devam etmek istediğinizden emin misiniz?",
+      "archive_success_message": "{name} başarıyla arşivlendi",
+      "archive_failed": "Proje arşivlenemedi. Lütfen tekrar deneyin.",
+      "restore_success_message": "{name} projelerinizde bulunabilir.",
+      "restore_failed": "Proje geri yüklenemedi. Lütfen tekrar deneyin.",
+      "restoring": "Geri yükleniyor"
+    },
+    "member_remove": {
+      "leave_title": "Projeden ayrılmak istiyor musunuz?",
+      "remove_title": "{name} kaldırılsın mı?",
+      "leave_description": "<0>{name}</0> projesinden ayrılmak istediğinizden emin misiniz? Tekrar davet edilirseniz veya proje herkese açıksa yeniden katılabilirsiniz.",
+      "remove_description": "<0>{name}</0> üyesini kaldırmak istediğinizden emin misiniz? Bu üye artık bu projeye erişemeyecek. Bu işlem geri alınamaz.",
+      "leaving": "Ayrılıyor...",
+      "removing": "Kaldırılıyor..."
+    },
+    "member_list": {
+      "leave_failed_title": "Bu projeden henüz ayrılamazsınız.",
+      "remove_failed_title": "Bu üyeyi henüz projeden kaldıramazsınız."
+    },
+    "card": {
+      "adding_to_favorites": "Proje favorilere ekleniyor...",
+      "added_to_favorites": "Proje favorilere eklendi.",
+      "removing_from_favorites": "Proje favorilerden kaldırılıyor...",
+      "removed_from_favorites": "Proje favorilerden kaldırıldı.",
+      "link_copied": "Proje bağlantısı panoya kopyalandı."
+    },
+    "filters": {
+      "access": "Erişim"
+    },
+    "form": {
+      "identifier": "Tanımlayıcı",
+      "name_max_length": "Proje adı 255 karakterden kısa olmalıdır"
+    },
+    "integration": {
+      "logo_alt": "{name} logosu",
+      "repository_synced": "{repository} projeyle başarıyla senkronize edildi.",
+      "repository_sync_failed": "Depo projeyle senkronize edilemedi. Lütfen tekrar deneyin.",
+      "select_repository": "Depo seçin"
+    },
+    "invite": {
+      "members_added": "Üyeler başarıyla eklendi.",
+      "select_member_required": "Bir üye seçin",
+      "select_role": "Rol seçin",
+      "select_role_required": "Bir rol seçin"
+    },
+    "join": {
+      "title": "Projeye katılmak istiyor musunuz?",
+      "description": "<0>{name}</0> projesine katılmak istediğinizden emin misiniz? Devam etmek için aşağıdaki 'Projeye katıl' düğmesine tıklayın.",
+      "button": "Projeye katıl",
+      "joining": "Katılınıyor..."
+    },
+    "publish": {
+      "kanban": "Pano",
+      "allow_comments": "Yorumlara izin ver",
+      "allow_reactions": "Tepkilere izin ver",
+      "allow_voting": "Oylamaya izin ver",
+      "anyone_with_link": "Bağlantıya sahip herkes erişebilir",
+      "live_on_web": "Bu proje artık web üzerinde yayında",
+      "publishing": "Yayımlanıyor",
+      "unpublish": "Yayını kaldır",
+      "unpublishing": "Yayın kaldırılıyor",
+      "update_settings": "Ayarları güncelle",
+      "toast": {
+        "settings_updated": "Yayın ayarları başarıyla güncellendi!",
+        "unpublish_failed": "Proje yayını kaldırılırken bir sorun oluştu.",
+        "select_layout": "Projeyi yayımlamak için en az bir görünüm seçin.",
+        "link_copied": "Yayımlanan sayfa bağlantısı başarıyla kopyalandı."
+      }
+    },
+    "settings": {
+      "guest_access": "Misafir erişimi",
+      "pro_feature": "Pro özelliği",
+      "members": {
+        "role_change_failed_title": "Bu rolü henüz değiştiremezsiniz."
+      }
     }
   }
 }

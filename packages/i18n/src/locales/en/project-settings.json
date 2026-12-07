@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "No states available for the {groupKey} group",
         "description": "Please create a new state"
-      }
+      },
+      "toast": {
+        "created_success": "State created successfully.",
+        "name_exists": "State with that name already exists. Please try again with another name.",
+        "create_failed": "State could not be created. Please try again.",
+        "updated": "State updated successfully.",
+        "update_name_exists": "Another state exists with the same name. Please try again with another name.",
+        "update_failed": "State could not be updated. Please try again.",
+        "delete_has_work_items": "This state contains some work items within it, please move them to some other state to delete this state.",
+        "delete_failed": "State could not be deleted. Please try again."
+      },
+      "delete": {
+        "title": "Delete State",
+        "confirm_description": "Are you sure you want to delete the state <0>{name}</0>? All of the data related to the state will be permanently removed. This action cannot be undone.",
+        "cannot_delete_default": "Cannot delete the default state.",
+        "cannot_empty_group": "Cannot have an empty group."
+      },
+      "mark_as_default": "Mark as default",
+      "marking_as_default": "Marking as default"
     },
     "labels": {
       "heading": "Labels",

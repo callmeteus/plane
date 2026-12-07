@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "Nicio stare disponibilă pentru grupul {groupKey}",
         "description": "Te rog să creezi o stare nouă"
-      }
+      },
+      "toast": {
+        "created_success": "Starea a fost creată cu succes.",
+        "name_exists": "Există deja o stare cu acest nume. Încercați cu alt nume.",
+        "create_failed": "Starea nu a putut fi creată. Încercați din nou.",
+        "updated": "Starea a fost actualizată cu succes.",
+        "update_name_exists": "Există deja o altă stare cu același nume. Încercați cu alt nume.",
+        "update_failed": "Starea nu a putut fi actualizată. Încercați din nou.",
+        "delete_has_work_items": "Această stare conține elemente de lucru. Mutați-le într-o altă stare pentru a șterge starea.",
+        "delete_failed": "Starea nu a putut fi ștearsă. Încercați din nou."
+      },
+      "delete": {
+        "title": "Ștergeți starea",
+        "confirm_description": "Sigur doriți să ștergeți starea <0>{name}</0>? Toate datele asociate stării vor fi șterse definitiv. Această acțiune nu poate fi anulată.",
+        "cannot_delete_default": "Starea implicită nu poate fi ștearsă.",
+        "cannot_empty_group": "Un grup nu poate fi gol."
+      },
+      "mark_as_default": "Setați ca implicită",
+      "marking_as_default": "Se setează ca implicită"
     },
     "labels": {
       "heading": "Etichete",

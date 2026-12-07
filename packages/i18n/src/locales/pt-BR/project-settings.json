@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "Nenhum estado disponível para o grupo {groupKey}",
         "description": "Por favor, crie um novo estado"
-      }
+      },
+      "toast": {
+        "created_success": "Estado criado com sucesso.",
+        "name_exists": "Já existe um estado com esse nome. Tente novamente com outro nome.",
+        "create_failed": "Não foi possível criar o estado. Tente novamente.",
+        "updated": "Estado atualizado com sucesso.",
+        "update_name_exists": "Já existe outro estado com o mesmo nome. Tente novamente com outro nome.",
+        "update_failed": "Não foi possível atualizar o estado. Tente novamente.",
+        "delete_has_work_items": "Este estado contém alguns itens de trabalho. Mova-os para outro estado para excluir este estado.",
+        "delete_failed": "Não foi possível excluir o estado. Tente novamente."
+      },
+      "delete": {
+        "title": "Excluir estado",
+        "confirm_description": "Tem certeza de que deseja excluir o estado <0>{name}</0>? Todos os dados relacionados ao estado serão removidos permanentemente. Esta ação não pode ser desfeita.",
+        "cannot_delete_default": "Não é possível excluir o estado padrão.",
+        "cannot_empty_group": "Não é possível ter um grupo vazio."
+      },
+      "mark_as_default": "Definir como padrão",
+      "marking_as_default": "Definindo como padrão"
     },
     "labels": {
       "heading": "Etiquetas",

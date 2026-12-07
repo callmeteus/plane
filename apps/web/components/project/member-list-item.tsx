@@ -7,6 +7,7 @@
 import { observer } from "mobx-react";
 // plane imports
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 // components
 import { DataTable } from "@/components/common/data-table";
 // hooks
@@ -37,6 +38,8 @@ export const ProjectMemberListItem = observer(function ProjectMemberListItem(pro
   const {
     project: { removeMemberFromProject },
   } = useMember();
+  // plane hooks
+  const { t } = useTranslation();
   // helper hooks
   const { columns, removeMemberModal, setRemoveMemberModal } = useProjectColumns({
     projectId,
@@ -55,16 +58,16 @@ export const ProjectMemberListItem = observer(function ProjectMemberListItem(pro
         .catch((err) => {
           setToast({
             type: "error",
-            title: "You can’t leave this project yet.",
-            message: err?.error || "Something went wrong. Please try again.",
+            title: t("project.member_list.leave_failed_title"),
+            message: err?.error || t("something_went_wrong_please_try_again"),
           });
         });
     } else
       await removeMemberFromProject(workspaceSlug.toString(), projectId.toString(), memberId).catch((err) =>
         setToast({
           type: "error",
-          title: "You can't remove the member from this project yet.",
-          message: err?.error || "Something went wrong. Please try again.",
+          title: t("project.member_list.remove_failed_title"),
+          message: err?.error || t("something_went_wrong_please_try_again"),
         })
       );
   };

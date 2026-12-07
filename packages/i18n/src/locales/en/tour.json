@@ -191,5 +191,148 @@
       "title": "Discover why teams switch to Plane",
       "description": "Compare Plane with the tools you use today and see the difference."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "You are invited!",
+      "description": "Accept the invites to collaborate with your team.",
+      "select_workspace": "Select workspace invitation",
+      "continue_to_workspace": "Continue to workspace",
+      "create_own_workspace": "Create your own workspace",
+      "empty": "No Invitations found",
+      "sent_successfully": "Invitations sent successfully."
+    },
+    "invite_members": {
+      "title": "Invite your teammates",
+      "description": "Work in Plane happens best with your team. Invite them now to use Plane to its potential."
+    },
+    "invalid_email": "Invalid Email ID",
+    "not_email_address": "That doesn't look like an email address.",
+    "add_another": "Add another",
+    "do_it_later": "I’ll do it later",
+    "skip": "Skip",
+    "select_one": "Select one",
+    "select_one_or_more": "Select one or more",
+    "profile": {
+      "title": "Create your profile.",
+      "description": "This is how you will appear in Plane.",
+      "change_image": "Change image",
+      "upload_image": "Upload image",
+      "choose_image": "Choose image",
+      "name_max_length": "Name must be within 50 characters.",
+      "name_placeholder": "Enter your full name",
+      "first_name_required": "First name is required",
+      "first_name_max_length": "First name must be within 50 characters.",
+      "last_name_required": "Last name is required",
+      "last_name_max_length": "Last name must be within 50 characters.",
+      "new_password": "New password...",
+      "role_label": "What role are you working on? Choose one.",
+      "domain_label": "What is your domain expertise? Choose one or more.",
+      "select_at_least_one": "Please select at least one option",
+      "marketing_consent": "I agree to Plane marketing communications",
+      "role_options": {
+        "individual_contributor": "Individual contributor",
+        "senior_leader": "Senior Leader",
+        "manager": "Manager",
+        "executive": "Executive",
+        "freelancer": "Freelancer",
+        "student": "Student"
+      },
+      "domain_options": {
+        "engineering": "Engineering",
+        "product": "Product",
+        "marketing": "Marketing",
+        "sales": "Sales",
+        "operations": "Operations",
+        "legal": "Legal",
+        "finance": "Finance",
+        "human_resources": "Human Resources",
+        "project": "Project",
+        "other": "Other"
+      }
+    },
+    "password": {
+      "do_not_match": "Passwords do not match",
+      "match": "Passwords match"
+    },
+    "toast": {
+      "profile_completed": "Profile setup completed!",
+      "profile_failed": "Profile setup failed. Please try again!",
+      "user_details_failed": "User details update failed. Please try again!",
+      "failed": "Failed",
+      "finish_failed": "Failed to finish onboarding. Please try again later."
+    },
+    "role": {
+      "title": "What's your role?",
+      "description": "Let's set up Plane for how you work.",
+      "options": {
+        "product_manager": "Product Manager",
+        "engineering_manager": "Engineering Manager",
+        "designer": "Designer",
+        "developer": "Developer",
+        "founder_executive": "Founder/Executive",
+        "operations_manager": "Operations Manager",
+        "others": "Others"
+      }
+    },
+    "usecase": {
+      "title": "What brings you to Plane?",
+      "description": "Tell us your goals and team size.",
+      "options": {
+        "roadmaps": "Plan and track product roadmaps",
+        "sprints": "Manage engineering sprints",
+        "cross_functional": "Coordinate cross-functional projects",
+        "replace_tool": "Replace our current tool",
+        "exploring": "Just exploring"
+      }
+    },
+    "workspace": {
+      "create_title": "Create your workspace",
+      "join_or_create_title": "Join invites or create a workspace",
+      "description": "All your work — unified.",
+      "name_placeholder": "Enter workspace name",
+      "join_existing": "Join existing workspace",
+      "create_new": "Create new workspace",
+      "creation_restricted": "You don't seem to have any invites to a workspace and your instance admin has restricted creation of new workspaces. Please ask a workspace owner or admin to invite you to a workspace first and come back to this screen to join."
+    },
+    "switch_account": {
+      "title": "Switch account",
+      "switching": "Switching...",
+      "wrong_email": "Wrong e-mail address?",
+      "description": "If you have signed up via <0>{email}</0> un-intentionally, you can switch your account to a different one from here."
+    },
+    "tour": {
+      "welcome_title": "Welcome to Plane, {first_name} {last_name}",
+      "welcome_description": "We're glad that you decided to try out Plane. You can now manage your projects with ease. Get started by creating a project.",
+      "take_tour": "Take a Product Tour",
+      "skip": "No thanks, I will explore it myself",
+      "create_first_project": "Create your first project",
+      "sidebar": {
+        "title": "Let's get started!",
+        "subtitle": "Get more out of Plane."
+      },
+      "steps": {
+        "work_items": {
+          "title": "Plan with work items",
+          "description": "The work item is the building block of Plane. Most concepts in Plane are either associated with work items and their properties."
+        },
+        "cycles": {
+          "title": "Move with cycles",
+          "description": "Cycles help you and your team to progress faster, similar to the sprints commonly used in agile development."
+        },
+        "modules": {
+          "title": "Break into modules",
+          "description": "Modules break your big thing into Projects or Features, to help you organize better."
+        },
+        "views": {
+          "title": "Views",
+          "description": "Create custom filters to display only the work items that matter to you. Save and share your filters in just a few clicks."
+        },
+        "pages": {
+          "title": "Document with pages",
+          "description": "Use Pages to quickly jot down work items when you're in a meeting or starting a day."
+        }
+      }
+    }
   }
 }
