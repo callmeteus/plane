@@ -69,6 +69,52 @@
         "description": "Kelola akses ke ruang kerja ini.",
         "leave_title": "Tinggalkan ruang kerja?"
       },
+      "teams": {
+        "title": "Tim",
+        "description": "Kelompokkan anggota ruang kerja ke dalam tim. Berikan peran kepada tim di sebuah proyek dan semua anggotanya mendapat akses. Pemimpin tim dapat mengedit tim dan mengelola anggotanya.",
+        "create_team": "Buat tim",
+        "edit_team": "Edit tim",
+        "save": "Simpan perubahan",
+        "no_leads": "Belum ada pemimpin",
+        "members_count": "{count, plural, one {# anggota} other {# anggota}}",
+        "leads_count": "{count, plural, one {# pemimpin} other {# pemimpin}}",
+        "projects_count": "{count, plural, one {# proyek} other {# proyek}}",
+        "columns": {
+          "team": "Tim",
+          "members": "Anggota",
+          "leads": "Pemimpin",
+          "projects": "Proyek"
+        },
+        "form": {
+          "name": "Nama",
+          "name_placeholder": "mis. Desain",
+          "name_required": "Tim memerlukan nama.",
+          "description": "Deskripsi",
+          "description_placeholder": "Apa yang dikerjakan tim ini?",
+          "members": "Anggota",
+          "members_placeholder": "Tambah anggota",
+          "leads": "Pemimpin",
+          "leads_placeholder": "Pilih pemimpin",
+          "leads_hint": "Pemimpin dapat mengedit tim dan mengelola anggotanya. Pilih dari antara anggota."
+        },
+        "empty": {
+          "title": "Belum ada tim",
+          "description": "Buat tim untuk memberi sekelompok orang akses ke proyek sekaligus.",
+          "admin_only": "Admin ruang kerja dapat membuat tim."
+        },
+        "delete": {
+          "title": "Hapus tim",
+          "content": "Hapus {name}? Orang yang mengakses proyek hanya melalui tim ini akan kehilangan aksesnya. Tindakan ini tidak dapat dibatalkan."
+        },
+        "toasts": {
+          "success_title": "Berhasil!",
+          "error_title": "Kesalahan!",
+          "created": "Tim dibuat.",
+          "updated": "Tim diperbarui.",
+          "deleted": "Tim dihapus.",
+          "error": "Terjadi kesalahan. Silakan coba lagi."
+        }
+      },
       "billing_and_plans": {
         "heading": "Penagihan & Rencana",
         "description": "Pilih rencana Anda, kelola langganan, dan tingkatkan dengan mudah seiring pertumbuhan kebutuhan Anda.",

@@ -69,6 +69,52 @@
         "description": "Bu çalışma alanına erişimi yönetin.",
         "leave_title": "Çalışma alanından ayrılmak istiyor musunuz?"
       },
+      "teams": {
+        "title": "Ekipler",
+        "description": "Çalışma alanı üyelerini ekiplerde toplayın. Bir ekibe projede rol verin, ekipteki herkes erişim kazansın. Liderler ekibi düzenleyebilir ve üyelerini yönetebilir.",
+        "create_team": "Ekip oluştur",
+        "edit_team": "Ekibi düzenle",
+        "save": "Değişiklikleri kaydet",
+        "no_leads": "Lider yok",
+        "members_count": "{count, plural, one {# üye} other {# üye}}",
+        "leads_count": "{count, plural, one {# lider} other {# lider}}",
+        "projects_count": "{count, plural, one {# proje} other {# proje}}",
+        "columns": {
+          "team": "Ekip",
+          "members": "Üyeler",
+          "leads": "Liderler",
+          "projects": "Projeler"
+        },
+        "form": {
+          "name": "Ad",
+          "name_placeholder": "ör. Tasarım",
+          "name_required": "Ekibin bir adı olmalı.",
+          "description": "Açıklama",
+          "description_placeholder": "Bu ekip ne üzerinde çalışıyor?",
+          "members": "Üyeler",
+          "members_placeholder": "Üye ekle",
+          "leads": "Liderler",
+          "leads_placeholder": "Lider seçin",
+          "leads_hint": "Liderler ekibi düzenleyebilir ve üyelerini yönetebilir. Onları üyeler arasından seçin."
+        },
+        "empty": {
+          "title": "Henüz ekip yok",
+          "description": "Bir grup kişiye projelere tek seferde erişim vermek için ekip oluşturun.",
+          "admin_only": "Ekipleri çalışma alanı yöneticileri oluşturabilir."
+        },
+        "delete": {
+          "title": "Ekibi sil",
+          "content": "{name} silinsin mi? Projelere yalnızca bu ekip üzerinden erişen kişiler erişimlerini kaybedecek. Bu işlem geri alınamaz."
+        },
+        "toasts": {
+          "success_title": "Başarılı!",
+          "error_title": "Hata!",
+          "created": "Ekip oluşturuldu.",
+          "updated": "Ekip güncellendi.",
+          "deleted": "Ekip silindi.",
+          "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+        }
+      },
       "billing_and_plans": {
         "heading": "Faturalandırma ve Planlar",
         "description": "Planınızı seçin, abonelikleri yönetin ve ihtiyaçlarınız arttıkça kolayca yükseltin.",

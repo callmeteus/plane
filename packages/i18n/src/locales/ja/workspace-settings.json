@@ -69,6 +69,52 @@
         "description": "このワークスペースへのアクセスを管理します。",
         "leave_title": "ワークスペースから退出しますか？"
       },
+      "teams": {
+        "title": "チーム",
+        "description": "ワークスペースのメンバーをチームにまとめます。チームにプロジェクトのロールを付与すると、チーム全員がアクセスできるようになります。リードはチームを編集し、メンバーを管理できます。",
+        "create_team": "チームを作成",
+        "edit_team": "チームを編集",
+        "save": "変更を保存",
+        "no_leads": "リードなし",
+        "members_count": "{count, plural, one {#人のメンバー} other {#人のメンバー}}",
+        "leads_count": "{count, plural, one {#人のリード} other {#人のリード}}",
+        "projects_count": "{count, plural, one {#件のプロジェクト} other {#件のプロジェクト}}",
+        "columns": {
+          "team": "チーム",
+          "members": "メンバー",
+          "leads": "リード",
+          "projects": "プロジェクト"
+        },
+        "form": {
+          "name": "名前",
+          "name_placeholder": "例：デザイン",
+          "name_required": "チームには名前が必要です。",
+          "description": "説明",
+          "description_placeholder": "このチームは何に取り組んでいますか？",
+          "members": "メンバー",
+          "members_placeholder": "メンバーを追加",
+          "leads": "リード",
+          "leads_placeholder": "リードを選択",
+          "leads_hint": "リードはチームを編集し、メンバーを管理できます。メンバーの中から選択してください。"
+        },
+        "empty": {
+          "title": "チームはまだありません",
+          "description": "チームを作成すると、複数の人にまとめてプロジェクトへのアクセス権を付与できます。",
+          "admin_only": "チームはワークスペースの管理者が作成できます。"
+        },
+        "delete": {
+          "title": "チームを削除",
+          "content": "「{name}」を削除しますか？このチーム経由でのみプロジェクトにアクセスしている人はアクセスできなくなります。この操作は元に戻せません。"
+        },
+        "toasts": {
+          "success_title": "成功しました",
+          "error_title": "エラー",
+          "created": "チームを作成しました。",
+          "updated": "チームを更新しました。",
+          "deleted": "チームを削除しました。",
+          "error": "問題が発生しました。もう一度お試しください。"
+        }
+      },
       "billing_and_plans": {
         "heading": "請求とプラン",
         "description": "プランを選択してサブスクリプションを管理し、ニーズの拡大に応じて簡単にアップグレードできます。",

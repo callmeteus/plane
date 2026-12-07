@@ -69,6 +69,52 @@
         "description": "Gestionează accesul la acest spațiu de lucru.",
         "leave_title": "Părăsești spațiul de lucru?"
       },
+      "teams": {
+        "title": "Echipe",
+        "description": "Grupați membrii spațiului de lucru în echipe. Atribuiți unei echipe un rol într-un proiect și toți membrii ei primesc acces. Liderii pot edita echipa și îi pot gestiona membrii.",
+        "create_team": "Creați echipă",
+        "edit_team": "Editați echipa",
+        "save": "Salvați modificările",
+        "no_leads": "Fără lideri",
+        "members_count": "{count, plural, one {# membru} few {# membri} other {# de membri}}",
+        "leads_count": "{count, plural, one {# lider} few {# lideri} other {# de lideri}}",
+        "projects_count": "{count, plural, one {# proiect} few {# proiecte} other {# de proiecte}}",
+        "columns": {
+          "team": "Echipă",
+          "members": "Membri",
+          "leads": "Lideri",
+          "projects": "Proiecte"
+        },
+        "form": {
+          "name": "Nume",
+          "name_placeholder": "de ex. Design",
+          "name_required": "Echipa are nevoie de un nume.",
+          "description": "Descriere",
+          "description_placeholder": "La ce lucrează această echipă?",
+          "members": "Membri",
+          "members_placeholder": "Adăugați membri",
+          "leads": "Lideri",
+          "leads_placeholder": "Alegeți liderii",
+          "leads_hint": "Liderii pot edita echipa și îi pot gestiona membrii. Alegeți-i dintre membri."
+        },
+        "empty": {
+          "title": "Nicio echipă încă",
+          "description": "Creați o echipă pentru a oferi unui grup de persoane acces la proiecte dintr-odată.",
+          "admin_only": "Administratorii spațiului de lucru pot crea echipe."
+        },
+        "delete": {
+          "title": "Ștergeți echipa",
+          "content": "Ștergeți {name}? Persoanele care au acces la proiecte doar prin această echipă îl vor pierde. Acțiunea nu poate fi anulată."
+        },
+        "toasts": {
+          "success_title": "Succes!",
+          "error_title": "Eroare!",
+          "created": "Echipă creată.",
+          "updated": "Echipă actualizată.",
+          "deleted": "Echipă ștearsă.",
+          "error": "Ceva nu a mers bine. Încercați din nou."
+        }
+      },
       "billing_and_plans": {
         "heading": "Facturare și abonamente",
         "description": "Alege abonamentul tău, gestionează abonamentele și actualizează cu ușurință pe măsură ce nevoile tale cresc.",

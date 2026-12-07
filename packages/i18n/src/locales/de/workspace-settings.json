@@ -69,6 +69,52 @@
         "description": "Verwalten Sie den Zugriff auf diesen Arbeitsbereich.",
         "leave_title": "Arbeitsbereich verlassen?"
       },
+      "teams": {
+        "title": "Teams",
+        "description": "Fassen Sie Workspace-Mitglieder in Teams zusammen. Geben Sie einem Team eine Rolle in einem Projekt, und alle Teammitglieder erhalten Zugriff. Teamleitungen können das Team bearbeiten und seine Mitglieder verwalten.",
+        "create_team": "Team erstellen",
+        "edit_team": "Team bearbeiten",
+        "save": "Änderungen speichern",
+        "no_leads": "Keine Teamleitung",
+        "members_count": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
+        "leads_count": "{count, plural, one {# Teamleitung} other {# Teamleitungen}}",
+        "projects_count": "{count, plural, one {# Projekt} other {# Projekte}}",
+        "columns": {
+          "team": "Team",
+          "members": "Mitglieder",
+          "leads": "Teamleitungen",
+          "projects": "Projekte"
+        },
+        "form": {
+          "name": "Name",
+          "name_placeholder": "z. B. Design",
+          "name_required": "Ein Team braucht einen Namen.",
+          "description": "Beschreibung",
+          "description_placeholder": "Woran arbeitet dieses Team?",
+          "members": "Mitglieder",
+          "members_placeholder": "Mitglieder hinzufügen",
+          "leads": "Teamleitungen",
+          "leads_placeholder": "Teamleitungen auswählen",
+          "leads_hint": "Teamleitungen können das Team bearbeiten und seine Mitglieder verwalten. Wählen Sie sie aus den Mitgliedern aus."
+        },
+        "empty": {
+          "title": "Noch keine Teams",
+          "description": "Erstellen Sie ein Team, um einer Gruppe von Personen gemeinsam Zugriff auf Projekte zu geben.",
+          "admin_only": "Workspace-Administratoren können Teams erstellen."
+        },
+        "delete": {
+          "title": "Team löschen",
+          "content": "{name} löschen? Personen, die nur über dieses Team auf Projekte zugreifen, verlieren diesen Zugriff. Dies kann nicht rückgängig gemacht werden."
+        },
+        "toasts": {
+          "success_title": "Erfolg!",
+          "error_title": "Fehler!",
+          "created": "Team erstellt.",
+          "updated": "Team aktualisiert.",
+          "deleted": "Team gelöscht.",
+          "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+        }
+      },
       "billing_and_plans": {
         "heading": "Abrechnung und Pläne",
         "description": "Wählen Sie Ihren Plan, verwalten Sie Abonnements und führen Sie bei Bedarf ein Upgrade durch.",

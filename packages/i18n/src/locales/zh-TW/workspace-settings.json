@@ -69,6 +69,52 @@
         "description": "管理此工作區的存取權限。",
         "leave_title": "離開工作區？"
       },
+      "teams": {
+        "title": "團隊",
+        "description": "將工作區成員分組為團隊。為團隊指派專案中的角色後，團隊所有成員都會取得存取權限。負責人可以編輯團隊並管理其成員。",
+        "create_team": "建立團隊",
+        "edit_team": "編輯團隊",
+        "save": "儲存變更",
+        "no_leads": "尚無負責人",
+        "members_count": "{count, plural, one {# 位成員} other {# 位成員}}",
+        "leads_count": "{count, plural, one {# 位負責人} other {# 位負責人}}",
+        "projects_count": "{count, plural, one {# 個專案} other {# 個專案}}",
+        "columns": {
+          "team": "團隊",
+          "members": "成員",
+          "leads": "負責人",
+          "projects": "專案"
+        },
+        "form": {
+          "name": "名稱",
+          "name_placeholder": "例如：設計",
+          "name_required": "團隊需要名稱。",
+          "description": "描述",
+          "description_placeholder": "這個團隊負責什麼工作？",
+          "members": "成員",
+          "members_placeholder": "新增成員",
+          "leads": "負責人",
+          "leads_placeholder": "選擇負責人",
+          "leads_hint": "負責人可以編輯團隊並管理其成員。請從成員中選擇。"
+        },
+        "empty": {
+          "title": "尚無團隊",
+          "description": "建立團隊，一次為一群人授予專案存取權限。",
+          "admin_only": "工作區管理員可以建立團隊。"
+        },
+        "delete": {
+          "title": "刪除團隊",
+          "content": "確定要刪除「{name}」嗎？僅透過此團隊存取專案的人員將失去存取權限。此操作無法復原。"
+        },
+        "toasts": {
+          "success_title": "成功！",
+          "error_title": "錯誤！",
+          "created": "團隊已建立。",
+          "updated": "團隊已更新。",
+          "deleted": "團隊已刪除。",
+          "error": "發生問題，請再試一次。"
+        }
+      },
       "billing_and_plans": {
         "heading": "計費與方案",
         "description": "選擇您的方案、管理訂閱，並在需求增加時輕鬆升級。",

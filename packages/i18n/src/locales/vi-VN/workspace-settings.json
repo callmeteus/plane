@@ -69,6 +69,52 @@
         "description": "Quản lý quyền truy cập vào không gian làm việc này.",
         "leave_title": "Rời khỏi không gian làm việc?"
       },
+      "teams": {
+        "title": "Nhóm",
+        "description": "Gom các thành viên không gian làm việc thành nhóm. Cấp cho nhóm một vai trò trong dự án và mọi người trong nhóm đều được truy cập. Trưởng nhóm có thể chỉnh sửa nhóm và quản lý thành viên.",
+        "create_team": "Tạo nhóm",
+        "edit_team": "Chỉnh sửa nhóm",
+        "save": "Lưu thay đổi",
+        "no_leads": "Chưa có trưởng nhóm",
+        "members_count": "{count, plural, one {# thành viên} other {# thành viên}}",
+        "leads_count": "{count, plural, one {# trưởng nhóm} other {# trưởng nhóm}}",
+        "projects_count": "{count, plural, one {# dự án} other {# dự án}}",
+        "columns": {
+          "team": "Nhóm",
+          "members": "Thành viên",
+          "leads": "Trưởng nhóm",
+          "projects": "Dự án"
+        },
+        "form": {
+          "name": "Tên",
+          "name_placeholder": "vd: Thiết kế",
+          "name_required": "Nhóm cần có tên.",
+          "description": "Mô tả",
+          "description_placeholder": "Nhóm này làm về việc gì?",
+          "members": "Thành viên",
+          "members_placeholder": "Thêm thành viên",
+          "leads": "Trưởng nhóm",
+          "leads_placeholder": "Chọn trưởng nhóm",
+          "leads_hint": "Trưởng nhóm có thể chỉnh sửa nhóm và quản lý thành viên. Hãy chọn trong số các thành viên."
+        },
+        "empty": {
+          "title": "Chưa có nhóm nào",
+          "description": "Tạo nhóm để cấp quyền truy cập dự án cho một nhóm người cùng lúc.",
+          "admin_only": "Quản trị viên không gian làm việc có thể tạo nhóm."
+        },
+        "delete": {
+          "title": "Xóa nhóm",
+          "content": "Xóa {name}? Những người chỉ truy cập dự án qua nhóm này sẽ mất quyền truy cập. Không thể hoàn tác thao tác này."
+        },
+        "toasts": {
+          "success_title": "Thành công!",
+          "error_title": "Lỗi!",
+          "created": "Đã tạo nhóm.",
+          "updated": "Đã cập nhật nhóm.",
+          "deleted": "Đã xóa nhóm.",
+          "error": "Đã xảy ra lỗi. Vui lòng thử lại."
+        }
+      },
       "billing_and_plans": {
         "heading": "Thanh toán và Kế hoạch",
         "description": "Chọn gói của bạn, quản lý đăng ký và dễ dàng nâng cấp khi nhu cầu của bạn phát triển.",

@@ -69,6 +69,52 @@
         "description": "Beheer de toegang tot deze werkruimte.",
         "leave_title": "Werkruimte verlaten?"
       },
+      "teams": {
+        "title": "Teams",
+        "description": "Groepeer werkruimteleden in teams. Geef een team een rol in een project en iedereen in het team krijgt toegang. Teamleiders kunnen het team bewerken en de leden beheren.",
+        "create_team": "Team maken",
+        "edit_team": "Team bewerken",
+        "save": "Wijzigingen opslaan",
+        "no_leads": "Geen teamleiders",
+        "members_count": "{count, plural, one {# lid} other {# leden}}",
+        "leads_count": "{count, plural, one {# teamleider} other {# teamleiders}}",
+        "projects_count": "{count, plural, one {# project} other {# projecten}}",
+        "columns": {
+          "team": "Team",
+          "members": "Leden",
+          "leads": "Teamleiders",
+          "projects": "Projecten"
+        },
+        "form": {
+          "name": "Naam",
+          "name_placeholder": "bijv. Design",
+          "name_required": "Een team heeft een naam nodig.",
+          "description": "Beschrijving",
+          "description_placeholder": "Waar werkt dit team aan?",
+          "members": "Leden",
+          "members_placeholder": "Leden toevoegen",
+          "leads": "Teamleiders",
+          "leads_placeholder": "Teamleiders kiezen",
+          "leads_hint": "Teamleiders kunnen het team bewerken en de leden beheren. Kies ze uit de leden."
+        },
+        "empty": {
+          "title": "Nog geen teams",
+          "description": "Maak een team om een groep mensen in één keer toegang tot projecten te geven.",
+          "admin_only": "Werkruimtebeheerders kunnen teams maken."
+        },
+        "delete": {
+          "title": "Team verwijderen",
+          "content": "{name} verwijderen? Wie alleen via dit team toegang tot projecten heeft, verliest die toegang. Dit kan niet ongedaan worden gemaakt."
+        },
+        "toasts": {
+          "success_title": "Gelukt!",
+          "error_title": "Fout!",
+          "created": "Team gemaakt.",
+          "updated": "Team bijgewerkt.",
+          "deleted": "Team verwijderd.",
+          "error": "Er is iets misgegaan. Probeer het opnieuw."
+        }
+      },
       "billing_and_plans": {
         "heading": "Facturering & plannen",
         "description": "Kies je plan, beheer abonnementen en upgrade eenvoudig naarmate je behoeften groeien.",

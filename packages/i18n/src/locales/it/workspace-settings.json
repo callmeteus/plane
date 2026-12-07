@@ -69,6 +69,52 @@
         "description": "Gestisci l'accesso a questo spazio di lavoro.",
         "leave_title": "Lasciare lo spazio di lavoro?"
       },
+      "teams": {
+        "title": "Team",
+        "description": "Raggruppi i membri del workspace in team. Assegni a un team un ruolo in un progetto e tutti i suoi membri ottengono l’accesso. I responsabili possono modificare il team e gestirne i membri.",
+        "create_team": "Crea team",
+        "edit_team": "Modifica team",
+        "save": "Salva modifiche",
+        "no_leads": "Nessun responsabile",
+        "members_count": "{count, plural, one {# membro} many {# membri} other {# membri}}",
+        "leads_count": "{count, plural, one {# responsabile} many {# responsabili} other {# responsabili}}",
+        "projects_count": "{count, plural, one {# progetto} many {# progetti} other {# progetti}}",
+        "columns": {
+          "team": "Team",
+          "members": "Membri",
+          "leads": "Responsabili",
+          "projects": "Progetti"
+        },
+        "form": {
+          "name": "Nome",
+          "name_placeholder": "es. Design",
+          "name_required": "Il team deve avere un nome.",
+          "description": "Descrizione",
+          "description_placeholder": "Di cosa si occupa questo team?",
+          "members": "Membri",
+          "members_placeholder": "Aggiungi membri",
+          "leads": "Responsabili",
+          "leads_placeholder": "Scegli i responsabili",
+          "leads_hint": "I responsabili possono modificare il team e gestirne i membri. Li scelga tra i membri."
+        },
+        "empty": {
+          "title": "Ancora nessun team",
+          "description": "Crei un team per dare a un gruppo di persone l’accesso ai progetti in una sola volta.",
+          "admin_only": "Gli amministratori del workspace possono creare team."
+        },
+        "delete": {
+          "title": "Elimina team",
+          "content": "Eliminare {name}? Chi accede ai progetti solo tramite questo team perderà l’accesso. L’azione non può essere annullata."
+        },
+        "toasts": {
+          "success_title": "Operazione riuscita!",
+          "error_title": "Errore!",
+          "created": "Team creato.",
+          "updated": "Team aggiornato.",
+          "deleted": "Team eliminato.",
+          "error": "Si è verificato un errore. Riprovi."
+        }
+      },
       "billing_and_plans": {
         "heading": "Fatturazione e piani",
         "description": "Scegli il tuo piano, gestisci gli abbonamenti e aggiorna facilmente man mano che le tue esigenze crescono.",

@@ -69,6 +69,52 @@
         "description": "Gerencie o acesso a este espaço de trabalho.",
         "leave_title": "Sair do espaço de trabalho?"
       },
+      "teams": {
+        "title": "Times",
+        "description": "Agrupe membros do workspace em times. Dê a um time um papel em um projeto e todos nele ganham acesso. Líderes podem editar o time e gerenciar seus membros.",
+        "create_team": "Criar time",
+        "edit_team": "Editar time",
+        "save": "Salvar alterações",
+        "no_leads": "Sem líderes",
+        "members_count": "{count, plural, one {# membro} many {# membros} other {# membros}}",
+        "leads_count": "{count, plural, one {# líder} many {# líderes} other {# líderes}}",
+        "projects_count": "{count, plural, one {# projeto} many {# projetos} other {# projetos}}",
+        "columns": {
+          "team": "Time",
+          "members": "Membros",
+          "leads": "Líderes",
+          "projects": "Projetos"
+        },
+        "form": {
+          "name": "Nome",
+          "name_placeholder": "ex.: Design",
+          "name_required": "O time precisa de um nome.",
+          "description": "Descrição",
+          "description_placeholder": "No que este time trabalha?",
+          "members": "Membros",
+          "members_placeholder": "Adicionar membros",
+          "leads": "Líderes",
+          "leads_placeholder": "Escolher líderes",
+          "leads_hint": "Líderes podem editar o time e gerenciar seus membros. Escolha-os entre os membros."
+        },
+        "empty": {
+          "title": "Nenhum time ainda",
+          "description": "Crie um time para dar a um grupo de pessoas acesso a projetos de uma vez.",
+          "admin_only": "Admins do workspace podem criar times."
+        },
+        "delete": {
+          "title": "Excluir time",
+          "content": "Excluir {name}? Quem acessa projetos apenas por este time perderá o acesso a eles. Esta ação não pode ser desfeita."
+        },
+        "toasts": {
+          "success_title": "Sucesso!",
+          "error_title": "Erro!",
+          "created": "Time criado.",
+          "updated": "Time atualizado.",
+          "deleted": "Time excluído.",
+          "error": "Algo deu errado. Tente novamente."
+        }
+      },
       "billing_and_plans": {
         "heading": "Faturamento e planos",
         "description": "Escolha seu plano, gerencie assinaturas e faça upgrade facilmente conforme suas necessidades crescem.",

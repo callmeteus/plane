@@ -69,6 +69,52 @@
         "description": "管理对此工作区的访问权限。",
         "leave_title": "离开工作区？"
       },
+      "teams": {
+        "title": "团队",
+        "description": "将工作区成员分组为团队。为团队分配项目中的角色后，团队所有成员都将获得访问权限。负责人可以编辑团队并管理其成员。",
+        "create_team": "创建团队",
+        "edit_team": "编辑团队",
+        "save": "保存更改",
+        "no_leads": "暂无负责人",
+        "members_count": "{count, plural, one {# 名成员} other {# 名成员}}",
+        "leads_count": "{count, plural, one {# 名负责人} other {# 名负责人}}",
+        "projects_count": "{count, plural, one {# 个项目} other {# 个项目}}",
+        "columns": {
+          "team": "团队",
+          "members": "成员",
+          "leads": "负责人",
+          "projects": "项目"
+        },
+        "form": {
+          "name": "名称",
+          "name_placeholder": "例如：设计",
+          "name_required": "团队需要名称。",
+          "description": "描述",
+          "description_placeholder": "这个团队负责什么工作？",
+          "members": "成员",
+          "members_placeholder": "添加成员",
+          "leads": "负责人",
+          "leads_placeholder": "选择负责人",
+          "leads_hint": "负责人可以编辑团队并管理其成员。请从成员中选择。"
+        },
+        "empty": {
+          "title": "暂无团队",
+          "description": "创建团队，一次性为一组人授予项目访问权限。",
+          "admin_only": "工作区管理员可以创建团队。"
+        },
+        "delete": {
+          "title": "删除团队",
+          "content": "确定删除“{name}”吗？仅通过此团队访问项目的人员将失去访问权限。此操作无法撤销。"
+        },
+        "toasts": {
+          "success_title": "成功！",
+          "error_title": "错误！",
+          "created": "团队已创建。",
+          "updated": "团队已更新。",
+          "deleted": "团队已删除。",
+          "error": "出了点问题，请重试。"
+        }
+      },
       "billing_and_plans": {
         "heading": "账单与计划",
         "description": "选择您的计划、管理订阅，并随着需求增长轻松升级。",

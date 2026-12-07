@@ -69,6 +69,52 @@
         "description": "Gestiona el acceso a este espacio de trabajo.",
         "leave_title": "¿Abandonar el espacio de trabajo?"
       },
+      "teams": {
+        "title": "Equipos",
+        "description": "Agrupe a los miembros del espacio de trabajo en equipos. Asigne a un equipo un rol en un proyecto y todos sus integrantes obtienen acceso. Los líderes pueden editar el equipo y gestionar a sus miembros.",
+        "create_team": "Crear equipo",
+        "edit_team": "Editar equipo",
+        "save": "Guardar cambios",
+        "no_leads": "Sin líderes",
+        "members_count": "{count, plural, one {# miembro} other {# miembros}}",
+        "leads_count": "{count, plural, one {# líder} other {# líderes}}",
+        "projects_count": "{count, plural, one {# proyecto} other {# proyectos}}",
+        "columns": {
+          "team": "Equipo",
+          "members": "Miembros",
+          "leads": "Líderes",
+          "projects": "Proyectos"
+        },
+        "form": {
+          "name": "Nombre",
+          "name_placeholder": "p. ej., Diseño",
+          "name_required": "El equipo necesita un nombre.",
+          "description": "Descripción",
+          "description_placeholder": "¿En qué trabaja este equipo?",
+          "members": "Miembros",
+          "members_placeholder": "Añadir miembros",
+          "leads": "Líderes",
+          "leads_placeholder": "Elegir líderes",
+          "leads_hint": "Los líderes pueden editar el equipo y gestionar a sus miembros. Elíjalos entre los miembros."
+        },
+        "empty": {
+          "title": "Aún no hay equipos",
+          "description": "Cree un equipo para dar acceso a proyectos a un grupo de personas a la vez.",
+          "admin_only": "Los administradores del espacio de trabajo pueden crear equipos."
+        },
+        "delete": {
+          "title": "Eliminar equipo",
+          "content": "¿Eliminar {name}? Quienes acceden a proyectos solo a través de este equipo perderán el acceso. Esta acción no se puede deshacer."
+        },
+        "toasts": {
+          "success_title": "¡Éxito!",
+          "error_title": "¡Error!",
+          "created": "Equipo creado.",
+          "updated": "Equipo actualizado.",
+          "deleted": "Equipo eliminado.",
+          "error": "Algo salió mal. Inténtelo de nuevo."
+        }
+      },
       "billing_and_plans": {
         "heading": "Facturación y Planes",
         "description": "Elige tu plan, gestiona las suscripciones y actualiza fácilmente a medida que crecen tus necesidades.",

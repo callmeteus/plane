@@ -69,6 +69,52 @@
         "description": "이 작업 공간에 대한 접근을 관리합니다.",
         "leave_title": "작업 공간을 떠나시겠습니까?"
       },
+      "teams": {
+        "title": "팀",
+        "description": "워크스페이스 멤버를 팀으로 묶습니다. 팀에 프로젝트 역할을 부여하면 팀원 모두가 접근할 수 있습니다. 리드는 팀을 편집하고 멤버를 관리할 수 있습니다.",
+        "create_team": "팀 만들기",
+        "edit_team": "팀 편집",
+        "save": "변경 사항 저장",
+        "no_leads": "리드 없음",
+        "members_count": "{count, plural, one {멤버 #명} other {멤버 #명}}",
+        "leads_count": "{count, plural, one {리드 #명} other {리드 #명}}",
+        "projects_count": "{count, plural, one {프로젝트 #개} other {프로젝트 #개}}",
+        "columns": {
+          "team": "팀",
+          "members": "멤버",
+          "leads": "리드",
+          "projects": "프로젝트"
+        },
+        "form": {
+          "name": "이름",
+          "name_placeholder": "예: 디자인",
+          "name_required": "팀 이름이 필요합니다.",
+          "description": "설명",
+          "description_placeholder": "이 팀은 어떤 일을 하나요?",
+          "members": "멤버",
+          "members_placeholder": "멤버 추가",
+          "leads": "리드",
+          "leads_placeholder": "리드 선택",
+          "leads_hint": "리드는 팀을 편집하고 멤버를 관리할 수 있습니다. 멤버 중에서 선택하세요."
+        },
+        "empty": {
+          "title": "아직 팀이 없습니다",
+          "description": "팀을 만들어 여러 사람에게 한 번에 프로젝트 접근 권한을 부여하세요.",
+          "admin_only": "워크스페이스 관리자가 팀을 만들 수 있습니다."
+        },
+        "delete": {
+          "title": "팀 삭제",
+          "content": "{name}을(를) 삭제하시겠습니까? 이 팀을 통해서만 프로젝트에 접근하는 사람은 접근 권한을 잃게 됩니다. 이 작업은 되돌릴 수 없습니다."
+        },
+        "toasts": {
+          "success_title": "성공!",
+          "error_title": "오류!",
+          "created": "팀을 만들었습니다.",
+          "updated": "팀을 업데이트했습니다.",
+          "deleted": "팀을 삭제했습니다.",
+          "error": "문제가 발생했습니다. 다시 시도해 주세요."
+        }
+      },
       "billing_and_plans": {
         "heading": "청구 및 플랜",
         "description": "플랜을 선택하고, 구독을 관리하며, 필요에 따라 손쉽게 업그레이드하세요.",

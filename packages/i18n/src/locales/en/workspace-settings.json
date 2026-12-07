@@ -69,6 +69,52 @@
         "description": "Manage access to this workspace.",
         "leave_title": "Leave workspace?"
       },
+      "teams": {
+        "title": "Teams",
+        "description": "Group workspace members into teams. Give a team a role on a project and everyone in it gets access. Leads can edit the team and manage its members.",
+        "create_team": "Create team",
+        "edit_team": "Edit team",
+        "save": "Save changes",
+        "no_leads": "No leads",
+        "members_count": "{count, plural, one {# member} other {# members}}",
+        "leads_count": "{count, plural, one {# lead} other {# leads}}",
+        "projects_count": "{count, plural, one {# project} other {# projects}}",
+        "columns": {
+          "team": "Team",
+          "members": "Members",
+          "leads": "Leads",
+          "projects": "Projects"
+        },
+        "form": {
+          "name": "Name",
+          "name_placeholder": "e.g. Design",
+          "name_required": "A team needs a name.",
+          "description": "Description",
+          "description_placeholder": "What does this team work on?",
+          "members": "Members",
+          "members_placeholder": "Add members",
+          "leads": "Leads",
+          "leads_placeholder": "Choose leads",
+          "leads_hint": "Leads can edit the team and manage its members. Pick them among the members."
+        },
+        "empty": {
+          "title": "No teams yet",
+          "description": "Create a team to give a group of people access to projects at once.",
+          "admin_only": "Workspace admins can create teams."
+        },
+        "delete": {
+          "title": "Delete team",
+          "content": "Delete {name}? People who reach projects only through this team will lose access to them. This can't be undone."
+        },
+        "toasts": {
+          "success_title": "Success!",
+          "error_title": "Error!",
+          "created": "Team created.",
+          "updated": "Team updated.",
+          "deleted": "Team deleted.",
+          "error": "Something went wrong. Please try again."
+        }
+      },
       "billing_and_plans": {
         "heading": "Billing & Plans",
         "description": "Choose your plan, manage subscriptions, and easily upgrade as your needs grow.",
