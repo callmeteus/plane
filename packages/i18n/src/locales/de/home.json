@@ -77,6 +77,11 @@
       "trial_ends_in_days": "Testversion endet in {days, plural, one {# Tag} other {# Tagen}}",
       "start_subscription": "Abonnement starten",
       "explore_business_features": "Business-Funktionen entdecken"
+    },
+    "greeting": {
+      "morning": "Guten Morgen, {name}",
+      "afternoon": "Guten Tag, {name}",
+      "evening": "Guten Abend, {name}"
     }
   }
 }

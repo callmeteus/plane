@@ -77,6 +77,11 @@
       "trial_ends_in_days": "Okres próbny kończy się za {days, plural, one {# dzień} few {# dni} other {# dni}}",
       "start_subscription": "Rozpocznij subskrypcję",
       "explore_business_features": "Poznaj funkcje Business"
+    },
+    "greeting": {
+      "morning": "Dzień dobry, {name}",
+      "afternoon": "Dzień dobry, {name}",
+      "evening": "Dobry wieczór, {name}"
     }
   }
 }

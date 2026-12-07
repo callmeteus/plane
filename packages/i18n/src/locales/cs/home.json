@@ -77,6 +77,11 @@
       "trial_ends_in_days": "Zkušební verze končí za {days, plural, one {# den} few {# dny} other {# dní}}",
       "start_subscription": "Zahájit předplatné",
       "explore_business_features": "Prozkoumat funkce Business"
+    },
+    "greeting": {
+      "morning": "Dobré ráno, {name}",
+      "afternoon": "Dobré odpoledne, {name}",
+      "evening": "Dobrý večer, {name}"
     }
   }
 }

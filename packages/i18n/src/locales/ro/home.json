@@ -77,6 +77,11 @@
       "trial_ends_in_days": "Perioada de probă se încheie în {days, plural, one {# zi} other {# zile}}",
       "start_subscription": "Începe abonamentul",
       "explore_business_features": "Explorează funcțiile Business"
+    },
+    "greeting": {
+      "morning": "Bună dimineața, {name}",
+      "afternoon": "Bună ziua, {name}",
+      "evening": "Bună seara, {name}"
     }
   }
 }
