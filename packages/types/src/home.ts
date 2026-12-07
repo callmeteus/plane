@@ -6,9 +6,10 @@
 
 import type { TLogoProps } from "./common";
 import type { TIssuePriorities } from "./issues";
+import type { TStateGroups } from "./state";
 
 export type TRecentActivityFilterKeys = "all item" | "issue" | "page" | "project" | "workspace_page";
-export type THomeWidgetKeys = "quick_links" | "recents" | "my_stickies" | "quick_tutorial" | "new_at_plane";
+export type THomeWidgetKeys = "my_work" | "quick_links" | "recents" | "my_stickies" | "quick_tutorial" | "new_at_plane";
 
 export type THomeWidgetProps = {
   workspaceSlug: string;
@@ -42,6 +43,27 @@ export type TIssueEntityData = {
   project_id: string;
   project_identifier: string;
   is_epic: boolean;
+};
+
+export type TMyWorkItem = {
+  id: string;
+  name: string;
+  sequence_id: number;
+  priority: TIssuePriorities;
+  target_date: string | null;
+  project_id: string;
+  project_identifier: string;
+  state_id: string;
+  state_name: string;
+  state_group: TStateGroups;
+  state_color: string;
+  type_id: string | null;
+  is_epic: boolean | null;
+};
+
+export type TMyWorkResponse = {
+  total_count: number;
+  results: TMyWorkItem[];
 };
 
 export type TActivityEntityData = {

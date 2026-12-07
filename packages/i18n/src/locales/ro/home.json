@@ -31,6 +31,11 @@
         }
       }
     },
+    "my_work": {
+      "title": "Munca mea",
+      "empty": "Momentan nu aveți nimic atribuit. Activitățile deschise care vă sunt atribuite în toate proiectele vor apărea aici.",
+      "view_all": "Vezi tot"
+    },
     "quick_links": {
       "empty": "Salvează link-uri către elementele utile pe care vrei să le ai la îndemână.",
       "add": "Adaugă link rapid",

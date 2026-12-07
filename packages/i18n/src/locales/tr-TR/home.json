@@ -31,6 +31,11 @@
         }
       }
     },
+    "my_work": {
+      "title": "İşlerim",
+      "empty": "Şu anda size atanmış bir şey yok. Tüm projelerde size atanmış açık iş öğeleri burada görünecek.",
+      "view_all": "Tümünü görüntüle"
+    },
     "quick_links": {
       "empty": "Kolay erişim için hızlı bağlantılar ekleyin.",
       "add": "Hızlı bağlantı ekle",

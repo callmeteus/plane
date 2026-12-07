@@ -31,6 +31,11 @@
         }
       }
     },
+    "my_work": {
+      "title": "Mijn werk",
+      "empty": "Er is momenteel niets aan je toegewezen. Openstaande werkitems die in alle projecten aan je zijn toegewezen, verschijnen hier.",
+      "view_all": "Alles bekijken"
+    },
     "quick_links": {
       "empty": "Bewaar koppelingen naar werkzaken die je graag bij de hand hebt.",
       "add": "Snelle link toevoegen",

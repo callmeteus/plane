@@ -31,6 +31,11 @@
         }
       }
     },
+    "my_work": {
+      "title": "Pekerjaan saya",
+      "empty": "Saat ini tidak ada yang ditugaskan kepada Anda. Item kerja terbuka yang ditugaskan kepada Anda di semua proyek akan muncul di sini.",
+      "view_all": "Lihat semua"
+    },
     "quick_links": {
       "empty": "Simpan tautan ke hal-hal kerja yang ingin Anda miliki.",
       "add": "Tambahkan Tautan Cepat",

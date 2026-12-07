@@ -17,6 +17,7 @@ import { useProject } from "@/hooks/store/use-project";
 import { StickiesWidget } from "../stickies/widget";
 import { HomeLoader, NoProjectsEmptyState, RecentActivityWidget } from "./widgets";
 import { DashboardQuickLinks } from "./widgets/links";
+import { MyWorkWidget } from "./widgets/my-work";
 import { ManageWidgetsModal } from "./widgets/manage";
 
 export const HOME_WIDGETS_LIST: {
@@ -26,6 +27,11 @@ export const HOME_WIDGETS_LIST: {
     title: string;
   };
 } = {
+  my_work: {
+    component: MyWorkWidget,
+    fullWidth: false,
+    title: "home.my_work.title",
+  },
   quick_links: {
     component: DashboardQuickLinks,
     fullWidth: false,

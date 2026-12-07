@@ -31,6 +31,11 @@
         }
       }
     },
+    "my_work": {
+      "title": "Moja práca",
+      "empty": "Momentálne vám nie je nič priradené. Tu sa zobrazia otvorené pracovné položky priradené vám vo všetkých projektoch.",
+      "view_all": "Zobraziť všetko"
+    },
     "quick_links": {
       "empty": "Uložte si odkazy na dôležité veci, ktoré chcete mať po ruke.",
       "add": "Pridať rýchly odkaz",
