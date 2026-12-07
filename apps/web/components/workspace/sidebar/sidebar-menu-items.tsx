@@ -29,23 +29,8 @@ import {
 import { SidebarItemBase } from "./sidebar-item";
 
 export const SidebarMenuItems = observer(function SidebarMenuItems() {
-  // routers
-  const { setValue: toggleWorkspaceMenu, storedValue: isWorkspaceMenuOpen } = useLocalStorage<boolean>(
-    "is_workspace_menu_open",
-    true
-  );
-
-  // store hooks
-  const { isExtendedSidebarOpened, toggleExtendedSidebar } = useAppTheme();
   // hooks
   const { preferences: personalPreferences } = usePersonalNavigationPreferences();
-  const { preferences: workspacePreferences } = useWorkspaceNavigationPreferences();
-  // translation
-  const { t } = useTranslation();
-
-  const toggleListDisclosure = (isOpen: boolean) => {
-    toggleWorkspaceMenu(isOpen);
-  };
 
   // Filter static navigation items based on personal preferences
   const filteredStaticNavigationItems = useMemo(() => {
@@ -80,6 +65,34 @@ export const SidebarMenuItems = observer(function SidebarMenuItems() {
     return [...items, ...personalItems];
   }, [personalPreferences]);
 
+  return (
+    <div className="flex w-full flex-col gap-px">
+      {filteredStaticNavigationItems.map((item, _index) => (
+        // oxlint-disable-next-line react/no-array-index-key
+        <SidebarItemBase key={`static_${_index}`} item={item} />
+      ))}
+    </div>
+  );
+});
+
+export const SidebarWorkspaceMenu = observer(function SidebarWorkspaceMenu() {
+  // routers
+  const { setValue: toggleWorkspaceMenu, storedValue: isWorkspaceMenuOpen } = useLocalStorage<boolean>(
+    "is_workspace_menu_open",
+    true
+  );
+
+  // store hooks
+  const { isExtendedSidebarOpened, toggleExtendedSidebar } = useAppTheme();
+  // hooks
+  const { preferences: workspacePreferences } = useWorkspaceNavigationPreferences();
+  // translation
+  const { t } = useTranslation();
+
+  const toggleListDisclosure = (isOpen: boolean) => {
+    toggleWorkspaceMenu(isOpen);
+  };
+
   const sortedNavigationItems = useMemo(
     () =>
       // oxlint-disable-next-line oxc/no-map-spread
@@ -94,45 +107,37 @@ export const SidebarMenuItems = observer(function SidebarMenuItems() {
   );
 
   return (
-    <>
+    <Collapsible
+      placement="sidebar"
+      open={!!isWorkspaceMenuOpen}
+      onOpenChange={toggleListDisclosure}
+      trigger={<span className="text-body-xs-semibold whitespace-nowrap text-tertiary">{t("common.workspace")}</span>}
+    >
       <div className="flex w-full flex-col gap-px">
-        {filteredStaticNavigationItems.map((item, _index) => (
+        {WORKSPACE_SIDEBAR_STATIC_PINNED_NAVIGATION_ITEMS_LINKS.map((item, _index) => (
           // oxlint-disable-next-line react/no-array-index-key
           <SidebarItemBase key={`static_${_index}`} item={item} />
         ))}
+        {sortedNavigationItems.map((item, _index) => (
+          // oxlint-disable-next-line react/no-array-index-key
+          <SidebarItemBase key={`dynamic_${_index}`} item={item} />
+        ))}
+        <ListItem density="comfortable">
+          <ListItemButton
+            type="button"
+            onClick={() => toggleExtendedSidebar()}
+            id="extended-sidebar-toggle"
+            aria-label={t(
+              isExtendedSidebarOpened
+                ? "aria_labels.projects_sidebar.close_extended_sidebar"
+                : "aria_labels.projects_sidebar.open_extended_sidebar"
+            )}
+          >
+            <MoreHorizontalOutline className="size-4 flex-shrink-0" />
+            <ListItemLabel>{isExtendedSidebarOpened ? t("sidebar.hide") : t("sidebar.more")}</ListItemLabel>
+          </ListItemButton>
+        </ListItem>
       </div>
-      <Collapsible
-        placement="sidebar"
-        open={!!isWorkspaceMenuOpen}
-        onOpenChange={toggleListDisclosure}
-        trigger={<span className="text-body-xs-semibold whitespace-nowrap text-tertiary">{t("common.workspace")}</span>}
-      >
-        <div className="flex w-full flex-col gap-px">
-          {WORKSPACE_SIDEBAR_STATIC_PINNED_NAVIGATION_ITEMS_LINKS.map((item, _index) => (
-            // oxlint-disable-next-line react/no-array-index-key
-            <SidebarItemBase key={`static_${_index}`} item={item} />
-          ))}
-          {sortedNavigationItems.map((item, _index) => (
-            // oxlint-disable-next-line react/no-array-index-key
-            <SidebarItemBase key={`dynamic_${_index}`} item={item} />
-          ))}
-          <ListItem density="comfortable">
-            <ListItemButton
-              type="button"
-              onClick={() => toggleExtendedSidebar()}
-              id="extended-sidebar-toggle"
-              aria-label={t(
-                isExtendedSidebarOpened
-                  ? "aria_labels.projects_sidebar.close_extended_sidebar"
-                  : "aria_labels.projects_sidebar.open_extended_sidebar"
-              )}
-            >
-              <MoreHorizontalOutline className="size-4 flex-shrink-0" />
-              <ListItemLabel>{isExtendedSidebarOpened ? t("sidebar.hide") : t("sidebar.more")}</ListItemLabel>
-            </ListItemButton>
-          </ListItem>
-        </div>
-      </Collapsible>
-    </>
+    </Collapsible>
   );
 });
