@@ -506,7 +506,8 @@
         "description": "Um alle Arbeitselemente anzuzeigen, entfernen Sie alle angewendeten Filter.",
         "action": "Filter entfernen"
       }
-    }
+    },
+    "progress_done": "{progress} % erledigt"
   },
   "issue_relation": {
     "empty_state": {

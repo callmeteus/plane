@@ -506,7 +506,8 @@
         "description": "Wis alle toegepaste filters om alle werkitems te zien.",
         "action": "Filters wissen"
       }
-    }
+    },
+    "progress_done": "{progress}% voltooid"
   },
   "issue_relation": {
     "empty_state": {

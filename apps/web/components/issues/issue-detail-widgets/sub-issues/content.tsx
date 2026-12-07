@@ -8,6 +8,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { observer } from "mobx-react";
 import type { TIssue, TIssueServiceType } from "@plane/types";
 import { EIssueServiceType, EIssuesStoreType } from "@plane/types";
+import { useTranslation } from "@plane/i18n";
 // components
 import { DeleteIssueModal } from "@/components/issues/delete-issue-modal";
 // hooks
@@ -15,7 +16,10 @@ import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // local imports
 import { CreateUpdateIssueModal } from "../../issue-modal/modal";
 import { useSubIssueOperations } from "./helper";
+import { EmptyWidgetPlaceholder } from "../empty-placeholder";
 import { SubIssuesListRoot } from "./issues-list/root";
+import { SUB_ISSUE_TABLE_MIN_WIDTH, SubIssuesProgressBar, SubIssuesTableHeader } from "./issues-list/table";
+import { SubIssuesActionButton } from "./quick-action-button";
 
 type Props = {
   workspaceSlug: string;
@@ -61,8 +65,10 @@ export const SubIssuesCollapsibleContent = observer(function SubIssuesCollapsibl
   const {
     toggleCreateIssueModal,
     toggleDeleteIssueModal,
-    subIssues: { subIssueHelpersByIssueId, setSubIssueHelpers },
+    subIssues: { subIssueHelpersByIssueId, setSubIssueHelpers, subIssuesByIssueId },
   } = useIssueDetail(issueServiceType);
+  const { t } = useTranslation();
+  const subIssuesCount = subIssuesByIssueId(parentIssueId)?.length ?? 0;
 
   // helpers
   const subIssueOperations = useSubIssueOperations(issueServiceType);
@@ -126,19 +132,44 @@ export const SubIssuesCollapsibleContent = observer(function SubIssuesCollapsibl
 
   return (
     <>
-      {subIssueHelpers.issue_visibility.includes(parentIssueId) && (
-        <SubIssuesListRoot
-          storeType={EIssuesStoreType.PROJECT}
-          workspaceSlug={workspaceSlug}
-          projectId={projectId}
-          parentIssueId={parentIssueId}
-          rootIssueId={parentIssueId}
-          spacingLeft={6}
-          canEdit={!disabled}
-          handleIssueCrudState={handleIssueCrudState}
-          subIssueOperations={subIssueOperations}
+      {!subIssuesCount && !subIssueHelpers.preview_loader.includes(parentIssueId) && (
+        <SubIssuesActionButton
+          issueId={parentIssueId}
+          disabled={disabled}
           issueServiceType={issueServiceType}
+          customButton={
+            <EmptyWidgetPlaceholder
+              label={issueServiceType === EIssueServiceType.EPICS ? t("issue.add.label") : t("issue.add.sub_issue")}
+              disabled={disabled}
+            />
+          }
         />
+      )}
+      {!!subIssuesCount && subIssueHelpers.issue_visibility.includes(parentIssueId) && (
+        <>
+          <SubIssuesProgressBar parentIssueId={parentIssueId} issueServiceType={issueServiceType} />
+          <div className="overflow-x-auto rounded-md border border-subtle">
+            <div role="table" style={{ minWidth: SUB_ISSUE_TABLE_MIN_WIDTH }}>
+              <SubIssuesTableHeader
+                rootIssueId={parentIssueId}
+                projectId={projectId}
+                issueServiceType={issueServiceType}
+              />
+              <SubIssuesListRoot
+                storeType={EIssuesStoreType.PROJECT}
+                workspaceSlug={workspaceSlug}
+                projectId={projectId}
+                parentIssueId={parentIssueId}
+                rootIssueId={parentIssueId}
+                spacingLeft={6}
+                canEdit={!disabled}
+                handleIssueCrudState={handleIssueCrudState}
+                subIssueOperations={subIssueOperations}
+                issueServiceType={issueServiceType}
+              />
+            </div>
+          </div>
+        </>
       )}
 
       {shouldRenderDeleteIssueModal && (

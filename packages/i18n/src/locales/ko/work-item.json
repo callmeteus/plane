@@ -506,7 +506,8 @@
         "description": "모든 작업 항목을 보려면 모든 적용된 필터를 지우세요.",
         "action": "필터 지우기"
       }
-    }
+    },
+    "progress_done": "{progress}% 완료"
   },
   "issue_relation": {
     "empty_state": {

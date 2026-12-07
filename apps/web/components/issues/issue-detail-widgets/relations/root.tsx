@@ -15,6 +15,7 @@ import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { useTimeLineRelationOptions } from "@/components/relations";
 // local imports
+import { EmptyWidgetPlaceholder } from "../empty-placeholder";
 import { RelationsCollapsibleContent } from "./content";
 import { RelationActionButton } from "./quick-action-button";
 
@@ -52,12 +53,21 @@ export const RelationsCollapsible = observer(function RelationsCollapsible(props
         ) : undefined
       }
     >
-      <RelationsCollapsibleContent
-        workspaceSlug={workspaceSlug}
-        issueId={issueId}
-        disabled={disabled}
-        issueServiceType={issueServiceType}
-      />
+      {relationsCount > 0 ? (
+        <RelationsCollapsibleContent
+          workspaceSlug={workspaceSlug}
+          issueId={issueId}
+          disabled={disabled}
+          issueServiceType={issueServiceType}
+        />
+      ) : (
+        <RelationActionButton
+          issueId={issueId}
+          disabled={disabled}
+          issueServiceType={issueServiceType}
+          customButton={<EmptyWidgetPlaceholder label={t("issue.add.relation")} disabled={disabled} />}
+        />
+      )}
     </EntityDetailWidgetSection>
   );
 });

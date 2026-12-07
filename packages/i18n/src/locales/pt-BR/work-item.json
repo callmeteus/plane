@@ -506,7 +506,8 @@
         "description": "Para ver todos os itens de trabalho, limpe todos os filtros aplicados.",
         "action": "Limpar filtros"
       }
-    }
+    },
+    "progress_done": "{progress}% concluído"
   },
   "issue_relation": {
     "empty_state": {

@@ -506,7 +506,8 @@
         "description": "Pentru a vedea toate elementele de lucru, șterge toate filtrele aplicate.",
         "action": "Șterge filtrele"
       }
-    }
+    },
+    "progress_done": "{progress}% finalizat"
   },
   "issue_relation": {
     "empty_state": {

@@ -506,7 +506,8 @@
         "description": "Untuk melihat semua item kerja, hapus semua filter yang diterapkan.",
         "action": "Hapus filter"
       }
-    }
+    },
+    "progress_done": "{progress}% selesai"
   },
   "issue_relation": {
     "empty_state": {

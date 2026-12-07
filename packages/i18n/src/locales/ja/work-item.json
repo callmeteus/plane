@@ -506,7 +506,8 @@
         "description": "すべての作業項目を表示するには、すべての適用されたフィルターをクリアしてください。",
         "action": "フィルターをクリア"
       }
-    }
+    },
+    "progress_done": "{progress}% 完了"
   },
   "issue_relation": {
     "empty_state": {

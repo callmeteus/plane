@@ -506,7 +506,8 @@
         "description": "Aby zobaczyć wszystkie elementy pracy, wyczyść wszystkie zastosowane filtry.",
         "action": "Wyczyść filtry"
       }
-    }
+    },
+    "progress_done": "{progress}% ukończono"
   },
   "issue_relation": {
     "empty_state": {

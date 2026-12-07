@@ -506,7 +506,8 @@
         "description": "Щоб побачити всі робочі одиниці, очистіть всі застосовані фільтри.",
         "action": "Очистити фільтри"
       }
-    }
+    },
+    "progress_done": "Виконано {progress}%"
   },
   "issue_relation": {
     "empty_state": {
