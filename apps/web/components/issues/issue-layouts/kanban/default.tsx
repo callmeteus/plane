@@ -41,6 +41,7 @@ import {
 } from "./collapsed-column-trigger";
 import { HeaderGroupByCard } from "./headers/group-by-card";
 import { KanbanGroup } from "./kanban-group";
+import { useGroupByParentDetails } from "../use-group-by-parent-details";
 
 export interface IKanBan {
   issuesMap: IIssueMap;
@@ -115,6 +116,7 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
 
   const { getIsWorkflowWorkItemCreationDisabled } = useWorkFlowFDragNDrop(group_by, sub_group_by);
 
+  useGroupByParentDetails(group_by ?? undefined, Object.keys(groupedIssueIds ?? {}));
   const list = getGroupByColumns({
     groupBy: group_by as GroupByColumnTypes,
     includeNone: true,
