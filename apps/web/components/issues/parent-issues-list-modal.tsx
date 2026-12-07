@@ -133,13 +133,13 @@ export function ParentIssuesListModal({
           <SelectionDialogList className="h-92 border-b-0">
             {searchTerm !== "" && (
               <h5 className="px-3 py-1 text-body-xs-regular text-secondary">
-                Search results for{" "}
+                {t("issue.detail.search_results_prefix")}{" "}
                 <span className="text-primary">
                   {'"'}
                   {searchTerm}
                   {'"'}
                 </span>{" "}
-                in project:
+                {t("issue.detail.search_results_suffix")}
               </h5>
             )}
 

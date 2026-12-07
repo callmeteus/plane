@@ -27,6 +27,7 @@ import {
 } from "@makeplane/propel/icons";
 // plane types
 import { Avatar } from "@makeplane/propel/components/avatar";
+import type { TTranslationStore } from "@plane/i18n";
 import { EIconSize, ISSUE_PRIORITIES, STATE_GROUPS } from "@plane/constants";
 import { Logo } from "@plane/blocks/emoji-icon-picker";
 import type { ISvgIcons } from "@plane/blocks/icons";
@@ -105,6 +106,8 @@ export const isWorkspaceLevel = (type: EIssuesStoreType) =>
     ? true
     : false;
 
+type TGetColumnsWithT = TGetColumns & { t: TTranslationStore["t"] };
+
 type TGetGroupByColumns = {
   groupBy: GroupByColumnTypes | null;
   includeNone: boolean;
@@ -113,6 +116,7 @@ type TGetGroupByColumns = {
   projectId?: string;
   /** Group ids returned by the server, for groupings whose columns come from the data (e.g. parent). */
   groupIds?: string[];
+  t: TTranslationStore["t"];
 };
 
 // NOTE: Type of groupBy is different compared to what's being passed from the components.
@@ -125,13 +129,14 @@ export const getGroupByColumns = ({
   isEpic = false,
   projectId,
   groupIds,
+  t,
 }: TGetGroupByColumns): IGroupByColumn[] | undefined => {
   // If no groupBy is specified and includeNone is true, return "All Issues" group
   if (!groupBy && includeNone) {
     return [
       {
         id: "All Issues",
-        name: `All ${isEpic ? "Epics" : "work items"}`,
+        name: isEpic ? t("issue.layout.all_epics") : t("common.all_issues"),
         payload: {},
         icon: undefined,
       },
@@ -142,10 +147,7 @@ export const getGroupByColumns = ({
   if (!groupBy) return undefined;
 
   // Map of group by options to their corresponding column getter functions
-  const groupByColumnMap: Record<
-    GroupByColumnTypes,
-    ({ isWorkspaceLevel, projectId, groupIds }: TGetColumns) => IGroupByColumn[] | undefined
-  > = {
+  const groupByColumnMap: Record<GroupByColumnTypes, (props: TGetColumnsWithT) => IGroupByColumn[] | undefined> = {
     project: getProjectColumns,
     cycle: getCycleColumns,
     module: getModuleColumns,
@@ -160,7 +162,7 @@ export const getGroupByColumns = ({
   };
 
   // Get and return the columns for the specified group by option
-  return groupByColumnMap[groupBy]?.({ isWorkspaceLevel, projectId, groupIds });
+  return groupByColumnMap[groupBy]?.({ isWorkspaceLevel, projectId, groupIds, t });
 };
 
 const getProjectColumns = (): IGroupByColumn[] | undefined => {
@@ -186,7 +188,7 @@ const getProjectColumns = (): IGroupByColumn[] | undefined => {
     .filter((column) => column !== undefined) as IGroupByColumn[];
 };
 
-const getCycleColumns = (): IGroupByColumn[] | undefined => {
+const getCycleColumns = ({ t }: TGetColumnsWithT): IGroupByColumn[] | undefined => {
   const { currentProjectDetails } = store.projectRoot.project;
   // Check for the current project details
   if (!currentProjectDetails || !currentProjectDetails?.id) return;
@@ -204,19 +206,19 @@ const getCycleColumns = (): IGroupByColumn[] | undefined => {
       icon: <CycleGroupIcon cycleGroup={cycleStatus} className="h-3.5 w-3.5" />,
       payload: { cycle_id: cycle.id },
       isDropDisabled,
-      dropErrorMessage: isDropDisabled ? "Work item cannot be moved to completed cycles" : undefined,
+      dropErrorMessage: isDropDisabled ? t("issue.layout.cycle_completed_drop_error") : undefined,
     });
   });
   cycles.push({
     id: "None",
-    name: "None",
+    name: t("common.none"),
     icon: <CyclesOutline className="h-3.5 w-3.5" />,
     payload: {},
   });
   return cycles;
 };
 
-const getModuleColumns = (): IGroupByColumn[] | undefined => {
+const getModuleColumns = ({ t }: TGetColumnsWithT): IGroupByColumn[] | undefined => {
   // get current project details
   const { currentProjectDetails } = store.projectRoot.project;
   if (!currentProjectDetails || !currentProjectDetails?.id) return;
@@ -236,7 +238,7 @@ const getModuleColumns = (): IGroupByColumn[] | undefined => {
   });
   modules.push({
     id: "None",
-    name: "None",
+    name: t("common.none"),
     icon: <ModuleOutline className="h-3.5 w-3.5" />,
     payload: {},
   });
@@ -286,12 +288,12 @@ const getPriorityColumns = (): IGroupByColumn[] => {
   }));
 };
 
-const getLabelsColumns = ({ isWorkspaceLevel }: TGetColumns): IGroupByColumn[] => {
+const getLabelsColumns = ({ isWorkspaceLevel, t }: TGetColumnsWithT): IGroupByColumn[] => {
   const { workspaceLabels, projectLabels } = store.label;
   // map labels to group by columns
   const labels = [
     ...(isWorkspaceLevel ? workspaceLabels || [] : projectLabels || []),
-    { id: "None", name: "None", color: "#666" },
+    { id: "None", name: t("common.none"), color: "#666" },
   ];
   // map labels to group by columns
   return labels.map((label) => ({
@@ -304,7 +306,7 @@ const getLabelsColumns = ({ isWorkspaceLevel }: TGetColumns): IGroupByColumn[] =
   }));
 };
 
-const getAssigneeColumns = ({ isWorkspaceLevel, projectId }: TGetColumns): IGroupByColumn[] | undefined => {
+const getAssigneeColumns = ({ isWorkspaceLevel, projectId, t }: TGetColumnsWithT): IGroupByColumn[] | undefined => {
   // store values
   const { getUserDetails } = store.memberRoot;
   // derived values
@@ -331,14 +333,14 @@ const getAssigneeColumns = ({ isWorkspaceLevel, projectId }: TGetColumns): IGrou
     });
   });
   if (includeNone) {
-    assigneeColumns.push({ id: "None", name: "None", icon: <Avatar size="xs" />, payload: {} });
+    assigneeColumns.push({ id: "None", name: t("common.none"), icon: <Avatar size="xs" />, payload: {} });
   }
 
   return assigneeColumns;
 };
 
 /** One column per parent the server grouped by (ordered by identifier), then the work items without a parent. */
-const getParentColumns = ({ groupIds }: TGetColumns): IGroupByColumn[] | undefined => {
+const getParentColumns = ({ groupIds, t }: TGetColumnsWithT): IGroupByColumn[] | undefined => {
   if (!groupIds) return;
   const { getIssueById } = store.issue.issues;
   const { getProjectIdentifierById } = store.projectRoot.project;
@@ -350,7 +352,7 @@ const getParentColumns = ({ groupIds }: TGetColumns): IGroupByColumn[] | undefin
         const identifier = parent ? `${getProjectIdentifierById(parent.project_id)}-${parent.sequence_id}` : "";
         return {
           id: parentId,
-          name: parent ? `${identifier} ${parent.name}` : "Work item",
+          name: parent ? `${identifier} ${parent.name}` : t("common.work_item"),
           icon: <WorkItemsOutline className="size-3.5 text-tertiary" />,
           payload: { parent_id: parentId },
           sequenceId: parent?.sequence_id ?? Number.MAX_SAFE_INTEGER,
@@ -358,7 +360,7 @@ const getParentColumns = ({ groupIds }: TGetColumns): IGroupByColumn[] | undefin
       }),
     "sequenceId"
   ).map(({ sequenceId: _sequenceId, ...column }) => column);
-  return [...parentColumns, { id: "None", name: "None", icon: undefined, payload: {} }];
+  return [...parentColumns, { id: "None", name: t("common.none"), icon: undefined, payload: {} }];
 };
 
 const getCreatedByColumns = (): IGroupByColumn[] | undefined => {
@@ -755,7 +757,8 @@ export function getApproximateCardHeight(displayProperties: IIssueDisplayPropert
  */
 export const getBlockViewDetails = (
   block: { start_date: string | undefined | null; target_date: string | undefined | null } | undefined | null,
-  backgroundColor: string
+  backgroundColor: string,
+  t: TTranslationStore["t"]
 ) => {
   const isBlockVisibleOnChart = block?.start_date || block?.target_date;
   const isBlockComplete = block?.start_date && block?.target_date;
@@ -767,14 +770,17 @@ export const getBlockViewDetails = (
 
   if (isBlockVisibleOnChart && !isBlockComplete) {
     if (block?.start_date) {
-      message = `From ${renderFormattedDate(block.start_date)}`;
+      message = t("issue.layout.gantt.block_from", { date: renderFormattedDate(block.start_date) });
       blockStyle.maskImage = `linear-gradient(to right, ${backgroundColor} 50%, transparent 95%)`;
     } else if (block?.target_date) {
-      message = `Till ${renderFormattedDate(block.target_date)}`;
+      message = t("issue.layout.gantt.block_till", { date: renderFormattedDate(block.target_date) });
       blockStyle.maskImage = `linear-gradient(to left, ${backgroundColor} 50%, transparent 95%)`;
     }
   } else if (isBlockComplete) {
-    message = `${renderFormattedDate(block?.start_date)} to ${renderFormattedDate(block?.target_date)}`;
+    message = t("issue.layout.gantt.block_range", {
+      start: renderFormattedDate(block?.start_date),
+      end: renderFormattedDate(block?.target_date),
+    });
   }
 
   return {

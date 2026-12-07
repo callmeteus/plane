@@ -14,6 +14,7 @@ import { useMember } from "@/hooks/store/use-member";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // types
 import type { TLinkOperationsModal } from "./create-update-link-modal";
+import { useTranslation } from "@plane/i18n";
 
 export type TIssueLinkDetail = {
   linkId: string;
@@ -32,6 +33,7 @@ export function IssueLinkDetail(props: TIssueLinkDetail) {
   } = useIssueDetail();
   const { getUserDetails } = useMember();
   const { isMobile } = usePlatformOS();
+  const { t } = useTranslation();
   const linkDetail = getLinkById(linkId);
   if (!linkDetail) return <></>;
 
@@ -47,14 +49,15 @@ export function IssueLinkDetail(props: TIssueLinkDetail) {
   return (
     <div key={linkId}>
       <div className="relative flex flex-col rounded-md bg-surface-2 p-2.5">
+        {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events, jsx_a11y/no-static-element-interactions */}
         <div
           className="flex w-full cursor-pointer items-start justify-between gap-2"
           onClick={() => {
             copyTextToClipboard(linkDetail.url);
             setToast({
               type: "success",
-              title: "Link copied!",
-              message: "Link copied to clipboard",
+              title: t("common.link_copied"),
+              message: t("common.link_copied_to_clipboard"),
             });
           }}
         >
@@ -111,11 +114,15 @@ export function IssueLinkDetail(props: TIssueLinkDetail) {
 
         <div className="px-5">
           <p className="mt-0.5 stroke-[1.5] text-caption-sm-regular text-tertiary">
-            Added {calculateTimeAgo(linkDetail.created_at)}
+            {t("issue.links.added_time_ago", { time: calculateTimeAgo(linkDetail.created_at) })}
             <br />
             {createdByDetails && (
               <>
-                by {createdByDetails?.is_bot ? createdByDetails?.first_name + " Bot" : createdByDetails?.display_name}
+                {t("issue.links.created_by", {
+                  name: createdByDetails?.is_bot
+                    ? createdByDetails?.first_name + " Bot"
+                    : createdByDetails?.display_name,
+                })}
               </>
             )}
           </p>

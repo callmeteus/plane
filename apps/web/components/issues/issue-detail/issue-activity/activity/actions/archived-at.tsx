@@ -10,6 +10,7 @@ import { ArchiveOutline, RefreshOutline } from "@makeplane/propel/icons";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { IssueActivityBlockComponent } from "./";
+import { useTranslation } from "@plane/i18n";
 // ui
 
 type TIssueArchivedAtActivity = { activityId: string; ends: "top" | "bottom" | undefined };
@@ -23,6 +24,7 @@ export const IssueArchivedAtActivity = observer(function IssueArchivedAtActivity
 
   const activity = getActivityById(activityId);
 
+  const { t } = useTranslation();
   if (!activity) return <></>;
 
   return (
@@ -38,7 +40,7 @@ export const IssueArchivedAtActivity = observer(function IssueArchivedAtActivity
       ends={ends}
       customUserName={activity.new_value === "archive" ? "Plane" : undefined}
     >
-      {activity.new_value === "restore" ? "restored the work item" : "archived the work item"}.
+      {t("issue.activity.archived_at", { action: activity.new_value })}
     </IssueActivityBlockComponent>
   );
 });

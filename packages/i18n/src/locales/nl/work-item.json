@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# negatieve stem} other {# negatieve stemmen}}",
       "no_upvotes": "Nog geen positieve stemmen",
       "no_downvotes": "Nog geen negatieve stemmen"
+    },
+    "attachment": {
+      "uploaded_on": "{name} geüpload op {date}",
+      "upload_progress": "Uploadvoortgang",
+      "percent_done": "{progress}% voltooid",
+      "invalid_file_error": "Ongeldig bestandstype of ongeldige bestandsgrootte (maximaal {size} MB)",
+      "drop_here": "Hier neerzetten...",
+      "uploading": "Uploaden...",
+      "click_or_drag": "Klik hier of sleep een bestand hierheen",
+      "delete_confirm_prefix": "Weet u zeker dat u wilt verwijderen: bijlage-",
+      "delete_confirm_suffix": "? Deze bijlage wordt permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt."
+    },
+    "detail": {
+      "save_draft_title": "Dit concept opslaan?",
+      "save_draft_description": "U kunt dit werkitem opslaan in Concepten om er later op terug te komen.",
+      "work_items_breadcrumb": "Werkitems",
+      "issues_count_in_project": "Er {count, plural, one {is # werkitem} other {zijn # werkitems}} in dit project",
+      "link_copied_title": "Koppeling gekopieerd",
+      "layout_link_copied_message": "Koppeling van {type, select, EPIC {Epics} other {werkitems}} gekopieerd naar het klembord.",
+      "saving_status": "Opslaan...",
+      "saved_status": "Opgeslagen",
+      "label_tooltip": "Label: {name}",
+      "labels_tooltip": "Labels: {names}",
+      "labels_count": "{count, plural, one {# Label} other {# Labels}}",
+      "search_results_prefix": "Zoekresultaten voor",
+      "search_results_suffix": "in project:",
+      "delete_confirm_prefix": "Weet u zeker dat u {type, select, epic {deze Epic} other {dit werkitem}} wilt verwijderen",
+      "delete_confirm_suffix": "? Alle gegevens die bij {type, select, epic {deze Epic} other {dit werkitem}} horen, worden permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
+      "reactions": {
+        "created_success": "Reactie succesvol aangemaakt",
+        "creation_failed": "Reactie aanmaken mislukt",
+        "removed_success": "Reactie succesvol verwijderd",
+        "remove_failed": "Reactie verwijderen mislukt"
+      },
+      "parent": {
+        "no_siblings": "Geen werkitems op hetzelfde niveau"
+      },
+      "title_tooltip": "Titel: {name}",
+      "identifier_copied": "Werkitem-ID gekopieerd naar het klembord",
+      "click_to_copy": "Klik om te kopiëren",
+      "attachments": {
+        "uploading": "Bijlage uploaden...",
+        "uploaded_title": "Bijlage geüpload",
+        "uploaded_message": "De bijlage is succesvol geüpload",
+        "upload_failed_title": "Bijlage niet geüpload",
+        "upload_failed_message": "De bijlage kon niet worden geüpload",
+        "removed_title": "Bijlage verwijderd",
+        "removed_message": "De bijlage is succesvol verwijderd",
+        "remove_failed_title": "Bijlage niet verwijderd",
+        "remove_failed_message": "De bijlage kon niet worden verwijderd",
+        "attach_failed_message": "Het bestand kon niet worden bijgevoegd. Probeer het bestand opnieuw te uploaden.",
+        "only_one_file": "Er kan maar één bestand tegelijk worden geüpload.",
+        "file_too_large": "Het bestand mag maximaal {size} MB groot zijn."
+      },
+      "editor_still_processing": "De editor verwerkt nog wijzigingen. Wacht even voordat u verdergaat.",
+      "ai": {
+        "title_not_informative": "De titel van het werkitem is niet informatief genoeg om de beschrijving te genereren. Probeer het met een andere titel.",
+        "rate_limit": "U hebt het maximale aantal verzoeken bereikt: {limit} verzoeken per maand per gebruiker.",
+        "generating_response": "Antwoord genereren",
+        "feeling_lucky": "Ik heb geluk"
+      },
+      "move_to_project_failed": "Het verplaatsen van het werkitem naar het project is mislukt. Probeer het opnieuw."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {heeft het werkitem hersteld.} other {heeft het werkitem gearchiveerd.}}",
+      "assignee_added": "heeft een nieuwe toegewezene toegevoegd",
+      "assignee_removed": "heeft de toegewezene verwijderd",
+      "attachment_added": "heeft een nieuwe bijlage geüpload",
+      "attachment_removed": "heeft een bijlage verwijderd",
+      "cycle_added": "heeft dit werkitem aan de cyclus toegevoegd",
+      "cycle_set": "heeft de cyclus ingesteld op",
+      "cycle_removed": "heeft het werkitem uit de cyclus verwijderd",
+      "created_via": "heeft het werkitem aangemaakt via",
+      "created_work_item": "heeft het werkitem aangemaakt.",
+      "deleted_work_item": "heeft een werkitem verwijderd.",
+      "description_updated": "heeft de beschrijving bijgewerkt",
+      "estimate_set": "heeft het schattingspunt ingesteld op",
+      "estimate_removed": "heeft het schattingspunt verwijderd",
+      "work_item_deleted": "Dit werkitem is verwijderd",
+      "label_added": "heeft een nieuw label toegevoegd",
+      "label_removed": "heeft het label verwijderd",
+      "link_added": "heeft",
+      "link_updated": "heeft de",
+      "link_removed": "heeft deze",
+      "link_word": "koppeling",
+      "module_added": "heeft dit werkitem aan de module toegevoegd",
+      "module_set": "heeft de module ingesteld op",
+      "module_removed": "heeft het werkitem uit de module verwijderd",
+      "name_set": "heeft de naam ingesteld op {value}.",
+      "parent_set": "heeft het bovenliggende werkitem ingesteld op",
+      "parent_removed": "heeft het bovenliggende werkitem verwijderd",
+      "priority_set": "heeft de prioriteit ingesteld op",
+      "start_date_set": "heeft de startdatum ingesteld op",
+      "start_date_removed": "heeft de startdatum verwijderd",
+      "state_set": "heeft de status ingesteld op",
+      "due_date_set": "heeft de vervaldatum ingesteld op",
+      "due_date_removed": "heeft de vervaldatum verwijderd",
+      "to": "naar",
+      "from": "van",
+      "for": "voor",
+      "of": "van",
+      "relation": {
+        "blocking_added": "heeft aangegeven dat dit werkitem het werkitem blokkeert",
+        "blocking_removed": "heeft het blokkerende werkitem verwijderd",
+        "blocked_by_added": "heeft aangegeven dat dit werkitem wordt geblokkeerd door",
+        "blocked_by_removed": "heeft verwijderd dat dit werkitem wordt geblokkeerd door werkitem",
+        "duplicate_added": "heeft dit werkitem gemarkeerd als duplicaat van",
+        "duplicate_removed": "heeft dit werkitem niet langer als duplicaat van gemarkeerd",
+        "relates_to_added": "heeft aangegeven dat dit werkitem gerelateerd is aan",
+        "relates_to_removed": "heeft de relatie met verwijderd"
+      },
+      "inbox": {
+        "declined": "heeft dit werkitem uit Intake afgewezen.",
+        "snoozed": "heeft dit werkitem uitgesteld.",
+        "accepted": "heeft dit werkitem uit Intake geaccepteerd.",
+        "declined_duplicate": "heeft dit werkitem uit Intake afgewezen door een duplicaatwerkitem te markeren.",
+        "updated_status": "heeft de status van het Intake-werkitem bijgewerkt."
+      }
+    },
+    "links": {
+      "added_time_ago": "Toegevoegd {time}",
+      "created_by": "door {name}",
+      "toast": {
+        "created_message": "De koppeling is succesvol aangemaakt",
+        "created_title": "Koppeling aangemaakt",
+        "create_failed_message": "De koppeling kon niet worden aangemaakt",
+        "create_failed_title": "Koppeling niet aangemaakt",
+        "updated_message": "De koppeling is succesvol bijgewerkt",
+        "updated_title": "Koppeling bijgewerkt",
+        "update_failed_message": "De koppeling kon niet worden bijgewerkt",
+        "update_failed_title": "Koppeling niet bijgewerkt",
+        "removed_message": "De koppeling is succesvol verwijderd",
+        "removed_title": "Koppeling verwijderd",
+        "remove_failed_message": "De koppeling kon niet worden verwijderd",
+        "remove_failed_title": "Koppeling niet verwijderd"
+      },
+      "url_required": "URL is verplicht",
+      "attach_from_drive": "Bijvoegen vanuit Google Drive",
+      "drive": {
+        "config_missing": "VITE_GOOGLE_DRIVE_API_KEY en VITE_GOOGLE_DRIVE_APP_ID instellen tijdens het bouwen.",
+        "sign_in_required": "Meld u aan met Google om bestanden vanuit Drive bij te voegen.",
+        "open_failed": "Fout bij het openen van Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Filters wissen",
+        "project_view": {
+          "title": "Werkitems van de weergave verschijnen hier",
+          "description": "Werkitems helpen u bij het bijhouden van afzonderlijke onderdelen van het werk. Met werkitems houdt u bij wat er gebeurt, wie eraan werkt en wat af is."
+        }
+      },
+      "cycle_add_failed": "De geselecteerde werkitems konden niet aan de cyclus worden toegevoegd. Probeer het opnieuw.",
+      "module_added_success": "Werkitems zijn succesvol aan de module toegevoegd.",
+      "module_add_failed": "De geselecteerde werkitems konden niet aan de module worden toegevoegd. Probeer het opnieuw.",
+      "filters": {
+        "sub_group_by": "Subgroeperen op",
+        "dropdown": "Keuzelijst"
+      },
+      "gantt": {
+        "update_dates_failed": "Fout bij het bijwerken van de datums van het werkitem. Probeer het later opnieuw.",
+        "block_from": "Vanaf {date}",
+        "block_till": "Tot {date}",
+        "block_range": "{start} tot {end}"
+      },
+      "cannot_move_work_item": "Werkitem kan niet worden verplaatst",
+      "not_allowed_to_move_work_item": "U mag dit werkitem niet verplaatsen",
+      "drag_drop_disabled_for_grouping": "Slepen en neerzetten is uitgeschakeld voor de huidige groepering",
+      "only_current_project_selectable": "Alleen werkitems binnen het huidige project kunnen worden geselecteerd.",
+      "kanban": {
+        "drop_to_delete": "Hier neerzetten om het werkitem te verwijderen."
+      },
+      "add_existing_work_item": "Een bestaand werkitem toevoegen",
+      "action_not_available": "Actie niet beschikbaar",
+      "action_not_implemented": "De actie {actionName} is niet geïmplementeerd.",
+      "remove_from_cycle": "Verwijderen uit cyclus",
+      "remove_from_module": "Verwijderen uit module",
+      "failed_to_perform_action": "Deze actie kon niet worden uitgevoerd",
+      "calendar": {
+        "due_date_before_start_date": "De vervaldatum kan niet vóór de startdatum van het werkitem liggen.",
+        "week_view": "Weekweergave"
+      },
+      "view_not_found": {
+        "title": "Weergave bestaat niet",
+        "description": "De weergave die u zoekt bestaat niet of u hebt geen toestemming om deze te bekijken."
+      },
+      "go_to_all_work_items": "Naar alle werkitems gaan",
+      "save_as": "Opslaan als",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# bijlage} other {# bijlagen}}",
+        "link_count": "{count, plural, one {# koppeling} other {# koppelingen}}",
+        "select_cycle": "Cyclus selecteren",
+        "select_labels": "Labels selecteren",
+        "select_modules": "Modules selecteren",
+        "sub_work_item_count": "{count, plural, one {# subwerkitem} other {# subwerkitems}}"
+      },
+      "all_epics": "Alle Epics",
+      "cycle_completed_drop_error": "Werkitem kan niet naar voltooide cycli worden verplaatst"
     }
   },
   "sub_work_item": {

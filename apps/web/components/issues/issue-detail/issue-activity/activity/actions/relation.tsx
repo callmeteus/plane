@@ -13,7 +13,8 @@ import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useTimeLineRelationOptions } from "@/components/relations";
 // local helpers
 import { IssueActivityBlockComponent } from "./";
-import { getRelationActivityContent } from "./helpers/activity";
+import { getRelationActivityMessageKey } from "./helpers/activity";
+import { useTranslation } from "@plane/i18n";
 
 type TIssueRelationActivity = { activityId: string; ends: "top" | "bottom" | undefined };
 
@@ -23,10 +24,11 @@ export const IssueRelationActivity = observer(function IssueRelationActivity(pro
   const {
     activity: { getActivityById },
   } = useIssueDetail();
+  const { t } = useTranslation();
 
   const activity = getActivityById(activityId);
   const ISSUE_RELATION_OPTIONS = useTimeLineRelationOptions();
-  const activityContent = getRelationActivityContent(activity);
+  const activityMessageKey = getRelationActivityMessageKey(activity);
 
   if (!activity) return <></>;
   return (
@@ -35,7 +37,7 @@ export const IssueRelationActivity = observer(function IssueRelationActivity(pro
       activityId={activityId}
       ends={ends}
     >
-      {activityContent}
+      {activityMessageKey && <>{t(activityMessageKey)} </>}
       {activity.old_value === "" ? (
         <span className="font-medium text-primary">{activity.new_value}.</span>
       ) : (

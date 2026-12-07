@@ -7,6 +7,7 @@
 import { observer } from "mobx-react";
 import { STATE_GROUPS } from "@plane/constants";
 import { StateGroupIcon } from "@plane/blocks/icons";
+import { useTranslation } from "@plane/i18n";
 // components
 import { FilterSubmenu } from "@/components/common/filters/filter-submenu";
 
@@ -22,11 +23,12 @@ const STATE_GROUP_OPTIONS = Object.values(STATE_GROUPS).map((stateGroup) => ({
 }));
 
 export const FilterStateGroup = observer(function FilterStateGroup(props: Props) {
+  const { t } = useTranslation();
   const { appliedFilters, handleUpdate } = props;
 
   return (
     <FilterSubmenu
-      label="State group"
+      label={t("common.state_group")}
       options={STATE_GROUP_OPTIONS}
       appliedFilters={appliedFilters}
       onToggle={handleUpdate}

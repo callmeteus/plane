@@ -33,6 +33,7 @@ import { useBulkOperationStatus } from "@/hooks/use-bulk-operation-status";
 // utils
 import type { GroupDropLocation } from "../utils";
 import { getGroupByColumns, isWorkspaceLevel, isSubGrouped } from "../utils";
+import { useTranslation } from "@plane/i18n";
 import { ListGroup } from "./list-group";
 import type { TRenderQuickActions } from "./list-view-types";
 import { useGroupByParentDetails } from "../use-group-by-parent-details";
@@ -91,12 +92,14 @@ export const List = observer(function List(props: IList) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useGroupByParentDetails(group_by ?? undefined, Object.keys(groupedIssueIds ?? {}));
+  const { t } = useTranslation();
   const groups = getGroupByColumns({
     groupBy: group_by as GroupByColumnTypes,
     includeNone: true,
     isWorkspaceLevel: isWorkspaceLevel(storeType),
     isEpic: isEpic,
     groupIds: Object.keys(groupedIssueIds ?? {}),
+    t,
   });
 
   // Enable Auto Scroll for Main Kanban

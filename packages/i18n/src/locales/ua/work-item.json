@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# голос проти} few {# голоси проти} many {# голосів проти} other {# голосу проти}}",
       "no_upvotes": "Поки немає голосів за",
       "no_downvotes": "Поки немає голосів проти"
+    },
+    "attachment": {
+      "uploaded_on": "{name} завантажив(ла) {date}",
+      "upload_progress": "Хід завантаження",
+      "percent_done": "{progress}% виконано",
+      "invalid_file_error": "Недопустимий тип або розмір файлу (максимум {size} МБ)",
+      "drop_here": "Перетягніть сюди...",
+      "uploading": "Завантаження...",
+      "click_or_drag": "Натисніть або перетягніть файл сюди",
+      "delete_confirm_prefix": "Ви впевнені, що хочете видалити вкладення-",
+      "delete_confirm_suffix": "? Вкладення буде видалено безповоротно. Цю дію неможливо скасувати."
+    },
+    "detail": {
+      "save_draft_title": "Зберегти цю чернетку?",
+      "save_draft_description": "Ви можете зберегти цю робочу одиницю в чернетках, щоб повернутися до неї пізніше.",
+      "work_items_breadcrumb": "Робочі одиниці",
+      "issues_count_in_project": "У цьому проєкті {count, plural, one {# робоча одиниця} few {# робочі одиниці} many {# робочих одиниць} other {# робочої одиниці}}",
+      "link_copied_title": "Посилання скопійовано",
+      "layout_link_copied_message": "Посилання на {type, select, EPIC {епіки} other {робочі одиниці}} скопійовано до буфера обміну.",
+      "saving_status": "Збереження...",
+      "saved_status": "Збережено",
+      "label_tooltip": "Мітка: {name}",
+      "labels_tooltip": "Мітки: {names}",
+      "labels_count": "{count, plural, one {# мітка} few {# мітки} many {# міток} other {# мітки}}",
+      "search_results_prefix": "Результати пошуку для",
+      "search_results_suffix": "у проєкті:",
+      "delete_confirm_prefix": "Ви впевнені, що хочете видалити {type, select, epic {епік} other {робочу одиницю}}",
+      "delete_confirm_suffix": "? Усі дані, пов'язані з {type, select, epic {епіком} other {робочою одиницею}}, буде видалено безповоротно. Цю дію неможливо скасувати.",
+      "reactions": {
+        "created_success": "Реакцію успішно додано",
+        "creation_failed": "Не вдалося додати реакцію",
+        "removed_success": "Реакцію успішно вилучено",
+        "remove_failed": "Не вдалося вилучити реакцію"
+      },
+      "parent": {
+        "no_siblings": "Немає пов'язаних робочих одиниць"
+      },
+      "title_tooltip": "Назва: {name}",
+      "identifier_copied": "ID робочої одиниці скопійовано до буфера обміну",
+      "click_to_copy": "Натисніть, щоб скопіювати",
+      "attachments": {
+        "uploading": "Завантаження вкладення...",
+        "uploaded_title": "Вкладення завантажено",
+        "uploaded_message": "Вкладення успішно завантажено",
+        "upload_failed_title": "Вкладення не завантажено",
+        "upload_failed_message": "Не вдалося завантажити вкладення",
+        "removed_title": "Вкладення вилучено",
+        "removed_message": "Вкладення успішно вилучено",
+        "remove_failed_title": "Вкладення не вилучено",
+        "remove_failed_message": "Не вдалося вилучити вкладення",
+        "attach_failed_message": "Не вдалося прикріпити файл. Спробуйте завантажити ще раз.",
+        "only_one_file": "Одночасно можна завантажити лише один файл.",
+        "file_too_large": "Розмір файлу має бути не більше {size} МБ."
+      },
+      "editor_still_processing": "Редактор ще обробляє зміни. Зачекайте, перш ніж продовжити.",
+      "ai": {
+        "title_not_informative": "Назва робочої одиниці недостатньо інформативна для створення опису. Спробуйте іншу назву.",
+        "rate_limit": "Ви досягли максимальної кількості запитів: {limit} на місяць на одного користувача.",
+        "generating_response": "Генерація відповіді",
+        "feeling_lucky": "Мені пощастить"
+      },
+      "move_to_project_failed": "Не вдалося перемістити робочу одиницю до проєкту. Спробуйте ще раз."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {відновив(ла) робочу одиницю.} other {заархівував(ла) робочу одиницю.}}",
+      "assignee_added": "додав(ла) нового призначеного",
+      "assignee_removed": "вилучив(ла) призначеного",
+      "attachment_added": "завантажив(ла) нове вкладення",
+      "attachment_removed": "вилучив(ла) вкладення",
+      "cycle_added": "додав(ла) цю робочу одиницю до циклу",
+      "cycle_set": "встановив(ла) цикл на",
+      "cycle_removed": "вилучив(ла) робочу одиницю з циклу",
+      "created_via": "створив(ла) робочу одиницю через",
+      "created_work_item": "створив(ла) робочу одиницю.",
+      "deleted_work_item": "видалив(ла) робочу одиницю.",
+      "description_updated": "оновив(ла) опис",
+      "estimate_set": "встановив(ла) оцінку на",
+      "estimate_removed": "вилучив(ла) оцінку",
+      "work_item_deleted": "Цю робочу одиницю видалено",
+      "label_added": "додав(ла) нову мітку",
+      "label_removed": "вилучив(ла) мітку",
+      "link_added": "додав(ла)",
+      "link_updated": "оновив(ла)",
+      "link_removed": "вилучив(ла) це",
+      "link_word": "посилання",
+      "module_added": "додав(ла) цю робочу одиницю до модуля",
+      "module_set": "встановив(ла) модуль на",
+      "module_removed": "вилучив(ла) робочу одиницю з модуля",
+      "name_set": "встановив(ла) назву на {value}.",
+      "parent_set": "встановив(ла) батьківську робочу одиницю",
+      "parent_removed": "вилучив(ла) батьківську робочу одиницю",
+      "priority_set": "встановив(ла) пріоритет на",
+      "start_date_set": "встановив(ла) дату початку на",
+      "start_date_removed": "вилучив(ла) дату початку",
+      "state_set": "встановив(ла) стан на",
+      "due_date_set": "встановив(ла) термін виконання на",
+      "due_date_removed": "вилучив(ла) термін виконання",
+      "to": "на",
+      "from": "з",
+      "for": "для",
+      "of": "для",
+      "relation": {
+        "blocking_added": "позначив(ла), що ця робоча одиниця блокує робочу одиницю",
+        "blocking_removed": "вилучив(ла) блокуючу робочу одиницю",
+        "blocked_by_added": "позначив(ла), що цю робочу одиницю заблоковано робочою одиницею",
+        "blocked_by_removed": "вилучив(ла) позначку про те, що цю робочу одиницю заблоковано робочою одиницею",
+        "duplicate_added": "позначив(ла) цю робочу одиницю як дублікат",
+        "duplicate_removed": "вилучив(ла) позначку, що цю робочу одиницю є дублікатом",
+        "relates_to_added": "позначив(ла), що ця робоча одиниця пов'язана з",
+        "relates_to_removed": "вилучив(ла) зв'язок з"
+      },
+      "inbox": {
+        "declined": "відхилив(ла) цю робочу одиницю з Intake.",
+        "snoozed": "відклав(ла) цю робочу одиницю.",
+        "accepted": "прийняв(ла) цю робочу одиницю з Intake.",
+        "declined_duplicate": "відхилив(ла) цю робочу одиницю з Intake, позначивши дублікат.",
+        "updated_status": "оновив(ла) стан робочої одиниці в Intake."
+      }
+    },
+    "links": {
+      "added_time_ago": "Додано {time}",
+      "created_by": "автор: {name}",
+      "toast": {
+        "created_message": "Посилання успішно створено",
+        "created_title": "Посилання створено",
+        "create_failed_message": "Не вдалося створити посилання",
+        "create_failed_title": "Посилання не створено",
+        "updated_message": "Посилання успішно оновлено",
+        "updated_title": "Посилання оновлено",
+        "update_failed_message": "Не вдалося оновити посилання",
+        "update_failed_title": "Посилання не оновлено",
+        "removed_message": "Посилання успішно вилучено",
+        "removed_title": "Посилання вилучено",
+        "remove_failed_message": "Не вдалося вилучити посилання",
+        "remove_failed_title": "Посилання не вилучено"
+      },
+      "url_required": "Потрібно вказати URL",
+      "attach_from_drive": "Прикріпити з Google Drive",
+      "drive": {
+        "config_missing": "Задайте VITE_GOOGLE_DRIVE_API_KEY і VITE_GOOGLE_DRIVE_APP_ID під час збирання.",
+        "sign_in_required": "Увійдіть через Google, щоб прикріпити файли з Drive.",
+        "open_failed": "Помилка під час відкриття Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Очистити фільтри",
+        "project_view": {
+          "title": "Тут з'являтимуться робочі одиниці подання",
+          "description": "Робочі одиниці допомагають відстежувати окремі частини роботи. За їх допомогою ви бачите, що відбувається, хто над ними працює і що вже виконано."
+        }
+      },
+      "cycle_add_failed": "Не вдалося додати вибрані робочі одиниці до циклу. Спробуйте ще раз.",
+      "module_added_success": "Робочі одиниці успішно додано до модуля.",
+      "module_add_failed": "Не вдалося додати вибрані робочі одиниці до модуля. Спробуйте ще раз.",
+      "filters": {
+        "sub_group_by": "Підгрупувати за",
+        "dropdown": "Спадне меню"
+      },
+      "gantt": {
+        "update_dates_failed": "Помилка під час оновлення дат робочої одиниці. Спробуйте пізніше.",
+        "block_from": "З {date}",
+        "block_till": "До {date}",
+        "block_range": "{start} — {end}"
+      },
+      "cannot_move_work_item": "Не вдалося перемістити робочу одиницю",
+      "not_allowed_to_move_work_item": "У вас немає прав на переміщення цієї робочої одиниці",
+      "drag_drop_disabled_for_grouping": "Перетягування вимкнено для поточного групування",
+      "only_current_project_selectable": "Можна вибрати лише робочі одиниці поточного проєкту.",
+      "kanban": {
+        "drop_to_delete": "Перетягніть сюди, щоб видалити робочу одиницю."
+      },
+      "add_existing_work_item": "Додати наявну робочу одиницю",
+      "action_not_available": "Дія недоступна",
+      "action_not_implemented": "Дію {actionName} не реалізовано.",
+      "remove_from_cycle": "Вилучити з циклу",
+      "remove_from_module": "Вилучити з модуля",
+      "failed_to_perform_action": "Не вдалося виконати дію",
+      "calendar": {
+        "due_date_before_start_date": "Термін виконання не може бути раніше дати початку робочої одиниці.",
+        "week_view": "Подання за тижнями"
+      },
+      "view_not_found": {
+        "title": "Подання не існує",
+        "description": "Подання, яке ви шукаєте, не існує або у вас немає прав на його перегляд."
+      },
+      "go_to_all_work_items": "Перейти до всіх робочих одиниць",
+      "save_as": "Зберегти як",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# вкладення} few {# вкладення} many {# вкладень} other {# вкладення}}",
+        "link_count": "{count, plural, one {# посилання} few {# посилання} many {# посилань} other {# посилання}}",
+        "select_cycle": "Вибрати цикл",
+        "select_labels": "Вибрати мітки",
+        "select_modules": "Вибрати модулі",
+        "sub_work_item_count": "{count, plural, one {# похідна робоча одиниця} few {# похідні робочі одиниці} many {# похідних робочих одиниць} other {# похідної робочої одиниці}}"
+      },
+      "all_epics": "Усі Епіки",
+      "cycle_completed_drop_error": "Неможливо перемістити елемент роботи до завершених циклів"
     }
   },
   "sub_work_item": {

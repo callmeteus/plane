@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# 張反對票} other {# 張反對票}}",
       "no_upvotes": "尚無贊成票",
       "no_downvotes": "尚無反對票"
+    },
+    "attachment": {
+      "uploaded_on": "{name} 於 {date} 上傳",
+      "upload_progress": "上傳進度",
+      "percent_done": "已完成 {progress}%",
+      "invalid_file_error": "檔案類型或大小無效（上限 {size} MB）",
+      "drop_here": "拖放至此...",
+      "uploading": "上傳中...",
+      "click_or_drag": "點擊或將檔案拖曳至此",
+      "delete_confirm_prefix": "確定要刪除附件-",
+      "delete_confirm_suffix": "？此附件將被永久移除，此操作無法復原。"
+    },
+    "detail": {
+      "save_draft_title": "要儲存此草稿嗎？",
+      "save_draft_description": "您可以將此工作事項儲存至草稿，以便稍後繼續處理。",
+      "work_items_breadcrumb": "工作事項",
+      "issues_count_in_project": "此專案中共有 {count, plural, one {# 個工作事項} other {# 個工作事項}}",
+      "link_copied_title": "連結已複製",
+      "layout_link_copied_message": "{type, select, EPIC {史詩} other {工作事項}}連結已複製到剪貼簿。",
+      "saving_status": "儲存中...",
+      "saved_status": "已儲存",
+      "label_tooltip": "標籤：{name}",
+      "labels_tooltip": "標籤：{names}",
+      "labels_count": "{count, plural, one {# 個標籤} other {# 個標籤}}",
+      "search_results_prefix": "搜尋結果：",
+      "search_results_suffix": "所屬專案：",
+      "delete_confirm_prefix": "確定要刪除{type, select, epic {此史詩} other {此工作事項}}",
+      "delete_confirm_suffix": "？與{type, select, epic {該史詩} other {該工作事項}}相關的所有資料都將被永久刪除，此操作無法復原。",
+      "reactions": {
+        "created_success": "已新增回應",
+        "creation_failed": "新增回應失敗",
+        "removed_success": "已移除回應",
+        "remove_failed": "移除回應失敗"
+      },
+      "parent": {
+        "no_siblings": "沒有同層級的工作事項"
+      },
+      "title_tooltip": "標題：{name}",
+      "identifier_copied": "工作事項 ID 已複製到剪貼簿",
+      "click_to_copy": "點擊以複製",
+      "attachments": {
+        "uploading": "正在上傳附件...",
+        "uploaded_title": "附件已上傳",
+        "uploaded_message": "附件已成功上傳",
+        "upload_failed_title": "附件未上傳",
+        "upload_failed_message": "無法上傳附件。",
+        "removed_title": "附件已移除",
+        "removed_message": "附件已成功移除",
+        "remove_failed_title": "附件未移除",
+        "remove_failed_message": "無法移除附件。",
+        "attach_failed_message": "無法附加檔案，請再試一次上傳。",
+        "only_one_file": "一次只能上傳一個檔案。",
+        "file_too_large": "檔案大小必須在 {size} MB 以下。"
+      },
+      "editor_still_processing": "編輯器仍在處理變更，請稍候再繼續。",
+      "ai": {
+        "title_not_informative": "工作事項標題的資訊不足，無法產生描述。請嘗試使用其他標題。",
+        "rate_limit": "您已達到每位使用者每月 {limit} 次請求的上限。",
+        "generating_response": "正在產生回應",
+        "feeling_lucky": "手氣不錯"
+      },
+      "move_to_project_failed": "無法將工作事項移至專案，請再試一次。"
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {已還原工作事項。} other {已封存工作事項。}}",
+      "assignee_added": "已新增指派對象",
+      "assignee_removed": "已移除指派對象",
+      "attachment_added": "已上傳新附件",
+      "attachment_removed": "已移除附件",
+      "cycle_added": "已將此工作事項新增至週期",
+      "cycle_set": "將週期設定為",
+      "cycle_removed": "已將此工作事項從週期中移除",
+      "created_via": "透過以下方式建立了工作事項",
+      "created_work_item": "已建立工作事項。",
+      "deleted_work_item": "已刪除工作事項。",
+      "description_updated": "已更新描述",
+      "estimate_set": "將估算值設定為",
+      "estimate_removed": "已移除估算值",
+      "work_item_deleted": "此工作事項已刪除",
+      "label_added": "已新增標籤",
+      "label_removed": "已移除標籤",
+      "link_added": "已新增",
+      "link_updated": "已更新",
+      "link_removed": "已移除此",
+      "link_word": "連結",
+      "module_added": "已將此工作事項新增至模組",
+      "module_set": "將模組設定為",
+      "module_removed": "已將此工作事項從模組中移除",
+      "name_set": "已將名稱設定為 {value}。",
+      "parent_set": "將上層設定為",
+      "parent_removed": "已移除上層",
+      "priority_set": "將優先順序設定為",
+      "start_date_set": "將開始日期設定為",
+      "start_date_removed": "已移除開始日期",
+      "state_set": "將狀態設定為",
+      "due_date_set": "將截止日期設定為",
+      "due_date_removed": "已移除截止日期",
+      "to": "至",
+      "from": "從",
+      "for": "的",
+      "of": "的",
+      "relation": {
+        "blocking_added": "已標記此工作事項正在阻擋工作事項",
+        "blocking_removed": "已移除被阻擋的工作事項",
+        "blocked_by_added": "已標記此工作事項正被阻擋於",
+        "blocked_by_removed": "已移除此工作事項被阻擋於",
+        "duplicate_added": "已將此工作事項標記為以下事項的重複項",
+        "duplicate_removed": "已移除此工作事項作為重複項的標記，重複項為",
+        "relates_to_added": "已將此工作事項關聯到",
+        "relates_to_removed": "已移除來自"
+      },
+      "inbox": {
+        "declined": "已從 Intake 拒絕此工作事項。",
+        "snoozed": "已延後此工作事項。",
+        "accepted": "已從 Intake 接受此工作事項。",
+        "declined_duplicate": "已透過標記重複工作事項，從 Intake 拒絕此工作事項。",
+        "updated_status": "已更新 Intake 工作事項狀態。"
+      }
+    },
+    "links": {
+      "added_time_ago": "新增於 {time}",
+      "created_by": "由 {name}",
+      "toast": {
+        "created_message": "連結已成功建立",
+        "created_title": "連結已建立",
+        "create_failed_message": "無法建立連結",
+        "create_failed_title": "連結未建立",
+        "updated_message": "連結已成功更新",
+        "updated_title": "連結已更新",
+        "update_failed_message": "無法更新連結",
+        "update_failed_title": "連結未更新",
+        "removed_message": "連結已成功移除",
+        "removed_title": "連結已移除",
+        "remove_failed_message": "無法移除連結",
+        "remove_failed_title": "連結未移除"
+      },
+      "url_required": "URL 為必填",
+      "attach_from_drive": "從 Google Drive 附加",
+      "drive": {
+        "config_missing": "建置時請設定 VITE_GOOGLE_DRIVE_API_KEY 與 VITE_GOOGLE_DRIVE_APP_ID。",
+        "sign_in_required": "請使用 Google 帳戶登入，以從 Drive 附加檔案。",
+        "open_failed": "開啟 Drive 時發生錯誤"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "清除篩選",
+        "project_view": {
+          "title": "檢視中的工作事項會顯示在這裡",
+          "description": "工作事項可協助您追蹤各項工作。透過工作事項，您可以掌握進度、負責人以及已完成的內容。"
+        }
+      },
+      "cycle_add_failed": "無法將所選工作事項新增至週期，請再試一次。",
+      "module_added_success": "已成功將工作事項新增至模組。",
+      "module_add_failed": "無法將所選工作事項新增至模組，請再試一次。",
+      "filters": {
+        "sub_group_by": "子群組依據",
+        "dropdown": "下拉式選單"
+      },
+      "gantt": {
+        "update_dates_failed": "更新工作事項日期時發生錯誤，請稍後再試",
+        "block_from": "自 {date}",
+        "block_till": "截至 {date}",
+        "block_range": "{start} 至 {end}"
+      },
+      "cannot_move_work_item": "無法移動工作事項",
+      "not_allowed_to_move_work_item": "您無權移動此工作事項",
+      "drag_drop_disabled_for_grouping": "目前的分組不支援拖放",
+      "only_current_project_selectable": "只能選取目前專案中的工作事項。",
+      "kanban": {
+        "drop_to_delete": "拖放至此即可刪除工作事項。"
+      },
+      "add_existing_work_item": "新增現有工作事項",
+      "action_not_available": "無法使用此操作",
+      "action_not_implemented": "{actionName} 操作尚未實作。",
+      "remove_from_cycle": "從週期中移除",
+      "remove_from_module": "從模組中移除",
+      "failed_to_perform_action": "無法執行此操作",
+      "calendar": {
+        "due_date_before_start_date": "截止日期不能早於工作事項的開始日期。",
+        "week_view": "週檢視"
+      },
+      "view_not_found": {
+        "title": "檢視不存在",
+        "description": "您要查看的檢視不存在，或您沒有檢視權限。"
+      },
+      "go_to_all_work_items": "前往所有工作事項",
+      "save_as": "另存為",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# 個附件} other {# 個附件}}",
+        "link_count": "{count, plural, one {# 個連結} other {# 個連結}}",
+        "select_cycle": "選取週期",
+        "select_labels": "選取標籤",
+        "select_modules": "選取模組",
+        "sub_work_item_count": "{count, plural, one {# 個子工作事項} other {# 個子工作事項}}"
+      },
+      "all_epics": "所有史詩",
+      "cycle_completed_drop_error": "無法將工作項目移至已完成的週期"
     }
   },
   "sub_work_item": {

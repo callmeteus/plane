@@ -11,6 +11,7 @@ import { renderFormattedDate } from "@plane/utils";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { IssueActivityBlockComponent, IssueLink } from "./";
+import { useTranslation } from "@plane/i18n";
 // helpers
 
 type TIssueTargetDateActivity = { activityId: string; showIssue?: boolean; ends: "top" | "bottom" | undefined };
@@ -24,6 +25,7 @@ export const IssueTargetDateActivity = observer(function IssueTargetDateActivity
 
   const activity = getActivityById(activityId);
 
+  const { t } = useTranslation();
   if (!activity) return <></>;
   return (
     <IssueActivityBlockComponent
@@ -32,14 +34,20 @@ export const IssueTargetDateActivity = observer(function IssueTargetDateActivity
       ends={ends}
     >
       <>
-        {activity.new_value ? `set the due date to ` : `removed the due date `}
+        {t(activity.new_value ? "issue.activity.due_date_set" : "issue.activity.due_date_removed")}
         {activity.new_value && (
           <>
+            {" "}
             <span className="font-medium text-primary">{renderFormattedDate(activity.new_value)}</span>
           </>
         )}
-        {showIssue && (activity.new_value ? ` for ` : ` from `)}
-        {showIssue && <IssueLink activityId={activityId} />}.
+        {showIssue && (
+          <>
+            {" "}
+            {t(activity.new_value ? "issue.activity.for" : "issue.activity.from")} <IssueLink activityId={activityId} />
+          </>
+        )}
+        .
       </>
     </IssueActivityBlockComponent>
   );

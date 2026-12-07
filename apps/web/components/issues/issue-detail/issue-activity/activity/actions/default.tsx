@@ -13,6 +13,7 @@ import { capitalizeFirstLetter } from "@plane/utils";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // local imports
 import { IssueActivityBlockComponent } from "./";
+import { useTranslation } from "@plane/i18n";
 
 type TIssueDefaultActivity = { activityId: string; ends: "top" | "bottom" | undefined };
 
@@ -25,6 +26,7 @@ export const IssueDefaultActivity = observer(function IssueDefaultActivity(props
 
   const activity = getActivityById(activityId);
 
+  const { t } = useTranslation();
   if (!activity) return <></>;
   const source = activity.source_data?.source;
 
@@ -38,14 +40,14 @@ export const IssueDefaultActivity = observer(function IssueDefaultActivity(props
         {activity.verb === "created" ? (
           source && source !== EInboxIssueSource.IN_APP ? (
             <span>
-              created the work item via{" "}
+              {t("issue.activity.created_via")}{" "}
               <span className="font-medium">{capitalizeFirstLetter(source.toLowerCase() || "")}</span>.
             </span>
           ) : (
-            <span> created the work item.</span>
+            <span> {t("issue.activity.created_work_item")}</span>
           )
         ) : (
-          <span> deleted a work item.</span>
+          <span> {t("issue.activity.deleted_work_item")}</span>
         )}
       </>
     </IssueActivityBlockComponent>

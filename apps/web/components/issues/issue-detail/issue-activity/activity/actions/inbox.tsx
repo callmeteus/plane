@@ -10,6 +10,7 @@ import { IntakeOutline } from "@makeplane/propel/icons";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { IssueActivityBlockComponent } from "./";
+import { useTranslation } from "@plane/i18n";
 // icons
 
 type TIssueInboxActivity = { activityId: string; ends: "top" | "bottom" | undefined };
@@ -20,21 +21,22 @@ export const IssueInboxActivity = observer(function IssueInboxActivity(props: TI
   const {
     activity: { getActivityById },
   } = useIssueDetail();
+  const { t } = useTranslation();
 
   const activity = getActivityById(activityId);
 
   const getInboxActivityMessage = () => {
     switch (activity?.verb) {
       case "-1":
-        return "declined this work item from intake.";
+        return t("issue.activity.inbox.declined");
       case "0":
-        return "snoozed this work item.";
+        return t("issue.activity.inbox.snoozed");
       case "1":
-        return "accepted this work item from intake.";
+        return t("issue.activity.inbox.accepted");
       case "2":
-        return "declined this work item from intake by marking a duplicate work item.";
+        return t("issue.activity.inbox.declined_duplicate");
       default:
-        return "updated intake work item status.";
+        return t("issue.activity.inbox.updated_status");
     }
   };
 

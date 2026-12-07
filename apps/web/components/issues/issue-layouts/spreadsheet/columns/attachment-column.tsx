@@ -9,17 +9,20 @@ import { observer } from "mobx-react";
 // types
 import type { TIssue } from "@plane/types";
 import { Row } from "@plane/blocks/layout";
+import { useTranslation } from "@plane/i18n";
 
 type Props = {
   issue: TIssue;
 };
 
 export const SpreadsheetAttachmentColumn = observer(function SpreadsheetAttachmentColumn(props: Props) {
+  // plane hooks
+  const { t } = useTranslation();
   const { issue } = props;
 
   return (
     <Row className="flex h-11 w-full items-center border-b-[0.5px] border-subtle py-1 group-[.selected-issue-row]:bg-accent-primary/5 hover:bg-layer-transparent-hover group-[.selected-issue-row]:hover:bg-accent-primary/10">
-      {issue?.attachment_count ?? 0} {issue?.attachment_count === 1 ? "attachment" : "attachments"}
+      {t("issue.layout.spreadsheet.attachment_count", { count: issue?.attachment_count ?? 0 })}
     </Row>
   );
 });

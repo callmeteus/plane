@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# 张反对票} other {# 张反对票}}",
       "no_upvotes": "暂无赞成票",
       "no_downvotes": "暂无反对票"
+    },
+    "attachment": {
+      "uploaded_on": "{name} 于 {date} 上传",
+      "upload_progress": "上传进度",
+      "percent_done": "已完成 {progress}%",
+      "invalid_file_error": "文件类型或大小无效（最大 {size} MB）",
+      "drop_here": "拖放到此处...",
+      "uploading": "上传中...",
+      "click_or_drag": "点击或将文件拖到此处",
+      "delete_confirm_prefix": "确定要删除附件-",
+      "delete_confirm_suffix": "？此附件将被永久删除，此操作无法撤销。"
+    },
+    "detail": {
+      "save_draft_title": "保存此草稿？",
+      "save_draft_description": "您可以将此工作项保存到草稿，以便稍后继续处理。",
+      "work_items_breadcrumb": "工作项",
+      "issues_count_in_project": "此项目中共有 {count, plural, one {# 个工作项} other {# 个工作项}}",
+      "link_copied_title": "链接已复制",
+      "layout_link_copied_message": "{type, select, EPIC {史诗} other {工作项}}链接已复制到剪贴板。",
+      "saving_status": "保存中...",
+      "saved_status": "已保存",
+      "label_tooltip": "标签：{name}",
+      "labels_tooltip": "标签：{names}",
+      "labels_count": "{count, plural, one {# 个标签} other {# 个标签}}",
+      "search_results_prefix": "搜索结果：",
+      "search_results_suffix": "所在项目：",
+      "delete_confirm_prefix": "确定要删除{type, select, epic {此史诗} other {此工作项}}",
+      "delete_confirm_suffix": "？与{type, select, epic {该史诗} other {该工作项}}相关的所有数据都将被永久删除，此操作无法撤销。",
+      "reactions": {
+        "created_success": "已添加表情回应",
+        "creation_failed": "添加表情回应失败",
+        "removed_success": "已移除表情回应",
+        "remove_failed": "移除表情回应失败"
+      },
+      "parent": {
+        "no_siblings": "没有同级工作项"
+      },
+      "title_tooltip": "标题：{name}",
+      "identifier_copied": "工作项 ID 已复制到剪贴板",
+      "click_to_copy": "点击复制",
+      "attachments": {
+        "uploading": "正在上传附件...",
+        "uploaded_title": "附件已上传",
+        "uploaded_message": "附件已成功上传",
+        "upload_failed_title": "附件未上传",
+        "upload_failed_message": "无法上传附件。",
+        "removed_title": "附件已移除",
+        "removed_message": "附件已成功移除",
+        "remove_failed_title": "附件未移除",
+        "remove_failed_message": "无法移除附件。",
+        "attach_failed_message": "无法附加文件，请重新上传。",
+        "only_one_file": "一次只能上传一个文件。",
+        "file_too_large": "文件大小不能超过 {size} MB。"
+      },
+      "editor_still_processing": "编辑器仍在处理更改，请稍候再继续。",
+      "ai": {
+        "title_not_informative": "工作项标题信息不足，无法生成描述。请尝试使用其他标题。",
+        "rate_limit": "您已达到每位用户每月 {limit} 次请求的上限。",
+        "generating_response": "正在生成回复",
+        "feeling_lucky": "手气不错"
+      },
+      "move_to_project_failed": "无法将工作项移动到项目，请重试。"
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {已恢复工作项。} other {已归档工作项。}}",
+      "assignee_added": "已添加新的负责人",
+      "assignee_removed": "已移除负责人",
+      "attachment_added": "已上传新附件",
+      "attachment_removed": "已移除附件",
+      "cycle_added": "已将此工作项添加到周期",
+      "cycle_set": "将周期设置为",
+      "cycle_removed": "已将此工作项从周期中移除",
+      "created_via": "通过以下方式创建了工作项",
+      "created_work_item": "已创建工作项。",
+      "deleted_work_item": "已删除工作项。",
+      "description_updated": "已更新描述",
+      "estimate_set": "将估算值设置为",
+      "estimate_removed": "已移除估算值",
+      "work_item_deleted": "此工作项已删除",
+      "label_added": "已添加新标签",
+      "label_removed": "已移除标签",
+      "link_added": "已添加",
+      "link_updated": "已更新",
+      "link_removed": "已移除此",
+      "link_word": "链接",
+      "module_added": "已将此工作项添加到模块",
+      "module_set": "将模块设置为",
+      "module_removed": "已将此工作项从模块中移除",
+      "name_set": "已将名称设置为 {value}。",
+      "parent_set": "将父工作项设置为",
+      "parent_removed": "已移除父工作项",
+      "priority_set": "将优先级设置为",
+      "start_date_set": "将开始日期设置为",
+      "start_date_removed": "已移除开始日期",
+      "state_set": "将状态设置为",
+      "due_date_set": "将截止日期设置为",
+      "due_date_removed": "已移除截止日期",
+      "to": "到",
+      "from": "从",
+      "for": "的",
+      "of": "的",
+      "relation": {
+        "blocking_added": "已标记此工作项阻塞工作项",
+        "blocking_removed": "已移除被阻塞的工作项",
+        "blocked_by_added": "已标记此工作项正被阻塞于",
+        "blocked_by_removed": "已移除此工作项被阻塞于",
+        "duplicate_added": "已将此工作项标记为以下工作项的重复项",
+        "duplicate_removed": "已移除此工作项作为重复项的标记，重复项为",
+        "relates_to_added": "已将此工作项关联到",
+        "relates_to_removed": "已移除来自"
+      },
+      "inbox": {
+        "declined": "已在 Intake 中拒绝此工作项。",
+        "snoozed": "已延后此工作项。",
+        "accepted": "已在 Intake 中接受此工作项。",
+        "declined_duplicate": "已通过标记重复工作项，在 Intake 中拒绝此工作项。",
+        "updated_status": "已更新 Intake 工作项状态。"
+      }
+    },
+    "links": {
+      "added_time_ago": "添加于 {time}",
+      "created_by": "由 {name}",
+      "toast": {
+        "created_message": "链接已成功创建",
+        "created_title": "链接已创建",
+        "create_failed_message": "无法创建链接",
+        "create_failed_title": "链接未创建",
+        "updated_message": "链接已成功更新",
+        "updated_title": "链接已更新",
+        "update_failed_message": "无法更新链接",
+        "update_failed_title": "链接未更新",
+        "removed_message": "链接已成功移除",
+        "removed_title": "链接已移除",
+        "remove_failed_message": "无法移除链接",
+        "remove_failed_title": "链接未移除"
+      },
+      "url_required": "URL 为必填项",
+      "attach_from_drive": "从 Google Drive 附加",
+      "drive": {
+        "config_missing": "构建时请设置 VITE_GOOGLE_DRIVE_API_KEY 和 VITE_GOOGLE_DRIVE_APP_ID。",
+        "sign_in_required": "请使用 Google 账号登录，以便从 Drive 附加文件。",
+        "open_failed": "打开 Drive 时出错"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "清除筛选",
+        "project_view": {
+          "title": "视图中的工作项将显示在此处",
+          "description": "工作项可帮助您跟踪各项具体工作。通过工作项，您可以了解进展、负责人以及已完成的内容。"
+        }
+      },
+      "cycle_add_failed": "无法将所选工作项添加到周期，请重试。",
+      "module_added_success": "已成功将工作项添加到模块。",
+      "module_add_failed": "无法将所选工作项添加到模块，请重试。",
+      "filters": {
+        "sub_group_by": "子分组依据",
+        "dropdown": "下拉菜单"
+      },
+      "gantt": {
+        "update_dates_failed": "更新工作项日期时出错，请稍后再试",
+        "block_from": "自 {date}",
+        "block_till": "截至 {date}",
+        "block_range": "{start} 至 {end}"
+      },
+      "cannot_move_work_item": "无法移动工作项",
+      "not_allowed_to_move_work_item": "您无权移动此工作项",
+      "drag_drop_disabled_for_grouping": "当前分组不支持拖放",
+      "only_current_project_selectable": "只能选择当前项目中的工作项。",
+      "kanban": {
+        "drop_to_delete": "拖放到此处即可删除工作项。"
+      },
+      "add_existing_work_item": "添加现有工作项",
+      "action_not_available": "操作不可用",
+      "action_not_implemented": "{actionName} 操作尚未实现。",
+      "remove_from_cycle": "从周期中移除",
+      "remove_from_module": "从模块中移除",
+      "failed_to_perform_action": "无法执行此操作",
+      "calendar": {
+        "due_date_before_start_date": "截止日期不能早于工作项的开始日期。",
+        "week_view": "周视图"
+      },
+      "view_not_found": {
+        "title": "视图不存在",
+        "description": "您查找的视图不存在，或您没有查看该视图的权限。"
+      },
+      "go_to_all_work_items": "前往所有工作项",
+      "save_as": "另存为",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# 个附件} other {# 个附件}}",
+        "link_count": "{count, plural, one {# 个链接} other {# 个链接}}",
+        "select_cycle": "选择周期",
+        "select_labels": "选择标签",
+        "select_modules": "选择模块",
+        "sub_work_item_count": "{count, plural, one {# 个子工作项} other {# 个子工作项}}"
+      },
+      "all_epics": "所有史诗",
+      "cycle_completed_drop_error": "无法将工作项移动到已完成的周期"
     }
   },
   "sub_work_item": {

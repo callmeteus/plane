@@ -22,6 +22,7 @@ import { EIssueServiceType } from "@plane/types";
 import { ControlLink } from "@plane/blocks/layout";
 import { DropIndicator } from "@plane/blocks/common";
 import { cn, generateWorkItemLink } from "@plane/utils";
+import { useTranslation } from "@plane/i18n";
 // components
 import RenderIfVisible from "@/components/core/render-if-visible-HOC";
 import { HIGHLIGHT_CLASS, getIssueBlockId } from "@/components/issues/issue-layouts/utils";
@@ -161,6 +162,8 @@ export const KanbanIssueBlock = observer(function KanbanIssueBlock(props: IssueB
   } = props;
 
   const cardRef = useRef<HTMLAnchorElement | null>(null);
+  // plane hooks
+  const { t } = useTranslation();
   // router
   const { workspaceSlug: routerWorkspaceSlug } = useParams();
   const workspaceSlug = routerWorkspaceSlug?.toString();
@@ -253,10 +256,10 @@ export const KanbanIssueBlock = observer(function KanbanIssueBlock(props: IssueB
           else {
             setToast({
               type: "warning",
-              title: "Cannot move work item",
+              title: t("issue.layout.cannot_move_work_item"),
               message: !canEditIssueProperties
-                ? "You are not allowed to move this work item"
-                : "Drag and drop is disabled for the current grouping",
+                ? t("issue.layout.not_allowed_to_move_work_item")
+                : t("issue.layout.drag_drop_disabled_for_grouping"),
             });
           }
         }}

@@ -286,6 +286,204 @@
       "downvotes_count": "{count, plural, one {# голос против} few {# голоса против} many {# голосов против} other {# голоса против}}",
       "no_upvotes": "Пока нет голосов за",
       "no_downvotes": "Пока нет голосов против"
+    },
+    "attachment": {
+      "uploaded_on": "{name} загрузил(а) {date}",
+      "upload_progress": "Ход загрузки",
+      "percent_done": "{progress}% выполнено",
+      "invalid_file_error": "Недопустимый тип или размер файла (максимум {size} МБ)",
+      "drop_here": "Перетащите сюда...",
+      "uploading": "Загрузка...",
+      "click_or_drag": "Нажмите или перетащите файл сюда",
+      "delete_confirm_prefix": "Вы уверены, что хотите удалить вложение-",
+      "delete_confirm_suffix": "? Вложение будет удалено безвозвратно. Это действие нельзя отменить."
+    },
+    "detail": {
+      "save_draft_title": "Сохранить этот черновик?",
+      "save_draft_description": "Вы можете сохранить этот рабочий элемент в черновики, чтобы вернуться к нему позже.",
+      "work_items_breadcrumb": "Рабочие элементы",
+      "issues_count_in_project": "В этом проекте {count, plural, one {# рабочий элемент} few {# рабочих элемента} many {# рабочих элементов} other {# рабочего элемента}}",
+      "link_copied_title": "Ссылка скопирована",
+      "layout_link_copied_message": "Ссылка на {type, select, EPIC {эпики} other {рабочие элементы}} скопирована в буфер обмена.",
+      "saving_status": "Сохранение...",
+      "saved_status": "Сохранено",
+      "label_tooltip": "Метка: {name}",
+      "labels_tooltip": "Метки: {names}",
+      "labels_count": "{count, plural, one {# метка} few {# метки} many {# меток} other {# метки}}",
+      "search_results_prefix": "Результаты поиска для",
+      "search_results_suffix": "в проекте:",
+      "delete_confirm_prefix": "Вы уверены, что хотите удалить {type, select, epic {эпик} other {рабочий элемент}}",
+      "delete_confirm_suffix": "? Все данные, связанные с {type, select, epic {эпиком} other {рабочим элементом}}, будут удалены безвозвратно. Это действие нельзя отменить.",
+      "reactions": {
+        "created_success": "Реакция успешно добавлена",
+        "creation_failed": "Не удалось добавить реакцию",
+        "removed_success": "Реакция успешно удалена",
+        "remove_failed": "Не удалось удалить реакцию"
+      },
+      "parent": {
+        "no_siblings": "Нет связанных рабочих элементов"
+      },
+      "title_tooltip": "Название: {name}",
+      "identifier_copied": "ID рабочего элемента скопирован в буфер обмена",
+      "click_to_copy": "Нажмите, чтобы скопировать",
+      "attachments": {
+        "uploading": "Загрузка вложения...",
+        "uploaded_title": "Вложение загружено",
+        "uploaded_message": "Вложение успешно загружено",
+        "upload_failed_title": "Вложение не загружено",
+        "upload_failed_message": "Не удалось загрузить вложение",
+        "removed_title": "Вложение удалено",
+        "removed_message": "Вложение успешно удалено",
+        "remove_failed_title": "Вложение не удалено",
+        "remove_failed_message": "Не удалось удалить вложение",
+        "attach_failed_message": "Не удалось прикрепить файл. Попробуйте загрузить его еще раз.",
+        "only_one_file": "Одновременно можно загрузить только один файл.",
+        "file_too_large": "Размер файла не должен превышать {size} МБ."
+      },
+      "editor_still_processing": "Редактор еще обрабатывает изменения. Подождите, прежде чем продолжить.",
+      "ai": {
+        "title_not_informative": "Название рабочего элемента недостаточно информативно для создания описания. Попробуйте использовать другое название.",
+        "rate_limit": "Вы достигли максимального количества запросов: {limit} в месяц на одного пользователя.",
+        "generating_response": "Генерация ответа",
+        "feeling_lucky": "Мне повезет"
+      },
+      "move_to_project_failed": "Не удалось переместить рабочий элемент в проект. Повторите попытку."
+    },
+    "activity": {
+      "archived_at": "{action, select, restore {восстановил(а) рабочий элемент.} other {архивировал(а) рабочий элемент.}}",
+      "assignee_added": "добавил(а) нового назначенного",
+      "assignee_removed": "удалил(а) назначенного",
+      "attachment_added": "загрузил(а) новое вложение",
+      "attachment_removed": "удалил(а) вложение",
+      "cycle_added": "добавил(а) этот рабочий элемент в цикл",
+      "cycle_set": "установил(а) цикл на",
+      "cycle_removed": "удалил(а) рабочий элемент из цикла",
+      "created_via": "создал(а) рабочий элемент через",
+      "created_work_item": "создал(а) рабочий элемент.",
+      "deleted_work_item": "удалил(а) рабочий элемент.",
+      "description_updated": "обновил(а) описание",
+      "estimate_set": "установил(а) оценку на",
+      "estimate_removed": "удалил(а) оценку",
+      "work_item_deleted": "Этот рабочий элемент удален",
+      "label_added": "добавил(а) новую метку",
+      "label_removed": "удалил(а) метку",
+      "link_added": "добавил(а)",
+      "link_updated": "обновил(а)",
+      "link_removed": "удалил(а) эту",
+      "link_word": "ссылку",
+      "module_added": "добавил(а) этот рабочий элемент в модуль",
+      "module_set": "установил(а) модуль на",
+      "module_removed": "удалил(а) рабочий элемент из модуля",
+      "name_set": "установил(а) название на {value}.",
+      "parent_set": "установил(а) родительский элемент",
+      "parent_removed": "удалил(а) родительский элемент",
+      "priority_set": "установил(а) приоритет на",
+      "start_date_set": "установил(а) дату начала на",
+      "start_date_removed": "удалил(а) дату начала",
+      "state_set": "установил(а) статус на",
+      "due_date_set": "установил(а) срок выполнения на",
+      "due_date_removed": "удалил(а) срок выполнения",
+      "to": "на",
+      "from": "с",
+      "for": "для",
+      "of": "для",
+      "relation": {
+        "blocking_added": "отметил(а), что этот рабочий элемент блокирует рабочий элемент",
+        "blocking_removed": "удалил(а) блокирующий рабочий элемент",
+        "blocked_by_added": "отметил(а), что этот рабочий элемент заблокирован элементом",
+        "blocked_by_removed": "удалил(а) отметку о том, что этот рабочий элемент заблокирован элементом",
+        "duplicate_added": "отметил(а), что этот рабочий элемент является дубликатом",
+        "duplicate_removed": "удалил(а) отметку о том, что этот рабочий элемент является дубликатом",
+        "relates_to_added": "отметил(а), что этот рабочий элемент связан с",
+        "relates_to_removed": "удалил(а) связь с"
+      },
+      "inbox": {
+        "declined": "отклонил(а) этот рабочий элемент из Intake.",
+        "snoozed": "отложил(а) этот рабочий элемент.",
+        "accepted": "принял(а) этот рабочий элемент из Intake.",
+        "declined_duplicate": "отклонил(а) этот рабочий элемент из Intake, отметив дубликат.",
+        "updated_status": "обновил(а) статус рабочего элемента в Intake."
+      }
+    },
+    "links": {
+      "added_time_ago": "Добавлено {time}",
+      "created_by": "автор: {name}",
+      "toast": {
+        "created_message": "Ссылка успешно создана",
+        "created_title": "Ссылка создана",
+        "create_failed_message": "Не удалось создать ссылку",
+        "create_failed_title": "Ссылка не создана",
+        "updated_message": "Ссылка успешно обновлена",
+        "updated_title": "Ссылка обновлена",
+        "update_failed_message": "Не удалось обновить ссылку",
+        "update_failed_title": "Ссылка не обновлена",
+        "removed_message": "Ссылка успешно удалена",
+        "removed_title": "Ссылка удалена",
+        "remove_failed_message": "Не удалось удалить ссылку",
+        "remove_failed_title": "Ссылка не удалена"
+      },
+      "url_required": "Необходимо указать URL",
+      "attach_from_drive": "Прикрепить из Google Drive",
+      "drive": {
+        "config_missing": "Задайте VITE_GOOGLE_DRIVE_API_KEY и VITE_GOOGLE_DRIVE_APP_ID во время сборки.",
+        "sign_in_required": "Войдите через Google, чтобы прикреплять файлы из Drive.",
+        "open_failed": "Ошибка при открытии Drive"
+      }
+    },
+    "layout": {
+      "empty_state": {
+        "clear_filters": "Очистить фильтры",
+        "project_view": {
+          "title": "Здесь появятся рабочие элементы представления",
+          "description": "Рабочие элементы помогают отслеживать отдельные части работы. С их помощью вы видите, что происходит, кто над ними работает и что уже выполнено."
+        }
+      },
+      "cycle_add_failed": "Не удалось добавить выбранные рабочие элементы в цикл. Повторите попытку.",
+      "module_added_success": "Рабочие элементы успешно добавлены в модуль.",
+      "module_add_failed": "Не удалось добавить выбранные рабочие элементы в модуль. Повторите попытку.",
+      "filters": {
+        "sub_group_by": "Подгруппировать по",
+        "dropdown": "Раскрывающийся список"
+      },
+      "gantt": {
+        "update_dates_failed": "Ошибка при обновлении дат рабочего элемента. Повторите попытку позже.",
+        "block_from": "С {date}",
+        "block_till": "До {date}",
+        "block_range": "{start} — {end}"
+      },
+      "cannot_move_work_item": "Не удалось переместить рабочий элемент",
+      "not_allowed_to_move_work_item": "У вас нет прав на перемещение этого рабочего элемента",
+      "drag_drop_disabled_for_grouping": "Перетаскивание отключено для текущей группировки",
+      "only_current_project_selectable": "Можно выбрать только рабочие элементы текущего проекта.",
+      "kanban": {
+        "drop_to_delete": "Перетащите сюда, чтобы удалить рабочий элемент."
+      },
+      "add_existing_work_item": "Добавить существующий рабочий элемент",
+      "action_not_available": "Действие недоступно",
+      "action_not_implemented": "Действие {actionName} не реализовано.",
+      "remove_from_cycle": "Удалить из цикла",
+      "remove_from_module": "Удалить из модуля",
+      "failed_to_perform_action": "Не удалось выполнить действие",
+      "calendar": {
+        "due_date_before_start_date": "Срок выполнения не может быть раньше даты начала рабочего элемента.",
+        "week_view": "Представление по неделям"
+      },
+      "view_not_found": {
+        "title": "Представление не существует",
+        "description": "Представление, которое вы ищете, не существует или у вас нет прав на его просмотр."
+      },
+      "go_to_all_work_items": "Перейти ко всем рабочим элементам",
+      "save_as": "Сохранить как",
+      "spreadsheet": {
+        "attachment_count": "{count, plural, one {# вложение} few {# вложения} many {# вложений} other {# вложения}}",
+        "link_count": "{count, plural, one {# ссылка} few {# ссылки} many {# ссылок} other {# ссылки}}",
+        "select_cycle": "Выберите цикл",
+        "select_labels": "Выберите метки",
+        "select_modules": "Выберите модули",
+        "sub_work_item_count": "{count, plural, one {# подэлемент} few {# подэлемента} many {# подэлементов} other {# подэлемента}}"
+      },
+      "all_epics": "Все Эпики",
+      "cycle_completed_drop_error": "Невозможно переместить элемент работы в завершённые циклы"
     }
   },
   "sub_work_item": {

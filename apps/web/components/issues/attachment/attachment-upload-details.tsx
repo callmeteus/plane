@@ -16,6 +16,7 @@ import { getFileIcon } from "@/components/icons";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // types
 import type { TAttachmentUploadStatus } from "@/store/issue/issue-details/attachment.store";
+import { useTranslation } from "@plane/i18n";
 
 type Props = {
   uploadStatus: TAttachmentUploadStatus;
@@ -30,6 +31,7 @@ export const IssueAttachmentsUploadDetails = observer(function IssueAttachmentsU
   const fileIcon = getFileIcon(fileExtension, 28);
   // hooks
   const { isMobile } = usePlatformOS();
+  const { t } = useTranslation();
 
   return (
     <div className="pointer-events-none flex h-[60px] items-center gap-3 rounded-lg border border-subtle-1 px-4 py-2">
@@ -40,12 +42,17 @@ export const IssueAttachmentsUploadDetails = observer(function IssueAttachmentsU
             <span className="truncate text-body-xs-medium text-primary">{fileName}</span>
           </Tooltip>
           <span className="text-caption-sm-regular text-tertiary">
-            {fileExtension.toUpperCase()} · {uploadStatus.progress}% done
+            {fileExtension.toUpperCase()} · {t("issue.attachment.percent_done", { progress: uploadStatus.progress })}
           </span>
         </div>
       </div>
       <span className="shrink-0">
-        <CircularProgress value={uploadStatus.progress} size="md" variant="brand" aria-label="Upload progress" />
+        <CircularProgress
+          value={uploadStatus.progress}
+          size="md"
+          variant="brand"
+          aria-label={t("issue.attachment.upload_progress")}
+        />
       </span>
     </div>
   );
