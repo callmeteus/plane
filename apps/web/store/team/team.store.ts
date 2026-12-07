@@ -101,19 +101,23 @@ export class TeamStore implements ITeamStore {
       (memberId) => data.lead_ids.includes(memberId) !== currentLeadIds.includes(memberId)
     );
 
-    await Promise.all([
-      ...(addedLeads.length ? [this.teamService.addTeamMembers(workspaceSlug, teamId, addedLeads, true)] : []),
-      ...(addedNonLeads.length ? [this.teamService.addTeamMembers(workspaceSlug, teamId, addedNonLeads)] : []),
-      ...leadChanges.map((memberId) =>
-        this.teamService.updateTeamMember(workspaceSlug, teamId, memberId, data.lead_ids.includes(memberId))
-      ),
-      ...difference(currentMemberIds, data.member_ids).map((memberId) =>
-        this.teamService.removeTeamMember(workspaceSlug, teamId, memberId)
-      ),
-    ]);
-
-    const team = await this.teamService.fetchTeam(workspaceSlug, teamId);
-    return this.upsertTeam(workspaceSlug, team);
+    try {
+      await Promise.all([
+        ...(addedLeads.length ? [this.teamService.addTeamMembers(workspaceSlug, teamId, addedLeads, true)] : []),
+        ...(addedNonLeads.length ? [this.teamService.addTeamMembers(workspaceSlug, teamId, addedNonLeads)] : []),
+        ...leadChanges.map((memberId) =>
+          this.teamService.updateTeamMember(workspaceSlug, teamId, memberId, data.lead_ids.includes(memberId))
+        ),
+        ...difference(currentMemberIds, data.member_ids).map((memberId) =>
+          this.teamService.removeTeamMember(workspaceSlug, teamId, memberId)
+        ),
+      ]);
+    } finally {
+      // refresh even after a partial failure so the list shows what was actually saved
+      const team = await this.teamService.fetchTeam(workspaceSlug, teamId);
+      this.upsertTeam(workspaceSlug, team);
+    }
+    return this.teamMap[teamId];
   };
 
   deleteTeam = async (workspaceSlug: string, teamId: string) => {
