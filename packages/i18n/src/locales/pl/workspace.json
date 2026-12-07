@@ -385,5 +385,8 @@
       "title": "Brak przestrzeni roboczych",
       "description": "Tutaj pojawią się przestrzenie robocze utworzone w tej instancji."
     }
+  },
+  "workspace_tasks": {
+    "label": "Zadania"
   }
 }

@@ -385,5 +385,8 @@
       "title": "Zatiaľ žiadne pracovné priestory",
       "description": "Tu sa zobrazia pracovné priestory vytvorené v tejto inštancii."
     }
+  },
+  "workspace_tasks": {
+    "label": "Úlohy"
   }
 }

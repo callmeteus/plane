@@ -8,16 +8,20 @@ import { useState } from "react";
 import { observer } from "mobx-react";
 // plane imports
 import { DEFAULT_GLOBAL_VIEWS_LIST } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
+import { WORKSPACE_TASKS_VIEW_ID } from "@plane/types";
 // components
 import { PageHead } from "@/components/core/page-title";
 import { AllIssueLayoutRoot } from "@/components/issues/issue-layouts/roots/all-issue-layout-root";
+import { WorkspaceTasksRoot } from "@/components/workspace/tasks/root";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import type { Route } from "./+types/page";
 
 function GlobalViewIssuesPage({ params }: Route.ComponentProps) {
   // router
-  const { globalViewId } = params;
+  const { workspaceSlug, globalViewId } = params;
+  const { t } = useTranslation();
   // store hooks
   const { currentWorkspace } = useWorkspace();
   // states
@@ -29,6 +33,17 @@ function GlobalViewIssuesPage({ params }: Route.ComponentProps) {
 
   // handlers
   const toggleLoading = (value: boolean) => setIsLoading(value);
+
+  if (globalViewId === WORKSPACE_TASKS_VIEW_ID)
+    return (
+      <>
+        <PageHead
+          title={currentWorkspace?.name ? `${currentWorkspace.name} - ${t("workspace_tasks.label")}` : undefined}
+        />
+        <WorkspaceTasksRoot workspaceSlug={workspaceSlug} />
+      </>
+    );
+
   return (
     <>
       <PageHead title={pageTitle} />

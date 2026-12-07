@@ -385,5 +385,8 @@
       "title": "Belum ada ruang kerja",
       "description": "Ruang kerja yang dibuat di instans ini akan muncul di sini."
     }
+  },
+  "workspace_tasks": {
+    "label": "Tugas"
   }
 }

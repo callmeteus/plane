@@ -385,5 +385,8 @@
       "title": "No workspaces yet",
       "description": "Workspaces created on this instance show up here."
     }
+  },
+  "workspace_tasks": {
+    "label": "Tasks"
   }
 }

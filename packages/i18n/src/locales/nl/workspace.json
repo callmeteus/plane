@@ -385,5 +385,8 @@
       "title": "Nog geen werkruimtes",
       "description": "Werkruimtes die op deze instantie zijn gemaakt, worden hier weergegeven."
     }
+  },
+  "workspace_tasks": {
+    "label": "Taken"
   }
 }

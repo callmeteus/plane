@@ -21,7 +21,7 @@ import type {
   TWorkItemFilterExpression,
   TSupportedFilterForUpdate,
 } from "@plane/types";
-import { EIssuesStoreType, EIssueLayoutTypes, STATIC_VIEW_TYPES } from "@plane/types";
+import { EIssuesStoreType, EIssueLayoutTypes, STATIC_VIEW_TYPES, WORKSPACE_TASKS_VIEW_ID } from "@plane/types";
 import { handleIssueQueryParamsByLayout } from "@plane/utils";
 // services
 import { WorkspaceService } from "@/services/workspace.service";
@@ -100,7 +100,13 @@ export class WorkspaceIssuesFilter extends IssueFilterHelperStore implements IWo
     const userFilters = this.getIssueFilters(viewId);
     if (!userFilters) return undefined;
 
-    const filteredParams = handleIssueQueryParamsByLayout(EIssueLayoutTypes.SPREADSHEET, "my_issues");
+    const filteredParams =
+      viewId === WORKSPACE_TASKS_VIEW_ID
+        ? handleIssueQueryParamsByLayout(
+            userFilters?.displayFilters?.layout ?? EIssueLayoutTypes.LIST,
+            "workspace_tasks"
+          )
+        : handleIssueQueryParamsByLayout(EIssueLayoutTypes.SPREADSHEET, "my_issues");
     if (!filteredParams) return undefined;
 
     const filteredRouteParams: Partial<Record<TIssueParams, string | boolean>> = this.computedFilteredParams(
@@ -159,25 +165,29 @@ export class WorkspaceIssuesFilter extends IssueFilterHelperStore implements IWo
     };
 
     const _filters = this.handleIssuesLocalFilters.get(EIssuesStoreType.GLOBAL, workspaceSlug, undefined, viewId);
-    displayFilters = this.computedDisplayFilters(_filters?.display_filters, {
-      layout: EIssueLayoutTypes.SPREADSHEET,
-      order_by: "-created_at",
-    });
+    displayFilters = this.computedDisplayFilters(
+      _filters?.display_filters,
+      viewId === WORKSPACE_TASKS_VIEW_ID
+        ? { layout: EIssueLayoutTypes.LIST, group_by: "project", order_by: "-created_at" }
+        : { layout: EIssueLayoutTypes.SPREADSHEET, order_by: "-created_at" }
+    );
     displayProperties = this.computedDisplayProperties(_filters?.display_properties);
     kanbanFilters = {
       group_by: _filters?.kanban_filters?.group_by || [],
       sub_group_by: _filters?.kanban_filters?.sub_group_by || [],
     };
+    // the tasks view keeps its filters (e.g. the selected projects) between visits
+    if (viewId === WORKSPACE_TASKS_VIEW_ID) richFilters = _filters?.rich_filters ?? {};
 
     // Get the view details if the view is not a static view
     if (STATIC_VIEW_TYPES.includes(viewId) === false) {
-      const _filters = await this.issueFilterService.getViewDetails(workspaceSlug, viewId);
-      richFilters = _filters?.rich_filters;
-      displayFilters = this.computedDisplayFilters(_filters?.display_filters, {
+      const viewFilters = await this.issueFilterService.getViewDetails(workspaceSlug, viewId);
+      richFilters = viewFilters?.rich_filters;
+      displayFilters = this.computedDisplayFilters(viewFilters?.display_filters, {
         layout: EIssueLayoutTypes.SPREADSHEET,
         order_by: "-created_at",
       });
-      displayProperties = this.computedDisplayProperties(_filters?.display_properties);
+      displayProperties = this.computedDisplayProperties(viewFilters?.display_properties);
     }
 
     // override existing order by if ordered by manual sort_order
@@ -203,6 +213,17 @@ export class WorkspaceIssuesFilter extends IssueFilterHelperStore implements IWo
       runInAction(() => {
         set(this.filters, [viewId, "richFilters"], filters);
       });
+      if (viewId === WORKSPACE_TASKS_VIEW_ID)
+        this.handleIssuesLocalFilters.set(
+          EIssuesStoreType.GLOBAL,
+          EIssueFilterType.FILTERS,
+          workspaceSlug,
+          undefined,
+          viewId,
+          {
+            rich_filters: filters,
+          }
+        );
 
       this.rootIssueStore.workspaceIssues.fetchIssuesWithExistingPagination(workspaceSlug, viewId, "mutation");
     } catch (error) {
@@ -260,7 +281,7 @@ export class WorkspaceIssuesFilter extends IssueFilterHelperStore implements IWo
 
           this.rootIssueStore.workspaceIssues.fetchIssuesWithExistingPagination(workspaceSlug, viewId, "mutation");
 
-          if (["all-issues", "assigned", "created", "subscribed"].includes(viewId))
+          if (STATIC_VIEW_TYPES.includes(viewId))
             this.handleIssuesLocalFilters.set(EIssuesStoreType.GLOBAL, type, workspaceSlug, undefined, viewId, {
               display_filters: _filters.displayFilters,
             });
@@ -278,7 +299,7 @@ export class WorkspaceIssuesFilter extends IssueFilterHelperStore implements IWo
                 updatedDisplayProperties[_key as keyof IIssueDisplayProperties]
               );
             });
-            if (["all-issues", "assigned", "created", "subscribed"].includes(viewId))
+            if (STATIC_VIEW_TYPES.includes(viewId))
               this.handleIssuesLocalFilters.set(EIssuesStoreType.GLOBAL, type, workspaceSlug, undefined, viewId, {
                 display_properties: _filters.displayProperties,
               });

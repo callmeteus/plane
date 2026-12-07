@@ -385,5 +385,8 @@
       "title": "暂无工作区",
       "description": "在此实例上创建的工作区将显示在这里。"
     }
+  },
+  "workspace_tasks": {
+    "label": "任务"
   }
 }

@@ -385,5 +385,8 @@
       "title": "Ancora nessuno spazio di lavoro",
       "description": "Gli spazi di lavoro creati su questa istanza vengono mostrati qui."
     }
+  },
+  "workspace_tasks": {
+    "label": "Attività"
   }
 }

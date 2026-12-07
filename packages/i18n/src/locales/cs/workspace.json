@@ -385,5 +385,8 @@
       "title": "Zatím žádné pracovní prostory",
       "description": "Zde se zobrazí pracovní prostory vytvořené v této instanci."
     }
+  },
+  "workspace_tasks": {
+    "label": "Úkoly"
   }
 }

@@ -4,15 +4,27 @@
  * See the LICENSE file for details.
  */
 
-import { Outlet } from "react-router";
+import { Outlet, useParams } from "react-router";
+import { WORKSPACE_TASKS_VIEW_ID } from "@plane/types";
 import { AppHeader } from "@/components/core/app-header";
 import { ContentWrapper } from "@/components/core/content-wrapper";
+import { WorkspaceTasksHeader } from "@/components/workspace/tasks/header";
 import { GlobalIssuesHeader } from "./header";
 
 export default function GlobalIssuesLayout() {
+  const { workspaceSlug, globalViewId } = useParams();
+
   return (
     <>
-      <AppHeader header={<GlobalIssuesHeader />} />
+      <AppHeader
+        header={
+          workspaceSlug && globalViewId === WORKSPACE_TASKS_VIEW_ID ? (
+            <WorkspaceTasksHeader workspaceSlug={workspaceSlug} />
+          ) : (
+            <GlobalIssuesHeader />
+          )
+        }
+      />
       <ContentWrapper>
         <Outlet />
       </ContentWrapper>

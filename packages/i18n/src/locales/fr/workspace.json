@@ -385,5 +385,8 @@
       "title": "Aucun espace de travail pour le moment",
       "description": "Les espaces de travail créés sur cette instance s’affichent ici."
     }
+  },
+  "workspace_tasks": {
+    "label": "Tâches"
   }
 }
