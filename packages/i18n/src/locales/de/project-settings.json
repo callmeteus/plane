@@ -40,6 +40,27 @@
         "title": "Mitglieder einladen",
         "sub_heading": "Laden Sie Mitglieder in das Projekt ein.",
         "select_co_worker": "Wählen Sie einen Mitarbeiter"
+      },
+      "teams": {
+        "title": "Teams",
+        "description": "Alle Mitglieder eines Teams erhalten die Rolle, die Sie dem Team hier geben.",
+        "manage_teams": "Teams verwalten",
+        "add_team": "Team hinzufügen",
+        "modal_description": "Alle Teammitglieder treten dem Projekt mit dieser Rolle bei, auch Personen, die dem Team später beitreten.",
+        "select_team": "Team auswählen",
+        "no_teams_available": "Keine weiteren Teams verfügbar. Erstellen Sie Teams in den Workspace-Einstellungen.",
+        "empty": "Noch kein Team hat Zugriff auf dieses Projekt.",
+        "via_team": "Über Team",
+        "via_team_tooltip": "Über ein Team in diesem Projekt. Zum Entfernen die Person aus dem Team nehmen oder den Teamzugriff entfernen.",
+        "remove": {
+          "title": "Teamzugriff entfernen",
+          "content": "Zugriff von {name} entfernen? Mitglieder, die nur über dieses Team in diesem Projekt sind, verlieren den Zugriff."
+        },
+        "toasts": {
+          "added": "Teamzugriff hinzugefügt.",
+          "updated": "Teamrolle aktualisiert.",
+          "removed": "Teamzugriff entfernt."
+        }
       }
     },
     "states": {

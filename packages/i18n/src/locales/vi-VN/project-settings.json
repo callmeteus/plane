@@ -40,6 +40,27 @@
         "title": "Mời thành viên",
         "sub_heading": "Mời thành viên tham gia dự án của bạn.",
         "select_co_worker": "Chọn đồng nghiệp"
+      },
+      "teams": {
+        "title": "Nhóm",
+        "description": "Mọi người trong nhóm đều nhận vai trò mà bạn cấp cho nhóm tại đây.",
+        "manage_teams": "Quản lý nhóm",
+        "add_team": "Thêm nhóm",
+        "modal_description": "Mọi người trong nhóm sẽ tham gia dự án với vai trò này, kể cả những người vào nhóm sau.",
+        "select_team": "Chọn nhóm",
+        "no_teams_available": "Không còn nhóm nào để thêm. Hãy tạo nhóm trong cài đặt không gian làm việc.",
+        "empty": "Chưa có nhóm nào được truy cập dự án này.",
+        "via_team": "Qua nhóm",
+        "via_team_tooltip": "Có mặt trong dự án này qua một nhóm. Để xóa, hãy đưa người đó ra khỏi nhóm hoặc xóa quyền truy cập của nhóm.",
+        "remove": {
+          "title": "Xóa quyền truy cập của nhóm",
+          "content": "Xóa quyền truy cập của {name}? Những thành viên chỉ có mặt trong dự án qua nhóm này sẽ mất quyền truy cập."
+        },
+        "toasts": {
+          "added": "Đã thêm quyền truy cập của nhóm.",
+          "updated": "Đã cập nhật vai trò của nhóm.",
+          "removed": "Đã xóa quyền truy cập của nhóm."
+        }
       }
     },
     "states": {

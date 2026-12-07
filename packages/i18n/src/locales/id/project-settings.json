@@ -40,6 +40,27 @@
         "title": "Undang anggota",
         "sub_heading": "Undang anggota untuk bekerja di proyek Anda.",
         "select_co_worker": "Pilih rekan kerja"
+      },
+      "teams": {
+        "title": "Tim",
+        "description": "Semua orang di tim mendapat peran yang Anda berikan kepada tim di sini.",
+        "manage_teams": "Kelola tim",
+        "add_team": "Tambah tim",
+        "modal_description": "Semua orang di tim bergabung ke proyek dengan peran ini, termasuk yang bergabung ke tim nanti.",
+        "select_team": "Pilih tim",
+        "no_teams_available": "Tidak ada tim lagi untuk ditambahkan. Buat tim di pengaturan ruang kerja.",
+        "empty": "Belum ada tim yang memiliki akses ke proyek ini.",
+        "via_team": "Melalui tim",
+        "via_team_tooltip": "Ada di proyek ini melalui tim. Untuk menghapusnya, keluarkan dari tim atau hapus akses tim.",
+        "remove": {
+          "title": "Hapus akses tim",
+          "content": "Hapus akses {name}? Anggota yang ada di proyek ini hanya melalui tim ini akan kehilangan akses."
+        },
+        "toasts": {
+          "added": "Akses tim ditambahkan.",
+          "updated": "Peran tim diperbarui.",
+          "removed": "Akses tim dihapus."
+        }
       }
     },
     "states": {

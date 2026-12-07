@@ -95,6 +95,8 @@ export interface IProjectMemberLite {
 export type TProjectMembership = {
   member: string;
   role: TUserPermissions | EUserProjectRoles;
+  /** false when the member is in the project only through a team */
+  is_direct?: boolean;
 } & (
   | {
       id: string;

@@ -16,7 +16,8 @@ from plane.tests.factories import UserFactory
 
 ALLOWED = {"id", "member", "role"}
 NON_GUEST_WORKSPACE_FIELDS = ALLOWED | {"is_active", "created_at"}
-PROJECT_LIST_FIELDS = ALLOWED | {"original_role", "created_at"}
+# is_direct: whether the member was added directly or only reached the project through a team
+PROJECT_LIST_FIELDS = ALLOWED | {"original_role", "is_direct", "created_at"}
 
 
 @pytest.fixture

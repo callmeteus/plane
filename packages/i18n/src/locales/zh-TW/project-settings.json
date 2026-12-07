@@ -40,6 +40,27 @@
         "title": "邀請成員",
         "sub_heading": "邀請成員參與您的專案。",
         "select_co_worker": "選擇同事"
+      },
+      "teams": {
+        "title": "團隊",
+        "description": "您在此為團隊指派的角色會套用到團隊所有成員。",
+        "manage_teams": "管理團隊",
+        "add_team": "新增團隊",
+        "modal_description": "團隊所有成員都會以此角色加入專案，包括之後加入團隊的人員。",
+        "select_team": "選擇團隊",
+        "no_teams_available": "沒有可新增的團隊了。請在工作區設定中建立團隊。",
+        "empty": "尚無團隊可以存取此專案。",
+        "via_team": "透過團隊",
+        "via_team_tooltip": "透過團隊加入此專案。若要移除，請將其移出團隊或移除團隊的存取權限。",
+        "remove": {
+          "title": "移除團隊存取權限",
+          "content": "確定要移除「{name}」的存取權限嗎？僅透過此團隊加入專案的成員將失去存取權限。"
+        },
+        "toasts": {
+          "added": "已新增團隊存取權限。",
+          "updated": "已更新團隊角色。",
+          "removed": "已移除團隊存取權限。"
+        }
       }
     },
     "states": {

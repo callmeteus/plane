@@ -40,6 +40,27 @@
         "title": "Üyeleri davet et",
         "sub_heading": "Projenizde çalışmaları için üyeleri davet edin.",
         "select_co_worker": "İş arkadaşı seç"
+      },
+      "teams": {
+        "title": "Ekipler",
+        "description": "Bir ekipteki herkes, ekibe burada verdiğiniz rolü alır.",
+        "manage_teams": "Ekipleri yönet",
+        "add_team": "Ekip ekle",
+        "modal_description": "Ekipteki herkes, ekibe sonradan katılanlar dahil, projeye bu rolle katılır.",
+        "select_team": "Bir ekip seçin",
+        "no_teams_available": "Eklenecek başka ekip yok. Ekipleri çalışma alanı ayarlarından oluşturun.",
+        "empty": "Henüz hiçbir ekibin bu projeye erişimi yok.",
+        "via_team": "Ekip üzerinden",
+        "via_team_tooltip": "Bu projede bir ekip üzerinden bulunuyor. Kaldırmak için ekipten çıkarın veya ekibin erişimini kaldırın.",
+        "remove": {
+          "title": "Ekip erişimini kaldır",
+          "content": "{name} ekibinin erişimi kaldırılsın mı? Bu projede yalnızca bu ekip üzerinden bulunan üyeler erişimini kaybedecek."
+        },
+        "toasts": {
+          "added": "Ekip erişimi eklendi.",
+          "updated": "Ekip rolü güncellendi.",
+          "removed": "Ekip erişimi kaldırıldı."
+        }
       }
     },
     "states": {

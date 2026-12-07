@@ -40,6 +40,27 @@
         "title": "Invită membri",
         "sub_heading": "Invită membri să lucreze la proiectul tău.",
         "select_co_worker": "Selectează colegul de echipă"
+      },
+      "teams": {
+        "title": "Echipe",
+        "description": "Toți membrii unei echipe primesc rolul pe care îl atribuiți aici echipei.",
+        "manage_teams": "Gestionați echipele",
+        "add_team": "Adăugați echipă",
+        "modal_description": "Toți membrii echipei se alătură proiectului cu acest rol, inclusiv cei care intră ulterior în echipă.",
+        "select_team": "Selectați o echipă",
+        "no_teams_available": "Nu mai sunt echipe de adăugat. Creați echipe în setările spațiului de lucru.",
+        "empty": "Nicio echipă nu are încă acces la acest proiect.",
+        "via_team": "Prin echipă",
+        "via_team_tooltip": "Este în acest proiect prin intermediul unei echipe. Pentru a-l elimina, scoateți-l din echipă sau eliminați accesul echipei.",
+        "remove": {
+          "title": "Eliminați accesul echipei",
+          "content": "Eliminați accesul echipei {name}? Membrii care sunt în acest proiect doar prin această echipă își vor pierde accesul."
+        },
+        "toasts": {
+          "added": "Acces al echipei adăugat.",
+          "updated": "Rolul echipei a fost actualizat.",
+          "removed": "Accesul echipei a fost eliminat."
+        }
       }
     },
     "states": {

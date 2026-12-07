@@ -40,6 +40,27 @@
         "title": "Invitar miembros",
         "sub_heading": "Invita miembros para trabajar en tu proyecto.",
         "select_co_worker": "Seleccionar compañero de trabajo"
+      },
+      "teams": {
+        "title": "Equipos",
+        "description": "Todos los integrantes de un equipo reciben el rol que asigne al equipo aquí.",
+        "manage_teams": "Gestionar equipos",
+        "add_team": "Añadir equipo",
+        "modal_description": "Todos los integrantes del equipo se unen al proyecto con este rol, incluidos quienes se unan al equipo más adelante.",
+        "select_team": "Seleccione un equipo",
+        "no_teams_available": "No quedan equipos por añadir. Cree equipos en la configuración del espacio de trabajo.",
+        "empty": "Ningún equipo tiene acceso a este proyecto todavía.",
+        "via_team": "Por equipo",
+        "via_team_tooltip": "Está en este proyecto a través de un equipo. Para quitarlo, sáquelo del equipo o quite el acceso del equipo.",
+        "remove": {
+          "title": "Quitar acceso del equipo",
+          "content": "¿Quitar el acceso de {name}? Los miembros que están en este proyecto solo a través de este equipo perderán el acceso."
+        },
+        "toasts": {
+          "added": "Acceso del equipo añadido.",
+          "updated": "Rol del equipo actualizado.",
+          "removed": "Acceso del equipo quitado."
+        }
       }
     },
     "states": {

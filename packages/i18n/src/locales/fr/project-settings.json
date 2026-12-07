@@ -40,6 +40,27 @@
         "title": "Inviter des membres",
         "sub_heading": "Invitez des membres à travailler sur votre projet.",
         "select_co_worker": "Sélectionner un acteur"
+      },
+      "teams": {
+        "title": "Équipes",
+        "description": "Tous les membres d’une équipe reçoivent le rôle que vous attribuez ici à l’équipe.",
+        "manage_teams": "Gérer les équipes",
+        "add_team": "Ajouter une équipe",
+        "modal_description": "Tous les membres de l’équipe rejoignent le projet avec ce rôle, y compris ceux qui rejoindront l’équipe plus tard.",
+        "select_team": "Sélectionnez une équipe",
+        "no_teams_available": "Plus aucune équipe à ajouter. Créez des équipes dans les paramètres de l’espace de travail.",
+        "empty": "Aucune équipe n’a encore accès à ce projet.",
+        "via_team": "Via une équipe",
+        "via_team_tooltip": "Membre de ce projet via une équipe. Pour le retirer, retirez-le de l’équipe ou supprimez l’accès de l’équipe.",
+        "remove": {
+          "title": "Retirer l’accès de l’équipe",
+          "content": "Retirer l’accès de {name} ? Les membres présents dans ce projet uniquement via cette équipe perdront leur accès."
+        },
+        "toasts": {
+          "added": "Accès de l’équipe ajouté.",
+          "updated": "Rôle de l’équipe mis à jour.",
+          "removed": "Accès de l’équipe retiré."
+        }
       }
     },
     "states": {
