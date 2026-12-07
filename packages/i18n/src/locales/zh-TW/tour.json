@@ -191,5 +191,148 @@
       "title": "了解團隊為何切換到Plane",
       "description": "將Plane與您今天使用的工具進行比較，看看差異。"
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "您已受邀！",
+      "description": "接受邀請，與您的團隊協作。",
+      "select_workspace": "選擇工作區邀請",
+      "continue_to_workspace": "繼續前往工作區",
+      "create_own_workspace": "建立您自己的工作區",
+      "empty": "找不到邀請",
+      "sent_successfully": "邀請已成功寄出。"
+    },
+    "invite_members": {
+      "title": "邀請團隊成員",
+      "description": "與團隊一起在 Plane 中工作效果更好。立即邀請他們，充分發揮 Plane 的潛力。"
+    },
+    "invalid_email": "無效的電子郵件 ID",
+    "not_email_address": "這看起來不像電子郵件地址。",
+    "add_another": "再新增一個",
+    "do_it_later": "稍後再做",
+    "skip": "略過",
+    "select_one": "請選擇一項",
+    "select_one_or_more": "請選擇一項或多項",
+    "profile": {
+      "title": "建立您的個人檔案。",
+      "description": "這就是您在 Plane 中的顯示樣式。",
+      "change_image": "變更圖片",
+      "upload_image": "上傳圖片",
+      "choose_image": "選擇圖片",
+      "name_max_length": "名稱不得超過 50 個字元。",
+      "name_placeholder": "輸入您的全名",
+      "first_name_required": "名字為必填",
+      "first_name_max_length": "名字不得超過 50 個字元。",
+      "last_name_required": "姓氏為必填",
+      "last_name_max_length": "姓氏不得超過 50 個字元。",
+      "new_password": "新密碼...",
+      "role_label": "您目前擔任什麼角色？請選擇一項。",
+      "domain_label": "您的專業領域是什麼？請選擇一項或多項。",
+      "select_at_least_one": "請至少選擇一項",
+      "marketing_consent": "我同意接收來自 Plane 的行銷訊息",
+      "role_options": {
+        "individual_contributor": "個人貢獻者",
+        "senior_leader": "資深領導者",
+        "manager": "經理",
+        "executive": "高階主管",
+        "freelancer": "自由工作者",
+        "student": "學生"
+      },
+      "domain_options": {
+        "engineering": "工程",
+        "product": "產品",
+        "marketing": "行銷",
+        "sales": "銷售",
+        "operations": "營運",
+        "legal": "法務",
+        "finance": "財務",
+        "human_resources": "人力資源",
+        "project": "專案",
+        "other": "其他"
+      }
+    },
+    "password": {
+      "do_not_match": "密碼不相符",
+      "match": "密碼相符"
+    },
+    "toast": {
+      "profile_completed": "個人檔案設定已完成！",
+      "profile_failed": "個人檔案設定失敗，請再試一次！",
+      "user_details_failed": "更新使用者資料失敗，請再試一次！",
+      "failed": "失敗",
+      "finish_failed": "無法完成入門設定，請稍後再試。"
+    },
+    "role": {
+      "title": "您的角色是什麼？",
+      "description": "讓我們根據您的工作方式設定 Plane。",
+      "options": {
+        "product_manager": "產品經理",
+        "engineering_manager": "工程經理",
+        "designer": "設計師",
+        "developer": "開發者",
+        "founder_executive": "創辦人/高階主管",
+        "operations_manager": "營運經理",
+        "others": "其他"
+      }
+    },
+    "usecase": {
+      "title": "是什麼促使您使用 Plane？",
+      "description": "請告訴我們您的目標和團隊規模。",
+      "options": {
+        "roadmaps": "規劃並追蹤產品路線圖",
+        "sprints": "管理工程衝刺",
+        "cross_functional": "協調跨職能專案",
+        "replace_tool": "取代我們目前的工具",
+        "exploring": "隨便看看"
+      }
+    },
+    "workspace": {
+      "create_title": "建立您的工作區",
+      "join_or_create_title": "接受邀請或建立工作區",
+      "description": "您的所有工作，盡在一處。",
+      "name_placeholder": "輸入工作區名稱",
+      "join_existing": "加入現有的工作區",
+      "create_new": "建立新工作區",
+      "creation_restricted": "您似乎沒有任何工作區邀請，且執行個體管理員已限制建立新工作區。請工作區擁有者或管理員邀請您，然後返回此畫面加入。"
+    },
+    "switch_account": {
+      "title": "切換帳戶",
+      "switching": "正在切換...",
+      "wrong_email": "電子郵件地址錯誤？",
+      "description": "如果您誤用 <0>{email}</0> 註冊，可以在此切換到其他帳戶。"
+    },
+    "tour": {
+      "welcome_title": "歡迎使用 Plane，{first_name} {last_name}！",
+      "welcome_description": "很高興您決定試用 Plane。現在您可以輕鬆管理專案。請先建立一個專案。",
+      "take_tour": "開始產品導覽",
+      "skip": "不了，謝謝。我自己看看",
+      "create_first_project": "建立您的第一個專案",
+      "sidebar": {
+        "title": "開始吧！",
+        "subtitle": "充分運用 Plane。"
+      },
+      "steps": {
+        "work_items": {
+          "title": "使用工作事項進行規劃",
+          "description": "工作事項是 Plane 的基本組成單位。Plane 中的大多數概念都與工作事項及其屬性相關。"
+        },
+        "cycles": {
+          "title": "透過週期推進工作",
+          "description": "週期可以幫助您和團隊更快推進工作，類似於敏捷開發中常用的衝刺。"
+        },
+        "modules": {
+          "title": "拆分為模組",
+          "description": "模組會將您的大型專案拆分為較小的專案或功能，幫助您更有條理地組織工作。"
+        },
+        "views": {
+          "title": "檢視",
+          "description": "建立自訂篩選器，只顯示對您重要的工作事項。只需點擊幾下即可儲存和分享篩選器。"
+        },
+        "pages": {
+          "title": "使用頁面撰寫文件",
+          "description": "在會議中或開始新的一天時，使用頁面快速記錄工作事項。"
+        }
+      }
+    }
   }
 }

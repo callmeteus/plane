@@ -413,6 +413,86 @@
           "message": "Đã xảy ra lỗi."
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "Lưu trữ {name}",
+      "restore_title": "Khôi phục {name}",
+      "archive_description": "Dự án này cùng các mục công việc, chu kỳ, mô-đun và trang của dự án sẽ được lưu trữ. Các mục công việc sẽ không còn xuất hiện trong tìm kiếm. Chỉ quản trị viên dự án mới có thể khôi phục dự án.",
+      "restore_description": "Khôi phục dự án sẽ kích hoạt lại dự án và hiển thị cho tất cả thành viên dự án. Bạn có chắc chắn muốn tiếp tục không?",
+      "archive_success_message": "Đã lưu trữ {name} thành công",
+      "archive_failed": "Không thể lưu trữ dự án. Vui lòng thử lại.",
+      "restore_success_message": "Bạn có thể tìm thấy {name} trong các dự án của mình.",
+      "restore_failed": "Không thể khôi phục dự án. Vui lòng thử lại.",
+      "restoring": "Đang khôi phục"
+    },
+    "member_remove": {
+      "leave_title": "Rời khỏi dự án?",
+      "remove_title": "Xóa {name}?",
+      "leave_description": "Bạn có chắc chắn muốn rời khỏi dự án <0>{name}</0> không? Bạn có thể tham gia lại nếu được mời lần nữa hoặc nếu dự án là công khai.",
+      "remove_description": "Bạn có chắc chắn muốn xóa thành viên <0>{name}</0> không? Thành viên này sẽ không còn quyền truy cập vào dự án này. Hành động này không thể hoàn tác.",
+      "leaving": "Đang rời...",
+      "removing": "Đang xóa..."
+    },
+    "member_list": {
+      "leave_failed_title": "Bạn chưa thể rời khỏi dự án này.",
+      "remove_failed_title": "Bạn chưa thể xóa thành viên này khỏi dự án."
+    },
+    "card": {
+      "adding_to_favorites": "Đang thêm dự án vào mục yêu thích...",
+      "added_to_favorites": "Đã thêm dự án vào mục yêu thích.",
+      "removing_from_favorites": "Đang xóa dự án khỏi mục yêu thích...",
+      "removed_from_favorites": "Đã xóa dự án khỏi mục yêu thích.",
+      "link_copied": "Đã sao chép liên kết dự án vào clipboard."
+    },
+    "filters": {
+      "access": "Quyền truy cập"
+    },
+    "form": {
+      "identifier": "Định danh",
+      "name_max_length": "Tên dự án phải có ít hơn 255 ký tự"
+    },
+    "integration": {
+      "logo_alt": "Logo {name}",
+      "repository_synced": "{repository} đã được đồng bộ với dự án thành công.",
+      "repository_sync_failed": "Không thể đồng bộ kho lưu trữ với dự án. Vui lòng thử lại.",
+      "select_repository": "Chọn kho lưu trữ"
+    },
+    "invite": {
+      "members_added": "Đã thêm thành viên thành công.",
+      "select_member_required": "Vui lòng chọn một thành viên",
+      "select_role": "Chọn vai trò",
+      "select_role_required": "Vui lòng chọn một vai trò"
+    },
+    "join": {
+      "title": "Tham gia dự án?",
+      "description": "Bạn có chắc chắn muốn tham gia dự án <0>{name}</0> không? Nhấp vào nút 'Tham gia dự án' bên dưới để tiếp tục.",
+      "button": "Tham gia dự án",
+      "joining": "Đang tham gia..."
+    },
+    "publish": {
+      "kanban": "Kanban",
+      "allow_comments": "Cho phép bình luận",
+      "allow_reactions": "Cho phép phản ứng",
+      "allow_voting": "Cho phép bình chọn",
+      "anyone_with_link": "Bất kỳ ai có liên kết đều có thể truy cập",
+      "live_on_web": "Dự án này hiện đã được đăng trên web",
+      "publishing": "Đang xuất bản",
+      "unpublish": "Hủy xuất bản",
+      "unpublishing": "Đang hủy xuất bản",
+      "update_settings": "Cập nhật cài đặt",
+      "toast": {
+        "settings_updated": "Đã cập nhật cài đặt xuất bản thành công!",
+        "unpublish_failed": "Đã xảy ra lỗi khi hủy xuất bản dự án.",
+        "select_layout": "Vui lòng chọn ít nhất một bố cục xem để xuất bản dự án.",
+        "link_copied": "Đã sao chép liên kết trang đã xuất bản thành công."
+      }
+    },
+    "settings": {
+      "guest_access": "Quyền truy cập của khách",
+      "pro_feature": "Tính năng Pro",
+      "members": {
+        "role_change_failed_title": "Bạn chưa thể thay đổi vai trò này."
+      }
     }
   }
 }

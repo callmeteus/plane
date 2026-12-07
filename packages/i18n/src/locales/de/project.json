@@ -413,6 +413,86 @@
           "message": "Etwas ist schief gelaufen."
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "{name} archivieren",
+      "restore_title": "{name} wiederherstellen",
+      "archive_description": "Dieses Projekt und seine Arbeitselemente, Zyklen, Module und Seiten werden archiviert. Seine Arbeitselemente werden nicht mehr in der Suche angezeigt. Nur Projektadministratoren können das Projekt wiederherstellen.",
+      "restore_description": "Durch das Wiederherstellen wird ein Projekt aktiviert und für alle Projektmitglieder sichtbar. Möchten Sie wirklich fortfahren?",
+      "archive_success_message": "{name} wurde erfolgreich archiviert",
+      "archive_failed": "Projekt konnte nicht archiviert werden. Bitte versuchen Sie es erneut.",
+      "restore_success_message": "Sie finden {name} in Ihren Projekten.",
+      "restore_failed": "Projekt konnte nicht wiederhergestellt werden. Bitte versuchen Sie es erneut.",
+      "restoring": "Wird wiederhergestellt"
+    },
+    "member_remove": {
+      "leave_title": "Projekt verlassen?",
+      "remove_title": "{name} entfernen?",
+      "leave_description": "Möchten Sie das Projekt <0>{name}</0> wirklich verlassen? Sie können dem Projekt wieder beitreten, wenn Sie erneut eingeladen werden oder wenn es öffentlich ist.",
+      "remove_description": "Möchten Sie das Mitglied <0>{name}</0> wirklich entfernen? Es hat dann keinen Zugriff mehr auf dieses Projekt. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "leaving": "Wird verlassen...",
+      "removing": "Wird entfernt..."
+    },
+    "member_list": {
+      "leave_failed_title": "Sie können dieses Projekt noch nicht verlassen.",
+      "remove_failed_title": "Sie können dieses Mitglied noch nicht aus diesem Projekt entfernen."
+    },
+    "card": {
+      "adding_to_favorites": "Projekt wird zu Favoriten hinzugefügt...",
+      "added_to_favorites": "Projekt zu Favoriten hinzugefügt.",
+      "removing_from_favorites": "Projekt wird aus Favoriten entfernt...",
+      "removed_from_favorites": "Projekt aus Favoriten entfernt.",
+      "link_copied": "Projektlink in die Zwischenablage kopiert."
+    },
+    "filters": {
+      "access": "Zugriff"
+    },
+    "form": {
+      "identifier": "Kennung",
+      "name_max_length": "Der Projektname darf höchstens 255 Zeichen lang sein"
+    },
+    "integration": {
+      "logo_alt": "{name} Logo",
+      "repository_synced": "{repository} wurde erfolgreich mit dem Projekt synchronisiert.",
+      "repository_sync_failed": "Repository konnte nicht mit dem Projekt synchronisiert werden. Bitte versuchen Sie es erneut.",
+      "select_repository": "Repository auswählen"
+    },
+    "invite": {
+      "members_added": "Mitglieder erfolgreich hinzugefügt.",
+      "select_member_required": "Bitte wählen Sie ein Mitglied aus",
+      "select_role": "Rolle auswählen",
+      "select_role_required": "Rolle auswählen"
+    },
+    "join": {
+      "title": "Dem Projekt beitreten?",
+      "description": "Möchten Sie dem Projekt <0>{name}</0> wirklich beitreten? Klicken Sie unten auf die Schaltfläche „Projekt beitreten“, um fortzufahren.",
+      "button": "Projekt beitreten",
+      "joining": "Beitritt läuft..."
+    },
+    "publish": {
+      "kanban": "Kanban",
+      "allow_comments": "Kommentare zulassen",
+      "allow_reactions": "Reaktionen zulassen",
+      "allow_voting": "Abstimmungen zulassen",
+      "anyone_with_link": "Jede Person mit dem Link hat Zugriff",
+      "live_on_web": "Dieses Projekt ist jetzt im Web verfügbar",
+      "publishing": "Wird veröffentlicht",
+      "unpublish": "Veröffentlichung aufheben",
+      "unpublishing": "Veröffentlichung wird aufgehoben",
+      "update_settings": "Einstellungen aktualisieren",
+      "toast": {
+        "settings_updated": "Veröffentlichungseinstellungen erfolgreich aktualisiert!",
+        "unpublish_failed": "Beim Aufheben der Veröffentlichung des Projekts ist ein Fehler aufgetreten.",
+        "select_layout": "Wählen Sie mindestens eine Ansicht aus, um das Projekt zu veröffentlichen.",
+        "link_copied": "Link der veröffentlichten Seite erfolgreich kopiert."
+      }
+    },
+    "settings": {
+      "guest_access": "Gastzugriff",
+      "pro_feature": "Pro-Funktion",
+      "members": {
+        "role_change_failed_title": "Diese Rolle kann noch nicht geändert werden."
+      }
     }
   }
 }

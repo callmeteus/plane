@@ -191,5 +191,148 @@
       "title": "Découvrez pourquoi les équipes passent à Plane",
       "description": "Comparez Plane avec les outils que vous utilisez aujourd hui et voyez la différence."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "Vous avez été invité !",
+      "description": "Acceptez les invitations pour collaborer avec votre équipe.",
+      "select_workspace": "Sélectionner l'invitation à l'espace de travail",
+      "continue_to_workspace": "Continuer vers l'espace de travail",
+      "create_own_workspace": "Créer votre propre espace de travail",
+      "empty": "Aucune invitation trouvée",
+      "sent_successfully": "Invitations envoyées avec succès."
+    },
+    "invite_members": {
+      "title": "Invitez vos coéquipiers",
+      "description": "Travailler dans Plane est plus efficace avec votre équipe. Invitez-les maintenant pour tirer le meilleur parti de Plane."
+    },
+    "invalid_email": "Adresse e-mail invalide",
+    "not_email_address": "Cela ne ressemble pas à une adresse e-mail.",
+    "add_another": "Ajouter un autre",
+    "do_it_later": "Je le ferai plus tard",
+    "skip": "Passer",
+    "select_one": "Sélectionnez-en un",
+    "select_one_or_more": "Sélectionnez-en un ou plusieurs",
+    "profile": {
+      "title": "Créez votre profil.",
+      "description": "C'est ainsi que vous apparaîtrez dans Plane.",
+      "change_image": "Modifier l'image",
+      "upload_image": "Importer une image",
+      "choose_image": "Choisir une image",
+      "name_max_length": "Le nom doit comporter au maximum 50 caractères.",
+      "name_placeholder": "Saisissez votre nom complet",
+      "first_name_required": "Le prénom est obligatoire",
+      "first_name_max_length": "Le prénom doit comporter au maximum 50 caractères.",
+      "last_name_required": "Le nom de famille est obligatoire",
+      "last_name_max_length": "Le nom de famille doit comporter au maximum 50 caractères.",
+      "new_password": "Nouveau mot de passe...",
+      "role_label": "Quel est votre rôle actuel ? Choisissez-en un.",
+      "domain_label": "Quelle est votre expertise ? Choisissez-en une ou plusieurs.",
+      "select_at_least_one": "Veuillez sélectionner au moins une option",
+      "marketing_consent": "J'accepte de recevoir les communications marketing de Plane",
+      "role_options": {
+        "individual_contributor": "Contributeur individuel",
+        "senior_leader": "Cadre supérieur",
+        "manager": "Responsable",
+        "executive": "Dirigeant",
+        "freelancer": "Indépendant",
+        "student": "Étudiant"
+      },
+      "domain_options": {
+        "engineering": "Ingénierie",
+        "product": "Produit",
+        "marketing": "Marketing",
+        "sales": "Ventes",
+        "operations": "Opérations",
+        "legal": "Juridique",
+        "finance": "Finances",
+        "human_resources": "Ressources humaines",
+        "project": "Projet",
+        "other": "Autre"
+      }
+    },
+    "password": {
+      "do_not_match": "Les mots de passe ne correspondent pas",
+      "match": "Les mots de passe correspondent"
+    },
+    "toast": {
+      "profile_completed": "Configuration du profil terminée !",
+      "profile_failed": "Échec de la configuration du profil. Veuillez réessayer !",
+      "user_details_failed": "Échec de la mise à jour des informations de l'utilisateur. Veuillez réessayer !",
+      "failed": "Échec",
+      "finish_failed": "Échec de la finalisation de l'intégration. Veuillez réessayer plus tard."
+    },
+    "role": {
+      "title": "Quel est votre rôle ?",
+      "description": "Configurons Plane selon votre manière de travailler.",
+      "options": {
+        "product_manager": "Chef de produit",
+        "engineering_manager": "Responsable ingénierie",
+        "designer": "Designer",
+        "developer": "Développeur",
+        "founder_executive": "Fondateur/Dirigeant",
+        "operations_manager": "Responsable des opérations",
+        "others": "Autres"
+      }
+    },
+    "usecase": {
+      "title": "Qu'est-ce qui vous amène sur Plane ?",
+      "description": "Parlez-nous de vos objectifs et de la taille de votre équipe.",
+      "options": {
+        "roadmaps": "Planifier et suivre les feuilles de route produit",
+        "sprints": "Gérer les sprints d'ingénierie",
+        "cross_functional": "Coordonner des projets transversaux",
+        "replace_tool": "Remplacer notre outil actuel",
+        "exploring": "Simple exploration"
+      }
+    },
+    "workspace": {
+      "create_title": "Créez votre espace de travail",
+      "join_or_create_title": "Acceptez des invitations ou créez un espace de travail",
+      "description": "Tout votre travail, réuni.",
+      "name_placeholder": "Saisissez le nom de l'espace de travail",
+      "join_existing": "Rejoindre un espace de travail existant",
+      "create_new": "Créer un nouvel espace de travail",
+      "creation_restricted": "Il semble que vous n'ayez aucune invitation à un espace de travail et que l'administrateur de l'instance ait restreint la création de nouveaux espaces de travail. Demandez à un propriétaire ou à un administrateur d'espace de travail de vous inviter, puis revenez sur cet écran pour le rejoindre."
+    },
+    "switch_account": {
+      "title": "Changer de compte",
+      "switching": "Changement de compte en cours...",
+      "wrong_email": "Adresse e-mail incorrecte ?",
+      "description": "Si vous vous êtes inscrit avec <0>{email}</0> par erreur, vous pouvez changer de compte depuis ici."
+    },
+    "tour": {
+      "welcome_title": "Bienvenue sur Plane, {first_name} {last_name}",
+      "welcome_description": "Nous sommes ravis que vous ayez décidé d'essayer Plane. Vous pouvez désormais gérer vos projets en toute simplicité. Commencez par créer un projet.",
+      "take_tour": "Faire la visite du produit",
+      "skip": "Non merci, je vais explorer par moi-même",
+      "create_first_project": "Créer votre premier projet",
+      "sidebar": {
+        "title": "Commençons !",
+        "subtitle": "Profitez au maximum de Plane."
+      },
+      "steps": {
+        "work_items": {
+          "title": "Planifiez avec des éléments de travail",
+          "description": "L'élément de travail est la brique de base de Plane. La plupart des concepts de Plane sont liés aux éléments de travail et à leurs propriétés."
+        },
+        "cycles": {
+          "title": "Avancez avec les cycles",
+          "description": "Les cycles aident vous et votre équipe à progresser plus vite, à l'image des sprints couramment utilisés dans le développement agile."
+        },
+        "modules": {
+          "title": "Découpez en modules",
+          "description": "Les modules découpent vos grands projets en projets ou fonctionnalités plus petits, pour mieux vous organiser."
+        },
+        "views": {
+          "title": "Vues",
+          "description": "Créez des filtres personnalisés pour n'afficher que les éléments de travail qui vous concernent. Enregistrez et partagez vos filtres en quelques clics."
+        },
+        "pages": {
+          "title": "Documentez avec des pages",
+          "description": "Utilisez les pages pour noter rapidement des éléments de travail pendant une réunion ou au début d'une journée."
+        }
+      }
+    }
   }
 }

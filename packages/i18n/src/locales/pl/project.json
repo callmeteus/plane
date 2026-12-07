@@ -413,6 +413,86 @@
           "message": "Coś poszło nie tak."
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "Archiwizuj {name}",
+      "restore_title": "Przywróć {name}",
+      "archive_description": "Ten projekt oraz jego elementy pracy, cykle, moduły i strony zostaną zarchiwizowane. Jego elementy pracy nie będą wyświetlane w wyszukiwaniu. Projekt może przywrócić tylko administrator projektu.",
+      "restore_description": "Przywrócenie projektu aktywuje go i udostępni wszystkim członkom projektu. Czy na pewno chcesz kontynuować?",
+      "archive_success_message": "{name} został pomyślnie zarchiwizowany",
+      "archive_failed": "Nie udało się zarchiwizować projektu. Spróbuj ponownie.",
+      "restore_success_message": "{name} jest dostępny w projektach.",
+      "restore_failed": "Nie udało się przywrócić projektu. Spróbuj ponownie.",
+      "restoring": "Przywracanie"
+    },
+    "member_remove": {
+      "leave_title": "Opuścić projekt?",
+      "remove_title": "Usunąć {name}?",
+      "leave_description": "Czy na pewno chcesz opuścić projekt <0>{name}</0>? Ponowne dołączenie będzie możliwe po ponownym zaproszeniu lub jeśli projekt jest publiczny.",
+      "remove_description": "Czy na pewno chcesz usunąć członka <0>{name}</0>? Nie będzie on mieć już dostępu do tego projektu. Tej operacji nie można cofnąć.",
+      "leaving": "Opuszczanie...",
+      "removing": "Usuwanie..."
+    },
+    "member_list": {
+      "leave_failed_title": "Nie można jeszcze opuścić tego projektu.",
+      "remove_failed_title": "Nie można jeszcze usunąć członka z tego projektu."
+    },
+    "card": {
+      "adding_to_favorites": "Dodawanie projektu do ulubionych...",
+      "added_to_favorites": "Projekt dodano do ulubionych.",
+      "removing_from_favorites": "Usuwanie projektu z ulubionych...",
+      "removed_from_favorites": "Projekt usunięto z ulubionych.",
+      "link_copied": "Link do projektu skopiowano do schowka."
+    },
+    "filters": {
+      "access": "Dostęp"
+    },
+    "form": {
+      "identifier": "Identyfikator",
+      "name_max_length": "Nazwa projektu powinna mieć mniej niż 255 znaków"
+    },
+    "integration": {
+      "logo_alt": "Logo: {name}",
+      "repository_synced": "Repozytorium {repository} zostało pomyślnie zsynchronizowane z projektem.",
+      "repository_sync_failed": "Nie udało się zsynchronizować repozytorium z projektem. Spróbuj ponownie.",
+      "select_repository": "Wybierz repozytorium"
+    },
+    "invite": {
+      "members_added": "Członkowie zostali pomyślnie dodani.",
+      "select_member_required": "Wybierz członka",
+      "select_role": "Wybierz rolę",
+      "select_role_required": "Wybierz rolę"
+    },
+    "join": {
+      "title": "Dołączyć do projektu?",
+      "description": "Czy na pewno chcesz dołączyć do projektu <0>{name}</0>? Aby kontynuować, kliknij poniżej przycisk „Dołącz do projektu”.",
+      "button": "Dołącz do projektu",
+      "joining": "Dołączanie..."
+    },
+    "publish": {
+      "kanban": "Tablica",
+      "allow_comments": "Zezwalaj na komentarze",
+      "allow_reactions": "Zezwalaj na reakcje",
+      "allow_voting": "Zezwalaj na głosowanie",
+      "anyone_with_link": "Każdy, kto ma link, może uzyskać dostęp",
+      "live_on_web": "Ten projekt jest teraz dostępny w sieci",
+      "publishing": "Publikowanie",
+      "unpublish": "Cofnij publikację",
+      "unpublishing": "Cofanie publikacji",
+      "update_settings": "Zaktualizuj ustawienia",
+      "toast": {
+        "settings_updated": "Ustawienia publikacji zostały pomyślnie zaktualizowane!",
+        "unpublish_failed": "Wystąpił błąd podczas cofania publikacji projektu.",
+        "select_layout": "Wybierz co najmniej jeden widok, aby opublikować projekt.",
+        "link_copied": "Link do opublikowanej strony został pomyślnie skopiowany."
+      }
+    },
+    "settings": {
+      "guest_access": "Dostęp dla gości",
+      "pro_feature": "Funkcja Pro",
+      "members": {
+        "role_change_failed_title": "Nie można jeszcze zmienić tej roli."
+      }
     }
   }
 }

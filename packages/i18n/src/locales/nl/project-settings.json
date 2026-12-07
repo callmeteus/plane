@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "Geen statussen beschikbaar voor de groep {groupKey}",
         "description": "Maak een nieuwe status aan"
-      }
+      },
+      "toast": {
+        "created_success": "Status succesvol aangemaakt.",
+        "name_exists": "Er bestaat al een status met deze naam. Probeer het opnieuw met een andere naam.",
+        "create_failed": "De status kon niet worden aangemaakt. Probeer het opnieuw.",
+        "updated": "Status succesvol bijgewerkt.",
+        "update_name_exists": "Er bestaat al een andere status met dezelfde naam. Probeer het opnieuw met een andere naam.",
+        "update_failed": "De status kon niet worden bijgewerkt. Probeer het opnieuw.",
+        "delete_has_work_items": "Deze status bevat werkitems. Verplaats ze naar een andere status om deze status te verwijderen.",
+        "delete_failed": "De status kon niet worden verwijderd. Probeer het opnieuw."
+      },
+      "delete": {
+        "title": "Status verwijderen",
+        "confirm_description": "Weet je zeker dat je de status <0>{name}</0> wilt verwijderen? Alle gegevens van deze status worden definitief verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
+        "cannot_delete_default": "De standaardstatus kan niet worden verwijderd.",
+        "cannot_empty_group": "Een groep mag niet leeg zijn."
+      },
+      "mark_as_default": "Instellen als standaard",
+      "marking_as_default": "Instellen als standaard bezig"
     },
     "labels": {
       "heading": "Labels",

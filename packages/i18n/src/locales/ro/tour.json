@@ -191,5 +191,148 @@
       "title": "Descoperă de ce echipele trec la Plane",
       "description": "Compară Plane cu instrumentele pe care le folosești astăzi și vezi diferența."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "Ați primit o invitație!",
+      "description": "Acceptați invitațiile pentru a colabora cu echipa.",
+      "select_workspace": "Selectați invitația la spațiul de lucru",
+      "continue_to_workspace": "Continuați către spațiul de lucru",
+      "create_own_workspace": "Creați propriul spațiu de lucru",
+      "empty": "Nu s-au găsit invitații",
+      "sent_successfully": "Invitațiile au fost trimise cu succes."
+    },
+    "invite_members": {
+      "title": "Invitați membrii echipei",
+      "description": "Lucrul în Plane este mai eficient cu echipa. Invitați-i acum ca să profitați la maximum de Plane."
+    },
+    "invalid_email": "ID de e-mail nevalid",
+    "not_email_address": "Acesta nu pare o adresă de e-mail.",
+    "add_another": "Adăugați încă unul",
+    "do_it_later": "O voi face mai târziu",
+    "skip": "Omiteți",
+    "select_one": "Selectați una",
+    "select_one_or_more": "Selectați una sau mai multe",
+    "profile": {
+      "title": "Creați profilul.",
+      "description": "Așa veți apărea în Plane.",
+      "change_image": "Schimbați imaginea",
+      "upload_image": "Încărcați imaginea",
+      "choose_image": "Alegeți imaginea",
+      "name_max_length": "Numele trebuie să aibă cel mult 50 de caractere.",
+      "name_placeholder": "Introduceți numele complet",
+      "first_name_required": "Prenumele este obligatoriu",
+      "first_name_max_length": "Prenumele trebuie să aibă cel mult 50 de caractere.",
+      "last_name_required": "Numele de familie este obligatoriu",
+      "last_name_max_length": "Numele de familie trebuie să aibă cel mult 50 de caractere.",
+      "new_password": "Parolă nouă...",
+      "role_label": "Ce rol aveți? Alegeți unul.",
+      "domain_label": "Care este specializarea? Alegeți una sau mai multe.",
+      "select_at_least_one": "Selectați cel puțin o opțiune",
+      "marketing_consent": "Sunt de acord să primesc comunicări de marketing de la Plane",
+      "role_options": {
+        "individual_contributor": "Colaborator individual",
+        "senior_leader": "Lider senior",
+        "manager": "Manager",
+        "executive": "Conducător",
+        "freelancer": "Freelancer",
+        "student": "Student"
+      },
+      "domain_options": {
+        "engineering": "Inginerie",
+        "product": "Produs",
+        "marketing": "Marketing",
+        "sales": "Vânzări",
+        "operations": "Operațiuni",
+        "legal": "Juridic",
+        "finance": "Finanțe",
+        "human_resources": "Resurse umane",
+        "project": "Proiect",
+        "other": "Altele"
+      }
+    },
+    "password": {
+      "do_not_match": "Parolele nu coincid",
+      "match": "Parolele coincid"
+    },
+    "toast": {
+      "profile_completed": "Configurarea profilului a fost finalizată!",
+      "profile_failed": "Configurarea profilului a eșuat. Încercați din nou!",
+      "user_details_failed": "Actualizarea datelor utilizatorului a eșuat. Încercați din nou!",
+      "failed": "Eșuat",
+      "finish_failed": "Configurarea nu a putut fi finalizată. Încercați din nou mai târziu."
+    },
+    "role": {
+      "title": "Care este rolul?",
+      "description": "Să configurăm Plane după modul în care lucrați.",
+      "options": {
+        "product_manager": "Product manager",
+        "engineering_manager": "Engineering manager",
+        "designer": "Designer",
+        "developer": "Dezvoltator",
+        "founder_executive": "Fondator/Conducător",
+        "operations_manager": "Operations manager",
+        "others": "Altele"
+      }
+    },
+    "usecase": {
+      "title": "Ce vă aduce în Plane?",
+      "description": "Spuneți-ne despre obiectivele dumneavoastră și mărimea echipei.",
+      "options": {
+        "roadmaps": "Planificați și urmăriți roadmap-urile de produs",
+        "sprints": "Gestionați sprinturile de inginerie",
+        "cross_functional": "Coordonați proiecte interfuncționale",
+        "replace_tool": "Înlocuiți instrumentul actual",
+        "exploring": "Doar explorez"
+      }
+    },
+    "workspace": {
+      "create_title": "Creați spațiul de lucru",
+      "join_or_create_title": "Acceptați invitațiile sau creați un spațiu de lucru",
+      "description": "Toată activitatea, unificată.",
+      "name_placeholder": "Introduceți numele spațiului de lucru",
+      "join_existing": "Alăturați-vă unui spațiu de lucru existent",
+      "create_new": "Creați un spațiu de lucru nou",
+      "creation_restricted": "Se pare că nu aveți invitații la un spațiu de lucru, iar administratorul instanței a restricționat crearea de spații de lucru noi. Cereți unui proprietar sau administrator de spațiu de lucru să vă invite și reveniți la acest ecran pentru a vă alătura."
+    },
+    "switch_account": {
+      "title": "Schimbați contul",
+      "switching": "Se schimbă contul...",
+      "wrong_email": "Adresă de e-mail greșită?",
+      "description": "Dacă v-ați înregistrat din greșeală cu <0>{email}</0>, puteți schimba contul de aici."
+    },
+    "tour": {
+      "welcome_title": "Bun venit în Plane, {first_name} {last_name}!",
+      "welcome_description": "Ne bucurăm că ați decis să încercați Plane. Acum puteți gestiona cu ușurință proiectele. Începeți prin a crea un proiect.",
+      "take_tour": "Porniți turul produsului",
+      "skip": "Nu, mulțumesc. Voi explora singur",
+      "create_first_project": "Creați primul proiect",
+      "sidebar": {
+        "title": "Să începem!",
+        "subtitle": "Profitați la maximum de Plane."
+      },
+      "steps": {
+        "work_items": {
+          "title": "Planificați cu elemente de lucru",
+          "description": "Elementul de lucru este blocul de bază al Plane. Majoritatea conceptelor din Plane sunt asociate cu elementele de lucru și proprietățile lor."
+        },
+        "cycles": {
+          "title": "Avansați cu ciclurile",
+          "description": "Ciclurile ajută echipa să avanseze mai repede, asemănător sprinturilor folosite frecvent în dezvoltarea agilă."
+        },
+        "modules": {
+          "title": "Împărțiți în module",
+          "description": "Modulele împart proiectul mare în proiecte sau funcționalități mai mici, pentru o mai bună organizare."
+        },
+        "views": {
+          "title": "Vizualizări",
+          "description": "Creați filtre personalizate ca să vedeți doar elementele de lucru care contează. Salvați și partajați filtrele în câteva clicuri."
+        },
+        "pages": {
+          "title": "Documentați cu pagini",
+          "description": "Folosiți paginile ca să notați rapid elemente de lucru în timpul unei ședințe sau la începutul zilei."
+        }
+      }
+    }
   }
 }

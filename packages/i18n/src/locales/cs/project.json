@@ -413,6 +413,86 @@
           "message": "Něco se pokazilo."
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "Archivovat {name}",
+      "restore_title": "Obnovit {name}",
+      "archive_description": "Tento projekt a jeho pracovní položky, cykly, moduly a stránky budou archivovány. Jeho pracovní položky se nebudou zobrazovat ve vyhledávání. Projekt může obnovit pouze správce projektu.",
+      "restore_description": "Obnovením projektu se aktivuje a zviditelní pro všechny členy projektu. Opravdu chcete pokračovat?",
+      "archive_success_message": "{name} byl úspěšně archivován",
+      "archive_failed": "Projekt se nepodařilo archivovat. Zkuste to prosím znovu.",
+      "restore_success_message": "{name} najdete ve svých projektech.",
+      "restore_failed": "Projekt se nepodařilo obnovit. Zkuste to prosím znovu.",
+      "restoring": "Obnovování"
+    },
+    "member_remove": {
+      "leave_title": "Opustit projekt?",
+      "remove_title": "Odebrat {name}?",
+      "leave_description": "Opravdu chcete opustit projekt <0>{name}</0>? Pokud vás znovu pozvou nebo pokud je projekt veřejný, budete se moci vrátit.",
+      "remove_description": "Opravdu chcete odebrat člena <0>{name}</0>? Ztratí přístup k tomuto projektu. Tuto akci nelze vrátit zpět.",
+      "leaving": "Opouštění...",
+      "removing": "Odebírání..."
+    },
+    "member_list": {
+      "leave_failed_title": "Z tohoto projektu zatím nemůžete odejít.",
+      "remove_failed_title": "Tohoto člena zatím nemůžete z projektu odebrat."
+    },
+    "card": {
+      "adding_to_favorites": "Přidávání projektu do oblíbených...",
+      "added_to_favorites": "Projekt byl přidán do oblíbených.",
+      "removing_from_favorites": "Odebírání projektu z oblíbených...",
+      "removed_from_favorites": "Projekt byl odebrán z oblíbených.",
+      "link_copied": "Odkaz na projekt byl zkopírován do schránky."
+    },
+    "filters": {
+      "access": "Přístup"
+    },
+    "form": {
+      "identifier": "Identifikátor",
+      "name_max_length": "Název projektu musí mít méně než 255 znaků"
+    },
+    "integration": {
+      "logo_alt": "Logo: {name}",
+      "repository_synced": "Repozitář {repository} byl úspěšně synchronizován s projektem.",
+      "repository_sync_failed": "Repozitář se nepodařilo synchronizovat s projektem. Zkuste to prosím znovu.",
+      "select_repository": "Vybrat repozitář"
+    },
+    "invite": {
+      "members_added": "Členové byli úspěšně přidáni.",
+      "select_member_required": "Vyberte člena",
+      "select_role": "Vyberte roli",
+      "select_role_required": "Vyberte roli"
+    },
+    "join": {
+      "title": "Připojit se k projektu?",
+      "description": "Opravdu se chcete připojit k projektu <0>{name}</0>? Pokračujte kliknutím na tlačítko „Připojit se k projektu“ níže.",
+      "button": "Připojit se k projektu",
+      "joining": "Připojování..."
+    },
+    "publish": {
+      "kanban": "Nástěnka",
+      "allow_comments": "Povolit komentáře",
+      "allow_reactions": "Povolit reakce",
+      "allow_voting": "Povolit hlasování",
+      "anyone_with_link": "Přístup má každý, kdo má odkaz",
+      "live_on_web": "Tento projekt je nyní dostupný na webu",
+      "publishing": "Publikování",
+      "unpublish": "Zrušit publikování",
+      "unpublishing": "Rušení publikování",
+      "update_settings": "Aktualizovat nastavení",
+      "toast": {
+        "settings_updated": "Nastavení publikování bylo úspěšně aktualizováno!",
+        "unpublish_failed": "Při rušení publikování projektu došlo k chybě.",
+        "select_layout": "Pro publikování projektu vyberte alespoň jedno zobrazení.",
+        "link_copied": "Odkaz na publikovanou stránku byl úspěšně zkopírován."
+      }
+    },
+    "settings": {
+      "guest_access": "Přístup pro hosty",
+      "pro_feature": "Funkce Pro",
+      "members": {
+        "role_change_failed_title": "Tuto roli zatím nelze změnit."
+      }
     }
   }
 }

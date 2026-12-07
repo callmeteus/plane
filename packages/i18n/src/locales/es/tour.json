@@ -191,5 +191,148 @@
       "title": "Descubre por qué los equipos cambian a Plane",
       "description": "Compara Plane con las herramientas que usas hoy y ve la diferencia."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "¡Ha sido invitado!",
+      "description": "Acepte las invitaciones para colaborar con su equipo.",
+      "select_workspace": "Seleccionar invitación al espacio de trabajo",
+      "continue_to_workspace": "Continuar al espacio de trabajo",
+      "create_own_workspace": "Crear su propio espacio de trabajo",
+      "empty": "No se encontraron invitaciones",
+      "sent_successfully": "Invitaciones enviadas correctamente."
+    },
+    "invite_members": {
+      "title": "Invite a sus compañeros de equipo",
+      "description": "Trabajar en Plane es mejor con su equipo. Invítelos ahora para aprovechar al máximo Plane."
+    },
+    "invalid_email": "ID de correo electrónico no válido",
+    "not_email_address": "Esto no parece una dirección de correo electrónico.",
+    "add_another": "Añadir otro",
+    "do_it_later": "Lo haré más tarde",
+    "skip": "Omitir",
+    "select_one": "Seleccione uno",
+    "select_one_or_more": "Seleccione uno o más",
+    "profile": {
+      "title": "Cree su perfil.",
+      "description": "Así es como aparecerá en Plane.",
+      "change_image": "Cambiar imagen",
+      "upload_image": "Subir imagen",
+      "choose_image": "Elegir imagen",
+      "name_max_length": "El nombre debe tener un máximo de 50 caracteres.",
+      "name_placeholder": "Introduzca su nombre completo",
+      "first_name_required": "El nombre es obligatorio",
+      "first_name_max_length": "El nombre debe tener un máximo de 50 caracteres.",
+      "last_name_required": "El apellido es obligatorio",
+      "last_name_max_length": "El apellido debe tener un máximo de 50 caracteres.",
+      "new_password": "Nueva contraseña...",
+      "role_label": "¿En qué función trabaja? Elija una.",
+      "domain_label": "¿Cuál es su área de especialización? Elija una o más.",
+      "select_at_least_one": "Seleccione al menos una opción",
+      "marketing_consent": "Acepto recibir comunicaciones de marketing de Plane",
+      "role_options": {
+        "individual_contributor": "Colaborador individual",
+        "senior_leader": "Líder sénior",
+        "manager": "Gerente",
+        "executive": "Directivo",
+        "freelancer": "Freelance",
+        "student": "Estudiante"
+      },
+      "domain_options": {
+        "engineering": "Ingeniería",
+        "product": "Producto",
+        "marketing": "Marketing",
+        "sales": "Ventas",
+        "operations": "Operaciones",
+        "legal": "Jurídico",
+        "finance": "Finanzas",
+        "human_resources": "Recursos humanos",
+        "project": "Proyecto",
+        "other": "Otro"
+      }
+    },
+    "password": {
+      "do_not_match": "Las contraseñas no coinciden",
+      "match": "Las contraseñas coinciden"
+    },
+    "toast": {
+      "profile_completed": "¡Configuración del perfil completada!",
+      "profile_failed": "¡Error al configurar el perfil. Inténtelo de nuevo!",
+      "user_details_failed": "¡Error al actualizar los datos del usuario. Inténtelo de nuevo!",
+      "failed": "Error",
+      "finish_failed": "Error al finalizar la incorporación. Inténtelo más tarde."
+    },
+    "role": {
+      "title": "¿Cuál es su función?",
+      "description": "Configuremos Plane según su forma de trabajar.",
+      "options": {
+        "product_manager": "Gerente de producto",
+        "engineering_manager": "Gerente de ingeniería",
+        "designer": "Diseñador",
+        "developer": "Desarrollador",
+        "founder_executive": "Fundador/Directivo",
+        "operations_manager": "Gerente de operaciones",
+        "others": "Otros"
+      }
+    },
+    "usecase": {
+      "title": "¿Qué le trae a Plane?",
+      "description": "Cuéntenos sus objetivos y el tamaño de su equipo.",
+      "options": {
+        "roadmaps": "Planificar y seguir hojas de ruta de producto",
+        "sprints": "Gestionar sprints de ingeniería",
+        "cross_functional": "Coordinar proyectos multifuncionales",
+        "replace_tool": "Reemplazar nuestra herramienta actual",
+        "exploring": "Solo explorando"
+      }
+    },
+    "workspace": {
+      "create_title": "Cree su espacio de trabajo",
+      "join_or_create_title": "Acepte invitaciones o cree un espacio de trabajo",
+      "description": "Todo su trabajo, unificado.",
+      "name_placeholder": "Introduzca el nombre del espacio de trabajo",
+      "join_existing": "Unirse a un espacio de trabajo existente",
+      "create_new": "Crear nuevo espacio de trabajo",
+      "creation_restricted": "Parece que no tiene invitaciones a ningún espacio de trabajo y el administrador de la instancia ha restringido la creación de nuevos espacios de trabajo. Pida a un propietario o administrador del espacio de trabajo que le envíe una invitación y vuelva a esta pantalla para unirse."
+    },
+    "switch_account": {
+      "title": "Cambiar de cuenta",
+      "switching": "Cambiando...",
+      "wrong_email": "¿Dirección de correo electrónico incorrecta?",
+      "description": "Si se registró con <0>{email}</0> sin querer, puede cambiar a otra cuenta desde aquí."
+    },
+    "tour": {
+      "welcome_title": "Bienvenido a Plane, {first_name} {last_name}",
+      "welcome_description": "Nos alegra que haya decidido probar Plane. Ahora puede gestionar sus proyectos con facilidad. Empiece creando un proyecto.",
+      "take_tour": "Hacer un recorrido por el producto",
+      "skip": "No, gracias. Prefiero explorarlo por mi cuenta",
+      "create_first_project": "Cree su primer proyecto",
+      "sidebar": {
+        "title": "¡Empecemos!",
+        "subtitle": "Aproveche al máximo Plane."
+      },
+      "steps": {
+        "work_items": {
+          "title": "Planifique con elementos de trabajo",
+          "description": "El elemento de trabajo es el bloque básico de Plane. La mayoría de los conceptos de Plane están asociados a elementos de trabajo y sus propiedades."
+        },
+        "cycles": {
+          "title": "Avance con los ciclos",
+          "description": "Los ciclos ayudan a usted y a su equipo a avanzar más rápido, como los sprints habituales en el desarrollo ágil."
+        },
+        "modules": {
+          "title": "Divida en módulos",
+          "description": "Los módulos dividen su gran proyecto en proyectos o funciones más pequeños, para ayudarle a organizarse mejor."
+        },
+        "views": {
+          "title": "Vistas",
+          "description": "Cree filtros personalizados para mostrar solo los elementos de trabajo que le importan. Guarde y comparta sus filtros en unos pocos clics."
+        },
+        "pages": {
+          "title": "Documente con páginas",
+          "description": "Use las páginas para anotar rápidamente elementos de trabajo cuando esté en una reunión o empezando el día."
+        }
+      }
+    }
   }
 }

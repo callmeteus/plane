@@ -14,6 +14,7 @@ import { SPACE_BASE_PATH, SPACE_BASE_URL } from "@plane/constants";
 import { Button } from "@makeplane/propel/components/button";
 import { GlobeOutline, NewTabOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 import type { TProjectPublishLayouts, TProjectPublishSettings } from "@plane/types";
 // ui
 import { Switch } from "@makeplane/propel/components/switch";
@@ -55,16 +56,18 @@ const defaultValues: Partial<TProjectPublishSettings> = {
 
 type TViewOption = {
   key: TProjectPublishLayouts;
-  label: string;
+  i18n_label: string;
 };
 
 const VIEW_OPTIONS: TViewOption[] = [
-  { key: "list", label: "List" },
-  { key: "kanban", label: "Kanban" },
+  { key: "list", i18n_label: "issue.layouts.list" },
+  { key: "kanban", i18n_label: "project.publish.kanban" },
 ];
 
 export const PublishProjectModal = observer(function PublishProjectModal(props: Props) {
   const { isOpen, onClose, projectId } = props;
+  // plane hooks
+  const { t } = useTranslation();
   // states
   const [isUnPublishing, setIsUnPublishing] = useState(false);
   // router
@@ -116,8 +119,8 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
     await updatePublishSettings(workspaceSlug.toString(), projectId, payload.id, payload).then((res) => {
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Publish settings updated successfully!",
+        title: t("toast.success"),
+        message: t("project.publish.toast.settings_updated"),
       });
 
       handleClose();
@@ -134,8 +137,8 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
       .catch(() =>
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Something went wrong while unpublishing the project.",
+          title: t("toast.error"),
+          message: t("project.publish.toast.unpublish_failed"),
         })
       )
       .finally(() => setIsUnPublishing(false));
@@ -152,8 +155,8 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
     if (!selectedLayouts || selectedLayouts.length === 0) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Please select at least one view layout to publish the project.",
+        title: t("toast.error"),
+        message: t("project.publish.toast.select_layout"),
       });
       return;
     }
@@ -190,7 +193,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
       setToast({
         type: "success",
         title: "",
-        message: "Published page link copied successfully.",
+        message: t("project.publish.toast.link_copied"),
       })
     );
 
@@ -207,14 +210,14 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
             <DialogHeader>
               <div className="flex items-center justify-between gap-2">
                 <DialogHeading>
-                  <DialogTitle>Publish project</DialogTitle>
+                  <DialogTitle>{t("publish_project")}</DialogTitle>
                 </DialogHeading>
                 {isProjectPublished && (
                   <Button
                     variant="danger"
                     size="md"
                     stretch="auto"
-                    label={isUnPublishing ? "Unpublishing" : "Unpublish"}
+                    label={isUnPublishing ? t("project.publish.unpublishing") : t("project.publish.unpublish")}
                     onClick={() => void handleUnPublishProject(watch("id") ?? "")}
                     loading={isUnPublishing}
                   />
@@ -247,7 +250,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                         <div className="flex flex-shrink-0 items-center gap-1">
                           <a
                             href={publishLink}
-                            aria-label="Open in new tab"
+                            aria-label={t("open_in_new_tab")}
                             className="grid size-8 place-items-center rounded-sm bg-layer-3 hover:bg-layer-3-hover"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -259,7 +262,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                             className="h-8 rounded-sm bg-layer-3 px-3 py-2 text-caption-sm-medium hover:bg-layer-3-hover"
                             onClick={() => void handleCopyLink()}
                           >
-                            Copy link
+                            {t("copy_link")}
                           </button>
                         </div>
                       </div>
@@ -268,13 +271,13 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                           <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-primary opacity-75" />
                           <span className="relative inline-flex size-1.5 rounded-full bg-accent-primary" />
                         </span>
-                        This project is now live on web
+                        {t("project.publish.live_on_web")}
                       </p>
                     </>
                   )}
                   <div className="space-y-4">
                     <div className="relative flex items-center justify-between gap-2">
-                      <div className="text-body-xs-regular">Views</div>
+                      <div className="text-body-xs-regular">{t("views")}</div>
                       <Controller
                         control={control}
                         name="view_props"
@@ -296,14 +299,14 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                                 });
                               }}
                               getOptionValue={(option) => option.key}
-                              getOptionLabel={(option) => option.label}
+                              getOptionLabel={(option) => t(option.i18n_label)}
                               showSearch={false}
                               pinSelected={false}
                             >
                               <Select.Trigger<TViewOption> variant="select-ghost-md">
                                 {(options) => (
                                   <span className="min-w-0 grow truncate text-left">
-                                    {options.map((o) => o.label).join(", ")}
+                                    {options.map((o) => t(o.i18n_label)).join(", ")}
                                   </span>
                                 )}
                               </Select.Trigger>
@@ -313,32 +316,47 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                       />
                     </div>
                     <div className="relative flex items-center justify-between gap-2">
-                      <div className="text-body-xs-regular">Allow comments</div>
+                      <div className="text-body-xs-regular">{t("project.publish.allow_comments")}</div>
                       <Controller
                         control={control}
                         name="is_comments_enabled"
                         render={({ field: { onChange, value } }) => (
-                          <Switch size="sm" checked={!!value} onCheckedChange={onChange} aria-label="Allow comments" />
+                          <Switch
+                            size="sm"
+                            checked={!!value}
+                            onCheckedChange={onChange}
+                            aria-label={t("project.publish.allow_comments")}
+                          />
                         )}
                       />
                     </div>
                     <div className="relative flex items-center justify-between gap-2">
-                      <div className="text-body-xs-regular">Allow reactions</div>
+                      <div className="text-body-xs-regular">{t("project.publish.allow_reactions")}</div>
                       <Controller
                         control={control}
                         name="is_reactions_enabled"
                         render={({ field: { onChange, value } }) => (
-                          <Switch size="sm" checked={!!value} onCheckedChange={onChange} aria-label="Allow reactions" />
+                          <Switch
+                            size="sm"
+                            checked={!!value}
+                            onCheckedChange={onChange}
+                            aria-label={t("project.publish.allow_reactions")}
+                          />
                         )}
                       />
                     </div>
                     <div className="relative flex items-center justify-between gap-2">
-                      <div className="text-body-xs-regular">Allow voting</div>
+                      <div className="text-body-xs-regular">{t("project.publish.allow_voting")}</div>
                       <Controller
                         control={control}
                         name="is_votes_enabled"
                         render={({ field: { onChange, value } }) => (
-                          <Switch size="sm" checked={!!value} onCheckedChange={onChange} aria-label="Allow voting" />
+                          <Switch
+                            size="sm"
+                            checked={!!value}
+                            onCheckedChange={onChange}
+                            aria-label={t("project.publish.allow_voting")}
+                          />
                         )}
                       />
                     </div>
@@ -354,11 +372,11 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
               <DialogInfoIcon>
                 <GlobeOutline />
               </DialogInfoIcon>
-              Anyone with the link can access
+              {t("project.publish.anyone_with_link")}
             </DialogInfo>
             {!fetchSettingsLoader && (
               <div className="relative flex items-center gap-2">
-                <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={handleClose} />
+                <Button variant="secondary" size="md" stretch="auto" label={t("cancel")} onClick={handleClose} />
                 {isProjectPublished ? (
                   isDirty && (
                     <Button
@@ -366,7 +384,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                       size="md"
                       stretch="auto"
                       type="submit"
-                      label={isSubmitting ? "Updating" : "Update settings"}
+                      label={isSubmitting ? t("updating") : t("project.publish.update_settings")}
                       loading={isSubmitting}
                     />
                   )
@@ -376,7 +394,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                     size="md"
                     stretch="auto"
                     type="submit"
-                    label={isSubmitting ? "Publishing" : "Publish"}
+                    label={isSubmitting ? t("project.publish.publishing") : t("publish")}
                     loading={isSubmitting}
                   />
                 )}

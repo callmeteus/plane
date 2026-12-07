@@ -191,5 +191,148 @@
       "title": "Ekiplerin neden Plane e geçtiğini keşfedin",
       "description": "Bugün kullandığınız araçlarla Plane i karşılaştırın ve farkı görün."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "Davet edildiniz!",
+      "description": "Ekibinizle birlikte çalışmak için davetleri kabul edin.",
+      "select_workspace": "Çalışma alanı davetini seçin",
+      "continue_to_workspace": "Çalışma alanına devam edin",
+      "create_own_workspace": "Kendi çalışma alanınızı oluşturun",
+      "empty": "Davet bulunamadı",
+      "sent_successfully": "Davetler başarıyla gönderildi."
+    },
+    "invite_members": {
+      "title": "Ekip arkadaşlarınızı davet edin",
+      "description": "Plane'de çalışmak ekibinizle daha verimlidir. Plane'in tüm potansiyelinden yararlanmak için hemen davet edin."
+    },
+    "invalid_email": "Geçersiz e-posta kimliği",
+    "not_email_address": "Bu bir e-posta adresine benzemiyor.",
+    "add_another": "Bir tane daha ekle",
+    "do_it_later": "Bunu daha sonra yapacağım",
+    "skip": "Atla",
+    "select_one": "Birini seçin",
+    "select_one_or_more": "Bir veya daha fazlasını seçin",
+    "profile": {
+      "title": "Profilinizi oluşturun.",
+      "description": "Plane'de böyle görüneceksiniz.",
+      "change_image": "Resmi değiştir",
+      "upload_image": "Resim yükle",
+      "choose_image": "Resim seçin",
+      "name_max_length": "Ad en fazla 50 karakter olabilir.",
+      "name_placeholder": "Tam adınızı girin",
+      "first_name_required": "Ad gereklidir",
+      "first_name_max_length": "Ad en fazla 50 karakter olabilir.",
+      "last_name_required": "Soyad gereklidir",
+      "last_name_max_length": "Soyad en fazla 50 karakter olabilir.",
+      "new_password": "Yeni şifre...",
+      "role_label": "Hangi rolde çalışıyorsunuz? Birini seçin.",
+      "domain_label": "Uzmanlık alanınız nedir? Bir veya daha fazlasını seçin.",
+      "select_at_least_one": "En az bir seçenek belirleyin",
+      "marketing_consent": "Plane'den pazarlama iletişimleri almayı kabul ediyorum",
+      "role_options": {
+        "individual_contributor": "Bireysel katkıda bulunan",
+        "senior_leader": "Üst düzey lider",
+        "manager": "Yönetici",
+        "executive": "Üst yönetici",
+        "freelancer": "Serbest çalışan",
+        "student": "Öğrenci"
+      },
+      "domain_options": {
+        "engineering": "Mühendislik",
+        "product": "Ürün",
+        "marketing": "Pazarlama",
+        "sales": "Satış",
+        "operations": "Operasyon",
+        "legal": "Hukuk",
+        "finance": "Finans",
+        "human_resources": "İnsan kaynakları",
+        "project": "Proje",
+        "other": "Diğer"
+      }
+    },
+    "password": {
+      "do_not_match": "Şifreler eşleşmiyor",
+      "match": "Şifreler eşleşiyor"
+    },
+    "toast": {
+      "profile_completed": "Profil kurulumu tamamlandı!",
+      "profile_failed": "Profil kurulumu başarısız oldu. Lütfen tekrar deneyin!",
+      "user_details_failed": "Kullanıcı bilgileri güncellenemedi. Lütfen tekrar deneyin!",
+      "failed": "Başarısız",
+      "finish_failed": "Kurulum tamamlanamadı. Lütfen daha sonra tekrar deneyin."
+    },
+    "role": {
+      "title": "Rolünüz nedir?",
+      "description": "Plane'i çalışma biçiminize göre ayarlayalım.",
+      "options": {
+        "product_manager": "Ürün yöneticisi",
+        "engineering_manager": "Mühendislik yöneticisi",
+        "designer": "Tasarımcı",
+        "developer": "Geliştirici",
+        "founder_executive": "Kurucu/Üst yönetici",
+        "operations_manager": "Operasyon yöneticisi",
+        "others": "Diğerleri"
+      }
+    },
+    "usecase": {
+      "title": "Sizi Plane'e getiren nedir?",
+      "description": "Hedeflerinizi ve ekibinizin büyüklüğünü bize anlatın.",
+      "options": {
+        "roadmaps": "Ürün yol haritalarını planlayın ve takip edin",
+        "sprints": "Mühendislik sprintlerini yönetin",
+        "cross_functional": "Birden fazla birimi kapsayan projeleri koordine edin",
+        "replace_tool": "Mevcut aracımızın yerini alsın",
+        "exploring": "Sadece göz atıyorum"
+      }
+    },
+    "workspace": {
+      "create_title": "Çalışma alanınızı oluşturun",
+      "join_or_create_title": "Davetleri kabul edin veya bir çalışma alanı oluşturun",
+      "description": "Tüm işleriniz, tek bir yerde.",
+      "name_placeholder": "Çalışma alanı adını girin",
+      "join_existing": "Mevcut bir çalışma alanına katılın",
+      "create_new": "Yeni çalışma alanı oluşturun",
+      "creation_restricted": "Bir çalışma alanına davetiniz yokmuş gibi görünüyor ve örnek yöneticisi yeni çalışma alanı oluşturmayı kısıtlamış. Bir çalışma alanı sahibinden veya yöneticisinden sizi davet etmesini isteyin, ardından katılmak için bu ekrana geri dönün."
+    },
+    "switch_account": {
+      "title": "Hesap değiştir",
+      "switching": "Hesap değiştiriliyor...",
+      "wrong_email": "Yanlış e-posta adresi mi?",
+      "description": "Yanlışlıkla <0>{email}</0> ile kaydolduysanız buradan başka bir hesaba geçebilirsiniz."
+    },
+    "tour": {
+      "welcome_title": "Plane'e hoş geldiniz, {first_name} {last_name}!",
+      "welcome_description": "Plane'i denemeye karar verdiğiniz için mutluyuz. Artık projelerinizi kolayca yönetebilirsiniz. Başlamak için bir proje oluşturun.",
+      "take_tour": "Ürün turunu başlatın",
+      "skip": "Hayır, teşekkürler. Kendim keşfedeceğim",
+      "create_first_project": "İlk projenizi oluşturun",
+      "sidebar": {
+        "title": "Hadi başlayalım!",
+        "subtitle": "Plane'den en iyi şekilde yararlanın."
+      },
+      "steps": {
+        "work_items": {
+          "title": "İş öğeleriyle planlama yapın",
+          "description": "İş öğesi, Plane'in yapı taşıdır. Plane'deki kavramların çoğu iş öğeleri ve özellikleriyle ilgilidir."
+        },
+        "cycles": {
+          "title": "Döngülerle ilerleyin",
+          "description": "Döngüler, çevik geliştirmede yaygın olarak kullanılan sprintlere benzer şekilde, sizin ve ekibinizin daha hızlı ilerlemesine yardımcı olur."
+        },
+        "modules": {
+          "title": "Modüllere ayırın",
+          "description": "Modüller büyük projenizi daha küçük projelere veya özelliklere ayırarak işlerinizi daha iyi organize etmenize yardımcı olur."
+        },
+        "views": {
+          "title": "Görünümler",
+          "description": "Yalnızca sizin için önemli iş öğelerini göstermek üzere özel filtreler oluşturun. Filtrelerinizi birkaç tıklamayla kaydedin ve paylaşın."
+        },
+        "pages": {
+          "title": "Sayfalarla belgeleyin",
+          "description": "Bir toplantıdayken veya güne başlarken iş öğelerini hızlıca not etmek için Sayfaları kullanın."
+        }
+      }
+    }
   }
 }

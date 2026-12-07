@@ -60,7 +60,16 @@ enum EProfileSetupSteps {
   USER_PERSONALIZATION = "USER_PERSONALIZATION",
 }
 
+// values are stored by the API as-is; only the displayed labels are translated
 const USER_ROLE = ["Individual contributor", "Senior Leader", "Manager", "Executive", "Freelancer", "Student"];
+const USER_ROLE_LABEL_KEYS: Record<string, string> = {
+  "Individual contributor": "onboarding.profile.role_options.individual_contributor",
+  "Senior Leader": "onboarding.profile.role_options.senior_leader",
+  Manager: "onboarding.profile.role_options.manager",
+  Executive: "onboarding.profile.role_options.executive",
+  Freelancer: "onboarding.profile.role_options.freelancer",
+  Student: "onboarding.profile.role_options.student",
+};
 
 const USER_DOMAIN = [
   "Engineering",
@@ -74,6 +83,19 @@ const USER_DOMAIN = [
   "Project",
   "Other",
 ];
+
+const USER_DOMAIN_LABEL_KEYS: Record<string, string> = {
+  Engineering: "onboarding.profile.domain_options.engineering",
+  Product: "onboarding.profile.domain_options.product",
+  Marketing: "onboarding.profile.domain_options.marketing",
+  Sales: "onboarding.profile.domain_options.sales",
+  Operations: "onboarding.profile.domain_options.operations",
+  Legal: "onboarding.profile.domain_options.legal",
+  Finance: "onboarding.profile.domain_options.finance",
+  "Human Resources": "onboarding.profile.domain_options.human_resources",
+  Project: "onboarding.profile.domain_options.project",
+  Other: "onboarding.profile.domain_options.other",
+};
 
 const authService = new AuthService();
 
@@ -140,8 +162,8 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
       ]);
       setToast({
         type: "success",
-        title: "Success",
-        message: "Profile setup completed!",
+        title: t("success"),
+        message: t("onboarding.toast.profile_completed"),
       });
       // For Invited Users, they will skip all other steps and finish onboarding.
       if (totalSteps <= 2) {
@@ -150,8 +172,8 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
     } catch {
       setToast({
         type: "error",
-        title: "Error",
-        message: "Profile setup failed. Please try again!",
+        title: t("error"),
+        message: t("onboarding.toast.profile_failed"),
       });
     }
   };
@@ -166,6 +188,7 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
       await Promise.all([
         updateCurrentUser(userDetailsPayload),
         formData.password && handleSetPassword(formData.password),
+        // oxlint-disable-next-line promise/always-return
       ]).then(() => {
         if (formData.password) {
         } else {
@@ -175,8 +198,8 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
     } catch {
       setToast({
         type: "error",
-        title: "Error",
-        message: "User details update failed. Please try again!",
+        title: t("error"),
+        message: t("onboarding.toast.user_details_failed"),
       });
     }
   };
@@ -193,8 +216,8 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
       ]);
       setToast({
         type: "success",
-        title: "Success",
-        message: "Profile setup completed!",
+        title: t("success"),
+        message: t("onboarding.toast.profile_completed"),
       });
       // For Invited Users, they will skip all other steps and finish onboarding.
       if (totalSteps <= 2) {
@@ -203,8 +226,8 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
     } catch {
       setToast({
         type: "error",
-        title: "Error",
-        message: "Profile setup failed. Please try again!",
+        title: t("error"),
+        message: t("onboarding.toast.profile_failed"),
       });
     }
   };
@@ -243,8 +266,7 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
 
   // Check for all available fields validation and if password field is available, then checks for password validation (strength + confirmation).
   // Also handles the condition for optional password i.e if password field is optional it only checks for above validation if it's not empty.
-  const isButtonDisabled =
-    !isSubmitting && isValid ? (isPasswordAlreadySetup ? false : isValidPassword ? false : true) : true;
+  const isButtonDisabled = !(!isSubmitting && isValid) || (!isPasswordAlreadySetup && !isValidPassword);
 
   return (
     <div className="flex h-full w-full">
@@ -278,11 +300,12 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                         </div>
                       </div>
                       <div className="pt-1 text-body-xs-medium text-accent-secondary hover:text-tertiary">
-                        Choose image
+                        {t("onboarding.profile.choose_image")}
                       </div>
                     </div>
                   ) : (
                     <div className="relative mr-3 h-16 w-16 overflow-hidden">
+                      {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events */}
                       <img
                         src={getFileURL(userAvatar ?? "")}
                         className="absolute top-0 left-0 h-full w-full rounded-full object-cover"
@@ -299,17 +322,17 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                     className="text-body-xs-medium text-tertiary after:ml-0.5 after:text-danger-primary after:content-['*']"
                     htmlFor="first_name"
                   >
-                    First name
+                    {t("first_name")}
                   </label>
                   <Controller
                     control={control}
                     name="first_name"
                     rules={{
-                      required: "First name is required",
+                      required: t("onboarding.profile.first_name_required"),
                       validate: validatePersonName,
                       maxLength: {
                         value: 50,
-                        message: "First name must be within 50 characters.",
+                        message: t("onboarding.profile.first_name_max_length"),
                       },
                     }}
                     render={({ field: { value, onChange, ref } }) => (
@@ -321,6 +344,7 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                             name="first_name"
                             type="text"
                             value={value}
+                            // oxlint-disable-next-line jsx_a11y/no-autofocus
                             autoFocus
                             onChange={onChange}
                             ref={ref}
@@ -340,17 +364,17 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                     className="text-body-xs-medium text-tertiary after:ml-0.5 after:text-danger-primary after:content-['*']"
                     htmlFor="last_name"
                   >
-                    Last name
+                    {t("last_name")}
                   </label>
                   <Controller
                     control={control}
                     name="last_name"
                     rules={{
-                      required: "Last name is required",
+                      required: t("onboarding.profile.last_name_required"),
                       validate: validatePersonName,
                       maxLength: {
                         value: 50,
-                        message: "Last name must be within 50 characters.",
+                        message: t("onboarding.profile.last_name_max_length"),
                       },
                     }}
                     render={({ field: { value, onChange, ref } }) => (
@@ -382,7 +406,7 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                 <>
                   <div className="space-y-1">
                     <label className="text-body-xs-medium text-tertiary" htmlFor="password">
-                      Set a password ({t("common.optional")})
+                      {t("auth.common.password.set_password")} ({t("common.optional")})
                     </label>
                     <Controller
                       control={control}
@@ -400,11 +424,11 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                               value={value}
                               onChange={onChange}
                               ref={ref}
-                              placeholder="New password..."
+                              placeholder={t("onboarding.profile.new_password")}
                               onFocus={() => setIsPasswordInputFocused(true)}
                               onBlur={() => setIsPasswordInputFocused(false)}
                               autoComplete="new-password"
-                              aria-label="New password..."
+                              aria-label={t("onboarding.profile.new_password")}
                             />
                             <button
                               type="button"
@@ -431,9 +455,13 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                       control={control}
                       name="confirm_password"
                       rules={{
-                        required: watch("password") ? true : false,
+                        required: !!watch("password"),
                         validate: (value) =>
-                          watch("password") ? (value === watch("password") ? true : "Passwords don't match") : true,
+                          watch("password")
+                            ? value === watch("password")
+                              ? true
+                              : t("auth.common.password.errors.match")
+                            : true,
                       }}
                       render={({ field: { value, onChange, ref } }) => (
                         <Field name="confirm_password" invalid={Boolean(errors.confirm_password)}>
@@ -483,17 +511,18 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                   className="text-body-xs-medium text-tertiary after:ml-0.5 after:text-danger-primary after:content-['*']"
                   htmlFor="role"
                 >
-                  What role are you working on? Choose one.
+                  {t("onboarding.profile.role_label")}
                 </label>
                 <Controller
                   control={control}
                   name="role"
                   rules={{
-                    required: "This field is required",
+                    required: t("common.errors.required"),
                   }}
                   render={({ field: { value, onChange } }) => (
                     <div className="flex flex-wrap gap-2 overflow-auto py-2 break-all">
                       {USER_ROLE.map((userRole) => (
+                        // oxlint-disable-next-line jsx_a11y/click-events-have-key-events, jsx_a11y/no-static-element-interactions
                         <div
                           key={userRole}
                           className={cn(
@@ -505,7 +534,7 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                           )}
                           onClick={() => onChange(userRole)}
                         >
-                          {userRole}
+                          {t(USER_ROLE_LABEL_KEYS[userRole])}
                         </div>
                       ))}
                     </div>
@@ -518,20 +547,21 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                   className="text-body-xs-medium text-tertiary after:ml-0.5 after:text-danger-primary after:content-['*']"
                   htmlFor="use_case"
                 >
-                  What is your domain expertise? Choose one or more.
+                  {t("onboarding.profile.domain_label")}
                 </label>
                 <Controller
                   control={control}
                   name="use_case"
                   rules={{
-                    required: "Please select at least one option",
-                    validate: (value) => (value && value.length > 0) || "Please select at least one option",
+                    required: t("onboarding.profile.select_at_least_one"),
+                    validate: (value) => (value && value.length > 0) || t("onboarding.profile.select_at_least_one"),
                   }}
                   render={({ field: { value, onChange } }) => (
                     <div className="flex flex-wrap gap-2 overflow-auto py-2 break-all">
                       {USER_DOMAIN.map((userDomain) => {
                         const isSelected = value?.includes(userDomain) || false;
                         return (
+                          // oxlint-disable-next-line jsx_a11y/click-events-have-key-events, jsx_a11y/no-static-element-interactions
                           <div
                             key={userDomain}
                             className={`flex-shrink-0 border-[0.5px] hover:cursor-pointer hover:bg-surface-2 ${
@@ -546,7 +576,7 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                               }
                             }}
                           >
-                            {userDomain}
+                            {t(USER_DOMAIN_LABEL_KEYS[userDomain])}
                           </div>
                         );
                       })}
@@ -560,7 +590,7 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
             </>
           )}
           <Button variant="primary" type="submit" size="lg" stretch="full" disabled={isButtonDisabled}>
-            {isSubmitting ? <Spinner height="20px" width="20px" /> : "Continue"}
+            {isSubmitting ? <Spinner height="20px" width="20px" /> : t("common.continue")}
           </Button>
         </form>
       </div>

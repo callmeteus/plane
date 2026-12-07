@@ -191,5 +191,148 @@
       "title": "Odkryj, dlaczego zespoły przechodzą na Plane",
       "description": "Porównaj Plane z narzędziami, których używasz dzisiaj i zobacz różnicę."
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "Otrzymano zaproszenie!",
+      "description": "Zaakceptuj zaproszenia, aby współpracować z zespołem.",
+      "select_workspace": "Wybierz zaproszenie do obszaru roboczego",
+      "continue_to_workspace": "Przejdź do obszaru roboczego",
+      "create_own_workspace": "Utwórz własny obszar roboczy",
+      "empty": "Nie znaleziono zaproszeń",
+      "sent_successfully": "Zaproszenia zostały wysłane."
+    },
+    "invite_members": {
+      "title": "Zaproś członków zespołu",
+      "description": "Praca w Plane jest najskuteczniejsza z zespołem. Zaproś współpracowników teraz, aby w pełni wykorzystać możliwości Plane."
+    },
+    "invalid_email": "Nieprawidłowy identyfikator e-mail",
+    "not_email_address": "To nie wygląda na adres e-mail.",
+    "add_another": "Dodaj kolejny",
+    "do_it_later": "Zrobię to później",
+    "skip": "Pomiń",
+    "select_one": "Wybierz jedną opcję",
+    "select_one_or_more": "Wybierz jedną lub więcej opcji",
+    "profile": {
+      "title": "Utwórz profil.",
+      "description": "Tak będzie widoczny profil w Plane.",
+      "change_image": "Zmień zdjęcie",
+      "upload_image": "Prześlij zdjęcie",
+      "choose_image": "Wybierz zdjęcie",
+      "name_max_length": "Nazwa może mieć maksymalnie 50 znaków.",
+      "name_placeholder": "Wpisz pełną nazwę",
+      "first_name_required": "Imię jest wymagane",
+      "first_name_max_length": "Imię może mieć maksymalnie 50 znaków.",
+      "last_name_required": "Nazwisko jest wymagane",
+      "last_name_max_length": "Nazwisko może mieć maksymalnie 50 znaków.",
+      "new_password": "Nowe hasło...",
+      "role_label": "Jaka jest obecna rola zawodowa? Wybierz jedną.",
+      "domain_label": "Jaka jest specjalizacja? Wybierz jedną lub więcej.",
+      "select_at_least_one": "Wybierz co najmniej jedną opcję",
+      "marketing_consent": "Wyrażam zgodę na otrzymywanie komunikatów marketingowych od Plane",
+      "role_options": {
+        "individual_contributor": "Indywidualny wykonawca",
+        "senior_leader": "Starszy lider",
+        "manager": "Menedżer",
+        "executive": "Kadra kierownicza",
+        "freelancer": "Freelancer",
+        "student": "Student"
+      },
+      "domain_options": {
+        "engineering": "Inżynieria",
+        "product": "Produkt",
+        "marketing": "Marketing",
+        "sales": "Sprzedaż",
+        "operations": "Operacje",
+        "legal": "Prawo",
+        "finance": "Finanse",
+        "human_resources": "Zasoby ludzkie",
+        "project": "Projekt",
+        "other": "Inne"
+      }
+    },
+    "password": {
+      "do_not_match": "Hasła nie są zgodne",
+      "match": "Hasła są zgodne"
+    },
+    "toast": {
+      "profile_completed": "Konfiguracja profilu zakończona!",
+      "profile_failed": "Konfiguracja profilu nie powiodła się. Spróbuj ponownie!",
+      "user_details_failed": "Nie udało się zaktualizować danych użytkownika. Spróbuj ponownie!",
+      "failed": "Niepowodzenie",
+      "finish_failed": "Nie udało się zakończyć wdrożenia. Spróbuj ponownie później."
+    },
+    "role": {
+      "title": "Jaka jest rola zawodowa?",
+      "description": "Skonfigurujmy Plane pod kątem sposobu pracy.",
+      "options": {
+        "product_manager": "Product manager",
+        "engineering_manager": "Engineering manager",
+        "designer": "Projektant",
+        "developer": "Programista",
+        "founder_executive": "Założyciel/kadra kierownicza",
+        "operations_manager": "Operations manager",
+        "others": "Inne"
+      }
+    },
+    "usecase": {
+      "title": "Co przywiodło do Plane?",
+      "description": "Opisz cele i wielkość zespołu.",
+      "options": {
+        "roadmaps": "Planowanie i śledzenie map drogowych produktu",
+        "sprints": "Zarządzanie sprintami inżynierskimi",
+        "cross_functional": "Koordynowanie międzyfunkcyjnych projektów",
+        "replace_tool": "Zastąpienie obecnego narzędzia",
+        "exploring": "Dopiero się rozglądam"
+      }
+    },
+    "workspace": {
+      "create_title": "Utwórz obszar roboczy",
+      "join_or_create_title": "Zaakceptuj zaproszenia lub utwórz obszar roboczy",
+      "description": "Cała praca w jednym miejscu.",
+      "name_placeholder": "Wpisz nazwę obszaru roboczego",
+      "join_existing": "Dołącz do istniejącego obszaru roboczego",
+      "create_new": "Utwórz nowy obszar roboczy",
+      "creation_restricted": "Wygląda na to, że nie ma zaproszeń do obszaru roboczego, a administrator instancji ograniczył tworzenie nowych obszarów roboczych. Poproś właściciela lub administratora obszaru roboczego o zaproszenie i wróć na ten ekran, aby dołączyć."
+    },
+    "switch_account": {
+      "title": "Zmień konto",
+      "switching": "Zmiana konta...",
+      "wrong_email": "Niepoprawny adres e-mail?",
+      "description": "Jeśli przez pomyłkę zarejestrowano konto na adres <0>{email}</0>, można zmienić konto tutaj."
+    },
+    "tour": {
+      "welcome_title": "Witamy w Plane, {first_name} {last_name}!",
+      "welcome_description": "Cieszymy się, że zdecydowano się wypróbować Plane. Teraz można łatwo zarządzać projektami. Zacznij od utworzenia projektu.",
+      "take_tour": "Przejdź wycieczkę po produkcie",
+      "skip": "Nie, dziękuję. Sprawdzę sam",
+      "create_first_project": "Utwórz pierwszy projekt",
+      "sidebar": {
+        "title": "Zaczynajmy!",
+        "subtitle": "Wykorzystaj Plane w pełni."
+      },
+      "steps": {
+        "work_items": {
+          "title": "Planuj z elementami pracy",
+          "description": "Element pracy jest podstawowym elementem Plane. Większość pojęć w Plane wiąże się z elementami pracy i ich właściwościami."
+        },
+        "cycles": {
+          "title": "Działaj z cyklami",
+          "description": "Cykle pomagają zespołowi szybciej posuwać się naprzód, podobnie jak sprinty stosowane w zwinnym wytwarzaniu oprogramowania."
+        },
+        "modules": {
+          "title": "Podziel na moduły",
+          "description": "Moduły dzielą duży projekt na mniejsze projekty lub funkcje, aby łatwiej było zorganizować pracę."
+        },
+        "views": {
+          "title": "Widoki",
+          "description": "Twórz własne filtry, aby wyświetlać tylko ważne elementy pracy. Zapisuj filtry i udostępniaj je w kilku kliknięciach."
+        },
+        "pages": {
+          "title": "Dokumentuj na stronach",
+          "description": "Korzystaj ze stron, aby szybko notować elementy pracy podczas spotkania lub na początku dnia."
+        }
+      }
+    }
   }
 }

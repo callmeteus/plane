@@ -413,6 +413,86 @@
           "message": "發生錯誤。"
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "封存 {name}",
+      "restore_title": "還原 {name}",
+      "archive_description": "此專案及其工作事項、週期、模組和頁面將被封存。其工作事項將不會出現在搜尋結果中。只有專案管理員可以還原此專案。",
+      "restore_description": "還原專案將啟用該專案，並讓專案的所有成員都能看到。您確定要繼續嗎？",
+      "archive_success_message": "{name} 已成功封存",
+      "archive_failed": "無法封存專案，請再試一次。",
+      "restore_success_message": "您可以在您的專案中找到 {name}。",
+      "restore_failed": "無法還原專案，請再試一次。",
+      "restoring": "還原中"
+    },
+    "member_remove": {
+      "leave_title": "離開專案？",
+      "remove_title": "移除 {name}？",
+      "leave_description": "您確定要離開專案 <0>{name}</0> 嗎？如果您再次受邀，或該專案為公開，您就可以重新加入。",
+      "remove_description": "您確定要移除成員 <0>{name}</0> 嗎？該成員將無法再存取此專案。此操作無法復原。",
+      "leaving": "正在離開...",
+      "removing": "正在移除..."
+    },
+    "member_list": {
+      "leave_failed_title": "您目前還無法離開此專案。",
+      "remove_failed_title": "您目前還無法將此成員從專案中移除。"
+    },
+    "card": {
+      "adding_to_favorites": "正在將專案加入收藏...",
+      "added_to_favorites": "專案已加入收藏。",
+      "removing_from_favorites": "正在將專案從收藏中移除...",
+      "removed_from_favorites": "專案已從收藏中移除。",
+      "link_copied": "專案連結已複製到剪貼簿。"
+    },
+    "filters": {
+      "access": "存取權限"
+    },
+    "form": {
+      "identifier": "識別碼",
+      "name_max_length": "專案名稱應少於 255 個字元"
+    },
+    "integration": {
+      "logo_alt": "{name} 標誌",
+      "repository_synced": "{repository} 已成功與專案同步。",
+      "repository_sync_failed": "無法將儲存庫與專案同步，請再試一次。",
+      "select_repository": "選擇儲存庫"
+    },
+    "invite": {
+      "members_added": "成員已成功新增。",
+      "select_member_required": "請選擇成員",
+      "select_role": "選擇角色",
+      "select_role_required": "請選擇角色"
+    },
+    "join": {
+      "title": "加入專案？",
+      "description": "您確定要加入專案 <0>{name}</0> 嗎？請點擊下方的「加入專案」按鈕以繼續。",
+      "button": "加入專案",
+      "joining": "正在加入..."
+    },
+    "publish": {
+      "kanban": "看板",
+      "allow_comments": "允許留言",
+      "allow_reactions": "允許回應",
+      "allow_voting": "允許投票",
+      "anyone_with_link": "擁有連結的任何人都可以存取",
+      "live_on_web": "此專案現已在網路上發布",
+      "publishing": "發布中",
+      "unpublish": "取消發布",
+      "unpublishing": "正在取消發布",
+      "update_settings": "更新設定",
+      "toast": {
+        "settings_updated": "發布設定已成功更新！",
+        "unpublish_failed": "取消發布專案時發生錯誤。",
+        "select_layout": "請至少選擇一種檢視版面配置以發布專案。",
+        "link_copied": "已成功複製已發布頁面的連結。"
+      }
+    },
+    "settings": {
+      "guest_access": "訪客存取權限",
+      "pro_feature": "Pro 功能",
+      "members": {
+        "role_change_failed_title": "您目前還無法變更此角色。"
+      }
     }
   }
 }

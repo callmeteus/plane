@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import { AlertOctagonOutline } from "@makeplane/propel/icons";
+import { useTranslation } from "@plane/i18n";
 // plane imports
 import type { IWorkspaceMemberInvitation, TOnboardingSteps } from "@plane/types";
 // components
@@ -38,6 +39,8 @@ export const CreateOrJoinWorkspaces = observer(function CreateOrJoinWorkspaces(p
   // store hooks
   const { data: user } = useUser();
   const { config } = useInstance();
+  // plane hooks
+  const { t } = useTranslation();
   // derived values
   const isWorkspaceCreationDisabled = config?.is_workspace_creation_disabled ?? false;
 
@@ -77,11 +80,7 @@ export const CreateOrJoinWorkspaces = observer(function CreateOrJoinWorkspaces(p
               <div className="flex h-96 w-full items-center justify-center">
                 <div className="mt-4 flex w-full items-start justify-center gap-2.5 rounded-sm border border-accent-strong/20 bg-accent-primary/10 px-6 py-4 text-body-xs-regular leading-5 text-accent-secondary">
                   <AlertOctagonOutline className="mt-1 size-5 flex-shrink-0" />
-                  <span>
-                    You don&apos;t seem to have any invites to a workspace and your instance admin has restricted
-                    creation of new workspaces. Please ask a workspace owner or admin to invite you to a workspace first
-                    and come back to this screen to join.
-                  </span>
+                  <span>{t("onboarding.workspace.creation_restricted")}</span>
                 </div>
               </div>
             )

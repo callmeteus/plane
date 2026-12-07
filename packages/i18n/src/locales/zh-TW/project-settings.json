@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "{groupKey} 群組沒有可用的狀態",
         "description": "請建立新狀態"
-      }
+      },
+      "toast": {
+        "created_success": "狀態建立成功。",
+        "name_exists": "已存在同名狀態。請使用其他名稱再試一次。",
+        "create_failed": "無法建立狀態，請再試一次。",
+        "updated": "狀態更新成功。",
+        "update_name_exists": "已存在另一個同名狀態。請使用其他名稱再試一次。",
+        "update_failed": "無法更新狀態，請再試一次。",
+        "delete_has_work_items": "此狀態包含工作事項。請先將這些工作事項移至其他狀態，再刪除此狀態。",
+        "delete_failed": "無法刪除狀態，請再試一次。"
+      },
+      "delete": {
+        "title": "刪除狀態",
+        "confirm_description": "您確定要刪除狀態 <0>{name}</0> 嗎？與該狀態相關的所有資料都將被永久刪除，且無法復原。",
+        "cannot_delete_default": "無法刪除預設狀態。",
+        "cannot_empty_group": "群組不能為空。"
+      },
+      "mark_as_default": "設為預設",
+      "marking_as_default": "正在設為預設"
     },
     "labels": {
       "heading": "標籤",

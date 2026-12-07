@@ -191,5 +191,148 @@
       "title": "了解团队为何切换到Plane",
       "description": "将Plane与您今天使用的工具进行比较，看看差异。"
     }
+  },
+  "onboarding": {
+    "invitations": {
+      "title": "您已受邀！",
+      "description": "接受邀请，与您的团队协作。",
+      "select_workspace": "选择工作区邀请",
+      "continue_to_workspace": "继续进入工作区",
+      "create_own_workspace": "创建您自己的工作区",
+      "empty": "未找到邀请",
+      "sent_successfully": "邀请已成功发送。"
+    },
+    "invite_members": {
+      "title": "邀请团队成员",
+      "description": "与团队一起在 Plane 中工作效果更佳。立即邀请他们，充分发挥 Plane 的潜力。"
+    },
+    "invalid_email": "无效的电子邮件 ID",
+    "not_email_address": "这看起来不像电子邮件地址。",
+    "add_another": "再添加一个",
+    "do_it_later": "稍后再做",
+    "skip": "跳过",
+    "select_one": "请选择一项",
+    "select_one_or_more": "请选择一项或多项",
+    "profile": {
+      "title": "创建您的个人资料。",
+      "description": "这就是您在 Plane 中的显示效果。",
+      "change_image": "更改图片",
+      "upload_image": "上传图片",
+      "choose_image": "选择图片",
+      "name_max_length": "名称不能超过 50 个字符。",
+      "name_placeholder": "输入您的全名",
+      "first_name_required": "名字为必填项",
+      "first_name_max_length": "名字不能超过 50 个字符。",
+      "last_name_required": "姓氏为必填项",
+      "last_name_max_length": "姓氏不能超过 50 个字符。",
+      "new_password": "新密码...",
+      "role_label": "您目前担任什么角色？请选择一项。",
+      "domain_label": "您的专业领域是什么？请选择一项或多项。",
+      "select_at_least_one": "请至少选择一项",
+      "marketing_consent": "我同意接收来自 Plane 的营销信息",
+      "role_options": {
+        "individual_contributor": "个人贡献者",
+        "senior_leader": "高级领导",
+        "manager": "经理",
+        "executive": "高管",
+        "freelancer": "自由职业者",
+        "student": "学生"
+      },
+      "domain_options": {
+        "engineering": "工程",
+        "product": "产品",
+        "marketing": "市场营销",
+        "sales": "销售",
+        "operations": "运营",
+        "legal": "法务",
+        "finance": "财务",
+        "human_resources": "人力资源",
+        "project": "项目",
+        "other": "其他"
+      }
+    },
+    "password": {
+      "do_not_match": "密码不一致",
+      "match": "密码一致"
+    },
+    "toast": {
+      "profile_completed": "个人资料设置已完成！",
+      "profile_failed": "个人资料设置失败，请重试！",
+      "user_details_failed": "用户详细信息更新失败，请重试！",
+      "failed": "失败",
+      "finish_failed": "无法完成入门设置，请稍后重试。"
+    },
+    "role": {
+      "title": "您的角色是什么？",
+      "description": "让我们根据您的工作方式设置 Plane。",
+      "options": {
+        "product_manager": "产品经理",
+        "engineering_manager": "工程经理",
+        "designer": "设计师",
+        "developer": "开发者",
+        "founder_executive": "创始人/高管",
+        "operations_manager": "运营经理",
+        "others": "其他"
+      }
+    },
+    "usecase": {
+      "title": "是什么促使您使用 Plane？",
+      "description": "请告诉我们您的目标和团队规模。",
+      "options": {
+        "roadmaps": "规划和跟踪产品路线图",
+        "sprints": "管理工程冲刺",
+        "cross_functional": "协调跨职能项目",
+        "replace_tool": "替换我们当前的工具",
+        "exploring": "随便看看"
+      }
+    },
+    "workspace": {
+      "create_title": "创建您的工作区",
+      "join_or_create_title": "接受邀请或创建工作区",
+      "description": "您的所有工作，尽在一处。",
+      "name_placeholder": "输入工作区名称",
+      "join_existing": "加入现有工作区",
+      "create_new": "创建新工作区",
+      "creation_restricted": "您似乎没有任何工作区邀请，而且实例管理员已限制创建新工作区。请让工作区所有者或管理员邀请您，然后返回此页面加入。"
+    },
+    "switch_account": {
+      "title": "切换账户",
+      "switching": "正在切换...",
+      "wrong_email": "电子邮件地址错误？",
+      "description": "如果您误用 <0>{email}</0> 注册，可以在此切换到其他账户。"
+    },
+    "tour": {
+      "welcome_title": "欢迎使用 Plane，{first_name} {last_name}！",
+      "welcome_description": "很高兴您决定试用 Plane。现在您可以轻松管理项目。请先创建一个项目。",
+      "take_tour": "开始产品导览",
+      "skip": "不了，谢谢。我自己看看",
+      "create_first_project": "创建您的第一个项目",
+      "sidebar": {
+        "title": "开始吧！",
+        "subtitle": "充分利用 Plane。"
+      },
+      "steps": {
+        "work_items": {
+          "title": "使用工作项进行规划",
+          "description": "工作项是 Plane 的基本构建块。Plane 中的大多数概念都与工作项及其属性相关。"
+        },
+        "cycles": {
+          "title": "借助周期推进工作",
+          "description": "周期可以帮助您和团队更快地推进工作，类似于敏捷开发中常用的冲刺。"
+        },
+        "modules": {
+          "title": "拆分为模块",
+          "description": "模块会将您的大型项目拆分为更小的项目或功能，帮助您更好地组织工作。"
+        },
+        "views": {
+          "title": "视图",
+          "description": "创建自定义筛选器，只显示对您重要的工作项。只需点击几下即可保存和分享筛选器。"
+        },
+        "pages": {
+          "title": "使用页面撰写文档",
+          "description": "在会议中或开始新的一天时，使用页面快速记录工作项。"
+        }
+      }
+    }
   }
 }

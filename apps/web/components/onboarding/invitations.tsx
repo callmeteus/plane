@@ -7,6 +7,7 @@
 import { useState } from "react";
 // plane imports
 import { ROLE } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 // types
 import { Button } from "@makeplane/propel/components/button";
 import { Button as ButtonElement } from "@makeplane/propel/elements/button";
@@ -33,6 +34,8 @@ const workspaceService = new WorkspaceService();
 
 export function Invitations(props: Props) {
   const { invitations, handleNextStep, handleCurrentViewChange } = props;
+  // i18n
+  const { t } = useTranslation();
   // states
   const [isJoiningWorkspaces, setIsJoiningWorkspaces] = useState(false);
   const [invitationsRespond, setInvitationsRespond] = useState<string[]>([]);
@@ -49,7 +52,7 @@ export function Invitations(props: Props) {
   };
 
   const submitInvitations = async () => {
-    const invitation = invitations?.find((invitation) => invitation.id === invitationsRespond[0]);
+    const invitation = invitations?.find((item) => item.id === invitationsRespond[0]);
     if (invitationsRespond.length <= 0 && !invitation?.role) return;
     setIsJoiningWorkspaces(true);
     try {
@@ -66,8 +69,8 @@ export function Invitations(props: Props) {
   return invitations && invitations.length > 0 ? (
     <div className="space-y-4">
       <div className="mx-auto space-y-1 py-4 text-center">
-        <h3 className="text-h3-bold text-primary">You are invited!</h3>
-        <p className="font-medium text-placeholder">Accept the invites to collaborate with your team.</p>
+        <h3 className="text-h3-bold text-primary">{t("onboarding.invitations.title")}</h3>
+        <p className="font-medium text-placeholder">{t("onboarding.invitations.description")}</p>
       </div>
       <div>
         {invitations &&
@@ -76,6 +79,7 @@ export function Invitations(props: Props) {
             const isSelected = invitationsRespond.includes(invitation.id);
             const invitedWorkspace = invitation.workspace;
             return (
+              // oxlint-disable-next-line jsx_a11y/click-events-have-key-events, jsx_a11y/no-static-element-interactions
               <div
                 key={invitation.id}
                 className={`flex cursor-pointer items-center gap-2 rounded-sm border border-subtle p-3.5 hover:bg-surface-2`}
@@ -93,7 +97,10 @@ export function Invitations(props: Props) {
                   <p className="text-caption-sm-regular text-secondary">{ROLE[invitation.role]}</p>
                 </div>
                 <span className="pointer-events-none flex-shrink-0">
-                  <Checkbox checked={isSelected} aria-label={invitedWorkspace?.name ?? "Select workspace invitation"} />
+                  <Checkbox
+                    checked={isSelected}
+                    aria-label={invitedWorkspace?.name ?? t("onboarding.invitations.select_workspace")}
+                  />
                 </span>
               </div>
             );
@@ -107,11 +114,15 @@ export function Invitations(props: Props) {
         onClick={submitInvitations}
         disabled={isJoiningWorkspaces || !invitationsRespond.length}
       >
-        {isJoiningWorkspaces ? <Spinner height="20px" width="20px" /> : "Continue to workspace"}
+        {isJoiningWorkspaces ? (
+          <Spinner height="20px" width="20px" />
+        ) : (
+          t("onboarding.invitations.continue_to_workspace")
+        )}
       </ButtonElement>
       <div className="mx-auto mt-4 flex items-center sm:w-96">
         <hr className="w-full border-strong" />
-        <p className="mx-3 flex-shrink-0 text-center text-body-xs-regular text-placeholder">or</p>
+        <p className="mx-3 flex-shrink-0 text-center text-body-xs-regular text-placeholder">{t("common.or")}</p>
         <hr className="w-full border-strong" />
       </div>
       <Button
@@ -121,10 +132,10 @@ export function Invitations(props: Props) {
         render={<button type="button" className="bg-surface-2 text-body-sm-regular" />}
         onClick={handleCurrentViewChange}
         disabled={isJoiningWorkspaces}
-        label="Create your own workspace"
+        label={t("onboarding.invitations.create_own_workspace")}
       />
     </div>
   ) : (
-    <div>No Invitations found</div>
+    <div>{t("onboarding.invitations.empty")}</div>
   );
 }

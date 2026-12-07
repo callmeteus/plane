@@ -121,7 +121,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
           </Button>
           <div className="mx-auto mt-4 flex items-center sm:w-96">
             <hr className="w-full border-strong" />
-            <p className="mx-3 flex-shrink-0 text-center text-body-xs-regular text-placeholder">or</p>
+            <p className="mx-3 flex-shrink-0 text-center text-body-xs-regular text-placeholder">{t("common.or")}</p>
             <hr className="w-full border-strong" />
           </div>
         </>
@@ -168,6 +168,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
                       }}
                       placeholder={t("workspace_creation.form.name.placeholder")}
                       ref={ref}
+                      // oxlint-disable-next-line jsx_a11y/no-autofocus
                       autoFocus
                     />
                   </InputGroup>

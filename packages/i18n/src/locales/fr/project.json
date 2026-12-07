@@ -413,6 +413,86 @@
           "message": "Une erreur s'est produite."
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "Archiver {name}",
+      "restore_title": "Restaurer {name}",
+      "archive_description": "Ce projet ainsi que ses éléments de travail, cycles, modules et pages seront archivés. Ses éléments de travail n'apparaîtront plus dans la recherche. Seuls les administrateurs du projet peuvent le restaurer.",
+      "restore_description": "Restaurer un projet l'activera et le rendra visible pour tous les membres du projet. Voulez-vous vraiment continuer ?",
+      "archive_success_message": "{name} a bien été archivé",
+      "archive_failed": "Impossible d'archiver le projet. Veuillez réessayer.",
+      "restore_success_message": "Vous pouvez retrouver {name} dans vos projets.",
+      "restore_failed": "Impossible de restaurer le projet. Veuillez réessayer.",
+      "restoring": "Restauration en cours"
+    },
+    "member_remove": {
+      "leave_title": "Quitter le projet ?",
+      "remove_title": "Retirer {name} ?",
+      "leave_description": "Voulez-vous vraiment quitter le projet <0>{name}</0> ? Vous pourrez le rejoindre à nouveau si vous êtes réinvité ou s'il est public.",
+      "remove_description": "Voulez-vous vraiment retirer le membre <0>{name}</0> ? Il n'aura plus accès à ce projet. Cette action est irréversible.",
+      "leaving": "Départ en cours...",
+      "removing": "Retrait en cours..."
+    },
+    "member_list": {
+      "leave_failed_title": "Vous ne pouvez pas encore quitter ce projet.",
+      "remove_failed_title": "Vous ne pouvez pas encore retirer ce membre du projet."
+    },
+    "card": {
+      "adding_to_favorites": "Ajout du projet aux favoris...",
+      "added_to_favorites": "Projet ajouté aux favoris.",
+      "removing_from_favorites": "Retrait du projet des favoris...",
+      "removed_from_favorites": "Projet retiré des favoris.",
+      "link_copied": "Lien du projet copié dans le presse-papiers."
+    },
+    "filters": {
+      "access": "Accès"
+    },
+    "form": {
+      "identifier": "Identifiant",
+      "name_max_length": "Le nom du projet doit comporter moins de 255 caractères"
+    },
+    "integration": {
+      "logo_alt": "Logo de {name}",
+      "repository_synced": "Le dépôt {repository} a bien été synchronisé avec le projet.",
+      "repository_sync_failed": "Impossible de synchroniser le dépôt avec le projet. Veuillez réessayer.",
+      "select_repository": "Sélectionner un dépôt"
+    },
+    "invite": {
+      "members_added": "Membres ajoutés avec succès.",
+      "select_member_required": "Veuillez sélectionner un membre",
+      "select_role": "Sélectionner un rôle",
+      "select_role_required": "Sélectionnez un rôle"
+    },
+    "join": {
+      "title": "Rejoindre le projet ?",
+      "description": "Voulez-vous vraiment rejoindre le projet <0>{name}</0> ? Cliquez sur le bouton « Rejoindre le projet » ci-dessous pour continuer.",
+      "button": "Rejoindre le projet",
+      "joining": "Adhésion en cours..."
+    },
+    "publish": {
+      "kanban": "Tableau",
+      "allow_comments": "Autoriser les commentaires",
+      "allow_reactions": "Autoriser les réactions",
+      "allow_voting": "Autoriser les votes",
+      "anyone_with_link": "Toute personne disposant du lien peut y accéder",
+      "live_on_web": "Ce projet est désormais accessible sur le web",
+      "publishing": "Publication en cours",
+      "unpublish": "Annuler la publication",
+      "unpublishing": "Annulation de la publication",
+      "update_settings": "Mettre à jour les paramètres",
+      "toast": {
+        "settings_updated": "Paramètres de publication mis à jour avec succès !",
+        "unpublish_failed": "Une erreur s'est produite lors de l'annulation de la publication du projet.",
+        "select_layout": "Sélectionnez au moins une mise en page d'affichage pour publier le projet.",
+        "link_copied": "Lien de la page publiée copié avec succès."
+      }
+    },
+    "settings": {
+      "guest_access": "Accès invité",
+      "pro_feature": "Fonctionnalité Pro",
+      "members": {
+        "role_change_failed_title": "Vous ne pouvez pas encore modifier ce rôle."
+      }
     }
   }
 }

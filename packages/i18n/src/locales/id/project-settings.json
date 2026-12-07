@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "Tidak ada status yang tersedia untuk grup {groupKey}",
         "description": "Silakan buat status baru"
-      }
+      },
+      "toast": {
+        "created_success": "Status berhasil dibuat.",
+        "name_exists": "Status dengan nama tersebut sudah ada. Silakan coba dengan nama lain.",
+        "create_failed": "Status tidak dapat dibuat. Silakan coba lagi.",
+        "updated": "Status berhasil diperbarui.",
+        "update_name_exists": "Status lain dengan nama yang sama sudah ada. Silakan coba dengan nama lain.",
+        "update_failed": "Status tidak dapat diperbarui. Silakan coba lagi.",
+        "delete_has_work_items": "Status ini berisi item kerja. Pindahkan item tersebut ke status lain untuk menghapus status ini.",
+        "delete_failed": "Status tidak dapat dihapus. Silakan coba lagi."
+      },
+      "delete": {
+        "title": "Hapus status",
+        "confirm_description": "Apakah Anda yakin ingin menghapus status <0>{name}</0>? Semua data yang terkait dengan status ini akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
+        "cannot_delete_default": "Status default tidak dapat dihapus.",
+        "cannot_empty_group": "Grup tidak boleh kosong."
+      },
+      "mark_as_default": "Jadikan default",
+      "marking_as_default": "Menjadikan default"
     },
     "labels": {
       "heading": "Label",

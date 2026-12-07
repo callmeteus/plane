@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "Keine Status für die Gruppe {groupKey}",
         "description": "Erstellen Sie einen neuen Status"
-      }
+      },
+      "toast": {
+        "created_success": "Status erfolgreich erstellt.",
+        "name_exists": "Ein Status mit diesem Namen existiert bereits. Bitte versuchen Sie es mit einem anderen Namen.",
+        "create_failed": "Status konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+        "updated": "Status erfolgreich aktualisiert.",
+        "update_name_exists": "Ein anderer Status mit diesem Namen existiert bereits. Bitte versuchen Sie es mit einem anderen Namen.",
+        "update_failed": "Status konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+        "delete_has_work_items": "Dieser Status enthält Arbeitselemente. Verschieben Sie sie in einen anderen Status, um diesen zu löschen.",
+        "delete_failed": "Status konnte nicht gelöscht werden. Bitte versuchen Sie es erneut."
+      },
+      "delete": {
+        "title": "Status löschen",
+        "confirm_description": "Möchten Sie den Status <0>{name}</0> wirklich löschen? Alle Daten zu diesem Status werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden.",
+        "cannot_delete_default": "Der Standardstatus kann nicht gelöscht werden.",
+        "cannot_empty_group": "Eine Gruppe darf nicht leer sein."
+      },
+      "mark_as_default": "Als Standard festlegen",
+      "marking_as_default": "Wird als Standard festgelegt"
     },
     "labels": {
       "heading": "Labels",

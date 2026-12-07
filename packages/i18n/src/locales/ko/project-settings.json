@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "{groupKey} 그룹에 사용할 수 있는 상태 없음",
         "description": "새 상태를 생성하세요"
-      }
+      },
+      "toast": {
+        "created_success": "상태가 생성되었습니다.",
+        "name_exists": "같은 이름의 상태가 이미 있습니다. 다른 이름으로 다시 시도하세요.",
+        "create_failed": "상태를 생성하지 못했습니다. 다시 시도하세요.",
+        "updated": "상태가 업데이트되었습니다.",
+        "update_name_exists": "같은 이름의 다른 상태가 이미 있습니다. 다른 이름으로 다시 시도하세요.",
+        "update_failed": "상태를 업데이트하지 못했습니다. 다시 시도하세요.",
+        "delete_has_work_items": "이 상태에는 작업 항목이 있습니다. 상태를 삭제하려면 작업 항목을 다른 상태로 옮기세요.",
+        "delete_failed": "상태를 삭제하지 못했습니다. 다시 시도하세요."
+      },
+      "delete": {
+        "title": "상태 삭제",
+        "confirm_description": "<0>{name}</0> 상태를 삭제하시겠습니까? 이 상태와 관련된 모든 데이터가 영구적으로 삭제되며 되돌릴 수 없습니다.",
+        "cannot_delete_default": "기본 상태는 삭제할 수 없습니다.",
+        "cannot_empty_group": "그룹을 비워 둘 수 없습니다."
+      },
+      "mark_as_default": "기본으로 설정",
+      "marking_as_default": "기본으로 설정하는 중"
     },
     "labels": {
       "heading": "레이블",

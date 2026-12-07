@@ -413,6 +413,86 @@
           "message": "문제가 발생했습니다."
         }
       }
+    },
+    "archive_restore": {
+      "archive_title": "{name} 보관",
+      "restore_title": "{name} 복원",
+      "archive_description": "이 프로젝트와 작업 항목, 사이클, 모듈, 페이지가 보관됩니다. 보관된 작업 항목은 검색되지 않습니다. 프로젝트 관리자만 프로젝트를 복원할 수 있습니다.",
+      "restore_description": "프로젝트를 복원하면 프로젝트가 다시 활성화되고 모든 프로젝트 멤버에게 표시됩니다. 계속하시겠습니까?",
+      "archive_success_message": "{name} 보관이 완료되었습니다",
+      "archive_failed": "프로젝트를 보관하지 못했습니다. 다시 시도하세요.",
+      "restore_success_message": "{name}은(는) 내 프로젝트에서 찾을 수 있습니다.",
+      "restore_failed": "프로젝트를 복원하지 못했습니다. 다시 시도하세요.",
+      "restoring": "복원 중"
+    },
+    "member_remove": {
+      "leave_title": "프로젝트에서 나가시겠습니까?",
+      "remove_title": "{name} 제거할까요?",
+      "leave_description": "<0>{name}</0> 프로젝트에서 나가시겠습니까? 다시 초대받거나 프로젝트가 공개되어 있으면 다시 참여할 수 있어요.",
+      "remove_description": "<0>{name}</0> 멤버를 제거하시겠습니까? 이 멤버는 이 프로젝트에 더 이상 접근할 수 없게 됩니다. 이 작업은 되돌릴 수 없습니다.",
+      "leaving": "나가는 중...",
+      "removing": "제거하는 중..."
+    },
+    "member_list": {
+      "leave_failed_title": "아직 이 프로젝트에서 나갈 수 없습니다.",
+      "remove_failed_title": "아직 이 프로젝트에서 멤버를 제거할 수 없습니다."
+    },
+    "card": {
+      "adding_to_favorites": "프로젝트를 즐겨찾기에 추가하는 중...",
+      "added_to_favorites": "프로젝트를 즐겨찾기에 추가했습니다.",
+      "removing_from_favorites": "프로젝트를 즐겨찾기에서 제거하는 중...",
+      "removed_from_favorites": "프로젝트를 즐겨찾기에서 제거했습니다.",
+      "link_copied": "프로젝트 링크를 클립보드에 복사했습니다."
+    },
+    "filters": {
+      "access": "접근"
+    },
+    "form": {
+      "identifier": "식별자",
+      "name_max_length": "프로젝트 이름은 255자 미만이어야 합니다"
+    },
+    "integration": {
+      "logo_alt": "{name} 로고",
+      "repository_synced": "{repository} 저장소가 프로젝트와 성공적으로 동기화되었습니다.",
+      "repository_sync_failed": "저장소를 프로젝트와 동기화하지 못했습니다. 다시 시도하세요.",
+      "select_repository": "저장소 선택"
+    },
+    "invite": {
+      "members_added": "멤버를 성공적으로 추가했습니다.",
+      "select_member_required": "멤버를 선택하세요",
+      "select_role": "역할 선택",
+      "select_role_required": "역할을 선택하세요"
+    },
+    "join": {
+      "title": "프로젝트에 참여할까요?",
+      "description": "<0>{name}</0> 프로젝트에 참여하시겠습니까? 계속하려면 아래의 '프로젝트 참여' 버튼을 클릭하세요.",
+      "button": "프로젝트 참여",
+      "joining": "참여하는 중..."
+    },
+    "publish": {
+      "kanban": "보드",
+      "allow_comments": "댓글 허용",
+      "allow_reactions": "반응 허용",
+      "allow_voting": "투표 허용",
+      "anyone_with_link": "링크가 있는 모든 사람이 접근할 수 있습니다",
+      "live_on_web": "이 프로젝트가 웹에 공개되었습니다",
+      "publishing": "게시하는 중",
+      "unpublish": "게시 취소",
+      "unpublishing": "게시를 취소하는 중",
+      "update_settings": "설정 업데이트",
+      "toast": {
+        "settings_updated": "게시 설정이 업데이트되었습니다!",
+        "unpublish_failed": "프로젝트 게시를 취소하는 중 문제가 발생했습니다.",
+        "select_layout": "프로젝트를 게시하려면 보기 레이아웃을 하나 이상 선택하세요.",
+        "link_copied": "게시된 페이지 링크를 복사했습니다."
+      }
+    },
+    "settings": {
+      "guest_access": "게스트 액세스",
+      "pro_feature": "Pro 기능",
+      "members": {
+        "role_change_failed_title": "아직 이 역할을 변경할 수 없습니다."
+      }
     }
   }
 }

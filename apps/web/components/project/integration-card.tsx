@@ -7,6 +7,7 @@
 import { useParams } from "next/navigation";
 import useSWR, { mutate } from "swr";
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 import type { IWorkspaceIntegration } from "@plane/types";
 // assets
 import GithubLogo from "@/app/assets/logos/github-square.png?url";
@@ -26,11 +27,11 @@ type Props = {
 const integrationDetails: { [key: string]: any } = {
   github: {
     logo: GithubLogo,
-    description: "Select GitHub repository to enable sync.",
+    i18n_description: "project.integration.github_description",
   },
   slack: {
     logo: SlackLogo,
-    description: "Get regular updates and control which notification you want to receive.",
+    i18n_description: "project.integration.slack_description",
   },
 };
 
@@ -39,6 +40,8 @@ const projectService = new ProjectService();
 
 export function IntegrationCard({ integration }: Props) {
   const { workspaceSlug, projectId } = useParams();
+  // plane hooks
+  const { t } = useTranslation();
 
   const { data: syncedGithubRepository } = useSWR(projectId ? PROJECT_GITHUB_REPOSITORY(projectId) : null, () =>
     workspaceSlug && projectId && integration
@@ -63,21 +66,22 @@ export function IntegrationCard({ integration }: Props) {
         repository_id: id,
         url: html_url,
       })
+      // oxlint-disable-next-line promise/always-return
       .then(() => {
         mutate(PROJECT_GITHUB_REPOSITORY(projectId));
 
         setToast({
           type: "success",
-          title: "Success!",
-          message: `${login}/${name} repository synced with the project successfully.`,
+          title: t("toast.success"),
+          message: t("project.integration.repository_synced", { repository: `${login}/${name}` }),
         });
       })
       .catch((err) => {
         console.error(err);
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Repository could not be synced with the project. Please try again.",
+          title: t("toast.error"),
+          message: t("project.integration.repository_sync_failed"),
         });
       });
   };
@@ -91,13 +95,13 @@ export function IntegrationCard({ integration }: Props) {
               <img
                 src={integrationDetails[integration.integration_detail.provider].logo}
                 className="h-full w-full object-cover"
-                alt={`${integration.integration_detail.title} Logo`}
+                alt={t("project.integration.logo_alt", { name: integration.integration_detail.title })}
               />
             </div>
             <div>
               <h3 className="flex items-center gap-4 text-body-xs-medium">{integration.integration_detail.title}</h3>
               <p className="text-body-xs-regular tracking-tight text-secondary">
-                {integrationDetails[integration.integration_detail.provider].description}
+                {t(integrationDetails[integration.integration_detail.provider].i18n_description)}
               </p>
             </div>
           </div>
@@ -112,7 +116,7 @@ export function IntegrationCard({ integration }: Props) {
               label={
                 syncedGithubRepository && syncedGithubRepository.length > 0
                   ? `${syncedGithubRepository[0].repo_detail.owner}/${syncedGithubRepository[0].repo_detail.name}`
-                  : "Select Repository"
+                  : t("project.integration.select_repository")
               }
               onChange={handleChange}
             />

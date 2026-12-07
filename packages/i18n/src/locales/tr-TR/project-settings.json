@@ -70,7 +70,25 @@
       "empty_state": {
         "title": "{groupKey} grubu için durum yok",
         "description": "Lütfen yeni bir durum oluşturun"
-      }
+      },
+      "toast": {
+        "created_success": "Durum başarıyla oluşturuldu.",
+        "name_exists": "Bu adla bir durum zaten var. Lütfen başka bir ad deneyin.",
+        "create_failed": "Durum oluşturulamadı. Lütfen tekrar deneyin.",
+        "updated": "Durum başarıyla güncellendi.",
+        "update_name_exists": "Aynı adla başka bir durum zaten var. Lütfen başka bir ad deneyin.",
+        "update_failed": "Durum güncellenemedi. Lütfen tekrar deneyin.",
+        "delete_has_work_items": "Bu durumda iş öğeleri var. Durumu silmek için iş öğelerini başka bir duruma taşıyın.",
+        "delete_failed": "Durum silinemedi. Lütfen tekrar deneyin."
+      },
+      "delete": {
+        "title": "Durumu sil",
+        "confirm_description": "<0>{name}</0> durumunu silmek istediğinizden emin misiniz? Duruma ait tüm veriler kalıcı olarak kaldırılır. Bu işlem geri alınamaz.",
+        "cannot_delete_default": "Varsayılan durum silinemez.",
+        "cannot_empty_group": "Bir grup boş olamaz."
+      },
+      "mark_as_default": "Varsayılan yap",
+      "marking_as_default": "Varsayılan olarak ayarlanıyor"
     },
     "labels": {
       "heading": "Etiketler",
