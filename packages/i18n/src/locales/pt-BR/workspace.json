@@ -1,52 +1,52 @@
 {
   "workspace_creation": {
-    "heading": "Crie seu espaço de trabalho",
-    "subheading": "Para começar a usar o Plane, você precisa criar ou entrar em um espaço de trabalho.",
+    "heading": "Crie seu workspace",
+    "subheading": "Para começar a usar o Plane, você precisa criar ou entrar em um workspace.",
     "form": {
       "name": {
-        "label": "Nomeie seu espaço de trabalho",
+        "label": "Nomeie seu workspace",
         "placeholder": "Algo familiar e reconhecível é sempre melhor."
       },
       "url": {
-        "label": "Defina o URL do seu espaço de trabalho",
+        "label": "Defina o URL do seu workspace",
         "placeholder": "Digite ou cole um URL",
         "edit_slug": "Você só pode editar o slug do URL"
       },
       "organization_size": {
-        "label": "Quantas pessoas usarão este espaço de trabalho?",
+        "label": "Quantas pessoas usarão este workspace?",
         "placeholder": "Selecione um intervalo"
       }
     },
     "errors": {
       "creation_disabled": {
-        "title": "Apenas o administrador da sua instância pode criar espaços de trabalho",
+        "title": "Apenas o administrador da sua instância pode criar workspaces",
         "description": "Se você souber o endereço de e-mail do administrador da sua instância, clique no botão abaixo para entrar em contato com ele.",
         "request_button": "Solicitar administrador da instância"
       },
       "validation": {
-        "name_alphanumeric": "Os nomes dos espaços de trabalho podem conter apenas (' '), ('-'), ('_') e caracteres alfanuméricos.",
+        "name_alphanumeric": "Os nomes dos workspaces podem conter apenas (' '), ('-'), ('_') e caracteres alfanuméricos.",
         "name_length": "Limite seu nome a 80 caracteres.",
         "url_alphanumeric": "Os URLs podem conter apenas ('-') e caracteres alfanuméricos.",
         "url_length": "Limite seu URL a 48 caracteres.",
-        "url_already_taken": "O URL do espaço de trabalho já está em uso!"
+        "url_already_taken": "O URL do workspace já está em uso!"
       }
     },
     "request_email": {
-      "subject": "Solicitando um novo espaço de trabalho",
-      "body": "Olá, administrador(es) da instância,\n\nPor favor, crie um novo espaço de trabalho com o URL [/nome-do-espaço-de-trabalho] para [finalidade de criar o espaço de trabalho].\n\nObrigado,\n{firstName} {lastName}\n{email}"
+      "subject": "Solicitando um novo workspace",
+      "body": "Olá, administrador(es) da instância,\n\nPor favor, crie um novo workspace com o URL [/nome-do-espaço-de-trabalho] para [finalidade de criar o workspace].\n\nObrigado,\n{firstName} {lastName}\n{email}"
     },
     "button": {
-      "default": "Criar espaço de trabalho",
-      "loading": "Criando espaço de trabalho"
+      "default": "Criar workspace",
+      "loading": "Criando workspace"
     },
     "toast": {
       "success": {
         "title": "Sucesso",
-        "message": "Espaço de trabalho criado com sucesso"
+        "message": "Workspace criado com sucesso"
       },
       "error": {
         "title": "Erro",
-        "message": "Não foi possível criar o espaço de trabalho. Por favor, tente novamente."
+        "message": "Não foi possível criar o workspace. Por favor, tente novamente."
       }
     }
   },
@@ -163,7 +163,7 @@
       },
       "public": {
         "title": "Público",
-        "description": "Qualquer pessoa no espaço de trabalho, exceto convidados, pode participar"
+        "description": "Qualquer pessoa no workspace, exceto convidados, pode participar"
       }
     },
     "error": {
@@ -308,8 +308,8 @@
         }
       },
       "public": {
-        "title": "Ainda não há páginas do espaço de trabalho",
-        "description": "Veja páginas compartilhadas com todos em seu espaço de trabalho aqui mesmo.",
+        "title": "Ainda não há páginas do workspace",
+        "description": "Veja páginas compartilhadas com todos em seu workspace aqui mesmo.",
         "primary_button": {
           "text": "Crie sua primeira página"
         }
@@ -359,7 +359,7 @@
         },
         "message": {
           "seat_limit": "Não foi possível importar membros devido a restrições de limite de assentos.",
-          "success": "{count} membr{plural} adicionad{plural} com sucesso ao espaço de trabalho.",
+          "success": "{count} membr{plural} adicionad{plural} com sucesso ao workspace.",
           "no_imports": "Nenhum membro foi importado do arquivo CSV."
         },
         "stats": {
@@ -382,8 +382,8 @@
   },
   "instance_workspaces": {
     "empty_state": {
-      "title": "Ainda não há espaços de trabalho",
-      "description": "Os espaços de trabalho criados nesta instância aparecem aqui."
+      "title": "Ainda não há workspaces",
+      "description": "Os workspaces criados nesta instância aparecem aqui."
     }
   },
   "workspace_tasks": {

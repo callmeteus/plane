@@ -1,6 +1,6 @@
 {
   "workspace_settings": {
-    "label": "Configurações do espaço de trabalho",
+    "label": "Configurações do workspace",
     "page_label": "{workspace} - Configurações gerais",
     "key_created": "Chave criada",
     "copy_key": "Copie e salve esta chave secreta no Páginas do Plane. Você não pode ver esta chave depois de clicar em Fechar. Um arquivo CSV contendo a chave foi baixado.",
@@ -10,29 +10,29 @@
         "title": "Geral",
         "upload_logo": "Carregar logo",
         "edit_logo": "Editar logo",
-        "name": "Nome do espaço de trabalho",
+        "name": "Nome do workspace",
         "company_size": "Tamanho da empresa",
-        "url": "URL do espaço de trabalho",
-        "workspace_timezone": "Fuso horário do espaço de trabalho",
-        "update_workspace": "Atualizar espaço de trabalho",
-        "delete_workspace": "Excluir este espaço de trabalho",
-        "delete_workspace_description": "Ao excluir um espaço de trabalho, todos os dados e recursos dentro desse espaço de trabalho serão permanentemente removidos e não poderão ser recuperados.",
-        "delete_btn": "Excluir este espaço de trabalho",
+        "url": "URL do workspace",
+        "workspace_timezone": "Fuso horário do workspace",
+        "update_workspace": "Atualizar workspace",
+        "delete_workspace": "Excluir este workspace",
+        "delete_workspace_description": "Ao excluir um workspace, todos os dados e recursos dentro desse workspace serão permanentemente removidos e não poderão ser recuperados.",
+        "delete_btn": "Excluir este workspace",
         "delete_modal": {
-          "title": "Tem certeza de que deseja excluir este espaço de trabalho?",
+          "title": "Tem certeza de que deseja excluir este workspace?",
           "description": "Você tem uma avaliação ativa para um de nossos planos pagos. Cancele-o primeiro para prosseguir.",
           "dismiss": "Dispensar",
           "cancel": "Cancelar avaliação",
-          "success_title": "Espaço de trabalho excluído.",
+          "success_title": "Workspace excluído.",
           "success_message": "Em breve, você irá para a página do seu perfil.",
           "error_title": "Isso não funcionou.",
           "error_message": "Tente novamente, por favor.",
-          "confirm_description": "Você está prestes a excluir o espaço de trabalho {workspaceName}. Você perderá o acesso a todos os dados de trabalho deste espaço, e eles não poderão ser restaurados."
+          "confirm_description": "Você está prestes a excluir o workspace {workspaceName}. Você perderá o acesso a todos os dados de trabalho deste espaço, e eles não poderão ser restaurados."
         },
         "errors": {
           "name": {
             "required": "O nome é obrigatório",
-            "max_length": "O nome do espaço de trabalho não deve exceder 80 caracteres"
+            "max_length": "O nome do workspace não deve exceder 80 caracteres"
           },
           "company_size": {
             "required": "O tamanho da empresa é obrigatório",
@@ -45,7 +45,7 @@
         "add_member": "Adicionar membro",
         "pending_invites": "Convites pendentes",
         "invitations_sent_successfully": "Convites enviados com sucesso",
-        "leave_confirmation": "Tem certeza de que deseja sair do espaço de trabalho? Você não terá mais acesso a este espaço de trabalho. Esta ação não pode ser desfeita.",
+        "leave_confirmation": "Tem certeza de que deseja sair do workspace? Você não terá mais acesso a este workspace. Esta ação não pode ser desfeita.",
         "details": {
           "full_name": "Nome completo",
           "display_name": "Nome de exibição",
@@ -56,7 +56,7 @@
         },
         "modal": {
           "title": "Convidar pessoas para colaborar",
-          "description": "Convide pessoas para colaborar em seu espaço de trabalho.",
+          "description": "Convide pessoas para colaborar em seu workspace.",
           "button": "Enviar convites",
           "button_loading": "Enviando convites",
           "placeholder": "nome@empresa.com",
@@ -65,9 +65,9 @@
             "invalid": "E-mail inválido"
           }
         },
-        "leave_input_label": "Digite o nome deste espaço de trabalho para continuar.",
-        "description": "Gerencie o acesso a este espaço de trabalho.",
-        "leave_title": "Sair do espaço de trabalho?"
+        "leave_input_label": "Digite o nome deste workspace para continuar.",
+        "description": "Gerencie o acesso a este workspace.",
+        "leave_title": "Sair do workspace?"
       },
       "teams": {
         "title": "Times",
@@ -359,7 +359,7 @@
       "relations": {
         "title": "Relações",
         "heading": "Relações",
-        "description": "Crie e gerencie tipos de relação que conectam itens de trabalho em todo o seu espaço de trabalho."
+        "description": "Crie e gerencie tipos de relação que conectam itens de trabalho em todo o seu workspace."
       },
       "cancel_trial": {
         "title": "Cancele seu período de teste primeiro.",
@@ -533,7 +533,7 @@
         "app_consent_no_access_title": "Solicitação para instalar",
         "app_consent_no_access_description": "Este aplicativo só pode ser instalado depois que um administrador do workspace o instalar. Entre em contato com o administrador do seu workspace para continuar.",
         "app_consent_unapproved_title": "Este aplicativo ainda não foi revisado ou aprovado pelo Plane.",
-        "app_consent_unapproved_description": "Certifique-se de confiar neste aplicativo antes de conectá-lo ao seu espaço de trabalho.",
+        "app_consent_unapproved_description": "Certifique-se de confiar neste aplicativo antes de conectá-lo ao seu workspace.",
         "go_to_app": "Ir para o aplicativo",
         "enable_app_mentions": "Ativar menções do aplicativo",
         "enable_app_mentions_tooltip": "Quando isso está ativado, os usuários podem mencionar ou atribuir Work Items a este aplicativo.",

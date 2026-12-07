@@ -593,7 +593,7 @@
       "create": {
         "success": {
           "title": "Item de trabalho recorrente criado",
-          "message": "{name}, o item de trabalho recorrente, agora está disponível no seu espaço de trabalho."
+          "message": "{name}, o item de trabalho recorrente, agora está disponível no seu workspace."
         },
         "error": {
           "title": "Não foi possível criar o item de trabalho recorrente desta vez.",
@@ -613,7 +613,7 @@
       "delete": {
         "success": {
           "title": "Item de trabalho recorrente excluído",
-          "message": "{name}, o item de trabalho recorrente, foi excluído do seu espaço de trabalho."
+          "message": "{name}, o item de trabalho recorrente, foi excluído do seu workspace."
         },
         "error": {
           "title": "Não foi possível excluir o item de trabalho recorrente.",

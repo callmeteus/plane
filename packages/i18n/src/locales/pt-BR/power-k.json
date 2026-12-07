@@ -72,11 +72,11 @@
       "create_cycle": "Novo ciclo",
       "create_module": "Novo módulo",
       "create_project": "Novo projeto",
-      "create_workspace": "Novo espaço de trabalho",
+      "create_workspace": "Novo workspace",
       "create_project_automation": "Nova automação"
     },
     "navigation_actions": {
-      "open_workspace": "Abrir um espaço de trabalho",
+      "open_workspace": "Abrir um workspace",
       "nav_home": "Ir para a página inicial",
       "nav_inbox": "Ir para a caixa de entrada",
       "nav_your_work": "Ir para seu trabalho",
@@ -87,11 +87,11 @@
       "nav_assigned_workspace_work_items": "Ir para itens de trabalho atribuídos",
       "nav_created_workspace_work_items": "Ir para itens de trabalho criados",
       "nav_subscribed_workspace_work_items": "Ir para itens de trabalho inscritos",
-      "nav_workspace_analytics": "Ir para análises do espaço de trabalho",
-      "nav_workspace_drafts": "Ir para rascunhos do espaço de trabalho",
-      "nav_workspace_archives": "Ir para arquivos do espaço de trabalho",
-      "open_workspace_setting": "Abrir uma configuração do espaço de trabalho",
-      "nav_workspace_settings": "Ir para configurações do espaço de trabalho",
+      "nav_workspace_analytics": "Ir para análises do workspace",
+      "nav_workspace_drafts": "Ir para rascunhos do workspace",
+      "nav_workspace_archives": "Ir para arquivos do workspace",
+      "open_workspace_setting": "Abrir uma configuração do workspace",
+      "nav_workspace_settings": "Ir para configurações do workspace",
       "nav_project_work_items": "Ir para itens de trabalho",
       "open_project_cycle": "Abrir um ciclo",
       "nav_project_cycles": "Ir para ciclos",
@@ -109,7 +109,7 @@
     },
     "account_actions": {
       "sign_out": "Sair",
-      "workspace_invites": "Convites do espaço de trabalho"
+      "workspace_invites": "Convites do workspace"
     },
     "miscellaneous_actions": {
       "toggle_app_sidebar": "Alternar barra lateral do aplicativo",
@@ -147,9 +147,9 @@
     },
     "page_placeholders": {
       "default": "Digite um comando ou pesquise",
-      "open_workspace": "Abrir um espaço de trabalho",
+      "open_workspace": "Abrir um workspace",
       "open_project": "Abrir um projeto",
-      "open_workspace_setting": "Abrir uma configuração do espaço de trabalho",
+      "open_workspace_setting": "Abrir uma configuração do workspace",
       "open_project_cycle": "Abrir um ciclo",
       "open_project_module": "Abrir um módulo",
       "open_project_view": "Abrir uma visualização do projeto",
@@ -174,7 +174,7 @@
       "go_to_advanced_search": "Ir para pesquisa avançada"
     },
     "footer": {
-      "workspace_level": "Nível do espaço de trabalho"
+      "workspace_level": "Nível do workspace"
     },
     "shortcuts_modal": {
       "search_placeholder": "Pesquisar atalhos do teclado",
