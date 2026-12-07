@@ -10,7 +10,13 @@ import Link from "next/link";
 // and the active row's action links) and propel's row builds its content from
 // `label`/`icon`/`trailing`, which cannot hold it.
 import { Menu } from "@base-ui/react/menu";
-import { MembersOutline, SettingsOutline, TickOutline, UserPlusOutline } from "@makeplane/propel/icons";
+import {
+  MembersOutline,
+  SettingsOutline,
+  TeamspacesOutline,
+  TickOutline,
+  UserPlusOutline,
+} from "@makeplane/propel/icons";
 import { Button } from "@makeplane/propel/elements/button";
 import { WorkspaceAvatar } from "@makeplane/propel/components/workspace-avatar";
 // plane imports
@@ -77,14 +83,14 @@ const SidebarDropdownItem = observer(function SidebarDropdownItem(props: TProps)
         </div>
       </Menu.Item>
       {isActiveWorkspace && (
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {[EUserPermissions.ADMIN, EUserPermissions.MEMBER].includes(workspace?.role) && (
             <Menu.Item
               render={
                 <Button
                   variant="secondary"
                   size="sm"
-                  stretch="auto"
+                  stretch="full"
                   render={<Link href={`/${workspace.slug}/settings`} />}
                 />
               }
@@ -100,7 +106,7 @@ const SidebarDropdownItem = observer(function SidebarDropdownItem(props: TProps)
                 <Button
                   variant="secondary"
                   size="sm"
-                  stretch="auto"
+                  stretch="full"
                   render={<Link href={`/${workspace.slug}/settings/members`} />}
                 />
               }
@@ -110,13 +116,29 @@ const SidebarDropdownItem = observer(function SidebarDropdownItem(props: TProps)
               {t("members")}
             </Menu.Item>
           )}
+          {[EUserPermissions.ADMIN, EUserPermissions.MEMBER].includes(workspace?.role) && (
+            <Menu.Item
+              render={
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  stretch="full"
+                  render={<Link href={`/${workspace.slug}/settings/teams`} />}
+                />
+              }
+              onClick={handleClose}
+            >
+              <TeamspacesOutline className="size-3.5 shrink-0" />
+              {t("workspace_settings.settings.teams.title")}
+            </Menu.Item>
+          )}
           {canInviteMembers && (
             <Menu.Item
               render={
                 <Button
                   variant="secondary"
                   size="sm"
-                  stretch="auto"
+                  stretch="full"
                   render={<Link href={`/${workspace.slug}/settings/members?invite=true`} />}
                 />
               }
