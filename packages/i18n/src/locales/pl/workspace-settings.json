@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Klucz tajny",
-          "message": "Wygeneruj token do logowania webhooka"
+          "message": "Wygeneruj token do logowania webhooka",
+          "regenerated_message": "Nowy klucz został pomyślnie wygenerowany ponownie.",
+          "view": "Wyświetl klucz tajny",
+          "copy": "Kopiuj klucz tajny"
         },
         "options": {
           "all": "Wysyłaj wszystko",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Błąd podczas kopiowania klucza."
           }
+        },
+        "empty_state": {
+          "title": "Brak webhooków",
+          "description": "Utwórz webhooki, aby otrzymywać aktualizacje w czasie rzeczywistym i automatyzować działania"
+        },
+        "events": {
+          "project_description": "Projekt został utworzony, zaktualizowany lub usunięty",
+          "cycle_description": "Cykl został utworzony, zaktualizowany lub usunięty",
+          "work_item_description": "Element pracy został utworzony, zaktualizowany, usunięty lub dodany do cyklu albo modułu",
+          "module_description": "Moduł został utworzony, zaktualizowany lub usunięty",
+          "work_item_comments_label": "Komentarze do elementów pracy",
+          "work_item_comments_description": "Komentarz został dodany, zaktualizowany lub usunięty"
+        },
+        "enable_webhook": "Włącz webhook",
+        "delete": {
+          "title": "Usuń webhook",
+          "confirmation": "Czy na pewno chcesz usunąć ten webhook? Przyszłe zdarzenia nie będą już wysyłane do tego webhooka. Tej operacji nie można cofnąć.",
+          "success_message": "Webhook został pomyślnie usunięty.",
+          "error_message": "Nie udało się usunąć webhooka. Proszę spróbować ponownie.",
+          "danger_zone": "Strefa zagrożenia",
+          "danger_description": "Po usunięciu webhooka nie można go przywrócić. Przyszłe zdarzenia nie będą już wysyłane do tego webhooka."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Ostatnie użycie"
         },
         "expired": "Wygasł",
-        "not_used_yet": "Jeszcze nieużywany"
+        "not_used_yet": "Jeszcze nieużywany",
+        "empty_state": {
+          "title": "Brak tokenów API",
+          "description": "Utwórz tokeny API, aby bezpiecznie i łatwo udostępniać dane zewnętrznym aplikacjom, zachowując kontrolę i bezpieczeństwo.",
+          "add_token": "Dodaj token"
+        },
+        "expiry": {
+          "one_week": "1 tydzień",
+          "one_month": "1 miesiąc",
+          "three_months": "3 miesiące",
+          "one_year": "1 rok",
+          "custom": "Niestandardowa",
+          "custom_date": "Niestandardowa data",
+          "set_placeholder": "Ustaw datę wygaśnięcia",
+          "set_date_placeholder": "Ustaw datę",
+          "required_error": "Proszę wybrać datę wygaśnięcia."
+        },
+        "copy_secret_key": "Kopiuj klucz tajny",
+        "expires_at": "Wygasa {date} o {time}"
       },
       "integrations": {
         "title": "Integracje",

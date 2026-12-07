@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Nessun risultato trovato",
       "clear_search": "Cancella ricerca",
-      "go_to_advanced_search": "Vai alla ricerca avanzata"
+      "go_to_advanced_search": "Vai alla ricerca avanzata",
+      "no_views_found": "Nessuna visualizzazione trovata",
+      "no_workspaces_found": "Nessun workspace trovato",
+      "no_modules_found": "Nessun modulo trovato",
+      "no_cycles_found": "Nessun ciclo trovato",
+      "no_labels_found": "Nessuna etichetta trovata",
+      "no_projects_found": "Nessun progetto trovato",
+      "no_settings_found": "Nessuna impostazione trovata",
+      "no_estimate_found": "Nessuna stima trovata"
     },
     "footer": {
       "workspace_level": "Livello dello spazio di lavoro"
@@ -193,6 +201,13 @@
       "preferences": "Preferenze",
       "help": "Aiuto"
     },
-    "commands_search_placeholder": "Cerca comandi..."
+    "commands_search_placeholder": "Cerca comandi...",
+    "toasts": {
+      "theme_updated": "Tema aggiornato",
+      "generic_error": "Si è verificato un errore",
+      "module_update_error": "Impossibile aggiornare il modulo. Riprovi.",
+      "epic_update_error": "Impossibile aggiornare l'Epic. Riprovi.",
+      "work_item_update_error": "Impossibile aggiornare l'elemento di lavoro. Riprovi."
+    }
   }
 }

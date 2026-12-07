@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "結果が見つかりません",
       "clear_search": "検索をクリア",
-      "go_to_advanced_search": "詳細検索に移動"
+      "go_to_advanced_search": "詳細検索に移動",
+      "no_views_found": "ビューが見つかりません",
+      "no_workspaces_found": "ワークスペースが見つかりません",
+      "no_modules_found": "モジュールが見つかりません",
+      "no_cycles_found": "サイクルが見つかりません",
+      "no_labels_found": "ラベルが見つかりません",
+      "no_projects_found": "プロジェクトが見つかりません",
+      "no_settings_found": "設定が見つかりません",
+      "no_estimate_found": "見積もりが見つかりません"
     },
     "footer": {
       "workspace_level": "ワークスペースレベル"
@@ -193,6 +201,13 @@
       "preferences": "環境設定",
       "help": "ヘルプ"
     },
-    "commands_search_placeholder": "コマンドを検索..."
+    "commands_search_placeholder": "コマンドを検索...",
+    "toasts": {
+      "theme_updated": "テーマを更新しました",
+      "generic_error": "エラーが発生しました",
+      "module_update_error": "モジュールを更新できませんでした。もう一度お試しください。",
+      "epic_update_error": "エピックを更新できませんでした。もう一度お試しください。",
+      "work_item_update_error": "作業項目を更新できませんでした。もう一度お試しください。"
+    }
   }
 }

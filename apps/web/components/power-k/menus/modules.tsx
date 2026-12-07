@@ -7,6 +7,7 @@
 import React from "react";
 import { observer } from "mobx-react";
 // plane imports
+import { useTranslation } from "@plane/i18n";
 import { ModuleStatusIcon } from "@plane/blocks/icons";
 import type { IModule } from "@plane/types";
 // local imports
@@ -19,6 +20,7 @@ type Props = {
 };
 
 export const PowerKModulesMenu = observer(function PowerKModulesMenu({ modules, onSelect, value }: Props) {
+  const { t } = useTranslation();
   return (
     <PowerKMenuBuilder
       items={modules}
@@ -28,7 +30,7 @@ export const PowerKModulesMenu = observer(function PowerKModulesMenu({ modules, 
       getLabel={(module) => module.name}
       isSelected={(module) => !!value?.includes(module.id)}
       onSelect={onSelect}
-      emptyText="No modules found"
+      emptyText={t("power_k.search_menu.no_modules_found")}
     />
   );
 });

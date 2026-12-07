@@ -735,7 +735,40 @@
     },
     "locked": "Vergrendeld",
     "leave_confirmation": "Deze pagina verlaten? Niet-opgeslagen wijzigingen gaan verloren.",
-    "leave_bulk_selection_confirmation": "Deze pagina verlaten? De huidige selectie voor de bulkbewerking gaat verloren."
+    "leave_bulk_selection_confirmation": "Deze pagina verlaten? De huidige selectie voor de bulkbewerking gaat verloren.",
+    "latest_feature": {
+      "text": "Pagina's hebben een opfrisbeurt gekregen! Schrijf wat u wilt en gebruik Galileo om op weg te helpen.",
+      "image_alt": "Plane – Werkitems"
+    },
+    "learn_more": "Meer informatie",
+    "created_date": "Aanmaakdatum",
+    "only_completed_or_cancelled_modules_can_be_archived": "Alleen voltooide of geannuleerde modules kunnen worden gearchiveerd.",
+    "remove_filter": "Filter verwijderen",
+    "invalid_filter": "Ongeldig filter",
+    "invalid_filter_description": "Deze filtervoorwaarde is niet meer geldig. De eigenschap is mogelijk verwijderd of uw toegang ertoe is gewijzigd.",
+    "all_filters_applied": "Alle filters zijn toegepast",
+    "filter_configuration_error": "Fout in filterconfiguratie",
+    "filter_not_configured_error": "Dit filter is niet correct geconfigureerd en kan niet worden toegepast",
+    "exported_by": "Geëxporteerd door",
+    "exported_on": "Geëxporteerd op",
+    "exported_projects": "Geëxporteerde projecten",
+    "exported_projects_count": "{count, plural, one {# project} other {# projecten}}",
+    "all_projects": "Alle projecten",
+    "three_plus_projects": "3+ projecten",
+    "add_property": "Eigenschap toevoegen",
+    "group_by_label": "Groeperen op",
+    "add_metric": "Metriek toevoegen",
+    "no_value": "Geen waarde",
+    "completion_percentage": "Voltooiingspercentage",
+    "not_started": "Nog niet gestart",
+    "working_on": "In uitvoering",
+    "please_select_a_date": "Selecteer een datum.",
+    "please_select_a_time": "Selecteer een tijd.",
+    "edit_label": "Label bewerken",
+    "delete_label": "Label verwijderen",
+    "remove_from_group": "Uit groep verwijderen",
+    "label_could_not_be_deleted": "Het label kon niet worden verwijderd. Probeer het opnieuw.",
+    "delete_label_title": "Label verwijderen"
   },
   "chart": {
     "x_axis": "X-as",
@@ -919,5 +952,6 @@
     "ideal_label": "Ideaal {title}",
     "x_axis_label": "Datum",
     "y_axis_label": "Voltooiing"
-  }
+  },
+  "account_deactivated_successfully": "Account is gedeactiveerd."
 }

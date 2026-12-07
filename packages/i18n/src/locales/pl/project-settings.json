@@ -219,7 +219,17 @@
       },
       "switch": "Przełącz system szacowania",
       "current": "Obecny system szacowania",
-      "select": "Wybierz system szacowania"
+      "select": "Wybierz system szacowania",
+      "list_title": "Lista szacunków",
+      "archived_title": "Zarchiwizowane szacunki",
+      "toggle_aria_label": "Przełącz szacunki",
+      "delete": {
+        "success_title": "Szacunek został usunięty",
+        "success_message": "Szacunek został usunięty z projektu.",
+        "error_message": "Nie udało się usunąć szacunku. Proszę spróbować ponownie.",
+        "title": "Usuń system szacunków",
+        "button": "Usuń szacunek"
+      }
     },
     "automations": {
       "label": "Automatyzacja",

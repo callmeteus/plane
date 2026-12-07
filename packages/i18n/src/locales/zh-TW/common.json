@@ -735,7 +735,40 @@
     },
     "locked": "已鎖定",
     "leave_confirmation": "確定要離開頁面嗎？未儲存的變更將會遺失。",
-    "leave_bulk_selection_confirmation": "確定要離開頁面嗎？目前的批次操作選取內容將會遺失。"
+    "leave_bulk_selection_confirmation": "確定要離開頁面嗎？目前的批次操作選取內容將會遺失。",
+    "latest_feature": {
+      "text": "頁面煥然一新！隨心書寫，並借助 Galileo 快速開始。",
+      "image_alt": "Plane 工作事項"
+    },
+    "learn_more": "瞭解更多",
+    "created_date": "建立日期",
+    "only_completed_or_cancelled_modules_can_be_archived": "只有已完成或已取消的模組才能封存。",
+    "remove_filter": "移除篩選器",
+    "invalid_filter": "無效的篩選器",
+    "invalid_filter_description": "此篩選條件已失效。該屬性可能已被刪除，或您對它的存取權限可能已變更。",
+    "all_filters_applied": "已套用所有篩選器",
+    "filter_configuration_error": "篩選器設定錯誤",
+    "filter_not_configured_error": "此篩選器設定不正確，無法套用",
+    "exported_by": "匯出者",
+    "exported_on": "匯出時間",
+    "exported_projects": "已匯出的專案",
+    "exported_projects_count": "{count, plural, one {# 個專案} other {# 個專案}}",
+    "all_projects": "所有專案",
+    "three_plus_projects": "3 個以上專案",
+    "add_property": "新增屬性",
+    "group_by_label": "分組依據",
+    "add_metric": "新增指標",
+    "no_value": "無值",
+    "completion_percentage": "完成百分比",
+    "not_started": "尚未開始",
+    "working_on": "進行中",
+    "please_select_a_date": "請選擇日期。",
+    "please_select_a_time": "請選擇時間。",
+    "edit_label": "編輯標籤",
+    "delete_label": "刪除標籤",
+    "remove_from_group": "從群組中移除",
+    "label_could_not_be_deleted": "無法刪除標籤，請再試一次。",
+    "delete_label_title": "刪除標籤"
   },
   "chart": {
     "x_axis": "X 軸",
@@ -919,5 +952,6 @@
     "ideal_label": "理想{title}",
     "x_axis_label": "日期",
     "y_axis_label": "完成度"
-  }
+  },
+  "account_deactivated_successfully": "帳戶已成功停用。"
 }

@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Gizli anahtar",
-          "message": "Webhook payload'ında oturum açmak için bir token oluşturun"
+          "message": "Webhook payload'ında oturum açmak için bir token oluşturun",
+          "regenerated_message": "Yeni anahtar başarıyla yeniden oluşturuldu.",
+          "view": "Gizli anahtarı göster",
+          "copy": "Gizli anahtarı kopyala"
         },
         "options": {
           "all": "Her şeyi gönder",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Gizli anahtar kopyalanırken hata oluştu."
           }
+        },
+        "empty_state": {
+          "title": "Webhook yok",
+          "description": "Gerçek zamanlı güncellemeleri almak ve eylemleri otomatikleştirmek için webhook'lar oluşturun"
+        },
+        "events": {
+          "project_description": "Proje oluşturuldu, güncellendi veya silindi",
+          "cycle_description": "Döngü oluşturuldu, güncellendi veya silindi",
+          "work_item_description": "İş öğesi oluşturuldu, güncellendi, silindi veya bir döngüye ya da modüle eklendi",
+          "module_description": "Modül oluşturuldu, güncellendi veya silindi",
+          "work_item_comments_label": "İş öğesi yorumları",
+          "work_item_comments_description": "Yorum gönderildi, güncellendi veya silindi"
+        },
+        "enable_webhook": "Webhook'u etkinleştir",
+        "delete": {
+          "title": "Webhook'u sil",
+          "confirmation": "Bu webhook'u silmek istediğinizden emin misiniz? Gelecekteki olaylar bu webhook'a gönderilmeyecek. Bu işlem geri alınamaz.",
+          "success_message": "Webhook başarıyla silindi.",
+          "error_message": "Webhook silinemedi. Lütfen tekrar deneyin.",
+          "danger_zone": "Tehlikeli bölge",
+          "danger_description": "Webhook silindikten sonra geri yüklenemez. Gelecekteki olaylar bu webhook'a gönderilmeyecek."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Son kullanım"
         },
         "expired": "Süresi doldu",
-        "not_used_yet": "Henüz kullanılmadı"
+        "not_used_yet": "Henüz kullanılmadı",
+        "empty_state": {
+          "title": "API token yok",
+          "description": "Harici uygulamalarla verileri güvenli ve kolay bir şekilde paylaşmak için API token'ları oluşturun. Denetim ve güvenlik korunur.",
+          "add_token": "Token ekle"
+        },
+        "expiry": {
+          "one_week": "1 hafta",
+          "one_month": "1 ay",
+          "three_months": "3 ay",
+          "one_year": "1 yıl",
+          "custom": "Özel",
+          "custom_date": "Özel tarih",
+          "set_placeholder": "Son kullanma tarihini ayarlayın",
+          "set_date_placeholder": "Tarih ayarlayın",
+          "required_error": "Lütfen bir son kullanma tarihi seçin."
+        },
+        "copy_secret_key": "Gizli anahtarı kopyala",
+        "expires_at": "{date} tarihinde {time} saatinde sona erer"
       },
       "integrations": {
         "title": "Entegrasyonlar",

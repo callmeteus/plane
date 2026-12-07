@@ -735,7 +735,40 @@
     },
     "locked": "Locked",
     "leave_confirmation": "Are you sure you want to leave? Changes you made may not be saved.",
-    "leave_bulk_selection_confirmation": "Are you sure you want to leave? Your current bulk operation selections will be lost."
+    "leave_bulk_selection_confirmation": "Are you sure you want to leave? Your current bulk operation selections will be lost.",
+    "latest_feature": {
+      "text": "Pages gets a facelift! Write anything and use Galileo to help you start.",
+      "image_alt": "Plane Work items"
+    },
+    "learn_more": "Learn more",
+    "created_date": "Created date",
+    "only_completed_or_cancelled_modules_can_be_archived": "Only completed or cancelled modules can be archived",
+    "remove_filter": "Remove filter",
+    "invalid_filter": "Invalid filter",
+    "invalid_filter_description": "This filter condition is no longer valid. The property may have been deleted or your access to it may have changed.",
+    "all_filters_applied": "All filters applied",
+    "filter_configuration_error": "Filter configuration error",
+    "filter_not_configured_error": "This filter is not properly configured and cannot be applied",
+    "exported_by": "Exported By",
+    "exported_on": "Exported On",
+    "exported_projects": "Exported projects",
+    "exported_projects_count": "{count, plural, one {# project} other {# projects}}",
+    "all_projects": "All projects",
+    "three_plus_projects": "3+ projects",
+    "add_property": "Add Property",
+    "group_by_label": "Group By",
+    "add_metric": "Add Metric",
+    "no_value": "No value",
+    "completion_percentage": "Completion percentage",
+    "not_started": "Not started",
+    "working_on": "Working on",
+    "please_select_a_date": "Please select a date",
+    "please_select_a_time": "Please select a time",
+    "edit_label": "Edit label",
+    "delete_label": "Delete label",
+    "remove_from_group": "Remove from group",
+    "label_could_not_be_deleted": "Label could not be deleted. Please try again.",
+    "delete_label_title": "Delete Label"
   },
   "chart": {
     "x_axis": "X-axis",
@@ -919,5 +952,6 @@
     "ideal_label": "Ideal {title}",
     "x_axis_label": "Date",
     "y_axis_label": "Completion"
-  }
+  },
+  "account_deactivated_successfully": "Account deactivated successfully."
 }

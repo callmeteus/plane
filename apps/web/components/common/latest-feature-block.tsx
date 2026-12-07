@@ -8,20 +8,23 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 // icons
 import { ThoughtsOutline } from "@makeplane/propel/icons";
+import { useTranslation } from "@plane/i18n";
 // images
 import latestFeatures from "@/app/assets/onboarding/onboarding-pages.webp?url";
 
 export function LatestFeatureBlock() {
   const { resolvedTheme } = useTheme();
+  // translation
+  const { t } = useTranslation();
 
   return (
     <>
       <div className="mx-auto mt-16 flex rounded-[3.5px] border border-subtle bg-surface-1 py-2 sm:w-96">
         <ThoughtsOutline className="mx-3 mr-2 h-7 w-7" />
         <p className="text-left text-body-xs-regular text-primary">
-          Pages gets a facelift! Write anything and use Galileo to help you start.{" "}
+          {t("common.latest_feature.text")}{" "}
           <Link href="https://plane.so/changelog" target="_blank" rel="noopener noreferrer">
-            <span className="text-body-xs-medium underline hover:cursor-pointer">Learn more</span>
+            <span className="text-body-xs-medium underline hover:cursor-pointer">{t("common.learn_more")}</span>
           </Link>
         </p>
       </div>
@@ -33,7 +36,7 @@ export function LatestFeatureBlock() {
         <div className="h-[90%]">
           <img
             src={latestFeatures}
-            alt="Plane Work items"
+            alt={t("common.latest_feature.image_alt")}
             className={`-mt-2 ml-10 h-full rounded-md ${resolvedTheme === "dark" ? "bg-surface-1" : "bg-layer-2"}`}
           />
         </div>

@@ -54,6 +54,17 @@
         "title": "便利貼未移除",
         "message": "無法移除便利貼"
       }
+    },
+    "click_to_type_here": "點擊此處開始輸入",
+    "colors": {
+      "gray": "灰色",
+      "peach": "桃色",
+      "pink": "粉紅色",
+      "orange": "橘色",
+      "green": "綠色",
+      "light_blue": "淺藍色",
+      "dark_blue": "深藍色",
+      "purple": "紫色"
     }
   }
 }

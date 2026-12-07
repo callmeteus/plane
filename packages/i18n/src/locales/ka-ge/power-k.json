@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "No results found",
       "clear_search": "Clear search",
-      "go_to_advanced_search": "Go to advanced search"
+      "go_to_advanced_search": "Go to advanced search",
+      "no_views_found": "ხედები ვერ მოიძებნა",
+      "no_workspaces_found": "სამუშაო სივრცეები ვერ მოიძებნა",
+      "no_modules_found": "მოდულები ვერ მოიძებნა",
+      "no_cycles_found": "ციკლები ვერ მოიძებნა",
+      "no_labels_found": "ეტიკეტები ვერ მოიძებნა",
+      "no_projects_found": "პროექტები ვერ მოიძებნა",
+      "no_settings_found": "პარამეტრები ვერ მოიძებნა",
+      "no_estimate_found": "შეფასება ვერ მოიძებნა"
     },
     "footer": {
       "workspace_level": "Workspace level"
@@ -193,6 +201,13 @@
       "preferences": "Preferences",
       "help": "Help"
     },
-    "commands_search_placeholder": "ბრძანებების ძიება..."
+    "commands_search_placeholder": "ბრძანებების ძიება...",
+    "toasts": {
+      "theme_updated": "თემა განახლდა",
+      "generic_error": "მოხდა შეცდომა",
+      "module_update_error": "მოდულის განახლება ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.",
+      "epic_update_error": "ეპიკის განახლება ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.",
+      "work_item_update_error": "სამუშაო ელემენტის განახლება ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა."
+    }
   }
 }

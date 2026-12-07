@@ -735,7 +735,40 @@
     },
     "locked": "Заблокировано",
     "leave_confirmation": "Покинуть страницу? Несохраненные изменения будут потеряны.",
-    "leave_bulk_selection_confirmation": "Покинуть страницу? Текущий выбор для массовой операции будет потерян."
+    "leave_bulk_selection_confirmation": "Покинуть страницу? Текущий выбор для массовой операции будет потерян.",
+    "latest_feature": {
+      "text": "Страницы обновились! Пишите что угодно и используйте Galileo, чтобы начать.",
+      "image_alt": "Plane — рабочие элементы"
+    },
+    "learn_more": "Подробнее",
+    "created_date": "Дата создания",
+    "only_completed_or_cancelled_modules_can_be_archived": "В архив можно переместить только завершённые или отменённые модули.",
+    "remove_filter": "Удалить фильтр",
+    "invalid_filter": "Недействительный фильтр",
+    "invalid_filter_description": "Это условие фильтра больше не действует. Свойство могло быть удалено или ваш доступ к нему мог измениться.",
+    "all_filters_applied": "Все фильтры применены",
+    "filter_configuration_error": "Ошибка настройки фильтра",
+    "filter_not_configured_error": "Этот фильтр настроен неправильно и не может быть применён",
+    "exported_by": "Экспортировал",
+    "exported_on": "Дата экспорта",
+    "exported_projects": "Экспортированные проекты",
+    "exported_projects_count": "{count, plural, one {# проект} few {# проекта} many {# проектов} other {# проекта}}",
+    "all_projects": "Все проекты",
+    "three_plus_projects": "3+ проекта",
+    "add_property": "Добавить свойство",
+    "group_by_label": "Группировать по",
+    "add_metric": "Добавить метрику",
+    "no_value": "Нет значения",
+    "completion_percentage": "Процент выполнения",
+    "not_started": "Не начато",
+    "working_on": "В работе",
+    "please_select_a_date": "Выберите дату.",
+    "please_select_a_time": "Выберите время.",
+    "edit_label": "Изменить метку",
+    "delete_label": "Удалить метку",
+    "remove_from_group": "Убрать из группы",
+    "label_could_not_be_deleted": "Не удалось удалить метку. Попробуйте ещё раз.",
+    "delete_label_title": "Удаление метки"
   },
   "chart": {
     "x_axis": "Ось X",
@@ -919,5 +952,6 @@
     "ideal_label": "Идеал {title}",
     "x_axis_label": "Дата",
     "y_axis_label": "Завершено"
-  }
+  },
+  "account_deactivated_successfully": "Аккаунт деактивирован."
 }

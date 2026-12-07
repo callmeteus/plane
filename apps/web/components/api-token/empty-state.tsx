@@ -8,6 +8,7 @@ import React from "react";
 // ui
 import { Button } from "@makeplane/propel/components/button";
 // assets
+import { useTranslation } from "@plane/i18n";
 import emptyApiTokens from "@/app/assets/empty-state/api-token.svg?url";
 
 type Props = {
@@ -16,6 +17,7 @@ type Props = {
 
 export function ApiTokenEmptyState(props: Props) {
   const { onClick } = props;
+  const { t } = useTranslation();
 
   return (
     <div
@@ -23,11 +25,19 @@ export function ApiTokenEmptyState(props: Props) {
     >
       <div className="flex w-full flex-col items-center text-center">
         <img src={emptyApiTokens} className="w-52 object-contain sm:w-60" alt="empty" />
-        <h6 className="mt-6 mb-3 text-h5-semibold sm:mt-8">No API tokens</h6>
+        <h6 className="mt-6 mb-3 text-h5-semibold sm:mt-8">
+          {t("workspace_settings.settings.api_tokens.empty_state.title")}
+        </h6>
         <p className="mb-7 text-tertiary sm:mb-8">
-          Create API tokens for safe and easy data sharing with external apps, maintaining control and security.
+          {t("workspace_settings.settings.api_tokens.empty_state.description")}
         </p>
-        <Button variant="primary" size="sm" stretch="auto" label="Add token" onClick={onClick} />
+        <Button
+          variant="primary"
+          size="sm"
+          stretch="auto"
+          label={t("workspace_settings.settings.api_tokens.empty_state.add_token")}
+          onClick={onClick}
+        />
       </div>
     </div>
   );

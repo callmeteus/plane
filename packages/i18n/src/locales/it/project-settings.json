@@ -219,7 +219,17 @@
       },
       "switch": "Cambia sistema di stime",
       "current": "Sistema di stime attuale",
-      "select": "Seleziona un sistema di stime"
+      "select": "Seleziona un sistema di stime",
+      "list_title": "Elenco delle stime",
+      "archived_title": "Stime archiviate",
+      "toggle_aria_label": "Attiva o disattiva le stime",
+      "delete": {
+        "success_title": "Stima eliminata",
+        "success_message": "La stima è stata rimossa dal progetto.",
+        "error_message": "Impossibile eliminare la stima. Riprovi.",
+        "title": "Elimina sistema di stima",
+        "button": "Elimina stima"
+      }
     },
     "automations": {
       "label": "Automatizzazioni",

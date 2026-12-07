@@ -735,7 +735,40 @@
     },
     "locked": "已锁定",
     "leave_confirmation": "确定要离开页面吗？未保存的更改将会丢失。",
-    "leave_bulk_selection_confirmation": "确定要离开页面吗？当前的批量操作选择将会丢失。"
+    "leave_bulk_selection_confirmation": "确定要离开页面吗？当前的批量操作选择将会丢失。",
+    "latest_feature": {
+      "text": "页面焕新啦！随心书写，并借助 Galileo 快速开始。",
+      "image_alt": "Plane 工作项"
+    },
+    "learn_more": "了解更多",
+    "created_date": "创建日期",
+    "only_completed_or_cancelled_modules_can_be_archived": "只有已完成或已取消的模块才能归档。",
+    "remove_filter": "移除筛选器",
+    "invalid_filter": "无效筛选器",
+    "invalid_filter_description": "此筛选条件已失效。该属性可能已被删除，或您对它的访问权限可能已变更。",
+    "all_filters_applied": "已应用所有筛选器",
+    "filter_configuration_error": "筛选器配置错误",
+    "filter_not_configured_error": "此筛选器配置不正确，无法应用",
+    "exported_by": "导出者",
+    "exported_on": "导出时间",
+    "exported_projects": "已导出的项目",
+    "exported_projects_count": "{count, plural, one {# 个项目} other {# 个项目}}",
+    "all_projects": "全部项目",
+    "three_plus_projects": "3 个以上项目",
+    "add_property": "添加属性",
+    "group_by_label": "分组依据",
+    "add_metric": "添加指标",
+    "no_value": "无值",
+    "completion_percentage": "完成百分比",
+    "not_started": "未开始",
+    "working_on": "进行中",
+    "please_select_a_date": "请选择日期。",
+    "please_select_a_time": "请选择时间。",
+    "edit_label": "编辑标签",
+    "delete_label": "删除标签",
+    "remove_from_group": "从分组中移除",
+    "label_could_not_be_deleted": "无法删除标签，请重试。",
+    "delete_label_title": "删除标签"
   },
   "chart": {
     "x_axis": "X轴",
@@ -919,5 +952,6 @@
     "ideal_label": "理想{title}",
     "x_axis_label": "日期",
     "y_axis_label": "完成情况"
-  }
+  },
+  "account_deactivated_successfully": "账号已成功停用。"
 }

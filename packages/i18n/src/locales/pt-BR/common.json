@@ -735,7 +735,40 @@
     },
     "locked": "Bloqueado",
     "leave_confirmation": "Tem certeza de que deseja sair da página? As alterações não salvas serão perdidas.",
-    "leave_bulk_selection_confirmation": "Tem certeza de que deseja sair da página? A seleção atual da operação em massa será perdida."
+    "leave_bulk_selection_confirmation": "Tem certeza de que deseja sair da página? A seleção atual da operação em massa será perdida.",
+    "latest_feature": {
+      "text": "As páginas ganharam um novo visual! Escreva o que quiser e use o Galileo para começar.",
+      "image_alt": "Plane – Itens de trabalho"
+    },
+    "learn_more": "Saiba mais",
+    "created_date": "Data de criação",
+    "only_completed_or_cancelled_modules_can_be_archived": "Somente módulos concluídos ou cancelados podem ser arquivados.",
+    "remove_filter": "Remover filtro",
+    "invalid_filter": "Filtro inválido",
+    "invalid_filter_description": "Esta condição de filtro não é mais válida. A propriedade pode ter sido excluída ou seu acesso a ela pode ter sido alterado.",
+    "all_filters_applied": "Todos os filtros aplicados",
+    "filter_configuration_error": "Erro de configuração do filtro",
+    "filter_not_configured_error": "Este filtro não está configurado corretamente e não pode ser aplicado",
+    "exported_by": "Exportado por",
+    "exported_on": "Exportado em",
+    "exported_projects": "Projetos exportados",
+    "exported_projects_count": "{count, plural, one {# projeto} many {# projetos} other {# projetos}}",
+    "all_projects": "Todos os projetos",
+    "three_plus_projects": "3+ projetos",
+    "add_property": "Adicionar propriedade",
+    "group_by_label": "Agrupar por",
+    "add_metric": "Adicionar métrica",
+    "no_value": "Sem valor",
+    "completion_percentage": "Percentual de conclusão",
+    "not_started": "Não iniciado",
+    "working_on": "Em andamento",
+    "please_select_a_date": "Selecione uma data.",
+    "please_select_a_time": "Selecione um horário.",
+    "edit_label": "Editar etiqueta",
+    "delete_label": "Excluir etiqueta",
+    "remove_from_group": "Remover do grupo",
+    "label_could_not_be_deleted": "Não foi possível excluir a etiqueta. Tente novamente.",
+    "delete_label_title": "Excluir etiqueta"
   },
   "chart": {
     "x_axis": "Eixo X",
@@ -919,5 +952,6 @@
     "ideal_label": "Ideal {title}",
     "x_axis_label": "Data",
     "y_axis_label": "Conclusão"
-  }
+  },
+  "account_deactivated_successfully": "Conta desativada com sucesso."
 }

@@ -278,7 +278,15 @@
       "created": "Weergave succesvol aangemaakt.",
       "create_error": "Weergave kon niet worden aangemaakt. Probeer het opnieuw.",
       "updated": "Weergave succesvol bijgewerkt.",
-      "update_error": "Weergave kon niet worden bijgewerkt. Probeer het opnieuw."
+      "update_error": "Weergave kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "deleted_success": "Weergave verwijderd.",
+      "could_not_be_deleted": "De weergave kon niet worden verwijderd. Probeer het opnieuw.",
+      "create_failed": "De weergave kon niet worden aangemaakt. Probeer het opnieuw.",
+      "update_failed": "De weergave kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "view_not_found_title": "We konden de weergave niet vinden",
+      "view_not_found_message": "De weergave die u probeert bij te werken, bestaat niet.",
+      "filters_updated": "Uw weergave is bijgewerkt.",
+      "filters_update_error": "Uw weergave kon niet worden bijgewerkt. Probeer het opnieuw."
     }
   },
   "workspace_draft_issues": {

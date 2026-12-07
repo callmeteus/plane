@@ -54,6 +54,17 @@
         "title": "Post-it non supprimé",
         "message": "Le post-it n’a pas pu être supprimé"
       }
+    },
+    "click_to_type_here": "Cliquez pour écrire ici",
+    "colors": {
+      "gray": "Gris",
+      "peach": "Pêche",
+      "pink": "Rose",
+      "orange": "Orange",
+      "green": "Vert",
+      "light_blue": "Bleu clair",
+      "dark_blue": "Bleu foncé",
+      "purple": "Violet"
     }
   }
 }

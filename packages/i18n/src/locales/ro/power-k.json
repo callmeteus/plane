@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Niciun rezultat găsit",
       "clear_search": "Șterge căutarea",
-      "go_to_advanced_search": "Mergi la căutarea avansată"
+      "go_to_advanced_search": "Mergi la căutarea avansată",
+      "no_views_found": "Nu s-au găsit perspective",
+      "no_workspaces_found": "Nu s-au găsit workspace-uri",
+      "no_modules_found": "Nu s-au găsit module",
+      "no_cycles_found": "Nu s-au găsit cicluri",
+      "no_labels_found": "Nu s-au găsit etichete",
+      "no_projects_found": "Nu s-au găsit proiecte",
+      "no_settings_found": "Nu s-au găsit setări",
+      "no_estimate_found": "Nu s-a găsit nicio estimare"
     },
     "footer": {
       "workspace_level": "La nivel de spațiu de lucru"
@@ -193,6 +201,13 @@
       "preferences": "Preferințe",
       "help": "Ajutor"
     },
-    "commands_search_placeholder": "Căutați comenzi..."
+    "commands_search_placeholder": "Căutați comenzi...",
+    "toasts": {
+      "theme_updated": "Tema a fost actualizată",
+      "generic_error": "A apărut o eroare",
+      "module_update_error": "Modulul nu a putut fi actualizat. Încercați din nou.",
+      "epic_update_error": "Epicul nu a putut fi actualizat. Încercați din nou.",
+      "work_item_update_error": "Activitatea nu a putut fi actualizată. Încercați din nou."
+    }
   }
 }

@@ -278,7 +278,15 @@
       "created": "Vue créée avec succès.",
       "create_error": "La vue n'a pas pu être créée. Veuillez réessayer.",
       "updated": "Vue mise à jour avec succès.",
-      "update_error": "La vue n'a pas pu être mise à jour. Veuillez réessayer."
+      "update_error": "La vue n'a pas pu être mise à jour. Veuillez réessayer.",
+      "deleted_success": "Vue supprimée avec succès.",
+      "could_not_be_deleted": "La vue n'a pas pu être supprimée. Veuillez réessayer.",
+      "create_failed": "La vue n'a pas pu être créée. Veuillez réessayer.",
+      "update_failed": "La vue n'a pas pu être mise à jour. Veuillez réessayer.",
+      "view_not_found_title": "Impossible de trouver la vue",
+      "view_not_found_message": "La vue que vous essayez de mettre à jour n'existe pas.",
+      "filters_updated": "Votre vue a été mise à jour avec succès.",
+      "filters_update_error": "Votre vue n'a pas pu être mise à jour. Veuillez réessayer."
     }
   },
   "workspace_draft_issues": {

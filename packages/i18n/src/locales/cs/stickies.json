@@ -54,6 +54,17 @@
         "title": "Mazání selhalo",
         "message": "Poznámku nelze smazat"
       }
+    },
+    "click_to_type_here": "Klikněte a začněte psát",
+    "colors": {
+      "gray": "Šedá",
+      "peach": "Broskvová",
+      "pink": "Růžová",
+      "orange": "Oranžová",
+      "green": "Zelená",
+      "light_blue": "Světle modrá",
+      "dark_blue": "Tmavě modrá",
+      "purple": "Fialová"
     }
   }
 }

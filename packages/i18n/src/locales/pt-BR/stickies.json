@@ -54,6 +54,17 @@
         "title": "Anotação não removida",
         "message": "A anotação não pôde ser removida"
       }
+    },
+    "click_to_type_here": "Clique para digitar aqui",
+    "colors": {
+      "gray": "Cinza",
+      "peach": "Pêssego",
+      "pink": "Rosa",
+      "orange": "Laranja",
+      "green": "Verde",
+      "light_blue": "Azul-claro",
+      "dark_blue": "Azul-escuro",
+      "purple": "Roxo"
     }
   }
 }

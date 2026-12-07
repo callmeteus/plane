@@ -7,37 +7,39 @@
 import type { Control } from "react-hook-form";
 import { Controller } from "react-hook-form";
 import { CheckboxField } from "@makeplane/propel/components/checkbox-field";
+import { useTranslation } from "@plane/i18n";
 import type { IWebhook } from "@plane/types";
 
 export const INDIVIDUAL_WEBHOOK_OPTIONS: {
   key: keyof IWebhook;
-  label: string;
-  description: string;
+  /** Translation keys */
+  i18n_label: string;
+  i18n_description: string;
 }[] = [
   {
     key: "project",
-    label: "Projects",
-    description: "Project created, updated, or deleted",
+    i18n_label: "projects",
+    i18n_description: "workspace_settings.settings.webhooks.events.project_description",
   },
   {
     key: "cycle",
-    label: "Cycles",
-    description: "Cycle created, updated, or deleted",
+    i18n_label: "cycles",
+    i18n_description: "workspace_settings.settings.webhooks.events.cycle_description",
   },
   {
     key: "issue",
-    label: "Work items",
-    description: "Work item created, updated, deleted, added to a cycle or module",
+    i18n_label: "work_items",
+    i18n_description: "workspace_settings.settings.webhooks.events.work_item_description",
   },
   {
     key: "module",
-    label: "Modules",
-    description: "Module created, updated, or deleted",
+    i18n_label: "modules",
+    i18n_description: "workspace_settings.settings.webhooks.events.module_description",
   },
   {
     key: "issue_comment",
-    label: "Work item comments",
-    description: "Comment posted, updated, or deleted",
+    i18n_label: "workspace_settings.settings.webhooks.events.work_item_comments_label",
+    i18n_description: "workspace_settings.settings.webhooks.events.work_item_comments_description",
   },
 ];
 
@@ -46,6 +48,7 @@ type Props = {
 };
 
 export function WebhookIndividualEventOptions({ control }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="grid grid-cols-1 gap-x-4 gap-y-8 px-6 lg:grid-cols-2">
       {INDIVIDUAL_WEBHOOK_OPTIONS.map((option) => (
@@ -56,9 +59,9 @@ export function WebhookIndividualEventOptions({ control }: Props) {
           render={({ field: { onChange, value } }) => (
             <CheckboxField
               name={option.key}
-              label={option.label}
+              label={t(option.i18n_label)}
               size="lg"
-              description={option.description}
+              description={t(option.i18n_description)}
               stretch="full"
               checked={value === true}
               onCheckedChange={onChange}

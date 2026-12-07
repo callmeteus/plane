@@ -54,6 +54,17 @@
         "title": "Sticky не е премахнат",
         "message": "Sticky не можа да бъде премахнат"
       }
+    },
+    "click_to_type_here": "Кликнете, за да пишете тук",
+    "colors": {
+      "gray": "Сив",
+      "peach": "Праскова",
+      "pink": "Розов",
+      "orange": "Оранжев",
+      "green": "Зелен",
+      "light_blue": "Светлосин",
+      "dark_blue": "Тъмносин",
+      "purple": "Лилав"
     }
   }
 }

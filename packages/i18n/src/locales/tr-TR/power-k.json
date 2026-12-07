@@ -171,7 +171,15 @@
     "search_menu": {
       "no_results": "Sonuç bulunamadı",
       "clear_search": "Aramayı temizle",
-      "go_to_advanced_search": "Gelişmiş aramaya git"
+      "go_to_advanced_search": "Gelişmiş aramaya git",
+      "no_views_found": "Görünüm bulunamadı",
+      "no_workspaces_found": "Çalışma alanı bulunamadı",
+      "no_modules_found": "Modül bulunamadı",
+      "no_cycles_found": "Döngü bulunamadı",
+      "no_labels_found": "Etiket bulunamadı",
+      "no_projects_found": "Proje bulunamadı",
+      "no_settings_found": "Ayar bulunamadı",
+      "no_estimate_found": "Tahmin bulunamadı"
     },
     "footer": {
       "workspace_level": "Çalışma alanı seviyesi"
@@ -193,6 +201,13 @@
       "preferences": "Tercihler",
       "help": "Yardım"
     },
-    "commands_search_placeholder": "Komutları ara..."
+    "commands_search_placeholder": "Komutları ara...",
+    "toasts": {
+      "theme_updated": "Tema güncellendi",
+      "generic_error": "Bir hata oluştu",
+      "module_update_error": "Modül güncellenemedi. Lütfen tekrar deneyin.",
+      "epic_update_error": "Epik güncellenemedi. Lütfen tekrar deneyin.",
+      "work_item_update_error": "İş öğesi güncellenemedi. Lütfen tekrar deneyin."
+    }
   }
 }

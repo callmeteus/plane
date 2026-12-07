@@ -219,7 +219,17 @@
       },
       "switch": "Cambiar sistema de estimaciones",
       "current": "Sistema de estimaciones actual",
-      "select": "Seleccionar un sistema de estimaciones"
+      "select": "Seleccionar un sistema de estimaciones",
+      "list_title": "Lista de estimaciones",
+      "archived_title": "Estimaciones archivadas",
+      "toggle_aria_label": "Alternar estimaciones",
+      "delete": {
+        "success_title": "Estimación eliminada",
+        "success_message": "La estimación se ha quitado de su proyecto.",
+        "error_message": "No pudimos eliminar la estimación. Por favor, inténtelo de nuevo.",
+        "title": "Eliminar sistema de estimación",
+        "button": "Eliminar estimación"
+      }
     },
     "automations": {
       "label": "Automatizaciones",

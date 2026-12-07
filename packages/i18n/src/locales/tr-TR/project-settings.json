@@ -219,7 +219,17 @@
       },
       "switch": "Estimasyon sistemini değiştir",
       "current": "Mevcut estimasyon sistemi",
-      "select": "Estimasyon sistemi seç"
+      "select": "Estimasyon sistemi seç",
+      "list_title": "Tahmin listesi",
+      "archived_title": "Arşivlenmiş tahminler",
+      "toggle_aria_label": "Tahminleri aç/kapat",
+      "delete": {
+        "success_title": "Tahmin silindi",
+        "success_message": "Tahmin projenizden kaldırıldı.",
+        "error_message": "Tahmin silinemedi. Lütfen tekrar deneyin.",
+        "title": "Tahmin sistemini sil",
+        "button": "Tahmini sil"
+      }
     },
     "automations": {
       "label": "Otomasyonlar",

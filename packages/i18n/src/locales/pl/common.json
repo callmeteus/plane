@@ -735,7 +735,40 @@
     },
     "locked": "Zablokowane",
     "leave_confirmation": "Opuścić tę stronę? Niezapisane zmiany zostaną utracone.",
-    "leave_bulk_selection_confirmation": "Opuścić tę stronę? Bieżący wybór w operacji zbiorowej zostanie utracony."
+    "leave_bulk_selection_confirmation": "Opuścić tę stronę? Bieżący wybór w operacji zbiorowej zostanie utracony.",
+    "latest_feature": {
+      "text": "Strony zostały odświeżone! Można pisać, co się chce, i skorzystać z Galileo, aby zacząć.",
+      "image_alt": "Plane – Elementy pracy"
+    },
+    "learn_more": "Dowiedz się więcej",
+    "created_date": "Data utworzenia",
+    "only_completed_or_cancelled_modules_can_be_archived": "Archiwizować można tylko zakończone lub anulowane moduły.",
+    "remove_filter": "Usuń filtr",
+    "invalid_filter": "Nieprawidłowy filtr",
+    "invalid_filter_description": "Ten warunek filtra nie jest już prawidłowy. Właściwość mogła zostać usunięta lub dostęp do niej mógł się zmienić.",
+    "all_filters_applied": "Zastosowano wszystkie filtry",
+    "filter_configuration_error": "Błąd konfiguracji filtra",
+    "filter_not_configured_error": "Ten filtr nie jest poprawnie skonfigurowany i nie można go zastosować",
+    "exported_by": "Wyeksportowane przez",
+    "exported_on": "Wyeksportowano",
+    "exported_projects": "Wyeksportowane projekty",
+    "exported_projects_count": "{count, plural, one {# projekt} few {# projekty} many {# projektów} other {# projektu}}",
+    "all_projects": "Wszystkie projekty",
+    "three_plus_projects": "3+ projekty",
+    "add_property": "Dodaj właściwość",
+    "group_by_label": "Grupuj według",
+    "add_metric": "Dodaj metrykę",
+    "no_value": "Brak wartości",
+    "completion_percentage": "Procent ukończenia",
+    "not_started": "Nie rozpoczęto",
+    "working_on": "W trakcie",
+    "please_select_a_date": "Proszę wybrać datę.",
+    "please_select_a_time": "Proszę wybrać godzinę.",
+    "edit_label": "Edytuj etykietę",
+    "delete_label": "Usuń etykietę",
+    "remove_from_group": "Usuń z grupy",
+    "label_could_not_be_deleted": "Nie udało się usunąć etykiety. Proszę spróbować ponownie.",
+    "delete_label_title": "Usuń etykietę"
   },
   "chart": {
     "x_axis": "Oś X",
@@ -919,5 +952,6 @@
     "ideal_label": "Idealne {title}",
     "x_axis_label": "Data",
     "y_axis_label": "Ukończenie"
-  }
+  },
+  "account_deactivated_successfully": "Konto zostało dezaktywowane."
 }

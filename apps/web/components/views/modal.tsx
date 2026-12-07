@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { observer } from "mobx-react";
 // types
 import { setToast } from "@plane/blocks/toast";
@@ -29,6 +30,7 @@ type Props = {
 };
 
 export const CreateUpdateProjectViewModal = observer(function CreateUpdateProjectViewModal(props: Props) {
+  const { t } = useTranslation();
   const { data, isOpen, onClose, preLoadedData, workspaceSlug, projectId } = props;
   // router
   const router = useAppRouter();
@@ -51,13 +53,13 @@ export const CreateUpdateProjectViewModal = observer(function CreateUpdateProjec
       setToast({
         type: "success",
         title: "Success!",
-        message: "View created successfully.",
+        message: t("workspace_views.toasts.created"),
       });
     } catch (_error) {
       setToast({
         type: "error",
         title: "Error!",
-        message: "Failed to create view. Please try again.",
+        message: t("workspace_views.toasts.create_failed"),
       });
     }
   };
@@ -72,7 +74,7 @@ export const CreateUpdateProjectViewModal = observer(function CreateUpdateProjec
       setToast({
         type: "error",
         title: "Error!",
-        message: "Failed to update view. Please try again.",
+        message: t("workspace_views.toasts.update_failed"),
       });
     }
   };

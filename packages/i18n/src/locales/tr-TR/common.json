@@ -735,7 +735,40 @@
     },
     "locked": "Kilitli",
     "leave_confirmation": "Sayfadan ayrılmak istediğinizden emin misiniz? Kaydedilmemiş değişiklikleriniz kaybolacak.",
-    "leave_bulk_selection_confirmation": "Sayfadan ayrılmak istediğinizden emin misiniz? Toplu işlem için mevcut seçimler kaybolacak."
+    "leave_bulk_selection_confirmation": "Sayfadan ayrılmak istediğinizden emin misiniz? Toplu işlem için mevcut seçimler kaybolacak.",
+    "latest_feature": {
+      "text": "Sayfalar yeni bir görünüme kavuştu! İstediğinizi yazın ve başlamak için Galileo'yu kullanın.",
+      "image_alt": "Plane – İş öğeleri"
+    },
+    "learn_more": "Daha fazla bilgi",
+    "created_date": "Oluşturulma tarihi",
+    "only_completed_or_cancelled_modules_can_be_archived": "Yalnızca tamamlanmış veya iptal edilmiş modüller arşivlenebilir.",
+    "remove_filter": "Filtreyi kaldır",
+    "invalid_filter": "Geçersiz filtre",
+    "invalid_filter_description": "Bu filtre koşulu artık geçerli değil. Özellik silinmiş olabilir veya ona erişiminiz değişmiş olabilir.",
+    "all_filters_applied": "Tüm filtreler uygulandı",
+    "filter_configuration_error": "Filtre yapılandırma hatası",
+    "filter_not_configured_error": "Bu filtre doğru yapılandırılmamış ve uygulanamaz",
+    "exported_by": "Dışa aktaran",
+    "exported_on": "Dışa aktarma tarihi",
+    "exported_projects": "Dışa aktarılan projeler",
+    "exported_projects_count": "{count, plural, one {# proje} other {# proje}}",
+    "all_projects": "Tüm projeler",
+    "three_plus_projects": "3+ proje",
+    "add_property": "Özellik ekle",
+    "group_by_label": "Şuna göre grupla",
+    "add_metric": "Metrik ekle",
+    "no_value": "Değer yok",
+    "completion_percentage": "Tamamlanma yüzdesi",
+    "not_started": "Başlanmadı",
+    "working_on": "Üzerinde çalışılıyor",
+    "please_select_a_date": "Lütfen bir tarih seçin.",
+    "please_select_a_time": "Lütfen bir saat seçin.",
+    "edit_label": "Etiketi düzenle",
+    "delete_label": "Etiketi sil",
+    "remove_from_group": "Gruptan kaldır",
+    "label_could_not_be_deleted": "Etiket silinemedi. Lütfen tekrar deneyin.",
+    "delete_label_title": "Etiketi sil"
   },
   "chart": {
     "x_axis": "X ekseni",
@@ -919,5 +952,6 @@
     "ideal_label": "İdeal {title}",
     "x_axis_label": "Tarih",
     "y_axis_label": "Tamamlanma"
-  }
+  },
+  "account_deactivated_successfully": "Hesap başarıyla devre dışı bırakıldı."
 }

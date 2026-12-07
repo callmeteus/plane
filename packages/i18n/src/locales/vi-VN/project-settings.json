@@ -219,7 +219,17 @@
       },
       "switch": "Chuyển đổi hệ thống ước tính",
       "current": "Hệ thống ước tính hiện tại",
-      "select": "Chọn hệ thống ước tính"
+      "select": "Chọn hệ thống ước tính",
+      "list_title": "Danh sách ước lượng",
+      "archived_title": "Ước lượng đã lưu trữ",
+      "toggle_aria_label": "Bật/tắt ước lượng",
+      "delete": {
+        "success_title": "Đã xóa ước lượng",
+        "success_message": "Ước lượng đã được gỡ khỏi dự án của bạn.",
+        "error_message": "Không thể xóa ước lượng. Vui lòng thử lại.",
+        "title": "Xóa hệ thống ước lượng",
+        "button": "Xóa ước lượng"
+      }
     },
     "automations": {
       "label": "Tự động hóa",

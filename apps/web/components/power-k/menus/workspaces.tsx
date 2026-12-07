@@ -6,6 +6,7 @@
 
 import React from "react";
 // plane imports
+import { useTranslation } from "@plane/i18n";
 import { WorkspaceAvatar } from "@makeplane/propel/components/workspace-avatar";
 import type { IWorkspace } from "@plane/types";
 import { getFileURL } from "@plane/utils";
@@ -18,6 +19,7 @@ type Props = {
 };
 
 export function PowerKWorkspacesMenu({ workspaces, onSelect }: Props) {
+  const { t } = useTranslation();
   return (
     <PowerKMenuBuilder
       items={workspaces}
@@ -28,7 +30,7 @@ export function PowerKWorkspacesMenu({ workspaces, onSelect }: Props) {
       getValue={(workspace) => workspace.name}
       getLabel={(workspace) => workspace.name}
       onSelect={onSelect}
-      emptyText="No workspaces found"
+      emptyText={t("power_k.search_menu.no_workspaces_found")}
     />
   );
 }

@@ -54,6 +54,17 @@
         "title": "Löschen fehlgeschlagen",
         "message": "Notiz konnte nicht gelöscht werden"
       }
+    },
+    "click_to_type_here": "Klicken, um hier zu schreiben",
+    "colors": {
+      "gray": "Grau",
+      "peach": "Pfirsich",
+      "pink": "Rosa",
+      "orange": "Orange",
+      "green": "Grün",
+      "light_blue": "Hellblau",
+      "dark_blue": "Dunkelblau",
+      "purple": "Lila"
     }
   }
 }

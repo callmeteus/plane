@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Khóa bí mật",
-          "message": "Tạo token để đăng nhập tải webhook"
+          "message": "Tạo token để đăng nhập tải webhook",
+          "regenerated_message": "Đã tạo lại khóa mới thành công.",
+          "view": "Xem khóa bí mật",
+          "copy": "Sao chép khóa bí mật"
         },
         "options": {
           "all": "Gửi tất cả",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Đã xảy ra lỗi khi sao chép khóa bí mật."
           }
+        },
+        "empty_state": {
+          "title": "Chưa có webhook",
+          "description": "Tạo webhook để nhận cập nhật theo thời gian thực và tự động hóa các hành động"
+        },
+        "events": {
+          "project_description": "Dự án đã được tạo, cập nhật hoặc xóa",
+          "cycle_description": "Chu kỳ đã được tạo, cập nhật hoặc xóa",
+          "work_item_description": "Mục công việc đã được tạo, cập nhật, xóa hoặc thêm vào chu kỳ hoặc mô-đun",
+          "module_description": "Mô-đun đã được tạo, cập nhật hoặc xóa",
+          "work_item_comments_label": "Bình luận mục công việc",
+          "work_item_comments_description": "Bình luận đã được đăng, cập nhật hoặc xóa"
+        },
+        "enable_webhook": "Bật webhook",
+        "delete": {
+          "title": "Xóa webhook",
+          "confirmation": "Bạn có chắc chắn muốn xóa webhook này không? Các sự kiện sau này sẽ không được gửi đến webhook này. Hành động này không thể hoàn tác.",
+          "success_message": "Đã xóa webhook thành công.",
+          "error_message": "Không thể xóa webhook. Vui lòng thử lại.",
+          "danger_zone": "Vùng nguy hiểm",
+          "danger_description": "Sau khi xóa, webhook không thể khôi phục. Các sự kiện sau này sẽ không được gửi đến webhook này."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Lần dùng cuối"
         },
         "expired": "Đã hết hạn",
-        "not_used_yet": "Chưa sử dụng"
+        "not_used_yet": "Chưa sử dụng",
+        "empty_state": {
+          "title": "Chưa có API token",
+          "description": "Tạo API token để chia sẻ dữ liệu an toàn và dễ dàng với các ứng dụng bên ngoài, đồng thời vẫn kiểm soát và bảo mật.",
+          "add_token": "Thêm token"
+        },
+        "expiry": {
+          "one_week": "1 tuần",
+          "one_month": "1 tháng",
+          "three_months": "3 tháng",
+          "one_year": "1 năm",
+          "custom": "Tùy chỉnh",
+          "custom_date": "Ngày tùy chỉnh",
+          "set_placeholder": "Đặt ngày hết hạn",
+          "set_date_placeholder": "Đặt ngày",
+          "required_error": "Vui lòng chọn ngày hết hạn."
+        },
+        "copy_secret_key": "Sao chép khóa bí mật",
+        "expires_at": "Hết hạn vào {date} lúc {time}"
       },
       "integrations": {
         "title": "Tích hợp",

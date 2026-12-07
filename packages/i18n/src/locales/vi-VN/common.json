@@ -735,7 +735,40 @@
     },
     "locked": "Đã khóa",
     "leave_confirmation": "Rời khỏi trang này? Các thay đổi chưa lưu sẽ bị mất.",
-    "leave_bulk_selection_confirmation": "Rời khỏi trang này? Lựa chọn hiện tại cho thao tác hàng loạt sẽ bị mất."
+    "leave_bulk_selection_confirmation": "Rời khỏi trang này? Lựa chọn hiện tại cho thao tác hàng loạt sẽ bị mất.",
+    "latest_feature": {
+      "text": "Các trang đã được làm mới! Hãy viết bất cứ điều gì và dùng Galileo để bắt đầu.",
+      "image_alt": "Plane – Mục công việc"
+    },
+    "learn_more": "Tìm hiểu thêm",
+    "created_date": "Ngày tạo",
+    "only_completed_or_cancelled_modules_can_be_archived": "Chỉ có thể lưu trữ các mô-đun đã hoàn thành hoặc đã hủy.",
+    "remove_filter": "Xóa bộ lọc",
+    "invalid_filter": "Bộ lọc không hợp lệ",
+    "invalid_filter_description": "Điều kiện lọc này không còn hợp lệ. Thuộc tính có thể đã bị xóa hoặc quyền truy cập của bạn có thể đã thay đổi.",
+    "all_filters_applied": "Đã áp dụng tất cả bộ lọc",
+    "filter_configuration_error": "Lỗi cấu hình bộ lọc",
+    "filter_not_configured_error": "Bộ lọc này chưa được cấu hình đúng nên không thể áp dụng",
+    "exported_by": "Xuất bởi",
+    "exported_on": "Xuất vào",
+    "exported_projects": "Dự án đã xuất",
+    "exported_projects_count": "{count, plural, one {# dự án} other {# dự án}}",
+    "all_projects": "Tất cả dự án",
+    "three_plus_projects": "3+ dự án",
+    "add_property": "Thêm thuộc tính",
+    "group_by_label": "Nhóm theo",
+    "add_metric": "Thêm chỉ số",
+    "no_value": "Không có giá trị",
+    "completion_percentage": "Tỷ lệ hoàn thành",
+    "not_started": "Chưa bắt đầu",
+    "working_on": "Đang thực hiện",
+    "please_select_a_date": "Vui lòng chọn ngày.",
+    "please_select_a_time": "Vui lòng chọn giờ.",
+    "edit_label": "Chỉnh sửa nhãn",
+    "delete_label": "Xóa nhãn",
+    "remove_from_group": "Gỡ khỏi nhóm",
+    "label_could_not_be_deleted": "Không thể xóa nhãn. Vui lòng thử lại.",
+    "delete_label_title": "Xóa nhãn"
   },
   "chart": {
     "x_axis": "Trục X",
@@ -919,5 +952,6 @@
     "ideal_label": "Lý tưởng {title}",
     "x_axis_label": "Ngày",
     "y_axis_label": "Hoàn thành"
-  }
+  },
+  "account_deactivated_successfully": "Tài khoản đã được vô hiệu hóa thành công."
 }

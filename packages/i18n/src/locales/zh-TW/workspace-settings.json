@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "金鑰",
-          "message": "產生權杖以簽署 Webhook 承載"
+          "message": "產生權杖以簽署 Webhook 承載",
+          "regenerated_message": "已成功重新產生新金鑰。",
+          "view": "檢視金鑰",
+          "copy": "複製金鑰"
         },
         "options": {
           "all": "傳送所有資訊給我",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "複製金鑰時發生錯誤。"
           }
+        },
+        "empty_state": {
+          "title": "尚無 webhook",
+          "description": "建立 webhook，以接收即時更新並自動執行動作"
+        },
+        "events": {
+          "project_description": "專案已建立、更新或刪除",
+          "cycle_description": "週期已建立、更新或刪除",
+          "work_item_description": "工作事項已建立、更新、刪除，或已新增至週期或模組",
+          "module_description": "模組已建立、更新或刪除",
+          "work_item_comments_label": "工作事項留言",
+          "work_item_comments_description": "留言已發布、更新或刪除"
+        },
+        "enable_webhook": "啟用 webhook",
+        "delete": {
+          "title": "刪除 webhook",
+          "confirmation": "確定要刪除此 webhook 嗎？之後的事件將不再傳送至此 webhook。此操作無法復原。",
+          "success_message": "Webhook 已成功刪除。",
+          "error_message": "無法刪除 Webhook，請再試一次。",
+          "danger_zone": "危險操作區",
+          "danger_description": "刪除 Webhook 後將無法復原。之後的事件將不再傳送至此 Webhook。"
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "上次使用"
         },
         "expired": "已過期",
-        "not_used_yet": "尚未使用"
+        "not_used_yet": "尚未使用",
+        "empty_state": {
+          "title": "尚無 API 權杖",
+          "description": "建立 API 權杖，以便安全又輕鬆地與外部應用程式共用資料，同時維持掌控與安全性。",
+          "add_token": "新增權杖"
+        },
+        "expiry": {
+          "one_week": "1 週",
+          "one_month": "1 個月",
+          "three_months": "3 個月",
+          "one_year": "1 年",
+          "custom": "自訂",
+          "custom_date": "自訂日期",
+          "set_placeholder": "設定到期日",
+          "set_date_placeholder": "設定日期",
+          "required_error": "請選擇到期日。"
+        },
+        "copy_secret_key": "複製金鑰",
+        "expires_at": "{date} {time} 到期"
       },
       "integrations": {
         "title": "整合",

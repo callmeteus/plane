@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Secret key",
-          "message": "Generate a token to sign-in to the webhook payload"
+          "message": "Generate a token to sign-in to the webhook payload",
+          "regenerated_message": "New key regenerated successfully.",
+          "view": "View secret key",
+          "copy": "Copy secret key"
         },
         "options": {
           "all": "Send me everything",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "Error occurred while copying secret key."
           }
+        },
+        "empty_state": {
+          "title": "No webhooks",
+          "description": "Create webhooks to receive real-time updates and automate actions"
+        },
+        "events": {
+          "project_description": "Project created, updated, or deleted",
+          "cycle_description": "Cycle created, updated, or deleted",
+          "work_item_description": "Work item created, updated, deleted, added to a cycle or module",
+          "module_description": "Module created, updated, or deleted",
+          "work_item_comments_label": "Work item comments",
+          "work_item_comments_description": "Comment posted, updated, or deleted"
+        },
+        "enable_webhook": "Enable webhook",
+        "delete": {
+          "title": "Delete webhook",
+          "confirmation": "Are you sure you want to delete this webhook? Future events will not be delivered to this webhook. This action cannot be undone.",
+          "success_message": "Webhook deleted successfully.",
+          "error_message": "Webhook could not be deleted. Please try again.",
+          "danger_zone": "Danger zone",
+          "danger_description": "Once a webhook is deleted, it cannot be restored. Future events will no longer be delivered to this webhook."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Last used"
         },
         "expired": "Expired",
-        "not_used_yet": "Not used yet"
+        "not_used_yet": "Not used yet",
+        "empty_state": {
+          "title": "No API tokens",
+          "description": "Create API tokens for safe and easy data sharing with external apps, maintaining control and security.",
+          "add_token": "Add token"
+        },
+        "expiry": {
+          "one_week": "1 week",
+          "one_month": "1 month",
+          "three_months": "3 months",
+          "one_year": "1 year",
+          "custom": "Custom",
+          "custom_date": "Custom date",
+          "set_placeholder": "Set expiration date",
+          "set_date_placeholder": "Set date",
+          "required_error": "Please select an expiration date."
+        },
+        "copy_secret_key": "Copy secret key",
+        "expires_at": "Expires {date} at {time}"
       },
       "integrations": {
         "title": "Integrations",

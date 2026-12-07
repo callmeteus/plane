@@ -219,7 +219,17 @@
       },
       "switch": "Alternar sistema de estimativas",
       "current": "Sistema de estimativas atual",
-      "select": "Selecione um sistema de estimativas"
+      "select": "Selecione um sistema de estimativas",
+      "list_title": "Lista de estimativas",
+      "archived_title": "Estimativas arquivadas",
+      "toggle_aria_label": "Alternar estimativas",
+      "delete": {
+        "success_title": "Estimativa excluída",
+        "success_message": "A estimativa foi removida do seu projeto.",
+        "error_message": "Não foi possível excluir a estimativa. Tente novamente.",
+        "title": "Excluir sistema de estimativas",
+        "button": "Excluir estimativa"
+      }
     },
     "automations": {
       "label": "Automações",

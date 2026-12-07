@@ -7,6 +7,7 @@
 import React from "react";
 import Link from "next/link";
 import { EAuthModes } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 
 interface TermsAndConditionsProps {
   authType?: EAuthModes;
@@ -18,9 +19,10 @@ const LEGAL_LINKS = {
   privacyPolicy: "https://plane.so/legals/privacy-policy",
 } as const;
 
+// translation keys of the sentence that introduces the agreement, per auth mode
 const MESSAGES = {
-  [EAuthModes.SIGN_UP]: "By creating an account",
-  [EAuthModes.SIGN_IN]: "By signing in",
+  [EAuthModes.SIGN_UP]: "auth.terms.by_creating_account",
+  [EAuthModes.SIGN_IN]: "auth.terms.by_signing_in",
 } as const;
 
 // Reusable link component to reduce duplication
@@ -33,12 +35,27 @@ function LegalLink({ href, children }: { href: string; children: React.ReactNode
 }
 
 export function TermsAndConditions({ authType = EAuthModes.SIGN_IN }: TermsAndConditionsProps) {
+  // translation
+  const { t } = useTranslation();
+  // the translated sentence marks the Terms of Service with <0>…</0> and the Privacy Policy with <1>…</1>
+  const agreement = t("auth.terms.agreement", { action: t(MESSAGES[authType]) });
+
   return (
     <div className="flex items-center justify-center">
       <p className="text-center text-body-xs-regular whitespace-pre-line text-tertiary">
-        {`${MESSAGES[authType]}, you understand and agree to \n our `}
-        <LegalLink href={LEGAL_LINKS.termsOfService}>Terms of Service</LegalLink> and{" "}
-        <LegalLink href={LEGAL_LINKS.privacyPolicy}>Privacy Policy</LegalLink>.
+        {agreement
+          .split(/(<[01]>[^<]*<\/[01]>)/)
+          .filter((part) => part !== "")
+          .map((part) => {
+            const match = part.match(/^<([01])>([^<]*)<\/[01]>$/);
+            if (!match) return <React.Fragment key={`text-${part}`}>{part}</React.Fragment>;
+            const href = match[1] === "0" ? LEGAL_LINKS.termsOfService : LEGAL_LINKS.privacyPolicy;
+            return (
+              <LegalLink key={`link-${match[1]}`} href={href}>
+                {match[2]}
+              </LegalLink>
+            );
+          })}
       </p>
     </div>
   );

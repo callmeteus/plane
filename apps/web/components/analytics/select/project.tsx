@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useMemo } from "react";
 import { observer } from "mobx-react";
 // plane package imports
@@ -29,6 +30,7 @@ type Props = {
 };
 
 export const ProjectSelect = observer(function ProjectSelect(props: Props) {
+  const { t } = useTranslation();
   const { value, onChange, projectIds } = props;
   const { getProjectById } = useProject();
 
@@ -82,10 +84,10 @@ export const ProjectSelect = observer(function ProjectSelect(props: Props) {
         {(selectedOptions) => (
           <span className="truncate">
             {selectedOptions.length > 3
-              ? `3+ projects`
+              ? t("common.three_plus_projects")
               : selectedOptions.length > 0
                 ? selectedOptions.map((option) => option.name).join(", ")
-                : "All projects"}
+                : t("common.all_projects")}
           </span>
         )}
       </Select.Trigger>

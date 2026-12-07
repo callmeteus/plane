@@ -54,6 +54,17 @@
         "title": "Sticky not removed",
         "message": "The sticky could not be removed"
       }
+    },
+    "click_to_type_here": "Click to type here",
+    "colors": {
+      "gray": "Gray",
+      "peach": "Peach",
+      "pink": "Pink",
+      "orange": "Orange",
+      "green": "Green",
+      "light_blue": "Light blue",
+      "dark_blue": "Dark blue",
+      "purple": "Purple"
     }
   }
 }

@@ -278,7 +278,15 @@
       "created": "Vista creada correctamente.",
       "create_error": "No se pudo crear la vista. Inténtelo de nuevo.",
       "updated": "Vista actualizada correctamente.",
-      "update_error": "No se pudo actualizar la vista. Inténtelo de nuevo."
+      "update_error": "No se pudo actualizar la vista. Inténtelo de nuevo.",
+      "deleted_success": "Vista eliminada correctamente.",
+      "could_not_be_deleted": "No se pudo eliminar la vista. Por favor, inténtelo de nuevo.",
+      "create_failed": "No se pudo crear la vista. Por favor, inténtelo de nuevo.",
+      "update_failed": "No se pudo actualizar la vista. Por favor, inténtelo de nuevo.",
+      "view_not_found_title": "No pudimos encontrar la vista",
+      "view_not_found_message": "La vista que intenta actualizar no existe.",
+      "filters_updated": "Su vista se ha actualizado correctamente.",
+      "filters_update_error": "No se pudo actualizar su vista. Por favor, inténtelo de nuevo."
     }
   },
   "workspace_draft_issues": {

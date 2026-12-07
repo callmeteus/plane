@@ -193,7 +193,10 @@
         },
         "secret_key": {
           "title": "Cheie secretă",
-          "message": "Generează o cheie de acces pentru a semna datele trimise la punctul de notificare (webhook)"
+          "message": "Generează o cheie de acces pentru a semna datele trimise la punctul de notificare (webhook)",
+          "regenerated_message": "Noua cheie a fost regenerată cu succes.",
+          "view": "Afișează cheia secretă",
+          "copy": "Copiază cheia secretă"
         },
         "options": {
           "all": "Trimite-mi tot",
@@ -230,6 +233,27 @@
           "secret_key_not_copied": {
             "message": "A apărut o eroare la copierea cheii secrete."
           }
+        },
+        "empty_state": {
+          "title": "Niciun webhook",
+          "description": "Creați webhook-uri pentru a primi actualizări în timp real și a automatiza acțiuni"
+        },
+        "events": {
+          "project_description": "Proiectul a fost creat, actualizat sau șters",
+          "cycle_description": "Ciclul a fost creat, actualizat sau șters",
+          "work_item_description": "Activitatea a fost creată, actualizată, ștearsă sau adăugată unui ciclu sau modul",
+          "module_description": "Modulul a fost creat, actualizat sau șters",
+          "work_item_comments_label": "Comentarii la activități",
+          "work_item_comments_description": "Comentariul a fost publicat, actualizat sau șters"
+        },
+        "enable_webhook": "Activează webhook-ul",
+        "delete": {
+          "title": "Șterge webhook-ul",
+          "confirmation": "Sigur doriți să ștergeți acest webhook? Evenimentele viitoare nu vor mai fi trimise la acest webhook. Această acțiune nu poate fi anulată.",
+          "success_message": "Webhook-ul a fost șters cu succes.",
+          "error_message": "Webhook-ul nu a putut fi șters. Încercați din nou.",
+          "danger_zone": "Zonă periculoasă",
+          "danger_description": "Odată șters, webhook-ul nu poate fi restaurat. Evenimentele viitoare nu vor mai fi trimise la acest webhook."
         }
       },
       "api_tokens": {
@@ -258,7 +282,25 @@
           "last_used": "Ultima utilizare"
         },
         "expired": "Expirat",
-        "not_used_yet": "Încă neutilizat"
+        "not_used_yet": "Încă neutilizat",
+        "empty_state": {
+          "title": "Niciun token API",
+          "description": "Creați token-uri API pentru a partaja date în siguranță și ușor cu aplicații externe, păstrând controlul și securitatea.",
+          "add_token": "Adaugă token"
+        },
+        "expiry": {
+          "one_week": "1 săptămână",
+          "one_month": "1 lună",
+          "three_months": "3 luni",
+          "one_year": "1 an",
+          "custom": "Personalizat",
+          "custom_date": "Dată personalizată",
+          "set_placeholder": "Setați data de expirare",
+          "set_date_placeholder": "Setați data",
+          "required_error": "Selectați o dată de expirare."
+        },
+        "copy_secret_key": "Copiază cheia secretă",
+        "expires_at": "Expiră pe {date} la {time}"
       },
       "integrations": {
         "title": "Integrări",

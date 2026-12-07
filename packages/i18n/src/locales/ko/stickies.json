@@ -54,6 +54,17 @@
         "title": "스티키 제거되지 않음",
         "message": "스티키를 제거할 수 없습니다"
       }
+    },
+    "click_to_type_here": "여기를 클릭하여 입력하세요",
+    "colors": {
+      "gray": "회색",
+      "peach": "복숭아색",
+      "pink": "분홍색",
+      "orange": "주황색",
+      "green": "초록색",
+      "light_blue": "밝은 파란색",
+      "dark_blue": "어두운 파란색",
+      "purple": "보라색"
     }
   }
 }

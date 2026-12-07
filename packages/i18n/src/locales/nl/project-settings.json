@@ -219,7 +219,17 @@
       },
       "switch": "Inschattingssysteem wisselen",
       "current": "Huidig inschattingssysteem",
-      "select": "Selecteer een inschattingssysteem"
+      "select": "Selecteer een inschattingssysteem",
+      "list_title": "Lijst met schattingen",
+      "archived_title": "Gearchiveerde schattingen",
+      "toggle_aria_label": "Schattingen in- of uitschakelen",
+      "delete": {
+        "success_title": "Schatting verwijderd",
+        "success_message": "De schatting is uit uw project verwijderd.",
+        "error_message": "We konden de schatting niet verwijderen. Probeer het opnieuw.",
+        "title": "Schattingssysteem verwijderen",
+        "button": "Schatting verwijderen"
+      }
     },
     "automations": {
       "label": "Automatiseringen",

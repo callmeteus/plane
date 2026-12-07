@@ -219,7 +219,17 @@
       },
       "switch": "切换估算系统",
       "current": "当前估算系统",
-      "select": "选择估算系统"
+      "select": "选择估算系统",
+      "list_title": "估算列表",
+      "archived_title": "已归档的估算",
+      "toggle_aria_label": "切换估算",
+      "delete": {
+        "success_title": "估算已删除",
+        "success_message": "估算已从您的项目中移除。",
+        "error_message": "无法删除估算，请重试。",
+        "title": "删除估算系统",
+        "button": "删除估算"
+      }
     },
     "automations": {
       "label": "自动化",

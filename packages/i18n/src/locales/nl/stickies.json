@@ -54,6 +54,17 @@
         "title": "Sticky niet verwijderd",
         "message": "De sticky kon niet worden verwijderd"
       }
+    },
+    "click_to_type_here": "Klik om hier te typen",
+    "colors": {
+      "gray": "Grijs",
+      "peach": "Perzik",
+      "pink": "Roze",
+      "orange": "Oranje",
+      "green": "Groen",
+      "light_blue": "Lichtblauw",
+      "dark_blue": "Donkerblauw",
+      "purple": "Paars"
     }
   }
 }

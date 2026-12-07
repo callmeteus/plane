@@ -54,6 +54,17 @@
         "title": "Notiță neștearsă",
         "message": "Notița nu a putut fi ștearsă"
       }
+    },
+    "click_to_type_here": "Faceți clic pentru a scrie aici",
+    "colors": {
+      "gray": "Gri",
+      "peach": "Piersică",
+      "pink": "Roz",
+      "orange": "Portocaliu",
+      "green": "Verde",
+      "light_blue": "Albastru deschis",
+      "dark_blue": "Albastru închis",
+      "purple": "Mov"
     }
   }
 }

@@ -54,6 +54,17 @@
         "title": "Usunięcie się nie powiodło",
         "message": "Nie można usunąć notatki"
       }
+    },
+    "click_to_type_here": "Proszę kliknąć, aby pisać tutaj",
+    "colors": {
+      "gray": "Szary",
+      "peach": "Brzoskwiniowy",
+      "pink": "Różowy",
+      "orange": "Pomarańczowy",
+      "green": "Zielony",
+      "light_blue": "Jasnoniebieski",
+      "dark_blue": "Ciemnoniebieski",
+      "purple": "Fioletowy"
     }
   }
 }

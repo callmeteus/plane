@@ -86,6 +86,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
     window.addEventListener("resize", handleToggleProfileSidebar);
     handleToggleProfileSidebar();
     return () => window.removeEventListener("resize", handleToggleProfileSidebar);
+    // oxlint-disable-next-line eslint-plugin-react-hooks/exhaustive-deps -- runs once on mount to sync the sidebar with the viewport; re-running on collapse would undo a manual collapse
   }, []);
 
   return (
@@ -175,7 +176,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                         trigger={<span className="truncate text-body-xs-medium">{projectDetails.name}</span>}
                         trailing={
                           project.assigned_issues > 0 ? (
-                            <Tooltip label="Completion percentage" side="left" disabled={isMobile}>
+                            <Tooltip label={t("common.completion_percentage")} side="left" disabled={isMobile}>
                               <Badge
                                 size="xs"
                                 variant={

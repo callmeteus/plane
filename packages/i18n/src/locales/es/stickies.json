@@ -54,6 +54,17 @@
         "title": "Nota adhesiva no eliminada",
         "message": "No se pudo eliminar la nota adhesiva"
       }
+    },
+    "click_to_type_here": "Haga clic para escribir aquí",
+    "colors": {
+      "gray": "Gris",
+      "peach": "Melocotón",
+      "pink": "Rosa",
+      "orange": "Naranja",
+      "green": "Verde",
+      "light_blue": "Azul claro",
+      "dark_blue": "Azul oscuro",
+      "purple": "Morado"
     }
   }
 }

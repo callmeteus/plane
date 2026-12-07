@@ -735,7 +735,40 @@
     },
     "locked": "დაბლოკილი",
     "leave_confirmation": "გვერდის დატოვება? შეუნახავი ცვლილებები დაიკარგება.",
-    "leave_bulk_selection_confirmation": "გვერდის დატოვება? მიმდინარე მასობრივი ოპერაციის არჩევანი დაიკარგება."
+    "leave_bulk_selection_confirmation": "გვერდის დატოვება? მიმდინარე მასობრივი ოპერაციის არჩევანი დაიკარგება.",
+    "latest_feature": {
+      "text": "გვერდებმა ახალი იერსახე მიიღო! დაწერეთ რაც გნებავთ და დაიწყეთ Galileo-ს დახმარებით.",
+      "image_alt": "Plane — სამუშაო ელემენტები"
+    },
+    "learn_more": "გაიგეთ მეტი",
+    "created_date": "შექმნის თარიღი",
+    "only_completed_or_cancelled_modules_can_be_archived": "არქივში მხოლოდ დასრულებული ან გაუქმებული მოდულების გადატანაა შესაძლებელი.",
+    "remove_filter": "ფილტრის წაშლა",
+    "invalid_filter": "არასწორი ფილტრი",
+    "invalid_filter_description": "ეს ფილტრის პირობა აღარ არის მართებული. თვისება შესაძლოა წაიშალა ან თქვენი წვდომა მასზე შეიცვალა.",
+    "all_filters_applied": "ყველა ფილტრი გამოყენებულია",
+    "filter_configuration_error": "ფილტრის კონფიგურაციის შეცდომა",
+    "filter_not_configured_error": "ეს ფილტრი არ არის სწორად კონფიგურირებული და ვერ გამოიყენება",
+    "exported_by": "ექსპორტი განახორციელა",
+    "exported_on": "ექსპორტის თარიღი",
+    "exported_projects": "ექსპორტირებული პროექტები",
+    "exported_projects_count": "{count, plural, one {# პროექტი} other {# პროექტი}}",
+    "all_projects": "ყველა პროექტი",
+    "three_plus_projects": "3+ პროექტი",
+    "add_property": "თვისების დამატება",
+    "group_by_label": "დაჯგუფება",
+    "add_metric": "მეტრიკის დამატება",
+    "no_value": "მნიშვნელობის გარეშე",
+    "completion_percentage": "დასრულების პროცენტი",
+    "not_started": "არ დაწყებულა",
+    "working_on": "მუშავდება",
+    "please_select_a_date": "გთხოვთ, აირჩიოთ თარიღი.",
+    "please_select_a_time": "გთხოვთ, აირჩიოთ დრო.",
+    "edit_label": "ეტიკეტის რედაქტირება",
+    "delete_label": "ეტიკეტის წაშლა",
+    "remove_from_group": "ჯგუფიდან ამოღება",
+    "label_could_not_be_deleted": "ეტიკეტის წაშლა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.",
+    "delete_label_title": "ეტიკეტის წაშლა"
   },
   "chart": {
     "x_axis": "X-ღერძი",
@@ -919,5 +952,6 @@
     "ideal_label": "იდეალური {title}",
     "x_axis_label": "თარიღი",
     "y_axis_label": "დასრულება"
-  }
+  },
+  "account_deactivated_successfully": "ანგარიში წარმატებით გაუქმდა."
 }
