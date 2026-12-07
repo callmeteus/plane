@@ -4,7 +4,6 @@
  * See the LICENSE file for details.
  */
 
-import { useState } from "react";
 import { observer } from "mobx-react";
 // ui
 import { useTranslation } from "@plane/i18n";
@@ -12,38 +11,18 @@ import { Tooltip } from "@makeplane/propel/components/tooltip";
 // hooks
 import { usePlatformOS } from "@/hooks/use-platform-os";
 import packageJson from "package.json";
-// local components
-import { Button } from "@makeplane/propel/components/button";
-import { PaidPlanUpgradeModal } from "@/components/license/modal/upgrade-modal";
 
+/** Self-hosted Community edition has no paid tiers, so the badge only names the edition and shows the version. */
 export const WorkspaceEditionBadge = observer(function WorkspaceEditionBadge() {
-  // states
-  const [isPaidPlanPurchaseModalOpen, setIsPaidPlanPurchaseModalOpen] = useState(false);
-  // translation
   const { t } = useTranslation();
-  // platform
   const { isMobile } = usePlatformOS();
 
   return (
-    <>
-      <PaidPlanUpgradeModal
-        isOpen={isPaidPlanPurchaseModalOpen}
-        handleClose={() => setIsPaidPlanPurchaseModalOpen(false)}
-      />
-      <Tooltip
-        label={t("workspace.edition_badge.version_tooltip", { version: packageJson.version })}
-        disabled={isMobile}
-      >
-        <Button
-          variant="tertiary"
-          size="md"
-          stretch="auto"
-          label="Community"
-          onClick={() => setIsPaidPlanPurchaseModalOpen(true)}
-          aria-haspopup="dialog"
-          aria-label={t("aria_labels.projects_sidebar.edition_badge")}
-        />
-      </Tooltip>
-    </>
+    <Tooltip
+      label={t("workspace.edition_badge.version_tooltip", { version: packageJson.version })}
+      disabled={isMobile}
+    >
+      <span className="cursor-default rounded-md px-2 py-1 text-body-xs-medium text-tertiary">Community</span>
+    </Tooltip>
   );
 });

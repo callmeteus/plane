@@ -15,7 +15,6 @@ export type TWorkspaceSettingsTabs =
   | "members"
   | "teams"
   | "permissions"
-  | "billing-and-plans"
   | "export"
   | "webhooks";
 export type TWorkspaceSettingsItem = {
