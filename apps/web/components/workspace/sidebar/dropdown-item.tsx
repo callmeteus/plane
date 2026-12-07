@@ -10,7 +10,7 @@ import Link from "next/link";
 // and the active row's two action links) and propel's row builds its content from
 // `label`/`icon`/`trailing`, which cannot hold it.
 import { Menu } from "@base-ui/react/menu";
-import { SettingsOutline, TickOutline, UserPlusOutline } from "@makeplane/propel/icons";
+import { MembersOutline, SettingsOutline, TickOutline, UserPlusOutline } from "@makeplane/propel/icons";
 import { Button } from "@makeplane/propel/elements/button";
 import { WorkspaceAvatar } from "@makeplane/propel/components/workspace-avatar";
 // plane imports
@@ -90,7 +90,7 @@ const SidebarDropdownItem = observer(function SidebarDropdownItem(props: TProps)
               {t("settings")}
             </Menu.Item>
           )}
-          {[EUserPermissions.ADMIN].includes(workspace?.role) && (
+          {[EUserPermissions.ADMIN, EUserPermissions.MEMBER].includes(workspace?.role) && (
             <Menu.Item
               render={
                 <Button
@@ -102,8 +102,24 @@ const SidebarDropdownItem = observer(function SidebarDropdownItem(props: TProps)
               }
               onClick={handleClose}
             >
+              <MembersOutline className="size-3.5 shrink-0" />
+              {t("members")}
+            </Menu.Item>
+          )}
+          {[EUserPermissions.ADMIN].includes(workspace?.role) && (
+            <Menu.Item
+              render={
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  stretch="auto"
+                  render={<Link href={`/${workspace.slug}/settings/members?invite=true`} />}
+                />
+              }
+              onClick={handleClose}
+            >
               <UserPlusOutline className="size-3.5 shrink-0" />
-              {t("project_settings.members.invite_members.title")}
+              {t("common.invite")}
             </Menu.Item>
           )}
         </div>
