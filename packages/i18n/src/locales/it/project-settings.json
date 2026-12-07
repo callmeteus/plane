@@ -40,6 +40,27 @@
         "title": "Invita membri",
         "sub_heading": "Invita membri a lavorare sul tuo progetto.",
         "select_co_worker": "Seleziona un collega"
+      },
+      "teams": {
+        "title": "Team",
+        "description": "Tutti i membri di un team ricevono il ruolo che assegna qui al team.",
+        "manage_teams": "Gestisci team",
+        "add_team": "Aggiungi team",
+        "modal_description": "Tutti i membri del team entrano nel progetto con questo ruolo, anche chi si unirà al team in seguito.",
+        "select_team": "Selezioni un team",
+        "no_teams_available": "Non ci sono altri team da aggiungere. Crei i team nelle impostazioni del workspace.",
+        "empty": "Nessun team ha ancora accesso a questo progetto.",
+        "via_team": "Tramite team",
+        "via_team_tooltip": "È in questo progetto tramite un team. Per rimuoverlo, lo tolga dal team o rimuova l’accesso del team.",
+        "remove": {
+          "title": "Rimuovi accesso del team",
+          "content": "Rimuovere l’accesso di {name}? I membri presenti in questo progetto solo tramite questo team perderanno l’accesso."
+        },
+        "toasts": {
+          "added": "Accesso del team aggiunto.",
+          "updated": "Ruolo del team aggiornato.",
+          "removed": "Accesso del team rimosso."
+        }
       }
     },
     "states": {

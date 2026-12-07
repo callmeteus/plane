@@ -40,6 +40,27 @@
         "title": "Zaproś członków",
         "sub_heading": "Zaproś członków do projektu.",
         "select_co_worker": "Wybierz współpracownika"
+      },
+      "teams": {
+        "title": "Zespoły",
+        "description": "Każdy członek zespołu otrzymuje rolę, którą tutaj nadasz zespołowi.",
+        "manage_teams": "Zarządzaj zespołami",
+        "add_team": "Dodaj zespół",
+        "modal_description": "Wszyscy członkowie zespołu dołączają do projektu z tą rolą, także osoby, które dołączą do zespołu później.",
+        "select_team": "Wybierz zespół",
+        "no_teams_available": "Nie ma więcej zespołów do dodania. Utwórz zespoły w ustawieniach obszaru roboczego.",
+        "empty": "Żaden zespół nie ma jeszcze dostępu do tego projektu.",
+        "via_team": "Przez zespół",
+        "via_team_tooltip": "Jest w tym projekcie przez zespół. Aby go usunąć, usuń go z zespołu lub odbierz dostęp zespołowi.",
+        "remove": {
+          "title": "Odbierz dostęp zespołowi",
+          "content": "Odebrać dostęp zespołowi {name}? Członkowie, którzy są w tym projekcie tylko przez ten zespół, stracą dostęp."
+        },
+        "toasts": {
+          "added": "Dodano dostęp zespołu.",
+          "updated": "Zaktualizowano rolę zespołu.",
+          "removed": "Odebrano dostęp zespołu."
+        }
       }
     },
     "states": {

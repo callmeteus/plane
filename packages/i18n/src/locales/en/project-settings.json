@@ -40,6 +40,27 @@
         "title": "Invite members",
         "sub_heading": "Invite members to work on your project.",
         "select_co_worker": "Select co-worker"
+      },
+      "teams": {
+        "title": "Teams",
+        "description": "Everyone in a team gets the role you give the team here.",
+        "manage_teams": "Manage teams",
+        "add_team": "Add team",
+        "modal_description": "Everyone in the team joins the project with this role, including people who join the team later.",
+        "select_team": "Select a team",
+        "no_teams_available": "No teams left to add. Create teams in workspace settings.",
+        "empty": "No teams have access to this project yet.",
+        "via_team": "Via team",
+        "via_team_tooltip": "In this project through a team. To remove them, take them out of the team or remove the team's access.",
+        "remove": {
+          "title": "Remove team access",
+          "content": "Remove {name}'s access? Members who are in this project only through this team will lose access to it."
+        },
+        "toasts": {
+          "added": "Team access added.",
+          "updated": "Team role updated.",
+          "removed": "Team access removed."
+        }
       }
     },
     "states": {

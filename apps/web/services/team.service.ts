@@ -5,7 +5,7 @@
  */
 
 import { API_BASE_URL } from "@plane/constants";
-import type { TTeam, TTeamFormData } from "@plane/types";
+import type { EUserProjectRoles, TTeam, TTeamFormData, TTeamProjectAccess } from "@plane/types";
 // services
 import { APIService } from "@/services/api.service";
 
@@ -80,6 +80,48 @@ export class TeamService extends APIService {
   async removeTeamMember(workspaceSlug: string, teamId: string, memberId: string): Promise<TTeam> {
     return this.delete(`/api/workspaces/${workspaceSlug}/teams/${teamId}/members/${memberId}/`)
       .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async fetchProjectTeamAccesses(workspaceSlug: string, projectId: string): Promise<TTeamProjectAccess[]> {
+    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/teams/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async grantProjectTeamAccess(
+    workspaceSlug: string,
+    projectId: string,
+    teamId: string,
+    role: EUserProjectRoles
+  ): Promise<TTeamProjectAccess> {
+    return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/teams/`, { team_id: teamId, role })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async updateProjectTeamAccess(
+    workspaceSlug: string,
+    projectId: string,
+    accessId: string,
+    role: EUserProjectRoles
+  ): Promise<TTeamProjectAccess> {
+    return this.patch(`/api/workspaces/${workspaceSlug}/projects/${projectId}/teams/${accessId}/`, { role })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async revokeProjectTeamAccess(workspaceSlug: string, projectId: string, accessId: string): Promise<void> {
+    return this.delete(`/api/workspaces/${workspaceSlug}/projects/${projectId}/teams/${accessId}/`)
+      .then(() => undefined)
       .catch((error) => {
         throw error?.response?.data;
       });

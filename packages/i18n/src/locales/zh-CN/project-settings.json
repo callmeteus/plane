@@ -40,6 +40,27 @@
         "title": "邀请成员",
         "sub_heading": "邀请成员参与您的项目。",
         "select_co_worker": "选择同事"
+      },
+      "teams": {
+        "title": "团队",
+        "description": "您在此处为团队分配的角色将适用于团队的所有成员。",
+        "manage_teams": "管理团队",
+        "add_team": "添加团队",
+        "modal_description": "团队所有成员都将以此角色加入项目，包括之后加入团队的人员。",
+        "select_team": "选择团队",
+        "no_teams_available": "没有可添加的团队了。请在工作区设置中创建团队。",
+        "empty": "还没有团队可以访问此项目。",
+        "via_team": "通过团队",
+        "via_team_tooltip": "通过团队加入此项目。如需移除，请将其移出团队或移除团队的访问权限。",
+        "remove": {
+          "title": "移除团队访问权限",
+          "content": "确定移除“{name}”的访问权限吗？仅通过此团队加入项目的成员将失去访问权限。"
+        },
+        "toasts": {
+          "added": "已添加团队访问权限。",
+          "updated": "已更新团队角色。",
+          "removed": "已移除团队访问权限。"
+        }
       }
     },
     "states": {

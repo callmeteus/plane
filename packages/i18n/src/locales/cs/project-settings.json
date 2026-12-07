@@ -40,6 +40,27 @@
         "title": "Pozvat členy",
         "sub_heading": "Pozvěte členy do projektu.",
         "select_co_worker": "Vybrat spolupracovníka"
+      },
+      "teams": {
+        "title": "Týmy",
+        "description": "Všichni v týmu získají roli, kterou zde týmu přidělíte.",
+        "manage_teams": "Spravovat týmy",
+        "add_team": "Přidat tým",
+        "modal_description": "Všichni členové týmu se připojí k projektu s touto rolí, včetně těch, kdo se k týmu připojí později.",
+        "select_team": "Vyberte tým",
+        "no_teams_available": "Žádné další týmy k přidání. Týmy vytvoříte v nastavení pracovního prostoru.",
+        "empty": "K tomuto projektu zatím nemá přístup žádný tým.",
+        "via_team": "Přes tým",
+        "via_team_tooltip": "Je v tomto projektu přes tým. Chcete-li ho odebrat, vyřaďte ho z týmu nebo odeberte přístup týmu.",
+        "remove": {
+          "title": "Odebrat přístup týmu",
+          "content": "Odebrat přístup týmu {name}? Členové, kteří jsou v tomto projektu jen přes tento tým, o přístup přijdou."
+        },
+        "toasts": {
+          "added": "Přístup týmu přidán.",
+          "updated": "Role týmu aktualizována.",
+          "removed": "Přístup týmu odebrán."
+        }
       }
     },
     "states": {

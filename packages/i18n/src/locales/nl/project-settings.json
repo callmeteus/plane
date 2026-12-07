@@ -40,6 +40,27 @@
         "title": "Leden uitnodigen",
         "sub_heading": "Nodig leden uit om aan je project te werken.",
         "select_co_worker": "Selecteer collega"
+      },
+      "teams": {
+        "title": "Teams",
+        "description": "Iedereen in een team krijgt de rol die je het team hier geeft.",
+        "manage_teams": "Teams beheren",
+        "add_team": "Team toevoegen",
+        "modal_description": "Iedereen in het team komt met deze rol in het project, ook mensen die later bij het team komen.",
+        "select_team": "Selecteer een team",
+        "no_teams_available": "Geen teams meer om toe te voegen. Maak teams aan in de werkruimte-instellingen.",
+        "empty": "Nog geen enkel team heeft toegang tot dit project.",
+        "via_team": "Via team",
+        "via_team_tooltip": "Zit via een team in dit project. Haal de persoon uit het team of verwijder de toegang van het team.",
+        "remove": {
+          "title": "Teamtoegang verwijderen",
+          "content": "Toegang van {name} verwijderen? Leden die alleen via dit team in dit project zitten, verliezen de toegang."
+        },
+        "toasts": {
+          "added": "Teamtoegang toegevoegd.",
+          "updated": "Teamrol bijgewerkt.",
+          "removed": "Teamtoegang verwijderd."
+        }
       }
     },
     "states": {

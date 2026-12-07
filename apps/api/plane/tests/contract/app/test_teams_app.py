@@ -166,6 +166,11 @@ class TestTeamProjectAccess:
         alice_row = _membership(project, alice)
         assert alice_row.is_active and alice_row.role == MEMBER and not alice_row.is_direct
 
+        # the member list tells team-only members apart
+        listed = session_client.get(f"/api/workspaces/{workspace.slug}/projects/{project.id}/members/")
+        is_direct = {str(row["member"]): row["is_direct"] for row in listed.data}
+        assert is_direct[str(alice.id)] is False
+
         # joining the team grants access
         session_client.post(_teams_url(workspace, team.id, "members"), {"member_ids": [str(bob.id)]}, format="json")
         assert _membership(project, bob).is_active

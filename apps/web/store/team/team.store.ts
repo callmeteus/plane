@@ -7,13 +7,15 @@
 import { difference, intersection, orderBy, set, unset } from "lodash-es";
 import { action, makeObservable, observable, runInAction } from "mobx";
 import { computedFn } from "mobx-utils";
-import type { TLoader, TTeam, TTeamFormData } from "@plane/types";
+import type { EUserProjectRoles, TLoader, TTeam, TTeamFormData, TTeamProjectAccess } from "@plane/types";
 import { TeamService } from "@/services/team.service";
+import type { CoreRootStore } from "../root.store";
 
 export interface ITeamStore {
   loader: Record<string, TLoader>; // workspaceSlug -> loader
   teamMap: Record<string, TTeam>; // teamId -> team
   workspaceTeamIds: Record<string, string[]>; // workspaceSlug -> teamIds
+  projectTeamAccesses: Record<string, TTeamProjectAccess[]>; // projectId -> team accesses
   // computed
   getWorkspaceTeams: (workspaceSlug: string) => TTeam[] | undefined;
   getTeamById: (teamId: string) => TTeam | undefined;
@@ -22,20 +24,43 @@ export interface ITeamStore {
   createTeam: (workspaceSlug: string, data: TTeamFormData) => Promise<TTeam>;
   saveTeam: (workspaceSlug: string, teamId: string, data: TTeamFormData) => Promise<TTeam>;
   deleteTeam: (workspaceSlug: string, teamId: string) => Promise<void>;
+  fetchProjectTeamAccesses: (workspaceSlug: string, projectId: string) => Promise<TTeamProjectAccess[]>;
+  grantProjectTeamAccess: (
+    workspaceSlug: string,
+    projectId: string,
+    teamId: string,
+    role: EUserProjectRoles
+  ) => Promise<void>;
+  updateProjectTeamAccess: (
+    workspaceSlug: string,
+    projectId: string,
+    accessId: string,
+    role: EUserProjectRoles
+  ) => Promise<void>;
+  revokeProjectTeamAccess: (workspaceSlug: string, projectId: string, accessId: string) => Promise<void>;
 }
 
 export class TeamStore implements ITeamStore {
   loader: Record<string, TLoader> = {};
   teamMap: Record<string, TTeam> = {};
   workspaceTeamIds: Record<string, string[]> = {};
+  projectTeamAccesses: Record<string, TTeamProjectAccess[]> = {};
   // services
   teamService = new TeamService();
+  // root store
+  rootStore;
 
-  constructor() {
+  constructor(rootStore: CoreRootStore) {
+    this.rootStore = rootStore;
     makeObservable(this, {
       loader: observable,
       teamMap: observable,
       workspaceTeamIds: observable,
+      projectTeamAccesses: observable,
+      fetchProjectTeamAccesses: action,
+      grantProjectTeamAccess: action,
+      updateProjectTeamAccess: action,
+      revokeProjectTeamAccess: action,
       fetchTeams: action,
       createTeam: action,
       saveTeam: action,
@@ -130,5 +155,46 @@ export class TeamStore implements ITeamStore {
         (this.workspaceTeamIds[workspaceSlug] ?? []).filter((id) => id !== teamId)
       );
     });
+  };
+
+  fetchProjectTeamAccesses = async (workspaceSlug: string, projectId: string) => {
+    const accesses = await this.teamService.fetchProjectTeamAccesses(workspaceSlug, projectId);
+    runInAction(() => set(this.projectTeamAccesses, [projectId], accesses));
+    return accesses;
+  };
+
+  /** Team access changes who is in the project: reload the accesses, the members and the current user's roles. */
+  private refreshProjectAccess = async (workspaceSlug: string, projectId: string) => {
+    await Promise.all([
+      this.fetchProjectTeamAccesses(workspaceSlug, projectId),
+      this.rootStore.memberRoot.project.fetchProjectMembers(workspaceSlug, projectId, true),
+      this.rootStore.user.permission.fetchUserProjectPermissions(workspaceSlug),
+      ...(this.workspaceTeamIds[workspaceSlug] ? [this.fetchTeams(workspaceSlug)] : []),
+    ]);
+  };
+
+  grantProjectTeamAccess = async (
+    workspaceSlug: string,
+    projectId: string,
+    teamId: string,
+    role: EUserProjectRoles
+  ) => {
+    await this.teamService.grantProjectTeamAccess(workspaceSlug, projectId, teamId, role);
+    await this.refreshProjectAccess(workspaceSlug, projectId);
+  };
+
+  updateProjectTeamAccess = async (
+    workspaceSlug: string,
+    projectId: string,
+    accessId: string,
+    role: EUserProjectRoles
+  ) => {
+    await this.teamService.updateProjectTeamAccess(workspaceSlug, projectId, accessId, role);
+    await this.refreshProjectAccess(workspaceSlug, projectId);
+  };
+
+  revokeProjectTeamAccess = async (workspaceSlug: string, projectId: string, accessId: string) => {
+    await this.teamService.revokeProjectTeamAccess(workspaceSlug, projectId, accessId);
+    await this.refreshProjectAccess(workspaceSlug, projectId);
   };
 }

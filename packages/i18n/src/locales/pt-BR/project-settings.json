@@ -40,6 +40,27 @@
         "title": "Convidar membros",
         "sub_heading": "Convide membros para trabalhar em seu projeto.",
         "select_co_worker": "Selecionar colega de trabalho"
+      },
+      "teams": {
+        "title": "Times",
+        "description": "Todos em um time recebem o papel que você der ao time aqui.",
+        "manage_teams": "Gerenciar times",
+        "add_team": "Adicionar time",
+        "modal_description": "Todos no time entram no projeto com este papel, inclusive quem entrar no time depois.",
+        "select_team": "Selecione um time",
+        "no_teams_available": "Não há mais times para adicionar. Crie times nas configurações do workspace.",
+        "empty": "Nenhum time tem acesso a este projeto ainda.",
+        "via_team": "Via time",
+        "via_team_tooltip": "Está neste projeto por meio de um time. Para removê-lo, tire-o do time ou remova o acesso do time.",
+        "remove": {
+          "title": "Remover acesso do time",
+          "content": "Remover o acesso de {name}? Membros que estão neste projeto apenas por este time perderão o acesso a ele."
+        },
+        "toasts": {
+          "added": "Acesso do time adicionado.",
+          "updated": "Papel do time atualizado.",
+          "removed": "Acesso do time removido."
+        }
       }
     },
     "states": {
