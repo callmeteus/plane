@@ -19,6 +19,7 @@ import { SettingsHeading } from "@/components/settings/heading";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUserPermissions } from "@/hooks/store/user";
+import { useCanPerformWorkspaceAction } from "@/hooks/store/use-workspace-permission";
 // local imports
 import { ExportsWorkspaceSettingsHeader } from "./header";
 
@@ -31,10 +32,9 @@ function ExportsPage() {
   const { t } = useTranslation();
 
   // derived values
-  const canPerformWorkspaceMemberActions = allowPermissions(
-    [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
-    EUserPermissionsLevel.WORKSPACE
-  );
+  const canExport = useCanPerformWorkspaceAction("export_data");
+  const canPerformWorkspaceMemberActions =
+    allowPermissions([EUserPermissions.ADMIN, EUserPermissions.MEMBER], EUserPermissionsLevel.WORKSPACE) && canExport;
   const pageTitle = currentWorkspace?.name
     ? `${currentWorkspace.name} - ${t("workspace_settings.settings.exports.title")}`
     : undefined;

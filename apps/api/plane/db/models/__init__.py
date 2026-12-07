@@ -90,6 +90,6 @@ from .device import Device, DeviceSession
 
 from .sticky import Sticky
 
-from .team import TeamMember, TeamProjectAccess
+from .team import TeamMember, TeamProjectAccess, WorkspacePermission
 
 from .description import Description, DescriptionVersion

@@ -30,6 +30,7 @@ from plane.bgtasks.workspace_invitation_task import workspace_invitation
 from plane.db.models import User, Workspace, WorkspaceMember, WorkspaceMemberInvite
 from plane.utils.cache import invalidate_cache, invalidate_cache_directly
 from plane.utils.host import base_host
+from plane.app.permissions.workspace_permission import require_workspace_permission
 from .. import BaseViewSet
 
 
@@ -49,6 +50,7 @@ class WorkspaceInvitationsViewset(BaseViewSet):
             .select_related("workspace", "workspace__owner", "created_by")
         )
 
+    @require_workspace_permission("invite_members")
     def create(self, request, slug):
         emails = request.data.get("emails", [])
         # Check if email is provided

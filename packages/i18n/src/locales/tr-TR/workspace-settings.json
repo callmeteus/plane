@@ -115,6 +115,32 @@
           "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
         }
       },
+      "permissions": {
+        "title": "İzinler",
+        "description": "Çalışma alanında bu işlemleri kimlerin yapabileceğini seçin. Yöneticiler her zaman yapabilir, misafirler asla. Yalnızca seçtiğiniz ekiplerin üyelerine izin vermek için \"Tüm üyeler\" seçeneğini kapatın.",
+        "all_members": "Tüm üyeler",
+        "choose_teams": "Ekip seçin",
+        "admins_only": "Yalnızca yöneticiler",
+        "no_teams": "Henüz ekip yok. Bir grup üyeye izin vermek için ekip oluşturun.",
+        "items": {
+          "create_projects": {
+            "title": "Proje oluşturma",
+            "description": "Bu çalışma alanında yeni projeler oluşturma."
+          },
+          "view_analytics": {
+            "title": "Analizleri görüntüleme",
+            "description": "Çalışma alanı analizlerini açma."
+          },
+          "export_data": {
+            "title": "Verileri dışa aktarma",
+            "description": "Çalışma alanındaki iş öğelerini dışa aktarma."
+          },
+          "invite_members": {
+            "title": "Üye davet etme",
+            "description": "Kişileri en fazla kendi rolleriyle çalışma alanına davet etme."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Faturalandırma ve Planlar",
         "description": "Planınızı seçin, abonelikleri yönetin ve ihtiyaçlarınız arttıkça kolayca yükseltin.",

@@ -6,7 +6,6 @@
 
 import { observer } from "mobx-react";
 // plane package imports
-import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
 import { Tabs, TabsList, TabsPanel } from "@makeplane/propel/components/tabs";
@@ -18,8 +17,9 @@ import { UnderlineTabLink } from "@/components/navigation/underline-tab-link";
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
 import { useProject } from "@/hooks/store/use-project";
 import { useWorkspace } from "@/hooks/store/use-workspace";
-import { useUserPermissions } from "@/hooks/store/user";
+import { useCanPerformWorkspaceAction } from "@/hooks/store/use-workspace-permission";
 import { useAnalyticsTabs } from "@/components/analytics/use-analytics-tabs";
+import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view";
 import type { Route } from "./+types/page";
 
 function AnalyticsPage({ params }: Route.ComponentProps) {
@@ -32,23 +32,22 @@ function AnalyticsPage({ params }: Route.ComponentProps) {
   const { toggleCreateProjectModal } = useCommandPalette();
   const { workspaceProjectIds, loader } = useProject();
   const { currentWorkspace } = useWorkspace();
-  const { allowPermissions } = useUserPermissions();
 
   const pageTitle = currentWorkspace?.name
     ? t(`workspace_analytics.page_label`, { workspace: currentWorkspace?.name })
     : undefined;
 
   // permissions
-  const canPerformEmptyStateActions = allowPermissions(
-    [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
-    EUserPermissionsLevel.WORKSPACE
-  );
+  const canPerformEmptyStateActions = useCanPerformWorkspaceAction("create_projects");
+  const canViewAnalytics = useCanPerformWorkspaceAction("view_analytics");
 
   const workspaceSlug = params.workspaceSlug;
   const ANALYTICS_TABS = useAnalyticsTabs(workspaceSlug.toString());
 
   // the route owns the selected tab; each tab is a link to its route
   const selectedTab = tabId || ANALYTICS_TABS[0]?.key;
+
+  if (!canViewAnalytics) return <NotAuthorizedView section="general" />;
 
   return (
     <>

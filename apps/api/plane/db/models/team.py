@@ -60,3 +60,39 @@ class TeamProjectAccess(ProjectBaseModel):
 
     def __str__(self):
         return f"{self.team_id} <{self.project_id}> {self.role}"
+
+
+class WorkspacePermission(BaseModel):
+    """Who, besides workspace admins, may perform a workspace-level action.
+
+    Admins always may and guests never may; members may when ``members_allowed`` is on, or when they belong to one
+    of ``teams``. A workspace without a row for a key keeps the default (every member allowed).
+    """
+
+    class Key(models.TextChoices):
+        CREATE_PROJECTS = "create_projects", "Create projects"
+        VIEW_ANALYTICS = "view_analytics", "View analytics"
+        EXPORT_DATA = "export_data", "Export data"
+        INVITE_MEMBERS = "invite_members", "Invite members"
+
+    workspace = models.ForeignKey("db.Workspace", on_delete=models.CASCADE, related_name="workspace_permissions")
+    key = models.CharField(max_length=64, choices=Key.choices)
+    members_allowed = models.BooleanField(default=True)
+    teams = models.ManyToManyField("db.Team", blank=True, related_name="workspace_permissions")
+
+    class Meta:
+        unique_together = ["workspace", "key", "deleted_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace", "key"],
+                condition=Q(deleted_at__isnull=True),
+                name="workspace_permission_unique_workspace_key_when_deleted_at_null",
+            )
+        ]
+        verbose_name = "Workspace Permission"
+        verbose_name_plural = "Workspace Permissions"
+        db_table = "workspace_permissions"
+        ordering = ("key",)
+
+    def __str__(self):
+        return f"{self.workspace_id} {self.key}"

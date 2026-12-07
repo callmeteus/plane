@@ -115,6 +115,32 @@
           "error": "Something went wrong. Please try again."
         }
       },
+      "permissions": {
+        "title": "Permissions",
+        "description": "Choose who can do these things in the workspace. Admins always can and guests never can. Turn off “All members” to allow only the members of the teams you choose.",
+        "all_members": "All members",
+        "choose_teams": "Choose teams",
+        "admins_only": "Admins only",
+        "no_teams": "There are no teams yet. Create one to grant permissions to a group of members.",
+        "items": {
+          "create_projects": {
+            "title": "Create projects",
+            "description": "Create new projects in this workspace."
+          },
+          "view_analytics": {
+            "title": "View analytics",
+            "description": "Open the workspace analytics."
+          },
+          "export_data": {
+            "title": "Export data",
+            "description": "Export work items from the workspace."
+          },
+          "invite_members": {
+            "title": "Invite members",
+            "description": "Invite people to the workspace, with a role up to their own."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Billing & Plans",
         "description": "Choose your plan, manage subscriptions, and easily upgrade as your needs grow.",

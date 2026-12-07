@@ -20,6 +20,7 @@ import { ListItemLink } from "@makeplane/propel/elements/list";
 import { useAppTheme } from "@/hooks/store/use-app-theme";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
 import { useWorkspaceNavigationPreferences } from "@/hooks/use-navigation-preferences";
+import { NAVIGATION_ITEM_PERMISSIONS, useWorkspacePermission } from "@/hooks/store/use-workspace-permission";
 // plane web imports
 import { getSidebarNavigationItemIcon } from "@/components/workspace/sidebar/helper";
 
@@ -38,6 +39,7 @@ export const SidebarItemBase = observer(function SidebarItemBase({
   const pathname = usePathname();
   const { workspaceSlug } = useParams();
   const { allowPermissions } = useUserPermissions();
+  const { canPerform } = useWorkspacePermission();
   const { isWorkspaceItemPinned } = useWorkspaceNavigationPreferences();
   const { data } = useUser();
 
@@ -60,6 +62,8 @@ export const SidebarItemBase = observer(function SidebarItemBase({
   const slug = workspaceSlug?.toString() || "";
 
   if (!allowPermissions(item.access, EUserPermissionsLevel.WORKSPACE, slug)) return null;
+  const requiredPermission = NAVIGATION_ITEM_PERMISSIONS[item.key];
+  if (requiredPermission && !canPerform(slug, requiredPermission)) return null;
 
   const isPinned = isWorkspaceItemPinned(item.key);
   if (!isPinned && !staticItems.includes(item.key)) return null;

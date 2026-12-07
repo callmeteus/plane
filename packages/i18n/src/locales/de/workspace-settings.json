@@ -115,6 +115,32 @@
           "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
         }
       },
+      "permissions": {
+        "title": "Berechtigungen",
+        "description": "Legen Sie fest, wer diese Aktionen im Workspace ausführen darf. Administratoren dürfen es immer, Gäste nie. Deaktivieren Sie „Alle Mitglieder“, um es nur Mitgliedern der ausgewählten Teams zu erlauben.",
+        "all_members": "Alle Mitglieder",
+        "choose_teams": "Teams auswählen",
+        "admins_only": "Nur Administratoren",
+        "no_teams": "Noch keine Teams. Erstellen Sie eines, um einer Gruppe von Mitgliedern Berechtigungen zu geben.",
+        "items": {
+          "create_projects": {
+            "title": "Projekte erstellen",
+            "description": "Neue Projekte in diesem Workspace erstellen."
+          },
+          "view_analytics": {
+            "title": "Analysen ansehen",
+            "description": "Die Workspace-Analysen öffnen."
+          },
+          "export_data": {
+            "title": "Daten exportieren",
+            "description": "Arbeitselemente aus dem Workspace exportieren."
+          },
+          "invite_members": {
+            "title": "Mitglieder einladen",
+            "description": "Personen in den Workspace einladen, höchstens mit der eigenen Rolle."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Abrechnung und Pläne",
         "description": "Wählen Sie Ihren Plan, verwalten Sie Abonnements und führen Sie bei Bedarf ein Upgrade durch.",

@@ -115,6 +115,32 @@
           "error": "Er is iets misgegaan. Probeer het opnieuw."
         }
       },
+      "permissions": {
+        "title": "Rechten",
+        "description": "Kies wie deze acties in de werkruimte mag uitvoeren. Beheerders mogen het altijd en gasten nooit. Zet ‘Alle leden’ uit om het alleen toe te staan aan leden van de teams die je kiest.",
+        "all_members": "Alle leden",
+        "choose_teams": "Teams kiezen",
+        "admins_only": "Alleen beheerders",
+        "no_teams": "Er zijn nog geen teams. Maak er een om een groep leden rechten te geven.",
+        "items": {
+          "create_projects": {
+            "title": "Projecten maken",
+            "description": "Nieuwe projecten maken in deze werkruimte."
+          },
+          "view_analytics": {
+            "title": "Analyses bekijken",
+            "description": "De analyses van de werkruimte openen."
+          },
+          "export_data": {
+            "title": "Gegevens exporteren",
+            "description": "Werkitems uit de werkruimte exporteren."
+          },
+          "invite_members": {
+            "title": "Leden uitnodigen",
+            "description": "Mensen uitnodigen voor de werkruimte, met hoogstens de eigen rol."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Facturering & plannen",
         "description": "Kies je plan, beheer abonnementen en upgrade eenvoudig naarmate je behoeften groeien.",

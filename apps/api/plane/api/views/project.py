@@ -54,6 +54,7 @@ from plane.app.permissions import (
     ProjectBasePermission,
     WorkSpaceAdminPermission,
 )
+from plane.app.permissions.workspace_permission import require_workspace_permission
 from plane.utils.openapi import (
     project_docs,
     PROJECT_ID_PARAMETER,
@@ -225,6 +226,7 @@ class ProjectListCreateAPIEndpoint(BaseAPIView):
             409: PROJECT_NAME_TAKEN_RESPONSE,
         },
     )
+    @require_workspace_permission("create_projects")
     def post(self, request, slug):
         """Create project
 

@@ -115,6 +115,32 @@
           "error": "Ceva nu a mers bine. Încercați din nou."
         }
       },
+      "permissions": {
+        "title": "Permisiuni",
+        "description": "Alegeți cine poate face aceste acțiuni în spațiul de lucru. Administratorii pot întotdeauna, iar invitații niciodată. Dezactivați „Toți membrii” pentru a permite doar membrilor echipelor alese.",
+        "all_members": "Toți membrii",
+        "choose_teams": "Alegeți echipe",
+        "admins_only": "Doar administratori",
+        "no_teams": "Încă nu există echipe. Creați una pentru a acorda permisiuni unui grup de membri.",
+        "items": {
+          "create_projects": {
+            "title": "Crearea proiectelor",
+            "description": "Crearea de proiecte noi în acest spațiu de lucru."
+          },
+          "view_analytics": {
+            "title": "Vizualizarea analizelor",
+            "description": "Deschiderea analizelor spațiului de lucru."
+          },
+          "export_data": {
+            "title": "Exportul datelor",
+            "description": "Exportul activităților din spațiul de lucru."
+          },
+          "invite_members": {
+            "title": "Invitarea membrilor",
+            "description": "Invitarea persoanelor în spațiul de lucru, cu un rol cel mult egal cu al lor."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Facturare și abonamente",
         "description": "Alege abonamentul tău, gestionează abonamentele și actualizează cu ușurință pe măsură ce nevoile tale cresc.",

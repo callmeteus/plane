@@ -115,6 +115,32 @@
           "error": "Coś poszło nie tak. Spróbuj ponownie."
         }
       },
+      "permissions": {
+        "title": "Uprawnienia",
+        "description": "Wybierz, kto może wykonywać te działania w obszarze roboczym. Administratorzy mogą zawsze, a goście nigdy. Wyłącz „Wszyscy członkowie”, aby zezwolić tylko członkom wybranych zespołów.",
+        "all_members": "Wszyscy członkowie",
+        "choose_teams": "Wybierz zespoły",
+        "admins_only": "Tylko administratorzy",
+        "no_teams": "Nie ma jeszcze zespołów. Utwórz zespół, aby nadać uprawnienia grupie członków.",
+        "items": {
+          "create_projects": {
+            "title": "Tworzenie projektów",
+            "description": "Tworzenie nowych projektów w tym obszarze roboczym."
+          },
+          "view_analytics": {
+            "title": "Przeglądanie analiz",
+            "description": "Otwieranie analiz obszaru roboczego."
+          },
+          "export_data": {
+            "title": "Eksport danych",
+            "description": "Eksportowanie elementów pracy z obszaru roboczego."
+          },
+          "invite_members": {
+            "title": "Zapraszanie członków",
+            "description": "Zapraszanie osób do obszaru roboczego z rolą nie wyższą niż własna."
+          }
+        }
+      },
       "billing_and_plans": {
         "heading": "Rozliczenia i plany",
         "description": "Wybierz plan, zarządzaj subskrypcjami i łatwo dokonaj uaktualnienia w miarę rozwoju Twoich potrzeb.",

@@ -35,3 +35,15 @@ export type TTeamProjectAccess = {
   role: EUserProjectRoles;
   created_at: string;
 };
+
+export type TWorkspacePermissionKey = "create_projects" | "view_analytics" | "export_data" | "invite_members";
+
+export type TWorkspacePermissionSetting = {
+  key: TWorkspacePermissionKey;
+  /** Every workspace member holds the permission (admins always do, guests never do). */
+  members_allowed: boolean;
+  /** Teams whose members hold it when `members_allowed` is off. */
+  team_ids: string[];
+};
+
+export type TWorkspacePermissions = Record<TWorkspacePermissionKey, boolean>;

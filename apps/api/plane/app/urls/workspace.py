@@ -39,6 +39,8 @@ from plane.app.views import (
     TeamDetailEndpoint,
     TeamMemberEndpoint,
     TeamMemberDetailEndpoint,
+    WorkspacePermissionEndpoint,
+    WorkspacePermissionMeEndpoint,
     WorkspaceStickyViewSet,
     WorkspaceUserPreferenceViewSet,
 )
@@ -245,6 +247,22 @@ urlpatterns = [
         "workspaces/<str:slug>/recent-visits/",
         UserRecentVisitViewSet.as_view({"get": "list"}),
         name="workspace-recent-visits",
+    ),
+    # Workspace permissions
+    path(
+        "workspaces/<str:slug>/permissions/",
+        WorkspacePermissionEndpoint.as_view(),
+        name="workspace-permissions",
+    ),
+    path(
+        "workspaces/<str:slug>/permissions/me/",
+        WorkspacePermissionMeEndpoint.as_view(),
+        name="workspace-permissions-me",
+    ),
+    path(
+        "workspaces/<str:slug>/permissions/<str:key>/",
+        WorkspacePermissionEndpoint.as_view(),
+        name="workspace-permission",
     ),
     # Teams
     path("workspaces/<str:slug>/teams/", TeamEndpoint.as_view(), name="workspace-teams"),
