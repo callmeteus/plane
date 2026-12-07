@@ -9,6 +9,7 @@ import { ChatOutline, DocumentationOutline, Github, RocketOutline } from "@makep
 import type { TPowerKCommandConfig } from "@/components/power-k/core/types";
 // hooks
 import { usePowerK } from "@/hooks/store/use-power-k";
+import { useInstance } from "@/hooks/store/use-instance";
 
 /**
  * Help commands - Help related commands
@@ -16,6 +17,7 @@ import { usePowerK } from "@/hooks/store/use-power-k";
 export const usePowerKHelpCommands = (): TPowerKCommandConfig[] => {
   // store
   const { toggleShortcutsListModal } = usePowerK();
+  const { config } = useInstance();
 
   return [
     {
@@ -66,7 +68,8 @@ export const usePowerKHelpCommands = (): TPowerKCommandConfig[] => {
         window.open("https://github.com/makeplane/plane/issues/new/choose", "_blank", "noopener,noreferrer");
       },
       isEnabled: () => true,
-      isVisible: () => true,
+      // links to Plane's GitHub only show when the instance admin turns them on
+      isVisible: () => !!config?.show_plane_github_links,
       closeOnSelect: true,
     },
   ];
