@@ -22,6 +22,7 @@ import useSWR from "swr";
 import { useWorkspaceNotifications } from "@/hooks/store/notifications";
 // local imports
 import { StarUsOnGitHubLink } from "@/app/(all)/[workspaceSlug]/(projects)/star-us-link";
+import { useInstance } from "@/hooks/store/use-instance";
 
 export const TopNavigationRoot = observer(function TopNavigationRoot() {
   const { t } = useTranslation();
@@ -32,6 +33,7 @@ export const TopNavigationRoot = observer(function TopNavigationRoot() {
   // store hooks
   const { unreadNotificationsCount, getUnreadNotificationsCount } = useWorkspaceNotifications();
   const { preferences } = useAppRailPreferences();
+  const { config } = useInstance();
 
   const showLabel = preferences.displayMode === "icon_with_label";
 
@@ -92,7 +94,7 @@ export const TopNavigationRoot = observer(function TopNavigationRoot() {
           </IconButton>
         </Tooltip>
         <HelpMenuRoot />
-        <StarUsOnGitHubLink />
+        {config?.show_plane_github_links && <StarUsOnGitHubLink />}
         <UserMenuRoot />
       </div>
     </div>

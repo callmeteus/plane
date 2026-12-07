@@ -11,6 +11,7 @@ import { PageWrapper } from "@/components/common/page-wrapper";
 import { useInstance } from "@/hooks/store";
 // local imports
 import { GeneralConfigurationForm } from "./form";
+import { PlaneGithubLinksConfiguration } from "./plane-links";
 // types
 import type { Route } from "./+types/page";
 
@@ -25,7 +26,10 @@ function GeneralPage() {
           "Change the name of your instance and instance admin e-mail addresses. Enable or disable telemetry in your instance.",
       }}
     >
-      {instance && instanceAdmins && <GeneralConfigurationForm instance={instance} instanceAdmins={instanceAdmins} />}
+      <div className="space-y-8">
+        {instance && instanceAdmins && <GeneralConfigurationForm instance={instance} instanceAdmins={instanceAdmins} />}
+        <PlaneGithubLinksConfiguration />
+      </div>
     </PageWrapper>
   );
 }

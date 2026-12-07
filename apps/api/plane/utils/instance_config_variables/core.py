@@ -35,6 +35,16 @@ workspace_management_config_variables = [
     },
 ]
 
+general_config_variables = [
+    # Off by default: hides the "Star us on GitHub" button and the links to Plane's GitHub repository
+    {
+        "key": "SHOW_PLANE_GITHUB_LINKS",
+        "value": os.environ.get("SHOW_PLANE_GITHUB_LINKS", "0"),
+        "category": "GENERAL",
+        "is_encrypted": False,
+    },
+]
+
 google_config_variables = [
     {
         "key": "IS_GOOGLE_ENABLED",
@@ -251,6 +261,7 @@ unsplash_config_variables = [
 ]
 
 core_config_variables = [
+    *general_config_variables,
     *authentication_config_variables,
     *workspace_management_config_variables,
     *google_config_variables,

@@ -61,6 +61,7 @@ class InstanceEndpoint(BaseAPIView):
             SLACK_CLIENT_ID,
             UNSPLASH_ACCESS_KEY,
             LLM_API_KEY,
+            SHOW_PLANE_GITHUB_LINKS,
         ) = get_configuration_value(
             [
                 {
@@ -112,6 +113,10 @@ class InstanceEndpoint(BaseAPIView):
                     "key": "LLM_API_KEY",
                     "default": os.environ.get("LLM_API_KEY", ""),
                 },
+                {
+                    "key": "SHOW_PLANE_GITHUB_LINKS",
+                    "default": os.environ.get("SHOW_PLANE_GITHUB_LINKS", "0"),
+                },
             ]
         )
 
@@ -125,6 +130,9 @@ class InstanceEndpoint(BaseAPIView):
         data["is_gitea_enabled"] = IS_GITEA_ENABLED == "1"
         data["is_magic_login_enabled"] = ENABLE_MAGIC_LINK_LOGIN == "1"
         data["is_email_password_enabled"] = ENABLE_EMAIL_PASSWORD == "1"
+
+        # Links to Plane's GitHub repository ("Star us on GitHub", report a bug)
+        data["show_plane_github_links"] = SHOW_PLANE_GITHUB_LINKS == "1"
 
         # Github app name
         data["github_app_name"] = str(GITHUB_APP_NAME)

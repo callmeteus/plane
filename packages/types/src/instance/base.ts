@@ -53,6 +53,8 @@ export interface IInstanceConfig {
   is_gitea_enabled: boolean;
   is_magic_login_enabled: boolean;
   is_email_password_enabled: boolean;
+  /** Show the "Star us on GitHub" button and links to Plane's GitHub repository (off by default). */
+  show_plane_github_links: boolean;
   github_app_name: string | undefined;
   slack_client_id: string | undefined;
   has_unsplash_configured: boolean;
@@ -78,7 +80,10 @@ export interface IInstanceAdmin {
   user_detail: IUserLite;
 }
 
+export type TInstanceGeneralConfigurationKeys = "SHOW_PLANE_GITHUB_LINKS";
+
 export type TInstanceConfigurationKeys =
+  | TInstanceGeneralConfigurationKeys
   | TInstanceAIConfigurationKeys
   | TInstanceEmailConfigurationKeys
   | TInstanceImageConfigurationKeys

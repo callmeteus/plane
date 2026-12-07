@@ -32,16 +32,19 @@ const helpOptions = [
     name: "Documentation",
     href: "https://docs.plane.so/",
     Icon: PagesOutline,
+    isGithubLink: false,
   },
   {
     name: "Join our Forum",
     href: "https://forum.plane.so",
     Icon: ChatOutline,
+    isGithubLink: false,
   },
   {
     name: "Report a bug",
     href: "https://github.com/makeplane/plane/issues/new/choose",
     Icon: Github,
+    isGithubLink: true,
   },
 ];
 
@@ -49,7 +52,7 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
   // plane hooks
   const { t } = useTranslation();
   // store
-  const { instance } = useInstance();
+  const { instance, config } = useInstance();
   const { isSidebarCollapsed, toggleSidebar } = useTheme();
 
   const redirectionLink = encodeURI(WEB_BASE_URL + "/");
@@ -109,16 +112,19 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
               instance?.current_version ? <MenuFooter>Version: v{instance.current_version}</MenuFooter> : undefined
             }
           >
-            {helpOptions.map(({ name, Icon: HelpIcon, href }) => (
-              <MenuLinkItem
-                key={name}
-                href={ensureTrailingSlash(href)}
-                external
-                target="_blank"
-                label={name}
-                icon={<Icon icon={HelpIcon} tint="secondary" />}
-              />
-            ))}
+            {helpOptions
+              // links to Plane's GitHub only show when turned on in General settings
+              .filter(({ isGithubLink }) => !isGithubLink || config?.show_plane_github_links)
+              .map(({ name, Icon: HelpIcon, href }) => (
+                <MenuLinkItem
+                  key={name}
+                  href={ensureTrailingSlash(href)}
+                  external
+                  target="_blank"
+                  label={name}
+                  icon={<Icon icon={HelpIcon} tint="secondary" />}
+                />
+              ))}
           </MenuContent>
         </Menu>
         <Tooltip label={toggleSidebarLabel} side={isSidebarCollapsed ? "right" : "top"}>
