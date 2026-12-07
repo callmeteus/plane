@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Formatting toolbar",
+      "text_fallback": "Text",
+      "color": "Color",
+      "text_colors": "Text colors",
+      "background_colors": "Background colors",
+      "remove_text_color": "Remove text color",
+      "remove_background_color": "Remove background color"
+    },
+    "options": {
+      "full_width": "Full width",
+      "sticky_toolbar": "Sticky toolbar",
+      "markdown_copied": "Markdown copied to clipboard."
+    },
+    "ai": {
+      "ask_pi": "Ask Pi",
+      "tone_professional": "💼 Professional",
+      "tone_casual": "😃 Casual",
+      "add_to_next_line": "Add to next line",
+      "regenerate": "Re-generate response",
+      "answering": "AI is answering...",
+      "tell_ai": "Tell AI what to do...",
+      "replace_selection": "Replace selection",
+      "pi_is_writing": "Pi is writing"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Unlocked"
+    },
+    "offline": {
+      "label": "Offline",
+      "tooltip": "You are offline. You can continue making changes. They will be synced when you are back online."
+    },
+    "syncing": {
+      "label": "Syncing...",
+      "tooltip": "Syncing... Your changes are being synced with the server. You can continue making changes."
+    },
+    "connection_lost": {
+      "label": "Connection lost",
+      "tooltip": "Connection lost. We're having trouble connecting to the websocket server. Your changes will be synced and saved every 10 seconds."
+    },
+    "copied_link": "Copied link"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Date created",
+      "updated_at": "Date modified"
+    },
+    "search_placeholder": "Search pages",
+    "create_failed": "Page could not be created. Please try again."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Delete page",
+      "description": "Are you sure you want to delete page <0>{name}</0>? The page will be deleted permanently. This action cannot be undone.",
+      "success": "Page deleted successfully.",
+      "error": "Page could not be deleted. Please try again."
+    },
+    "export": {
+      "title": "Export page",
+      "export_format": "Export format",
+      "include_content": "Include content",
+      "page_format": "Page format",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "Everything",
+      "content_no_images": "No images",
+      "exporting": "Exporting",
+      "success": "Page exported successfully.",
+      "error": "Page could not be exported. Please try again later."
+    },
+    "create": {
+      "title": "Create page",
+      "name_too_long": "Max length of the name should be less than 255 characters",
+      "submit": "Create Page"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Page locked successfully.",
+      "error": "Page could not be locked. Please try again later."
+    },
+    "unlock": {
+      "success": "Page unlocked successfully.",
+      "error": "Page could not be unlocked. Please try again later."
+    },
+    "archive": {
+      "success": "Page archived successfully.",
+      "error": "Page could not be archived. Please try again later."
+    },
+    "restore": {
+      "success": "Page restored successfully.",
+      "error": "Page could not be restored. Please try again later."
+    },
+    "make_public": {
+      "error": "Page could not be made public. Please try again later."
+    },
+    "make_private": {
+      "error": "Page could not be made private. Please try again later."
+    },
+    "favorite": {
+      "added": "Page added to favorites.",
+      "add_error": "Page could not be added to favorites. Please try again later.",
+      "removed": "Page removed from favorites.",
+      "remove_error": "Page could not be removed from favorites. Please try again later."
+    },
+    "duplicate": {
+      "success": "Page duplicated successfully.",
+      "error": "Page could not be duplicated. Please try again later."
+    },
+    "access": {
+      "marked_public": "The page has been marked public and moved to the public section.",
+      "marked_private": "The page has been marked private and moved to the private section.",
+      "failed_public": "The page couldn't be marked public. Please try again.",
+      "failed_private": "The page couldn't be marked private. Please try again."
+    },
+    "realtime": {
+      "deleted": "Page deleted",
+      "deleted_by": "Page deleted by {name}",
+      "fetch_failed": "Failed to load page",
+      "save_failed": "Failed to save page",
+      "default_error": "An error occurred"
+    }
   }
 }

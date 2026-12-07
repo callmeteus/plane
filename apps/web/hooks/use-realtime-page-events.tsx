@@ -7,6 +7,7 @@
 import { useCallback, useMemo } from "react";
 // plane imports
 import type { EventToPayloadMap } from "@plane/editor";
+import { useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 // types
 import type { IUserLite } from "@plane/types";
@@ -47,23 +48,27 @@ export const useRealtimePageEvents = ({
   customRealtimeEventHandlers,
   handlers,
 }: UsePageEventsProps) => {
+  // translation
+  const { t } = useTranslation();
   const router = useAppRouter();
   const { removePage, getPageById } = usePageStore(storeType);
 
   const { data: currentUser } = useUser();
 
   // Helper function to safely get user display text
-  const getUserDisplayText = useCallback(
+  const getPageDeletedMessage = useCallback(
     (userId: string | undefined) => {
-      if (!userId) return "";
+      if (!userId) return t("page_operations.realtime.deleted");
       try {
         const userDetails = getUserDetails(userId);
-        return userDetails?.display_name ? ` by ${userDetails.display_name}` : "";
+        return userDetails?.display_name
+          ? t("page_operations.realtime.deleted_by", { name: userDetails.display_name })
+          : t("page_operations.realtime.deleted");
       } catch {
-        return "";
+        return t("page_operations.realtime.deleted");
       }
     },
-    [getUserDetails]
+    [getUserDetails, t]
   );
 
   const ACTION_HANDLERS = useMemo(
@@ -119,8 +124,8 @@ export const useRealtimePageEvents = ({
               if (page.id === pageId && data?.user_id !== currentUser?.id) {
                 setToast({
                   type: "error",
-                  title: "Page deleted",
-                  message: `Page deleted${getUserDisplayText(data.user_id)}`,
+                  title: t("page_operations.realtime.deleted"),
+                  message: getPageDeletedMessage(data.user_id),
                 });
                 router.push(handlers.getRedirectionLink());
               } else if (page.id === pageId) {
@@ -141,14 +146,17 @@ export const useRealtimePageEvents = ({
 
         error: ({ pageIds, data }: { pageIds: string[]; data: EventToPayloadMap["error"] }) => {
           const errorType = data.error_type;
-          const errorMessage = data.error_message || "An error occurred";
+          const errorMessage = data.error_message || t("page_operations.realtime.default_error");
           const errorCode = data.error_code;
 
           if (page.id && pageIds.includes(page.id)) {
             // Show toast notification
             setToast({
               type: "error",
-              title: errorType === "fetch" ? "Failed to load page" : "Failed to save page",
+              title:
+                errorType === "fetch"
+                  ? t("page_operations.realtime.fetch_failed")
+                  : t("page_operations.realtime.save_failed"),
               message: errorMessage,
             });
 
@@ -173,7 +181,17 @@ export const useRealtimePageEvents = ({
         ...customRealtimeEventHandlers,
       };
     },
-    [getPageById, removePage, page, currentUser, getUserDisplayText, router, handlers, customRealtimeEventHandlers]
+    [
+      getPageById,
+      removePage,
+      page,
+      currentUser,
+      getPageDeletedMessage,
+      router,
+      handlers,
+      customRealtimeEventHandlers,
+      t,
+    ]
   );
 
   // The main function that will be returned from this hook

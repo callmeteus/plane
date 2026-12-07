@@ -376,7 +376,9 @@
   "toast": {
     "success": "Успіх!",
     "error": "Помилка!",
-    "warning": "Увага!"
+    "warning": "Увага!",
+    "permission_denied": "Доступ заборонено",
+    "work_item_update_failed": "Помилка під час оновлення робочої одиниці"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Створено {date}",
       "priority": "Пріоритет: {value}"
     },
-    "locked": "Заблоковано"
+    "locked": "Заблоковано",
+    "leave_confirmation": "Покинути сторінку? Незбережені зміни буде втрачено.",
+    "leave_bulk_selection_confirmation": "Покинути сторінку? Поточний вибір для масової операції буде втрачено."
   },
   "chart": {
     "x_axis": "Вісь X",

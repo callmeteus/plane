@@ -31,12 +31,14 @@
         "title": "Supprimer l’élément de travail",
         "content": "Êtes-vous sûr de vouloir supprimer l’élément de travail {value} ?",
         "success": "Élément de travail supprimé avec succès"
-      }
+      },
+      "select_duplicate_heading": "Sélectionner un élément de travail"
     },
     "errors": {
       "snooze_permission": "Seuls les administrateurs du projet peuvent reporter/annuler le report des éléments de travail",
       "accept_permission": "Seuls les administrateurs du projet peuvent accepter les éléments de travail",
-      "decline_permission": "Seuls les administrateurs du projet peuvent refuser les éléments de travail"
+      "decline_permission": "Seuls les administrateurs du projet peuvent refuser les éléments de travail",
+      "mark_duplicate_permission": "Seuls les administrateurs du projet peuvent marquer des éléments de travail comme doublons"
     },
     "actions": {
       "accept": "Accepter",
@@ -47,10 +49,13 @@
       "delete": "Supprimer",
       "open": "Ouvrir l’élément de travail",
       "mark_as_duplicate": "Marquer comme doublon",
-      "move": "Déplacer {value} vers les éléments de travail du projet"
+      "move": "Déplacer {value} vers les éléments de travail du projet",
+      "previous_work_item": "Élément de travail précédent",
+      "next_work_item": "Élément de travail suivant"
     },
     "source": {
-      "in-app": "in-app"
+      "in-app": "in-app",
+      "intake_form_user": "Utilisateur du formulaire Intake"
     },
     "order_by": {
       "created_at": "Créé le",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Sélectionnez un élément de travail pour voir ses détails."
-      }
+      },
+      "no_request_closed_yet": "Aucune demande clôturée pour le moment"
+    },
+    "toasts": {
+      "created": "Élément de travail créé avec succès.",
+      "delete_failed": "Échec de la suppression de l’élément de travail",
+      "update_failed": "Échec de la mise à jour de l’élément de travail"
+    },
+    "filters": {
+      "created_by": "Créé par",
+      "updated_date": "Date de mise à jour",
+      "last_updated_date": "Dernière mise à jour",
+      "work_item_status": "Statut de l’élément de travail",
+      "remove_filter": "Retirer : {filter}"
     }
   }
 }

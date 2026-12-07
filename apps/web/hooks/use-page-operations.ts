@@ -7,6 +7,7 @@
 import { useMemo } from "react";
 // plane imports
 import { IS_FAVORITE_MENU_OPEN } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 import { EPageAccess } from "@plane/types";
 import { copyUrlToClipboard } from "@plane/utils";
@@ -37,6 +38,8 @@ export const usePageOperations = (
   pageOperations: TPageOperations;
 } => {
   const { page } = props;
+  // translation
+  const { t } = useTranslation();
   // derived values
   const {
     access,
@@ -64,8 +67,8 @@ export const usePageOperations = (
         await copyUrlToClipboard(pageLink);
         setToast({
           type: "success",
-          title: "Link Copied!",
-          message: "Page link copied to clipboard.",
+          title: t("workspace_views.toasts.link_copied"),
+          message: t("wiki_collections.list.page_link_copied"),
         });
       },
       duplicate: async () => {
@@ -73,35 +76,39 @@ export const usePageOperations = (
           await duplicate();
           setToast({
             type: "success",
-            title: "Success!",
-            message: "Page duplicated successfully.",
+            title: t("toast.success"),
+            message: t("page_operations.duplicate.success"),
           });
         } catch (_error) {
           setToast({
             type: "error",
-            title: "Error!",
-            message: "Page could not be duplicated. Please try again later.",
+            title: t("toast.error"),
+            message: t("page_operations.duplicate.error"),
           });
         }
       },
       move: async () => {},
       openInNewTab: () => window.open(pageLink, "_blank"),
       toggleAccess: async () => {
-        const changedPageType = access === EPageAccess.PUBLIC ? "private" : "public";
+        const isMakingPrivate = access === EPageAccess.PUBLIC;
         try {
           if (access === EPageAccess.PUBLIC)
             await executeCollaborativeAction({ type: "sendMessageToServer", message: "make-private" });
           else await executeCollaborativeAction({ type: "sendMessageToServer", message: "make-public" });
           setToast({
             type: "success",
-            title: "Success!",
-            message: `The page has been marked ${changedPageType} and moved to the ${changedPageType} section.`,
+            title: t("toast.success"),
+            message: isMakingPrivate
+              ? t("page_operations.access.marked_private")
+              : t("page_operations.access.marked_public"),
           });
         } catch (_error) {
           setToast({
             type: "error",
-            title: "Error!",
-            message: `The page couldn't be marked ${changedPageType}. Please try again.`,
+            title: t("toast.error"),
+            message: isMakingPrivate
+              ? t("page_operations.access.failed_private")
+              : t("page_operations.access.failed_public"),
           });
         }
       },
@@ -111,14 +118,14 @@ export const usePageOperations = (
             await executeCollaborativeAction({ type: "sendMessageToServer", message: "unarchive" });
             setToast({
               type: "success",
-              title: "Success!",
-              message: "Page restored successfully.",
+              title: t("toast.success"),
+              message: t("page_operations.restore.success"),
             });
           } catch (_error) {
             setToast({
               type: "error",
-              title: "Error!",
-              message: "Page could not be restored. Please try again later.",
+              title: t("toast.error"),
+              message: t("page_operations.restore.error"),
             });
           }
         } else {
@@ -126,14 +133,14 @@ export const usePageOperations = (
             await executeCollaborativeAction({ type: "sendMessageToServer", message: "archive" });
             setToast({
               type: "success",
-              title: "Success!",
-              message: "Page archived successfully.",
+              title: t("toast.success"),
+              message: t("page_operations.archive.success"),
             });
           } catch (_error) {
             setToast({
               type: "error",
-              title: "Error!",
-              message: "Page could not be archived. Please try again later.",
+              title: t("toast.error"),
+              message: t("page_operations.archive.error"),
             });
           }
         }
@@ -144,14 +151,14 @@ export const usePageOperations = (
             await removePageFromFavorites();
             setToast({
               type: "success",
-              title: "Success!",
-              message: "Page removed from favorites.",
+              title: t("toast.success"),
+              message: t("page_operations.favorite.removed"),
             });
           } catch (_error) {
             setToast({
               type: "error",
-              title: "Error!",
-              message: "Page could not be removed from favorites. Please try again later.",
+              title: t("toast.error"),
+              message: t("page_operations.favorite.remove_error"),
             });
           }
         } else {
@@ -160,14 +167,14 @@ export const usePageOperations = (
             if (!isFavoriteMenuOpen) toggleFavoriteMenu(true);
             setToast({
               type: "success",
-              title: "Success!",
-              message: "Page added to favorites.",
+              title: t("toast.success"),
+              message: t("page_operations.favorite.added"),
             });
           } catch (_error) {
             setToast({
               type: "error",
-              title: "Error!",
-              message: "Page could not be added to favorites. Please try again later.",
+              title: t("toast.error"),
+              message: t("page_operations.favorite.add_error"),
             });
           }
         }
@@ -178,14 +185,14 @@ export const usePageOperations = (
             await executeCollaborativeAction({ type: "sendMessageToServer", message: "unlock" });
             setToast({
               type: "success",
-              title: "Success!",
-              message: "Page unlocked successfully.",
+              title: t("toast.success"),
+              message: t("page_operations.unlock.success"),
             });
           } catch (_error) {
             setToast({
               type: "error",
-              title: "Error!",
-              message: "Page could not be unlocked. Please try again later.",
+              title: t("toast.error"),
+              message: t("page_operations.unlock.error"),
             });
           }
         } else {
@@ -193,14 +200,14 @@ export const usePageOperations = (
             await executeCollaborativeAction({ type: "sendMessageToServer", message: "lock" });
             setToast({
               type: "success",
-              title: "Success!",
-              message: "Page locked successfully.",
+              title: t("toast.success"),
+              message: t("page_operations.lock.success"),
             });
           } catch (_error) {
             setToast({
               type: "error",
-              title: "Error!",
-              message: "Page could not be locked. Please try again later.",
+              title: t("toast.error"),
+              message: t("page_operations.lock.error"),
             });
           }
         }
@@ -208,6 +215,7 @@ export const usePageOperations = (
     };
   }, [
     access,
+    t,
     addToFavorites,
     archived_at,
     duplicate,

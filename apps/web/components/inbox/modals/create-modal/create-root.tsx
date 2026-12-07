@@ -101,8 +101,8 @@ export const InboxIssueCreateRoot = observer(function InboxIssueCreateRoot(props
     } else {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Editor is still processing changes. Please wait before proceeding.",
+        title: t("toast.error"),
+        message: t("issue.detail.editor_still_processing"),
       });
       event.preventDefault(); // Prevent default action if editor is not ready to discard
     }
@@ -133,8 +133,8 @@ export const InboxIssueCreateRoot = observer(function InboxIssueCreateRoot(props
     if (!descriptionEditorRef.current?.isEditorReadyToDiscard()) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Editor is still processing changes. Please wait before proceeding.",
+        title: t("toast.error"),
+        message: t("issue.detail.editor_still_processing"),
       });
       return;
     }
@@ -168,16 +168,16 @@ export const InboxIssueCreateRoot = observer(function InboxIssueCreateRoot(props
         }
         setToast({
           type: "success",
-          title: `Success!`,
-          message: "Work item created successfully.",
+          title: t("toast.success"),
+          message: t("inbox_issue.toasts.created"),
         });
       })
       .catch((error) => {
         console.error(error);
         setToast({
           type: "error",
-          title: `Error!`,
-          message: "Some error occurred. Please try again.",
+          title: t("toast.error"),
+          message: t("common.error.message"),
         });
       });
     setFormSubmitting(false);
@@ -250,8 +250,8 @@ export const InboxIssueCreateRoot = observer(function InboxIssueCreateRoot(props
                 } else {
                   setToast({
                     type: "error",
-                    title: "Error!",
-                    message: "Editor is still processing changes. Please wait before proceeding.",
+                    title: t("toast.error"),
+                    message: t("issue.detail.editor_still_processing"),
                   });
                 }
               }}

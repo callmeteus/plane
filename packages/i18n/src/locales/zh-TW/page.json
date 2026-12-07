@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "已達到內容上限，即時同步已關閉。請建立新頁面或使用巢狀頁面以繼續同步。"
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "格式工具列",
+      "text_fallback": "文字",
+      "color": "顏色",
+      "text_colors": "文字顏色",
+      "background_colors": "背景顏色",
+      "remove_text_color": "移除文字顏色",
+      "remove_background_color": "移除背景顏色"
+    },
+    "options": {
+      "full_width": "全寬",
+      "sticky_toolbar": "固定工具列",
+      "markdown_copied": "Markdown 已複製到剪貼簿。"
+    },
+    "ai": {
+      "ask_pi": "詢問 Pi",
+      "tone_professional": "💼 專業",
+      "tone_casual": "😃 隨性",
+      "add_to_next_line": "新增至下一行",
+      "regenerate": "重新產生回覆",
+      "answering": "AI 正在回覆...",
+      "tell_ai": "告訴 AI 要做什麼...",
+      "replace_selection": "取代所選內容",
+      "pi_is_writing": "Pi 正在撰寫"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "已解鎖"
+    },
+    "offline": {
+      "label": "離線",
+      "tooltip": "您目前處於離線狀態。您仍可繼續編輯頁面，恢復連線後變更將自動同步。"
+    },
+    "syncing": {
+      "label": "同步中...",
+      "tooltip": "同步中... 您的變更正在與伺服器同步。您仍可繼續編輯頁面。"
+    },
+    "connection_lost": {
+      "label": "連線中斷",
+      "tooltip": "連線中斷。無法連線至 WebSocket 伺服器。您的變更將每 10 秒同步並儲存一次。"
+    },
+    "copied_link": "連結已複製"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "建立日期",
+      "updated_at": "修改日期"
+    },
+    "search_placeholder": "搜尋頁面",
+    "create_failed": "無法建立頁面，請再試一次。"
+  },
+  "page_modals": {
+    "delete": {
+      "title": "刪除頁面",
+      "description": "確定要刪除頁面 <0>{name}</0> 嗎？頁面將被永久刪除，此操作無法復原。",
+      "success": "頁面已成功刪除。",
+      "error": "無法刪除頁面，請再試一次。"
+    },
+    "export": {
+      "title": "匯出頁面",
+      "export_format": "匯出格式",
+      "include_content": "包含內容",
+      "page_format": "頁面格式",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "全部",
+      "content_no_images": "不含圖片",
+      "exporting": "匯出中",
+      "success": "頁面已成功匯出。",
+      "error": "無法匯出頁面，請稍後再試。"
+    },
+    "create": {
+      "title": "建立頁面",
+      "name_too_long": "名稱長度不得超過 255 個字元",
+      "submit": "建立頁面"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "頁面已鎖定。",
+      "error": "無法鎖定頁面，請稍後再試。"
+    },
+    "unlock": {
+      "success": "頁面已解鎖。",
+      "error": "無法解鎖頁面，請稍後再試。"
+    },
+    "archive": {
+      "success": "頁面已封存。",
+      "error": "無法封存頁面，請稍後再試。"
+    },
+    "restore": {
+      "success": "頁面已還原。",
+      "error": "無法還原頁面，請稍後再試。"
+    },
+    "make_public": {
+      "error": "無法將頁面設為公開，請稍後再試。"
+    },
+    "make_private": {
+      "error": "無法將頁面設為私人，請稍後再試。"
+    },
+    "favorite": {
+      "added": "頁面已加入我的最愛。",
+      "add_error": "無法將頁面加入我的最愛，請稍後再試。",
+      "removed": "頁面已從我的最愛移除。",
+      "remove_error": "無法將頁面從我的最愛移除，請稍後再試。"
+    },
+    "duplicate": {
+      "success": "頁面已複製。",
+      "error": "無法複製頁面，請稍後再試。"
+    },
+    "access": {
+      "marked_public": "頁面已標記為公開，並移至公開區段。",
+      "marked_private": "頁面已標記為私人，並移至私人區段。",
+      "failed_public": "無法將頁面標記為公開，請再試一次。",
+      "failed_private": "無法將頁面標記為私人，請再試一次。"
+    },
+    "realtime": {
+      "deleted": "頁面已刪除",
+      "deleted_by": "{name} 刪除了頁面",
+      "fetch_failed": "無法載入頁面",
+      "save_failed": "無法儲存頁面",
+      "default_error": "發生錯誤"
+    }
   }
 }

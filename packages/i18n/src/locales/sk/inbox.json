@@ -31,12 +31,14 @@
         "title": "Zmazať pracovnú položku",
         "content": "Naozaj chcete zmazať pracovnú položku {value}?",
         "success": "Pracovná položka bola úspešne zmazaná"
-      }
+      },
+      "select_duplicate_heading": "Vyberte pracovnú položku"
     },
     "errors": {
       "snooze_permission": "Iba správcovia projektu môžu odkladať/zrušiť odloženie pracovných položiek",
       "accept_permission": "Iba správcovia projektu môžu prijímať pracovné položky",
-      "decline_permission": "Iba správcovia projektu môžu odmietnuť pracovné položky"
+      "decline_permission": "Iba správcovia projektu môžu odmietnuť pracovné položky",
+      "mark_duplicate_permission": "Označiť pracovné položky ako duplicitné môžu iba správcovia projektu"
     },
     "actions": {
       "accept": "Prijať",
@@ -47,10 +49,13 @@
       "delete": "Zmazať",
       "open": "Otvoriť pracovnú položku",
       "mark_as_duplicate": "Označiť ako duplikát",
-      "move": "Presunúť {value} do pracovných položiek projektu"
+      "move": "Presunúť {value} do pracovných položiek projektu",
+      "previous_work_item": "Predchádzajúca pracovná položka",
+      "next_work_item": "Nasledujúca pracovná položka"
     },
     "source": {
-      "in-app": "v aplikácii"
+      "in-app": "v aplikácii",
+      "intake_form_user": "Používateľ formulára Intake"
     },
     "order_by": {
       "created_at": "Vytvorené dňa",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Vyberte pracovnú položku pre zobrazenie detailov."
-      }
+      },
+      "no_request_closed_yet": "Zatiaľ nie sú žiadne uzavreté požiadavky"
+    },
+    "toasts": {
+      "created": "Pracovná položka bola úspešne vytvorená.",
+      "delete_failed": "Pracovnú položku sa nepodarilo odstrániť",
+      "update_failed": "Pracovnú položku sa nepodarilo aktualizovať"
+    },
+    "filters": {
+      "created_by": "Vytvoril",
+      "updated_date": "Dátum aktualizácie",
+      "last_updated_date": "Posledná aktualizácia",
+      "work_item_status": "Stav pracovnej položky",
+      "remove_filter": "Odstrániť: {filter}"
     }
   }
 }

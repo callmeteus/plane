@@ -12,6 +12,7 @@ import type { TInboxIssueFilterDateKeys } from "@plane/types";
 import { DateFilterSubmenu, isCustomDateFilterValue } from "@/components/common/filters/date-filter-submenu";
 // hooks
 import { useProjectInbox } from "@/hooks/store/use-project-inbox";
+import { useTranslation } from "@plane/i18n";
 
 type Props = {
   filterKey: TInboxIssueFilterDateKeys;
@@ -19,7 +20,9 @@ type Props = {
 };
 
 export const FilterDate = observer(function FilterDate(props: Props) {
-  const { filterKey, label = "Created date" } = props;
+  // translation
+  const { t } = useTranslation();
+  const { filterKey, label = t("project_modules.order_by.created_at") } = props;
   // hooks
   const { inboxFilters, handleInboxIssueFilters } = useProjectInbox();
   // derived values

@@ -376,7 +376,9 @@
   "toast": {
     "success": "Succes!",
     "error": "Eroare!",
-    "warning": "Atenție!"
+    "warning": "Atenție!",
+    "permission_denied": "Acces refuzat",
+    "work_item_update_failed": "Eroare la actualizarea activității"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Creat la {date}",
       "priority": "Prioritate: {value}"
     },
-    "locked": "Blocat"
+    "locked": "Blocat",
+    "leave_confirmation": "Sigur doriți să părăsiți pagina? Modificările nesalvate vor fi pierdute.",
+    "leave_bulk_selection_confirmation": "Sigur doriți să părăsiți pagina? Selecția curentă pentru operațiunea în masă va fi pierdută."
   },
   "chart": {
     "x_axis": "axa-X",

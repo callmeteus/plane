@@ -31,12 +31,14 @@
         "title": "Xóa mục công việc",
         "content": "Bạn có chắc chắn muốn xóa mục công việc {value} không?",
         "success": "Đã xóa mục công việc thành công"
-      }
+      },
+      "select_duplicate_heading": "Chọn mục công việc"
     },
     "errors": {
       "snooze_permission": "Chỉ quản trị viên dự án mới có thể tạm hoãn/hủy tạm hoãn mục công việc",
       "accept_permission": "Chỉ quản trị viên dự án mới có thể chấp nhận mục công việc",
-      "decline_permission": "Chỉ quản trị viên dự án mới có thể từ chối mục công việc"
+      "decline_permission": "Chỉ quản trị viên dự án mới có thể từ chối mục công việc",
+      "mark_duplicate_permission": "Chỉ quản trị viên dự án mới có thể đánh dấu mục công việc là trùng lặp"
     },
     "actions": {
       "accept": "Chấp nhận",
@@ -47,10 +49,13 @@
       "delete": "Xóa",
       "open": "Mở mục công việc",
       "mark_as_duplicate": "Đánh dấu là trùng lặp",
-      "move": "Di chuyển {value} đến mục công việc dự án"
+      "move": "Di chuyển {value} đến mục công việc dự án",
+      "previous_work_item": "Mục công việc trước",
+      "next_work_item": "Mục công việc tiếp theo"
     },
     "source": {
-      "in-app": "Trong ứng dụng"
+      "in-app": "Trong ứng dụng",
+      "intake_form_user": "Người dùng biểu mẫu Intake"
     },
     "order_by": {
       "created_at": "Thời gian tạo",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Chọn một mục công việc để xem chi tiết."
-      }
+      },
+      "no_request_closed_yet": "Chưa có yêu cầu nào được đóng"
+    },
+    "toasts": {
+      "created": "Đã tạo mục công việc thành công.",
+      "delete_failed": "Xóa mục công việc thất bại",
+      "update_failed": "Cập nhật mục công việc thất bại"
+    },
+    "filters": {
+      "created_by": "Người tạo",
+      "updated_date": "Ngày cập nhật",
+      "last_updated_date": "Cập nhật lần cuối",
+      "work_item_status": "Trạng thái mục công việc",
+      "remove_filter": "Xóa: {filter}"
     }
   }
 }

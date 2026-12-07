@@ -376,7 +376,9 @@
   "toast": {
     "success": "성공!",
     "error": "오류!",
-    "warning": "경고!"
+    "warning": "경고!",
+    "permission_denied": "권한이 거부되었습니다",
+    "work_item_update_failed": "작업 항목을 업데이트하는 중 오류가 발생했습니다"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "생성일: {date}",
       "priority": "우선순위: {value}"
     },
-    "locked": "잠김"
+    "locked": "잠김",
+    "leave_confirmation": "이 페이지를 떠나시겠습니까? 저장되지 않은 변경 사항은 사라집니다.",
+    "leave_bulk_selection_confirmation": "이 페이지를 떠나시겠습니까? 현재 대량 작업을 위해 선택한 항목은 사라집니다."
   },
   "chart": {
     "x_axis": "X축",

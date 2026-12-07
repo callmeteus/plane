@@ -6,6 +6,7 @@
 
 import Link from "next/link";
 import { Tab, Tabs, TabsList } from "@makeplane/propel/components/tabs";
+import type { TTranslationKeys } from "@plane/i18n";
 import { useTranslation } from "@plane/i18n";
 // types
 import type { TPageNavigationTabs } from "@plane/types";
@@ -17,18 +18,18 @@ type TPageTabNavigation = {
 };
 
 // pages tab options
-const pageTabs: { key: TPageNavigationTabs; label: string }[] = [
+const pageTabs: { key: TPageNavigationTabs; labelKey: TTranslationKeys }[] = [
   {
     key: "public",
-    label: "Public",
+    labelKey: "common.access.public",
   },
   {
     key: "private",
-    label: "Private",
+    labelKey: "common.access.private",
   },
   {
     key: "archived",
-    label: "Archived",
+    labelKey: "wiki_collections.predefined.archived",
   },
 ];
 
@@ -48,7 +49,7 @@ export function PageTabNavigation(props: TPageTabNavigation) {
             <Tab
               key={tab.key}
               value={tab.key}
-              label={tab.label}
+              label={t(tab.labelKey)}
               nativeButton={false}
               render={
                 <Link

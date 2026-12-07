@@ -376,7 +376,9 @@
   "toast": {
     "success": "წარმატება!",
     "error": "შეცდომა!",
-    "warning": "გაფრთხილება!"
+    "warning": "გაფრთხილება!",
+    "permission_denied": "წვდომა უარყოფილია",
+    "work_item_update_failed": "სამუშაო ელემენტის განახლებისას მოხდა შეცდომა"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "შექმნილია {date}",
       "priority": "პრიორიტეტი: {value}"
     },
-    "locked": "დაბლოკილი"
+    "locked": "დაბლოკილი",
+    "leave_confirmation": "გვერდის დატოვება? შეუნახავი ცვლილებები დაიკარგება.",
+    "leave_bulk_selection_confirmation": "გვერდის დატოვება? მიმდინარე მასობრივი ოპერაციის არჩევანი დაიკარგება."
   },
   "chart": {
     "x_axis": "X-ღერძი",

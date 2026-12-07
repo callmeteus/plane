@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "已达到内容上限，实时同步已关闭。请创建新页面或使用嵌套页面以继续同步。"
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "格式工具栏",
+      "text_fallback": "文本",
+      "color": "颜色",
+      "text_colors": "文字颜色",
+      "background_colors": "背景颜色",
+      "remove_text_color": "移除文字颜色",
+      "remove_background_color": "移除背景颜色"
+    },
+    "options": {
+      "full_width": "全宽",
+      "sticky_toolbar": "固定工具栏",
+      "markdown_copied": "Markdown 已复制到剪贴板。"
+    },
+    "ai": {
+      "ask_pi": "询问 Pi",
+      "tone_professional": "💼 专业",
+      "tone_casual": "😃 随意",
+      "add_to_next_line": "添加到下一行",
+      "regenerate": "重新生成回复",
+      "answering": "AI 正在回复...",
+      "tell_ai": "告诉 AI 要做什么...",
+      "replace_selection": "替换所选内容",
+      "pi_is_writing": "Pi 正在撰写"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "已解锁"
+    },
+    "offline": {
+      "label": "离线",
+      "tooltip": "您当前处于离线状态。您仍可继续编辑页面，恢复联网后更改将自动同步。"
+    },
+    "syncing": {
+      "label": "正在同步...",
+      "tooltip": "正在同步... 您的更改正在与服务器同步。您仍可继续编辑页面。"
+    },
+    "connection_lost": {
+      "label": "连接已断开",
+      "tooltip": "连接已断开。无法连接到 WebSocket 服务器。您的更改将每 10 秒同步并保存一次。"
+    },
+    "copied_link": "链接已复制"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "创建日期",
+      "updated_at": "修改日期"
+    },
+    "search_placeholder": "搜索页面",
+    "create_failed": "无法创建页面，请重试。"
+  },
+  "page_modals": {
+    "delete": {
+      "title": "删除页面",
+      "description": "确定要删除页面 <0>{name}</0> 吗？页面将被永久删除，此操作无法撤销。",
+      "success": "页面已删除。",
+      "error": "无法删除页面，请重试。"
+    },
+    "export": {
+      "title": "导出页面",
+      "export_format": "导出格式",
+      "include_content": "包含内容",
+      "page_format": "页面格式",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "全部",
+      "content_no_images": "不含图片",
+      "exporting": "正在导出",
+      "success": "页面导出成功。",
+      "error": "无法导出页面，请稍后重试。"
+    },
+    "create": {
+      "title": "创建页面",
+      "name_too_long": "名称长度不能超过 255 个字符",
+      "submit": "创建页面"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "页面已锁定。",
+      "error": "无法锁定页面，请稍后重试。"
+    },
+    "unlock": {
+      "success": "页面已解锁。",
+      "error": "无法解锁页面，请稍后重试。"
+    },
+    "archive": {
+      "success": "页面已归档。",
+      "error": "无法归档页面，请稍后重试。"
+    },
+    "restore": {
+      "success": "页面已恢复。",
+      "error": "无法恢复页面，请稍后重试。"
+    },
+    "make_public": {
+      "error": "无法将页面设为公开，请稍后重试。"
+    },
+    "make_private": {
+      "error": "无法将页面设为私有，请稍后重试。"
+    },
+    "favorite": {
+      "added": "页面已添加到收藏。",
+      "add_error": "无法将页面添加到收藏，请稍后重试。",
+      "removed": "页面已从收藏中移除。",
+      "remove_error": "无法将页面从收藏中移除，请稍后重试。"
+    },
+    "duplicate": {
+      "success": "页面已复制。",
+      "error": "无法复制页面，请稍后重试。"
+    },
+    "access": {
+      "marked_public": "页面已标记为公开，并已移至公开部分。",
+      "marked_private": "页面已标记为私有，并已移至私有部分。",
+      "failed_public": "无法将页面标记为公开，请重试。",
+      "failed_private": "无法将页面标记为私有，请重试。"
+    },
+    "realtime": {
+      "deleted": "页面已删除",
+      "deleted_by": "{name} 删除了页面",
+      "fetch_failed": "无法加载页面",
+      "save_failed": "无法保存页面",
+      "default_error": "发生错误"
+    }
   }
 }

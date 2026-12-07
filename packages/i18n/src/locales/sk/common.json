@@ -376,7 +376,9 @@
   "toast": {
     "success": "Úspech!",
     "error": "Chyba!",
-    "warning": "Upozornenie!"
+    "warning": "Upozornenie!",
+    "permission_denied": "Prístup bol zamietnutý",
+    "work_item_update_failed": "Chyba pri aktualizácii pracovnej položky"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Vytvorené dňa {date}",
       "priority": "Priorita: {value}"
     },
-    "locked": "Uzamknuté"
+    "locked": "Uzamknuté",
+    "leave_confirmation": "Opustiť túto stránku? Neuložené zmeny sa stratia.",
+    "leave_bulk_selection_confirmation": "Opustiť túto stránku? Aktuálny výber pre hromadnú operáciu sa stratí."
   },
   "chart": {
     "x_axis": "Os X",

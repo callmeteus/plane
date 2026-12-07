@@ -5,6 +5,7 @@
  */
 
 // plane imports
+import type { TTranslationKeys } from "@plane/i18n";
 import { useTranslation } from "@plane/i18n";
 import { Button as ButtonElement } from "@makeplane/propel/elements/button";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@makeplane/propel/components/menu";
@@ -20,11 +21,11 @@ type Props = {
 
 const PAGE_SORTING_KEY_OPTIONS: {
   key: TPageFiltersSortKey;
-  label: string;
+  labelKey: TTranslationKeys;
 }[] = [
-  { key: "name", label: "Name" },
-  { key: "created_at", label: "Date created" },
-  { key: "updated_at", label: "Date modified" },
+  { key: "name", labelKey: "common.name" },
+  { key: "created_at", labelKey: "page_list.order_by.created_at" },
+  { key: "updated_at", labelKey: "page_list.order_by.updated_at" },
 ];
 
 export function PageOrderByDropdown(props: Props) {
@@ -41,13 +42,13 @@ export function PageOrderByDropdown(props: Props) {
           element and Base UI grafts the menu behavior onto it. */}
       <MenuTrigger render={<ButtonElement variant="secondary" size="md" stretch="auto" />}>
         {!isDescending ? <SortAscendingOutline className="size-3" /> : <SortDescendingOutline className="size-3" />}
-        {orderByDetails?.label}
+        {orderByDetails && t(orderByDetails.labelKey)}
       </MenuTrigger>
       <MenuContent side="bottom" align="end">
         {PAGE_SORTING_KEY_OPTIONS.map((option) => (
           <MenuItem
             key={option.key}
-            label={option.label}
+            label={t(option.labelKey)}
             selected={sortKey === option.key}
             onClick={() =>
               onChange({

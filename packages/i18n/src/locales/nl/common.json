@@ -376,7 +376,9 @@
   "toast": {
     "success": "Gelukt!",
     "error": "Fout!",
-    "warning": "Waarschuwing!"
+    "warning": "Waarschuwing!",
+    "permission_denied": "Toegang geweigerd",
+    "work_item_update_failed": "Fout bij bijwerken van werkitem"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Aangemaakt op {date}",
       "priority": "Prioriteit: {value}"
     },
-    "locked": "Vergrendeld"
+    "locked": "Vergrendeld",
+    "leave_confirmation": "Deze pagina verlaten? Niet-opgeslagen wijzigingen gaan verloren.",
+    "leave_bulk_selection_confirmation": "Deze pagina verlaten? De huidige selectie voor de bulkbewerking gaat verloren."
   },
   "chart": {
     "x_axis": "X-as",

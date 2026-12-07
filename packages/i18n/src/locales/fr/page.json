@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "Limite de contenu atteinte et la synchronisation en direct est désactivée. Créez une nouvelle page ou utilisez des pages imbriquées pour continuer la synchronisation."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Barre d’outils de mise en forme",
+      "text_fallback": "Texte",
+      "color": "Couleur",
+      "text_colors": "Couleurs du texte",
+      "background_colors": "Couleurs d’arrière-plan",
+      "remove_text_color": "Supprimer la couleur du texte",
+      "remove_background_color": "Supprimer la couleur d’arrière-plan"
+    },
+    "options": {
+      "full_width": "Pleine largeur",
+      "sticky_toolbar": "Barre d’outils fixe",
+      "markdown_copied": "Markdown copié dans le presse-papiers."
+    },
+    "ai": {
+      "ask_pi": "Demander à Pi",
+      "tone_professional": "💼 Professionnel",
+      "tone_casual": "😃 Décontracté",
+      "add_to_next_line": "Ajouter à la ligne suivante",
+      "regenerate": "Régénérer la réponse",
+      "answering": "L’AI répond...",
+      "tell_ai": "Indiquez à l’AI ce qu’elle doit faire...",
+      "replace_selection": "Remplacer la sélection",
+      "pi_is_writing": "Pi rédige"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Déverrouillée"
+    },
+    "offline": {
+      "label": "Hors ligne",
+      "tooltip": "Vous êtes hors ligne. Vous pouvez continuer à modifier la page. Vos modifications seront synchronisées dès que vous serez de nouveau connecté."
+    },
+    "syncing": {
+      "label": "Synchronisation...",
+      "tooltip": "Synchronisation... Vos modifications sont en cours de synchronisation avec le serveur. Vous pouvez continuer à les modifier."
+    },
+    "connection_lost": {
+      "label": "Connexion perdue",
+      "tooltip": "Connexion perdue. Impossible de se connecter au serveur WebSocket. Vos modifications seront synchronisées et enregistrées toutes les 10 secondes."
+    },
+    "copied_link": "Lien copié"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Date de création",
+      "updated_at": "Date de modification"
+    },
+    "search_placeholder": "Rechercher des pages",
+    "create_failed": "La page n’a pas pu être créée. Veuillez réessayer."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Supprimer la page",
+      "description": "Voulez-vous vraiment supprimer la page <0>{name}</0> ? La page sera supprimée définitivement. Cette action est irréversible.",
+      "success": "Page supprimée avec succès.",
+      "error": "La page n’a pas pu être supprimée. Veuillez réessayer."
+    },
+    "export": {
+      "title": "Exporter la page",
+      "export_format": "Format d’exportation",
+      "include_content": "Contenu à inclure",
+      "page_format": "Format de page",
+      "page_format_letter": "Lettre",
+      "page_format_legal": "Juridique",
+      "page_format_tabloid": "Tabloïd",
+      "content_everything": "Tout",
+      "content_no_images": "Sans images",
+      "exporting": "Exportation en cours",
+      "success": "Page exportée avec succès.",
+      "error": "La page n’a pas pu être exportée. Veuillez réessayer plus tard."
+    },
+    "create": {
+      "title": "Créer une page",
+      "name_too_long": "La longueur maximale du nom doit être inférieure à 255 caractères",
+      "submit": "Créer une page"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Page verrouillée avec succès.",
+      "error": "La page n’a pas pu être verrouillée. Veuillez réessayer plus tard."
+    },
+    "unlock": {
+      "success": "Page déverrouillée avec succès.",
+      "error": "La page n’a pas pu être déverrouillée. Veuillez réessayer plus tard."
+    },
+    "archive": {
+      "success": "Page archivée avec succès.",
+      "error": "La page n’a pas pu être archivée. Veuillez réessayer plus tard."
+    },
+    "restore": {
+      "success": "Page restaurée avec succès.",
+      "error": "La page n’a pas pu être restaurée. Veuillez réessayer plus tard."
+    },
+    "make_public": {
+      "error": "La page n’a pas pu être rendue publique. Veuillez réessayer plus tard."
+    },
+    "make_private": {
+      "error": "La page n’a pas pu être rendue privée. Veuillez réessayer plus tard."
+    },
+    "favorite": {
+      "added": "Page ajoutée aux favoris.",
+      "add_error": "La page n’a pas pu être ajoutée aux favoris. Veuillez réessayer plus tard.",
+      "removed": "Page retirée des favoris.",
+      "remove_error": "La page n’a pas pu être retirée des favoris. Veuillez réessayer plus tard."
+    },
+    "duplicate": {
+      "success": "Page dupliquée avec succès.",
+      "error": "La page n’a pas pu être dupliquée. Veuillez réessayer plus tard."
+    },
+    "access": {
+      "marked_public": "La page a été marquée comme publique et déplacée dans la section publique.",
+      "marked_private": "La page a été marquée comme privée et déplacée dans la section privée.",
+      "failed_public": "La page n’a pas pu être marquée comme publique. Veuillez réessayer.",
+      "failed_private": "La page n’a pas pu être marquée comme privée. Veuillez réessayer."
+    },
+    "realtime": {
+      "deleted": "Page supprimée",
+      "deleted_by": "Page supprimée par {name}",
+      "fetch_failed": "Échec du chargement de la page",
+      "save_failed": "Échec de l’enregistrement de la page",
+      "default_error": "Une erreur s’est produite"
+    }
   }
 }

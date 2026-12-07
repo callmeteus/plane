@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "Byl dosažen limit obsahu a živá synchronizace je vypnutá. Vytvořte novou stránku nebo použijte vnořené stránky a pokračujte v synchronizaci."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Panel nástrojů formátování",
+      "text_fallback": "Text",
+      "color": "Barva",
+      "text_colors": "Barvy textu",
+      "background_colors": "Barvy pozadí",
+      "remove_text_color": "Odebrat barvu textu",
+      "remove_background_color": "Odebrat barvu pozadí"
+    },
+    "options": {
+      "full_width": "Celá šířka",
+      "sticky_toolbar": "Pevný panel nástrojů",
+      "markdown_copied": "Markdown byl zkopírován do schránky."
+    },
+    "ai": {
+      "ask_pi": "Zeptat se Pi",
+      "tone_professional": "💼 Profesionální",
+      "tone_casual": "😃 Neformální",
+      "add_to_next_line": "Přidat na další řádek",
+      "regenerate": "Znovu vygenerovat odpověď",
+      "answering": "AI odpovídá...",
+      "tell_ai": "Napište AI, co má udělat...",
+      "replace_selection": "Nahradit výběr",
+      "pi_is_writing": "Pi píše"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Odemčeno"
+    },
+    "offline": {
+      "label": "Offline",
+      "tooltip": "Jste offline. Stránku můžete dál upravovat. Změny se synchronizují po obnovení připojení."
+    },
+    "syncing": {
+      "label": "Synchronizace...",
+      "tooltip": "Synchronizace... Změny se synchronizují se serverem. Stránku lze dál upravovat."
+    },
+    "connection_lost": {
+      "label": "Připojení bylo přerušeno",
+      "tooltip": "Připojení bylo přerušeno. Nelze se připojit k serveru WebSocket. Změny budou synchronizovány a uloženy každých 10 sekund."
+    },
+    "copied_link": "Odkaz zkopírován"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Datum vytvoření",
+      "updated_at": "Datum změny"
+    },
+    "search_placeholder": "Hledat stránky",
+    "create_failed": "Stránku se nepodařilo vytvořit. Zkuste to znovu."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Smazat stránku",
+      "description": "Smazat stránku <0>{name}</0>? Stránka bude trvale smazána. Tuto akci nelze vrátit zpět.",
+      "success": "Stránka byla úspěšně smazána.",
+      "error": "Stránku se nepodařilo smazat. Zkuste to znovu."
+    },
+    "export": {
+      "title": "Exportovat stránku",
+      "export_format": "Formát exportu",
+      "include_content": "Zahrnout obsah",
+      "page_format": "Formát stránky",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "Vše",
+      "content_no_images": "Bez obrázků",
+      "exporting": "Exportování",
+      "success": "Stránka byla úspěšně exportována.",
+      "error": "Stránku se nepodařilo exportovat. Zkuste to později."
+    },
+    "create": {
+      "title": "Vytvořit stránku",
+      "name_too_long": "Název může mít nejvýše 255 znaků",
+      "submit": "Vytvořit stránku"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Stránka byla úspěšně uzamčena.",
+      "error": "Stránku se nepodařilo uzamknout. Zkuste to později."
+    },
+    "unlock": {
+      "success": "Stránka byla úspěšně odemčena.",
+      "error": "Stránku se nepodařilo odemknout. Zkuste to později."
+    },
+    "archive": {
+      "success": "Stránka byla úspěšně archivována.",
+      "error": "Stránku se nepodařilo archivovat. Zkuste to později."
+    },
+    "restore": {
+      "success": "Stránka byla úspěšně obnovena.",
+      "error": "Stránku se nepodařilo obnovit. Zkuste to později."
+    },
+    "make_public": {
+      "error": "Stránku se nepodařilo zveřejnit. Zkuste to později."
+    },
+    "make_private": {
+      "error": "Stránku se nepodařilo nastavit jako soukromou. Zkuste to později."
+    },
+    "favorite": {
+      "added": "Stránka byla přidána do oblíbených.",
+      "add_error": "Stránku se nepodařilo přidat do oblíbených. Zkuste to později.",
+      "removed": "Stránka byla odebrána z oblíbených.",
+      "remove_error": "Stránku se nepodařilo odebrat z oblíbených. Zkuste to později."
+    },
+    "duplicate": {
+      "success": "Stránka byla úspěšně duplikována.",
+      "error": "Stránku se nepodařilo duplikovat. Zkuste to později."
+    },
+    "access": {
+      "marked_public": "Stránka byla označena jako veřejná a přesunuta do sekce veřejných stránek.",
+      "marked_private": "Stránka byla označena jako soukromá a přesunuta do sekce soukromých stránek.",
+      "failed_public": "Stránku se nepodařilo označit jako veřejnou. Zkuste to znovu.",
+      "failed_private": "Stránku se nepodařilo označit jako soukromou. Zkuste to znovu."
+    },
+    "realtime": {
+      "deleted": "Stránka smazána",
+      "deleted_by": "Stránku smazal(a) {name}",
+      "fetch_failed": "Stránku se nepodařilo načíst",
+      "save_failed": "Stránku se nepodařilo uložit",
+      "default_error": "Došlo k chybě"
+    }
   }
 }

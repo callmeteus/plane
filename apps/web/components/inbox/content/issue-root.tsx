@@ -33,6 +33,7 @@ import { IntakeWorkItemVersionService } from "@/services/inbox";
 import type { IInboxIssueStore } from "@/store/inbox/inbox-issue.store";
 // local imports
 import { InboxIssueContentProperties } from "./issue-properties";
+import { useTranslation } from "@plane/i18n";
 // services init
 const intakeWorkItemVersionService = new IntakeWorkItemVersionService();
 
@@ -56,6 +57,8 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
   const { removeIssue, archiveIssue } = useIssueDetail();
   // reload confirmation
   const { setShowAlert } = useReloadConfirmations(isSubmitting === "submitting");
+  // translation
+  const { t } = useTranslation();
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
@@ -82,16 +85,16 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
         try {
           await removeIssue(workspaceSlug, projectId, _issueId);
           setToast({
-            title: "Success!",
+            title: t("toast.success"),
             type: "success",
-            message: "Work item deleted successfully",
+            message: t("inbox_issue.modals.delete.success"),
           });
         } catch (error) {
           console.log("Error in deleting work item:", error);
           setToast({
-            title: "Error!",
+            title: t("toast.error"),
             type: "error",
-            message: "Work item delete failed",
+            message: t("inbox_issue.toasts.delete_failed"),
           });
         }
       },
@@ -100,9 +103,9 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
           await inboxIssue.updateIssue(data);
         } catch (_error) {
           setToast({
-            title: "Work item update failed",
+            title: t("inbox_issue.toasts.update_failed"),
             type: "error",
-            message: "Work item update failed",
+            message: t("inbox_issue.toasts.update_failed"),
           });
         }
       },
@@ -180,7 +183,7 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
                 createdAt: issue.created_at ? new Date(issue.created_at) : new Date(),
                 createdByDisplayName:
                   inboxIssue.source === EInboxIssueSource.FORMS
-                    ? "Intake Form user"
+                    ? t("inbox_issue.source.intake_form_user")
                     : (getUserDetails(issue.created_by ?? "")?.display_name ?? ""),
                 id: issue.id,
                 isRestoreDisabled: !isEditable,

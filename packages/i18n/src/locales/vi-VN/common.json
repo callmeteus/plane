@@ -376,7 +376,9 @@
   "toast": {
     "success": "Thành công!",
     "error": "Lỗi!",
-    "warning": "Cảnh báo!"
+    "warning": "Cảnh báo!",
+    "permission_denied": "Bị từ chối quyền truy cập",
+    "work_item_update_failed": "Lỗi khi cập nhật mục công việc"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Được tạo vào {date}",
       "priority": "Ưu tiên: {value}"
     },
-    "locked": "Đã khóa"
+    "locked": "Đã khóa",
+    "leave_confirmation": "Rời khỏi trang này? Các thay đổi chưa lưu sẽ bị mất.",
+    "leave_bulk_selection_confirmation": "Rời khỏi trang này? Lựa chọn hiện tại cho thao tác hàng loạt sẽ bị mất."
   },
   "chart": {
     "x_axis": "Trục X",

@@ -31,12 +31,14 @@
         "title": "İş öğesini sil",
         "content": "{value} iş öğesini silmek istediğinizden emin misiniz?",
         "success": "İş öğesi başarıyla silindi"
-      }
+      },
+      "select_duplicate_heading": "İş öğesi seçin"
     },
     "errors": {
       "snooze_permission": "Yalnızca proje yöneticileri iş öğelerini erteleyebilir/ertelemeyi kaldırabilir",
       "accept_permission": "Yalnızca proje yöneticileri iş öğelerini kabul edebilir",
-      "decline_permission": "Yalnızca proje yöneticileri iş öğelerini reddedebilir"
+      "decline_permission": "Yalnızca proje yöneticileri iş öğelerini reddedebilir",
+      "mark_duplicate_permission": "Yalnızca proje yöneticileri iş öğelerini yinelenen olarak işaretleyebilir"
     },
     "actions": {
       "accept": "Kabul Et",
@@ -47,10 +49,13 @@
       "delete": "Sil",
       "open": "İş öğesini aç",
       "mark_as_duplicate": "Kopya olarak işaretle",
-      "move": "{value} proje iş öğelerine taşı"
+      "move": "{value} proje iş öğelerine taşı",
+      "previous_work_item": "Önceki iş öğesi",
+      "next_work_item": "Sonraki iş öğesi"
     },
     "source": {
-      "in-app": "uygulama içi"
+      "in-app": "uygulama içi",
+      "intake_form_user": "Intake formu kullanıcısı"
     },
     "order_by": {
       "created_at": "Oluşturulma tarihi",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Detaylarını görüntülemek için bir iş öğesi seçin."
-      }
+      },
+      "no_request_closed_yet": "Henüz kapatılmış talep yok"
+    },
+    "toasts": {
+      "created": "İş öğesi başarıyla oluşturuldu.",
+      "delete_failed": "İş öğesi silinemedi",
+      "update_failed": "İş öğesi güncellenemedi"
+    },
+    "filters": {
+      "created_by": "Oluşturan",
+      "updated_date": "Güncelleme tarihi",
+      "last_updated_date": "Son güncelleme",
+      "work_item_status": "İş öğesi durumu",
+      "remove_filter": "Kaldır: {filter}"
     }
   }
 }

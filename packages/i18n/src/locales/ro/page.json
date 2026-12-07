@@ -124,5 +124,132 @@
   },
   "page_content_limit_banner": {
     "message": "Limita de conținut a fost atinsă, iar sincronizarea live este dezactivată. Creează o pagină nouă sau folosește pagini imbricate pentru a continua sincronizarea."
+  },
+  "page_editor": {
+    "toolbar": {
+      "formatting_toolbar": "Bară de instrumente pentru formatare",
+      "text_fallback": "Text",
+      "color": "Culoare",
+      "text_colors": "Culori text",
+      "background_colors": "Culori de fundal",
+      "remove_text_color": "Elimină culoarea textului",
+      "remove_background_color": "Elimină culoarea de fundal"
+    },
+    "options": {
+      "full_width": "Lățime completă",
+      "sticky_toolbar": "Bară de instrumente fixă",
+      "markdown_copied": "Markdown a fost copiat în clipboard."
+    },
+    "ai": {
+      "ask_pi": "Întreabă Pi",
+      "tone_professional": "💼 Profesional",
+      "tone_casual": "😃 Casual",
+      "add_to_next_line": "Adaugă pe linia următoare",
+      "regenerate": "Regenerează răspunsul",
+      "answering": "AI răspunde...",
+      "tell_ai": "Spuneți AI-ului ce trebuie să facă...",
+      "replace_selection": "Înlocuiește selecția",
+      "pi_is_writing": "Pi scrie"
+    }
+  },
+  "page_header": {
+    "lock": {
+      "unlocked": "Deblocată"
+    },
+    "offline": {
+      "label": "Offline",
+      "tooltip": "Sunteți offline. Puteți continua să editați pagina. Modificările vor fi sincronizate când reveniți online."
+    },
+    "syncing": {
+      "label": "Se sincronizează...",
+      "tooltip": "Se sincronizează... Modificările sunt sincronizate cu serverul. Puteți continua să editați pagina."
+    },
+    "connection_lost": {
+      "label": "Conexiune pierdută",
+      "tooltip": "Conexiune pierdută. Nu se poate stabili conexiunea cu serverul WebSocket. Modificările vor fi sincronizate și salvate la fiecare 10 secunde."
+    },
+    "copied_link": "Link copiat"
+  },
+  "page_list": {
+    "order_by": {
+      "created_at": "Data creării",
+      "updated_at": "Data modificării"
+    },
+    "search_placeholder": "Caută pagini",
+    "create_failed": "Pagina nu a putut fi creată. Încercați din nou."
+  },
+  "page_modals": {
+    "delete": {
+      "title": "Șterge pagina",
+      "description": "Sigur doriți să ștergeți pagina <0>{name}</0>? Pagina va fi ștearsă definitiv. Această acțiune nu poate fi anulată.",
+      "success": "Pagina a fost ștearsă cu succes.",
+      "error": "Pagina nu a putut fi ștearsă. Încercați din nou."
+    },
+    "export": {
+      "title": "Exportă pagina",
+      "export_format": "Format export",
+      "include_content": "Include conținutul",
+      "page_format": "Format pagină",
+      "page_format_letter": "Letter",
+      "page_format_legal": "Legal",
+      "page_format_tabloid": "Tabloid",
+      "content_everything": "Tot",
+      "content_no_images": "Fără imagini",
+      "exporting": "Se exportă",
+      "success": "Pagina a fost exportată cu succes.",
+      "error": "Pagina nu a putut fi exportată. Încercați mai târziu."
+    },
+    "create": {
+      "title": "Creează pagină",
+      "name_too_long": "Numele trebuie să aibă mai puțin de 255 de caractere",
+      "submit": "Creează pagină"
+    }
+  },
+  "page_operations": {
+    "lock": {
+      "success": "Pagina a fost blocată cu succes.",
+      "error": "Pagina nu a putut fi blocată. Încercați mai târziu."
+    },
+    "unlock": {
+      "success": "Pagina a fost deblocată cu succes.",
+      "error": "Pagina nu a putut fi deblocată. Încercați mai târziu."
+    },
+    "archive": {
+      "success": "Pagina a fost arhivată cu succes.",
+      "error": "Pagina nu a putut fi arhivată. Încercați mai târziu."
+    },
+    "restore": {
+      "success": "Pagina a fost restaurată cu succes.",
+      "error": "Pagina nu a putut fi restaurată. Încercați mai târziu."
+    },
+    "make_public": {
+      "error": "Pagina nu a putut fi făcută publică. Încercați mai târziu."
+    },
+    "make_private": {
+      "error": "Pagina nu a putut fi făcută privată. Încercați mai târziu."
+    },
+    "favorite": {
+      "added": "Pagina a fost adăugată la favorite.",
+      "add_error": "Pagina nu a putut fi adăugată la favorite. Încercați mai târziu.",
+      "removed": "Pagina a fost eliminată din favorite.",
+      "remove_error": "Pagina nu a putut fi eliminată din favorite. Încercați mai târziu."
+    },
+    "duplicate": {
+      "success": "Pagina a fost duplicată cu succes.",
+      "error": "Pagina nu a putut fi duplicată. Încercați mai târziu."
+    },
+    "access": {
+      "marked_public": "Pagina a fost marcată ca publică și mutată în secțiunea publică.",
+      "marked_private": "Pagina a fost marcată ca privată și mutată în secțiunea privată.",
+      "failed_public": "Pagina nu a putut fi marcată ca publică. Încercați din nou.",
+      "failed_private": "Pagina nu a putut fi marcată ca privată. Încercați din nou."
+    },
+    "realtime": {
+      "deleted": "Pagina a fost ștearsă",
+      "deleted_by": "Pagina a fost ștearsă de {name}",
+      "fetch_failed": "Pagina nu a putut fi încărcată",
+      "save_failed": "Pagina nu a putut fi salvată",
+      "default_error": "A apărut o eroare"
+    }
   }
 }

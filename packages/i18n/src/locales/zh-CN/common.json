@@ -376,7 +376,9 @@
   "toast": {
     "success": "成功！",
     "error": "错误！",
-    "warning": "警告！"
+    "warning": "警告！",
+    "permission_denied": "权限不足",
+    "work_item_update_failed": "更新工作项时出错"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "创建于 {date}",
       "priority": "优先级：{value}"
     },
-    "locked": "已锁定"
+    "locked": "已锁定",
+    "leave_confirmation": "确定要离开页面吗？未保存的更改将会丢失。",
+    "leave_bulk_selection_confirmation": "确定要离开页面吗？当前的批量操作选择将会丢失。"
   },
   "chart": {
     "x_axis": "X轴",

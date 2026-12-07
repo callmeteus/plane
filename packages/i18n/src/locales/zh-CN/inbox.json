@@ -31,12 +31,14 @@
         "title": "删除工作项",
         "content": "您确定要删除工作项 {value} 吗？",
         "success": "工作项删除成功"
-      }
+      },
+      "select_duplicate_heading": "选择工作项"
     },
     "errors": {
       "snooze_permission": "只有项目管理员可以暂停/取消暂停工作项",
       "accept_permission": "只有项目管理员可以接受工作项",
-      "decline_permission": "只有项目管理员可以拒绝工作项"
+      "decline_permission": "只有项目管理员可以拒绝工作项",
+      "mark_duplicate_permission": "只有项目管理员可以将工作项标记为重复项"
     },
     "actions": {
       "accept": "接受",
@@ -47,10 +49,13 @@
       "delete": "删除",
       "open": "打开工作项",
       "mark_as_duplicate": "标记为重复",
-      "move": "将 {value} 移至项目工作项"
+      "move": "将 {value} 移至项目工作项",
+      "previous_work_item": "上一个工作项",
+      "next_work_item": "下一个工作项"
     },
     "source": {
-      "in-app": "应用内"
+      "in-app": "应用内",
+      "intake_form_user": "Intake 表单用户"
     },
     "order_by": {
       "created_at": "创建时间",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "选择一个工作项以查看其详细信息。"
-      }
+      },
+      "no_request_closed_yet": "暂无已关闭的请求"
+    },
+    "toasts": {
+      "created": "工作项创建成功。",
+      "delete_failed": "删除工作项失败",
+      "update_failed": "更新工作项失败"
+    },
+    "filters": {
+      "created_by": "创建者",
+      "updated_date": "更新日期",
+      "last_updated_date": "最后更新",
+      "work_item_status": "工作项状态",
+      "remove_filter": "移除：{filter}"
     }
   }
 }

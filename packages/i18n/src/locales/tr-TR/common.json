@@ -376,7 +376,9 @@
   "toast": {
     "success": "Başarılı!",
     "error": "Hata!",
-    "warning": "Uyarı!"
+    "warning": "Uyarı!",
+    "permission_denied": "İzin reddedildi",
+    "work_item_update_failed": "İş öğesi güncellenirken hata oluştu"
   },
   "links": {
     "toasts": {
@@ -731,7 +733,9 @@
       "created_on_date": "Oluşturulma tarihi: {date}",
       "priority": "Öncelik: {value}"
     },
-    "locked": "Kilitli"
+    "locked": "Kilitli",
+    "leave_confirmation": "Sayfadan ayrılmak istediğinizden emin misiniz? Kaydedilmemiş değişiklikleriniz kaybolacak.",
+    "leave_bulk_selection_confirmation": "Sayfadan ayrılmak istediğinizden emin misiniz? Toplu işlem için mevcut seçimler kaybolacak."
   },
   "chart": {
     "x_axis": "X ekseni",

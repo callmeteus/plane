@@ -29,6 +29,7 @@ import { setToast } from "@plane/blocks/toast";
 import { PDFDocument } from "@/components/editor/pdf";
 // hooks
 import { useParseEditorContent } from "@/hooks/use-parse-editor-content";
+import { useTranslation } from "@plane/i18n";
 
 type Props = {
   editorRef: EditorRefApi | null;
@@ -47,64 +48,6 @@ type TFormValues = {
   content_variety: TContentVariety;
 };
 
-const EXPORT_FORMATS: {
-  key: TExportFormats;
-  label: string;
-}[] = [
-  {
-    key: "pdf",
-    label: "PDF",
-  },
-  {
-    key: "markdown",
-    label: "Markdown",
-  },
-];
-
-const PAGE_FORMATS: {
-  key: TPageFormats;
-  label: string;
-}[] = [
-  {
-    key: "A4",
-    label: "A4",
-  },
-  {
-    key: "A3",
-    label: "A3",
-  },
-  {
-    key: "A2",
-    label: "A2",
-  },
-  {
-    key: "LETTER",
-    label: "Letter",
-  },
-  {
-    key: "LEGAL",
-    label: "Legal",
-  },
-  {
-    key: "TABLOID",
-    label: "Tabloid",
-  },
-];
-
-const CONTENT_VARIETY: {
-  key: TContentVariety;
-  label: string;
-}[] = [
-  {
-    key: "everything",
-    label: "Everything",
-  },
-  {
-    key: "no-assets",
-    label: "No images",
-  },
-];
-
 // The dropdowns open flush with the control's right edge, as `placement="bottom-end"` did.
 const DROPDOWN_PLACEMENT = { side: "bottom", align: "end" } as const;
 
@@ -114,8 +57,38 @@ const defaultValues: TFormValues = {
   content_variety: "everything",
 };
 
+const initiateDownload = (blob: Blob, filename: string) => {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
+};
+
 export function ExportPageModal(props: Props) {
   const { editorRef, isOpen, onClose, pageTitle } = props;
+  // translation
+  const { t } = useTranslation();
+  // options
+  const EXPORT_FORMATS: TExportOption<TExportFormats>[] = [
+    { key: "pdf", label: "PDF" },
+    { key: "markdown", label: "Markdown" },
+  ];
+  const PAGE_FORMATS: TExportOption<TPageFormats>[] = [
+    { key: "A4", label: "A4" },
+    { key: "A3", label: "A3" },
+    { key: "A2", label: "A2" },
+    { key: "LETTER", label: t("page_modals.export.page_format_letter") },
+    { key: "LEGAL", label: t("page_modals.export.page_format_legal") },
+    { key: "TABLOID", label: t("page_modals.export.page_format_tabloid") },
+  ];
+  const CONTENT_VARIETY: TExportOption<TContentVariety>[] = [
+    { key: "everything", label: t("page_modals.export.content_everything") },
+    { key: "no-assets", label: t("page_modals.export.content_no_images") },
+  ];
   // states
   const [isExporting, setIsExporting] = useState(false);
   // params
@@ -144,17 +117,6 @@ export function ExportPageModal(props: Props) {
     setTimeout(() => {
       reset();
     }, 300);
-  };
-
-  const initiateDownload = (blob: Blob, filename: string) => {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    link.click();
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-    }, 1000);
   };
 
   // handle export as a PDF
@@ -199,16 +161,16 @@ export function ExportPageModal(props: Props) {
       }
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Page exported successfully.",
+        title: t("toast.success"),
+        message: t("page_modals.export.success"),
       });
       handleClose();
     } catch (error) {
       console.error("Error in exporting page:", error);
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Page could not be exported. Please try again later.",
+        title: t("toast.error"),
+        message: t("page_modals.export.error"),
       });
     } finally {
       setIsExporting(false);
@@ -226,19 +188,21 @@ export function ExportPageModal(props: Props) {
         <DialogMain>
           <DialogHeader>
             <DialogHeading>
-              <DialogTitle>Export page</DialogTitle>
+              <DialogTitle>{t("page_modals.export.title")}</DialogTitle>
             </DialogHeading>
           </DialogHeader>
           <DialogBody>
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="shrink-0 text-body-sm-medium text-primary">Export format</span>
+                <span className="shrink-0 text-body-sm-medium text-primary">
+                  {t("page_modals.export.export_format")}
+                </span>
                 <Controller
                   control={control}
                   name="export_format"
                   render={({ field: { onChange, value } }) => (
                     <ExportOptionSelect
-                      label="Export format"
+                      label={t("page_modals.export.export_format")}
                       options={EXPORT_FORMATS}
                       value={value}
                       onChange={(val) => onChange(val as TExportFormats)}
@@ -247,13 +211,15 @@ export function ExportPageModal(props: Props) {
                 />
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="shrink-0 text-body-sm-medium text-primary">Include content</span>
+                <span className="shrink-0 text-body-sm-medium text-primary">
+                  {t("page_modals.export.include_content")}
+                </span>
                 <Controller
                   control={control}
                   name="content_variety"
                   render={({ field: { onChange, value } }) => (
                     <ExportOptionSelect
-                      label="Include content"
+                      label={t("page_modals.export.include_content")}
                       options={CONTENT_VARIETY}
                       value={value}
                       onChange={(val) => onChange(val as TContentVariety)}
@@ -263,13 +229,15 @@ export function ExportPageModal(props: Props) {
               </div>
               {isPDFSelected && (
                 <div className="flex items-center justify-between gap-2">
-                  <span className="shrink-0 text-body-sm-medium text-primary">Page format</span>
+                  <span className="shrink-0 text-body-sm-medium text-primary">
+                    {t("page_modals.export.page_format")}
+                  </span>
                   <Controller
                     control={control}
                     name="page_format"
                     render={({ field: { onChange, value } }) => (
                       <ExportOptionSelect
-                        label="Page format"
+                        label={t("page_modals.export.page_format")}
                         options={PAGE_FORMATS}
                         value={value}
                         onChange={(val) => onChange(val as TPageFormats)}
@@ -282,12 +250,12 @@ export function ExportPageModal(props: Props) {
           </DialogBody>
         </DialogMain>
         <DialogActions>
-          <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={handleClose} />
+          <Button variant="secondary" size="md" stretch="auto" label={t("common.cancel")} onClick={handleClose} />
           <Button
             variant="primary"
             size="md"
             stretch="auto"
-            label={isExporting ? "Exporting" : "Export"}
+            label={isExporting ? t("page_modals.export.exporting") : t("export")}
             loading={isExporting}
             onClick={handleExport}
           />

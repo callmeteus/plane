@@ -31,12 +31,14 @@
         "title": "Elimina elemento di lavoro",
         "content": "Sei sicuro di voler eliminare l'elemento di lavoro {value}?",
         "success": "Elemento di lavoro eliminato con successo"
-      }
+      },
+      "select_duplicate_heading": "Seleziona elemento di lavoro"
     },
     "errors": {
       "snooze_permission": "Solo gli amministratori del progetto possono snoozare/non snoozare gli elementi di lavoro",
       "accept_permission": "Solo gli amministratori del progetto possono accettare gli elementi di lavoro",
-      "decline_permission": "Solo gli amministratori del progetto possono rifiutare gli elementi di lavoro"
+      "decline_permission": "Solo gli amministratori del progetto possono rifiutare gli elementi di lavoro",
+      "mark_duplicate_permission": "Solo gli amministratori del progetto possono contrassegnare gli elementi di lavoro come duplicati"
     },
     "actions": {
       "accept": "Accetta",
@@ -47,10 +49,13 @@
       "delete": "Elimina",
       "open": "Apri elemento di lavoro",
       "mark_as_duplicate": "Segna come duplicato",
-      "move": "Sposta {value} negli elementi di lavoro del progetto"
+      "move": "Sposta {value} negli elementi di lavoro del progetto",
+      "previous_work_item": "Elemento di lavoro precedente",
+      "next_work_item": "Elemento di lavoro successivo"
     },
     "source": {
-      "in-app": "nell'app"
+      "in-app": "nell'app",
+      "intake_form_user": "Utente del modulo Intake"
     },
     "order_by": {
       "created_at": "Creato il",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Seleziona un elemento di lavoro per visualizzarne i dettagli."
-      }
+      },
+      "no_request_closed_yet": "Nessuna richiesta chiusa al momento"
+    },
+    "toasts": {
+      "created": "Elemento di lavoro creato correttamente.",
+      "delete_failed": "Eliminazione dell’elemento di lavoro non riuscita",
+      "update_failed": "Aggiornamento dell’elemento di lavoro non riuscito"
+    },
+    "filters": {
+      "created_by": "Creato da",
+      "updated_date": "Data di aggiornamento",
+      "last_updated_date": "Ultimo aggiornamento",
+      "work_item_status": "Stato dell’elemento di lavoro",
+      "remove_filter": "Rimuovi: {filter}"
     }
   }
 }

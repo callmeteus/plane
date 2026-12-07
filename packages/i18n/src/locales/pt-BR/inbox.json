@@ -31,12 +31,14 @@
         "title": "Excluir item de trabalho",
         "content": "Tem certeza de que deseja excluir o item de trabalho {value}?",
         "success": "Item de trabalho excluído com sucesso"
-      }
+      },
+      "select_duplicate_heading": "Selecionar item de trabalho"
     },
     "errors": {
       "snooze_permission": "Apenas administradores do projeto podem adiar/reativar itens de trabalho",
       "accept_permission": "Apenas administradores do projeto podem aceitar itens de trabalho",
-      "decline_permission": "Apenas administradores do projeto podem recusar itens de trabalho"
+      "decline_permission": "Apenas administradores do projeto podem recusar itens de trabalho",
+      "mark_duplicate_permission": "Somente administradores do projeto podem marcar itens de trabalho como duplicados"
     },
     "actions": {
       "accept": "Aceitar",
@@ -47,10 +49,13 @@
       "delete": "Excluir",
       "open": "Abrir item de trabalho",
       "mark_as_duplicate": "Marcar como duplicado",
-      "move": "Mover {value} para os itens de trabalho do projeto"
+      "move": "Mover {value} para os itens de trabalho do projeto",
+      "previous_work_item": "Item de trabalho anterior",
+      "next_work_item": "Próximo item de trabalho"
     },
     "source": {
-      "in-app": "no aplicativo"
+      "in-app": "no aplicativo",
+      "intake_form_user": "Usuário do formulário de Intake"
     },
     "order_by": {
       "created_at": "Criado em",
@@ -81,7 +86,20 @@
       },
       "detail": {
         "title": "Selecione um item de trabalho para visualizar seus detalhes."
-      }
+      },
+      "no_request_closed_yet": "Nenhuma solicitação fechada ainda"
+    },
+    "toasts": {
+      "created": "Item de trabalho criado com sucesso.",
+      "delete_failed": "Falha ao excluir o item de trabalho",
+      "update_failed": "Falha ao atualizar o item de trabalho"
+    },
+    "filters": {
+      "created_by": "Criado por",
+      "updated_date": "Data de atualização",
+      "last_updated_date": "Última atualização",
+      "work_item_status": "Status do item de trabalho",
+      "remove_filter": "Remover: {filter}"
     }
   }
 }
