@@ -69,7 +69,8 @@
       },
       "extra": {
         "show_sub_issues": "Mostrar sub-elementos",
-        "show_empty_groups": "Mostrar grupos vacíos"
+        "show_empty_groups": "Mostrar grupos vacíos",
+        "show_hierarchy": "Mostrar jerarquía"
       }
     },
     "layouts": {

@@ -46,6 +46,7 @@ export interface IList {
   displayProperties: IIssueDisplayProperties | undefined;
   enableIssueQuickAdd: boolean;
   showEmptyGroup?: boolean;
+  showHierarchy?: boolean;
   canEditProperties: (projectId: string | undefined) => boolean;
   quickAddCallback?: (projectId: string | null | undefined, data: TIssue) => Promise<TIssue | undefined>;
   disableIssueCreation?: boolean;
@@ -69,6 +70,7 @@ export const List = observer(function List(props: IList) {
     displayProperties,
     enableIssueQuickAdd,
     showEmptyGroup,
+    showHierarchy = false,
     canEditProperties,
     quickAddCallback,
     disableIssueCreation,
@@ -111,7 +113,7 @@ export const List = observer(function List(props: IList) {
 
   const getGroupIndex = (groupId: string | undefined) => groups.findIndex(({ id }) => id === groupId);
 
-  const is_list = group_by === null ? true : false;
+  const is_list = group_by === null;
 
   // create groupIds array and entities object for bulk ops
   const groupIds = groups.map((g) => g.id);
@@ -128,6 +130,9 @@ export const List = observer(function List(props: IList) {
   } else {
     entities = orderedGroups;
   }
+  // every work item in the layout, so a child whose parent is listed can show nested under it
+  const listedIssueIds = showHierarchy ? new Set(Object.values(entities).flat()) : undefined;
+
   return (
     <div className="relative flex size-full flex-col">
       {groups && (
@@ -146,6 +151,8 @@ export const List = observer(function List(props: IList) {
                   <ListGroup
                     key={group.id}
                     groupIssueIds={groupedIssueIds?.[group.id]}
+                    listedIssueIds={listedIssueIds}
+                    autoExpandSubIssues={showHierarchy}
                     issuesMap={issuesMap}
                     group_by={group_by}
                     group={group}

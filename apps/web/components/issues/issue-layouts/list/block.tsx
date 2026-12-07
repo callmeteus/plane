@@ -31,7 +31,7 @@ import { useProject } from "@/hooks/store/use-project";
 import { useListRowPropertiesBudget } from "@/hooks/use-list-row-properties-budget";
 import type { TSelectionHelper } from "@/hooks/use-multiple-select";
 import { usePlatformOS } from "@/hooks/use-platform-os";
-import { calculateIdentifierWidth } from "../utils";
+import { MAX_NESTING_LEVEL, calculateIdentifierWidth } from "../utils";
 import type { TRenderQuickActions } from "./list-view-types";
 
 interface IssueBlockProps {
@@ -51,6 +51,8 @@ interface IssueBlockProps {
   setIsCurrentBlockDragging: React.Dispatch<React.SetStateAction<boolean>>;
   canDrag: boolean;
   isEpic?: boolean;
+  /** Set once the block expanded itself, so a later collapse by the user sticks across re-renders. */
+  hasAutoExpandedRef?: React.MutableRefObject<boolean>;
 }
 
 export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
@@ -71,6 +73,7 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
     setIsCurrentBlockDragging,
     canDrag,
     isEpic = false,
+    hasAutoExpandedRef,
   } = props;
   // ref
   const issueRef = useRef<HTMLDivElement | null>(null);
@@ -135,6 +138,30 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
     );
   }, [isDraggingAllowed, issueId, groupId, setIsCurrentBlockDragging]);
 
+  // show the hierarchy: a work item with children expands itself the first time its row renders
+  // (rows render as they scroll into view). Deeper levels open in the peek view instead.
+  const projectIdOfIssue = issue?.project_id;
+  useEffect(() => {
+    if (!hasAutoExpandedRef || hasAutoExpandedRef.current || isExpanded || isEpic) return;
+    if (subIssuesCount === 0 || nestingLevel >= MAX_NESTING_LEVEL || !workspaceSlug || !projectIdOfIssue) return;
+    hasAutoExpandedRef.current = true;
+    subIssuesStore
+      .fetchSubIssues(workspaceSlug.toString(), projectIdOfIssue, issueId)
+      .then(() => setExpanded(true))
+      .catch((error: unknown) => console.error(error));
+  }, [
+    hasAutoExpandedRef,
+    isExpanded,
+    isEpic,
+    subIssuesCount,
+    nestingLevel,
+    workspaceSlug,
+    projectIdOfIssue,
+    issueId,
+    subIssuesStore,
+    setExpanded,
+  ]);
+
   if (!issue) return null;
 
   const projectIdentifier = getProjectIdentifierById(issue.project_id);
@@ -148,7 +175,7 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
   const handleToggleExpand = (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     e.preventDefault();
-    if (nestingLevel >= 3) {
+    if (nestingLevel >= MAX_NESTING_LEVEL) {
       handleIssuePeekOverview(issue);
     } else {
       setExpanded((prevState) => {

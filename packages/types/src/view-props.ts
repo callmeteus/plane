@@ -58,7 +58,7 @@ export type TIssueOrderByOptions =
 
 export type TIssueGroupingFilters = "active" | "backlog";
 
-export type TIssueExtraOptions = "show_empty_groups" | "sub_issue";
+export type TIssueExtraOptions = "show_empty_groups" | "sub_issue" | "show_hierarchy";
 
 export type TIssueParams =
   | "priority"
@@ -157,6 +157,8 @@ export interface IIssueDisplayFilterOptions {
   order_by?: TIssueOrderByOptions;
   show_empty_groups?: boolean;
   sub_issue?: boolean;
+  /** List layout: nest sub-work items under their parent (on unless set to false). */
+  show_hierarchy?: boolean;
 }
 export interface IIssueDisplayProperties {
   assignee?: boolean;

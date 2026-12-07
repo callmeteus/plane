@@ -134,6 +134,7 @@ export const DisplayFiltersSelection = observer(function DisplayFiltersSelection
           selectedExtraOptions={{
             show_empty_groups: displayFilters?.show_empty_groups ?? true,
             sub_issue: displayFilters?.sub_issue ?? true,
+            show_hierarchy: displayFilters?.show_hierarchy !== false,
           }}
           handleUpdate={(key, val) =>
             handleDisplayFiltersUpdate({

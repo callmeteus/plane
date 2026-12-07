@@ -297,6 +297,7 @@ export const getComputedDisplayFilters = (
     sub_group_by: filters?.sub_group_by || null,
     sub_issue: filters?.sub_issue || false,
     show_empty_groups: filters?.show_empty_groups || false,
+    show_hierarchy: filters?.show_hierarchy !== false,
   };
 };
 

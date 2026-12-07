@@ -10,6 +10,7 @@ import type { TIssue, IIssueDisplayProperties, TIssueMap, TGroupedIssues } from 
 // hooks
 import type { TSelectionHelper } from "@/hooks/use-multiple-select";
 // types
+import { MAX_NESTING_LEVEL } from "../utils";
 import { IssueBlockRoot } from "./block-root";
 import type { TRenderQuickActions } from "./list-view-types";
 
@@ -26,7 +27,32 @@ interface Props {
   canDropOverIssue: boolean;
   selectionHelpers: TSelectionHelper;
   isEpic?: boolean;
+  /** Every work item listed in the layout: a child whose parent is listed shows nested under it instead. */
+  listedIssueIds?: Set<string>;
+  /** Expand work items with children on their own (the "Show hierarchy" display option). */
+  autoExpandSubIssues?: boolean;
 }
+
+/**
+ * How a listed work item is placed in the hierarchy: its top-level ancestor among the listed work items and how
+ * many levels below it the item sits (0 for a top-level row). Only levels up to MAX_NESTING_LEVEL render nested,
+ * so deeper work items stay top-level rows instead of disappearing.
+ */
+export const getListedHierarchy = (
+  issueId: string,
+  issuesMap: TIssueMap,
+  listedIssueIds: Set<string> | undefined
+): { rootId: string; depth: number } => {
+  let rootId = issueId;
+  let depth = 0;
+  while (depth <= MAX_NESTING_LEVEL) {
+    const parentId = issuesMap[rootId]?.parent_id;
+    if (!parentId || !listedIssueIds?.has(parentId)) break;
+    rootId = parentId;
+    depth++;
+  }
+  return depth > MAX_NESTING_LEVEL ? { rootId: issueId, depth: 0 } : { rootId, depth };
+};
 
 export function IssueBlocksList(props: Props) {
   const {
@@ -42,13 +68,19 @@ export function IssueBlocksList(props: Props) {
     isDragAllowed,
     canDropOverIssue,
     isEpic = false,
+    listedIssueIds,
+    autoExpandSubIssues = false,
   } = props;
+
+  // the parent renders its children nested (see IssueBlockRoot), so don't repeat them as top-level rows
+  const topLevelIssueIds: string[] = (issueIds ?? []).filter(
+    (issueId: string) => isEpic || getListedHierarchy(issueId, issuesMap, listedIssueIds).depth === 0
+  );
 
   return (
     <div className="relative h-full w-full">
-      {issueIds &&
-        issueIds.length > 0 &&
-        issueIds.map((issueId: string, index: number) => (
+      {topLevelIssueIds.length > 0 &&
+        topLevelIssueIds.map((issueId: string, index: number) => (
           <IssueBlockRoot
             key={issueId}
             issueId={issueId}
@@ -62,10 +94,11 @@ export function IssueBlocksList(props: Props) {
             containerRef={containerRef}
             selectionHelpers={selectionHelpers}
             groupId={groupId}
-            isLastChild={index === issueIds.length - 1}
+            isLastChild={index === topLevelIssueIds.length - 1}
             isDragAllowed={isDragAllowed}
             canDropOverIssue={canDropOverIssue}
             isEpic={isEpic}
+            autoExpandSubIssues={autoExpandSubIssues}
           />
         ))}
     </div>

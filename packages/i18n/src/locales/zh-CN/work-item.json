@@ -69,7 +69,8 @@
       },
       "extra": {
         "show_sub_issues": "显示子工作项",
-        "show_empty_groups": "显示空组"
+        "show_empty_groups": "显示空组",
+        "show_hierarchy": "显示层级"
       }
     },
     "layouts": {
