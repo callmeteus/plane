@@ -69,6 +69,52 @@
         "description": "Zarządzaj dostępem do tego obszaru roboczego.",
         "leave_title": "Opuścić przestrzeń roboczą?"
       },
+      "teams": {
+        "title": "Zespoły",
+        "description": "Grupuj członków obszaru roboczego w zespoły. Nadaj zespołowi rolę w projekcie, a wszyscy jego członkowie uzyskają dostęp. Liderzy mogą edytować zespół i zarządzać jego członkami.",
+        "create_team": "Utwórz zespół",
+        "edit_team": "Edytuj zespół",
+        "save": "Zapisz zmiany",
+        "no_leads": "Brak liderów",
+        "members_count": "{count, plural, one {# członek} few {# członków} many {# członków} other {# członka}}",
+        "leads_count": "{count, plural, one {# lider} few {# liderów} many {# liderów} other {# lidera}}",
+        "projects_count": "{count, plural, one {# projekt} few {# projekty} many {# projektów} other {# projektu}}",
+        "columns": {
+          "team": "Zespół",
+          "members": "Członkowie",
+          "leads": "Liderzy",
+          "projects": "Projekty"
+        },
+        "form": {
+          "name": "Nazwa",
+          "name_placeholder": "np. Design",
+          "name_required": "Zespół musi mieć nazwę.",
+          "description": "Opis",
+          "description_placeholder": "Nad czym pracuje ten zespół?",
+          "members": "Członkowie",
+          "members_placeholder": "Dodaj członków",
+          "leads": "Liderzy",
+          "leads_placeholder": "Wybierz liderów",
+          "leads_hint": "Liderzy mogą edytować zespół i zarządzać jego członkami. Wybierz ich spośród członków."
+        },
+        "empty": {
+          "title": "Brak zespołów",
+          "description": "Utwórz zespół, aby jednocześnie dać grupie osób dostęp do projektów.",
+          "admin_only": "Administratorzy obszaru roboczego mogą tworzyć zespoły."
+        },
+        "delete": {
+          "title": "Usuń zespół",
+          "content": "Usunąć {name}? Osoby, które mają dostęp do projektów tylko przez ten zespół, utracą go. Tej operacji nie można cofnąć."
+        },
+        "toasts": {
+          "success_title": "Sukces!",
+          "error_title": "Błąd!",
+          "created": "Zespół utworzony.",
+          "updated": "Zespół zaktualizowany.",
+          "deleted": "Zespół usunięty.",
+          "error": "Coś poszło nie tak. Spróbuj ponownie."
+        }
+      },
       "billing_and_plans": {
         "heading": "Rozliczenia i plany",
         "description": "Wybierz plan, zarządzaj subskrypcjami i łatwo dokonaj uaktualnienia w miarę rozwoju Twoich potrzeb.",

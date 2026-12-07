@@ -69,6 +69,52 @@
         "description": "Spravujte prístup k tomuto pracovnému priestoru.",
         "leave_title": "Opustiť pracovný priestor?"
       },
+      "teams": {
+        "title": "Tímy",
+        "description": "Zoskupte členov pracovného priestoru do tímov. Prideľte tímu rolu v projekte a všetci jeho členovia získajú prístup. Vedúci môžu tím upravovať a spravovať jeho členov.",
+        "create_team": "Vytvoriť tím",
+        "edit_team": "Upraviť tím",
+        "save": "Uložiť zmeny",
+        "no_leads": "Žiadni vedúci",
+        "members_count": "{count, plural, one {# člen} few {# členovia} many {# člena} other {# členov}}",
+        "leads_count": "{count, plural, one {# vedúci} few {# vedúci} many {# vedúceho} other {# vedúcich}}",
+        "projects_count": "{count, plural, one {# projekt} few {# projekty} many {# projektu} other {# projektov}}",
+        "columns": {
+          "team": "Tím",
+          "members": "Členovia",
+          "leads": "Vedúci",
+          "projects": "Projekty"
+        },
+        "form": {
+          "name": "Názov",
+          "name_placeholder": "napr. Design",
+          "name_required": "Tím musí mať názov.",
+          "description": "Popis",
+          "description_placeholder": "Na čom tento tím pracuje?",
+          "members": "Členovia",
+          "members_placeholder": "Pridať členov",
+          "leads": "Vedúci",
+          "leads_placeholder": "Vybrať vedúcich",
+          "leads_hint": "Vedúci môžu tím upravovať a spravovať jeho členov. Vyberte ich spomedzi členov."
+        },
+        "empty": {
+          "title": "Zatiaľ žiadne tímy",
+          "description": "Vytvorte tím a dajte skupine ľudí prístup k projektom naraz.",
+          "admin_only": "Tímy môžu vytvárať správcovia pracovného priestoru."
+        },
+        "delete": {
+          "title": "Odstrániť tím",
+          "content": "Odstrániť {name}? Ľudia, ktorí majú prístup k projektom len cez tento tím, oň prídu. Túto akciu nie je možné vrátiť."
+        },
+        "toasts": {
+          "success_title": "Hotovo!",
+          "error_title": "Chyba!",
+          "created": "Tím vytvorený.",
+          "updated": "Tím aktualizovaný.",
+          "deleted": "Tím odstránený.",
+          "error": "Niečo sa pokazilo. Skúste to znova."
+        }
+      },
       "billing_and_plans": {
         "heading": "Fakturácia a plány",
         "description": "Vyberte si plán, spravujte predplatné a jednoducho upgradujte podľa vašich potrieb.",

@@ -69,6 +69,52 @@
         "description": "Gérez l’accès à cet espace de travail.",
         "leave_title": "Quitter l’espace de travail ?"
       },
+      "teams": {
+        "title": "Équipes",
+        "description": "Regroupez les membres de l’espace de travail en équipes. Donnez à une équipe un rôle sur un projet et tous ses membres y ont accès. Les responsables peuvent modifier l’équipe et gérer ses membres.",
+        "create_team": "Créer une équipe",
+        "edit_team": "Modifier l’équipe",
+        "save": "Enregistrer les modifications",
+        "no_leads": "Aucun responsable",
+        "members_count": "{count, plural, one {# membre} many {# membres} other {# membres}}",
+        "leads_count": "{count, plural, one {# responsable} many {# responsables} other {# responsables}}",
+        "projects_count": "{count, plural, one {# projet} many {# projets} other {# projets}}",
+        "columns": {
+          "team": "Équipe",
+          "members": "Membres",
+          "leads": "Responsables",
+          "projects": "Projets"
+        },
+        "form": {
+          "name": "Nom",
+          "name_placeholder": "ex. : Design",
+          "name_required": "Une équipe doit avoir un nom.",
+          "description": "Description",
+          "description_placeholder": "Sur quoi travaille cette équipe ?",
+          "members": "Membres",
+          "members_placeholder": "Ajouter des membres",
+          "leads": "Responsables",
+          "leads_placeholder": "Choisir les responsables",
+          "leads_hint": "Les responsables peuvent modifier l’équipe et gérer ses membres. Choisissez-les parmi les membres."
+        },
+        "empty": {
+          "title": "Aucune équipe pour le moment",
+          "description": "Créez une équipe pour donner à un groupe de personnes l’accès à des projets en une seule fois.",
+          "admin_only": "Les administrateurs de l’espace de travail peuvent créer des équipes."
+        },
+        "delete": {
+          "title": "Supprimer l’équipe",
+          "content": "Supprimer {name} ? Les personnes qui accèdent à des projets uniquement via cette équipe perdront cet accès. Cette action est irréversible."
+        },
+        "toasts": {
+          "success_title": "Succès !",
+          "error_title": "Erreur !",
+          "created": "Équipe créée.",
+          "updated": "Équipe mise à jour.",
+          "deleted": "Équipe supprimée.",
+          "error": "Une erreur s’est produite. Veuillez réessayer."
+        }
+      },
       "billing_and_plans": {
         "heading": "Facturation & Plans",
         "description": "Choisissez votre forfait, gérez vos abonnements et passez facilement à une version supérieure au fur et à mesure que vos besoins évoluent.",
