@@ -268,6 +268,12 @@
           }
         }
       }
+    },
+    "month_modal": {
+      "validation_error": "Изберете месец между 1 и 12.",
+      "placeholder": "Въведете месеци",
+      "unit": "месеца",
+      "submitting": "Изпращане..."
     }
   }
 }

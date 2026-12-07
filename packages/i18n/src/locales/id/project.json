@@ -494,6 +494,73 @@
         "role_change_failed_title": "Anda belum dapat mengubah peran ini."
       }
     },
-    "work_items_archived": "{count, plural, one {# item kerja yang diarsipkan} other {# item kerja yang diarsipkan}} di proyek ini"
+    "work_items_archived": "{count, plural, one {# item kerja yang diarsipkan} other {# item kerja yang diarsipkan}} di proyek ini",
+    "cover_image_upload_failed": "Gagal mengunggah gambar sampul"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Seret dan lepas hanya tersedia saat diurutkan secara manual",
+    "update_dates_error": "Terjadi kesalahan saat memperbarui tanggal blok"
+  },
+  "project_activity": {
+    "priority": "menetapkan prioritas ke <0>{value}</0>",
+    "state": "menetapkan status ke <0>{value}</0>",
+    "identifier": "memperbarui identifier proyek menjadi <0>{value}</0>",
+    "timezone": "mengubah zona waktu proyek menjadi <0>{value}</0>",
+    "name": "mengganti nama proyek menjadi <0>{value}</0>",
+    "archived": "mengarsipkan proyek",
+    "restored": "memulihkan proyek",
+    "description_updated": "memperbarui deskripsi proyek",
+    "description_removed": "menghapus deskripsi proyek",
+    "start_date_set": "menetapkan tanggal mulai ke <0>{value}</0>",
+    "start_date_removed": "menghapus tanggal mulai",
+    "target_date_set": "menetapkan tanggal target ke <0>{value}</0>",
+    "target_date_removed": "menghapus tanggal target",
+    "estimate_set": "menetapkan poin estimasi ke <0>{value}</0>",
+    "estimate_removed": "menghapus poin estimasi",
+    "estimate_removed_with_value": "menghapus poin estimasi <0>{value}</0>",
+    "cycle_to": "{verb} proyek ini ke siklus",
+    "cycle_from": "{verb} proyek ini dari siklus",
+    "module_to": "{verb} proyek ini ke modul",
+    "module_from": "{verb} proyek ini dari modul",
+    "label": "{verb} label <0>{value}</0>",
+    "page_created": "membuat halaman proyek <0>{value}</0>",
+    "page_removed": "menghapus halaman proyek <0>{value}</0>",
+    "view_toggled": "{state} tampilan {view}",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "mengaktifkan",
+      "disabled": "menonaktifkan"
+    },
+    "features": {
+      "project_updates": "pembaruan proyek",
+      "epics": "Epik",
+      "custom_workflow": "alur kerja kustom",
+      "time_tracking": "pelacakan waktu",
+      "work_item_types": "jenis item kerja",
+      "inbox": "Intake",
+      "network_access": "akses jaringan"
+    },
+    "views": {
+      "module": "Modul",
+      "cycle": "Siklus",
+      "issue_views": "item kerja",
+      "page": "Halaman",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "menambahkan",
+      "removed": "menghapus",
+      "updated": "memperbarui",
+      "created": "membuat",
+      "deleted": "menghapus"
+    },
+    "values": {
+      "none": "tidak ada",
+      "default": "bawaan",
+      "unknown_cycle": "Siklus tidak diketahui",
+      "unknown_module": "Modul tidak diketahui",
+      "untitled_label": "Label tanpa judul",
+      "untitled_page": "Halaman tanpa judul"
+    }
   }
 }

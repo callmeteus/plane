@@ -953,5 +953,16 @@
     "x_axis_label": "Data",
     "y_axis_label": "Conclusão"
   },
-  "account_deactivated_successfully": "Conta desativada com sucesso."
+  "account_deactivated_successfully": "Conta desativada com sucesso.",
+  "instance": {
+    "not_ready": {
+      "title": "Bem-vindo ao Plane",
+      "description": "Configure sua instância e crie seu primeiro workspace para começar a gerenciar projetos e trabalhos.",
+      "logo_alt": "Logo do Plane"
+    },
+    "maintenance": {
+      "title": "Parece que o Plane não foi iniciado corretamente!",
+      "description": "Alguns serviços podem não ter sido iniciados. Verifique os logs do contêiner para identificar e resolver o problema. Se precisar de mais ajuda, entre em contato com nossa equipe de suporte."
+    }
+  }
 }

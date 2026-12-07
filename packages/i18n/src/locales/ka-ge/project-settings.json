@@ -115,7 +115,8 @@
         "choose_estimate_system": "აირჩიეთ შეფასების სისტემა",
         "enter_estimate_point": "შეიყვანეთ შეფასების ქულა",
         "step": "ნაბიჯი {step} {total}-დან",
-        "label": "შეფასების შექმნა"
+        "label": "შეფასების შექმნა",
+        "custom_description": "შექმენით საკუთარი <0>{name}</0> სისტემა ნულიდან."
       },
       "toasts": {
         "created": {

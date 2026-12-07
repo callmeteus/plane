@@ -115,7 +115,8 @@
         "choose_estimate_system": "Pilih sistem perkiraan",
         "enter_estimate_point": "Masukkan perkiraan",
         "step": "Langkah {step} dari {total}",
-        "label": "Buat perkiraan"
+        "label": "Buat perkiraan",
+        "custom_description": "Buat <0>{name}</0> sendiri dari awal."
       },
       "toasts": {
         "created": {

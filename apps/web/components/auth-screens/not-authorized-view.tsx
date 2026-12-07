@@ -7,6 +7,7 @@
 import React from "react";
 import { observer } from "mobx-react";
 // plane imports
+import { useTranslation } from "@plane/i18n";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
 import { cn } from "@plane/utils";
 // layouts
@@ -23,6 +24,8 @@ type Props = {
 
 export const NotAuthorizedView = observer(function NotAuthorizedView(props: Props) {
   const { actionButton, className } = props;
+  // plane hooks
+  const { t } = useTranslation();
 
   return (
     <DefaultLayout className={cn("bg-surface-1", className)}>
@@ -30,7 +33,7 @@ export const NotAuthorizedView = observer(function NotAuthorizedView(props: Prop
         align="center"
         assetKey="no-access"
         assetClassName="size-40"
-        title="Oops! You are not authorized to view this page"
+        title={t("common_empty_state.not_authorized.title")}
         customButton={actionButton}
       />
     </DefaultLayout>

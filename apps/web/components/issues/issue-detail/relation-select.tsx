@@ -161,7 +161,9 @@ export const IssueRelationSelect = observer(function IssueRelationSelect(props: 
               })}
             </div>
           ) : (
-            <span className="text-body-xs-regular text-placeholder">{currRelationOption?.placeholder}</span>
+            <span className="text-body-xs-regular text-placeholder">
+              {currRelationOption?.placeholder ? t(currRelationOption.placeholder) : undefined}
+            </span>
           )}
           {!disabled && (
             <span

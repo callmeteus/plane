@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Отсутствуют обязательные поля: primary и background",
     "import_error_invalid_brand_color": "Неверный HEX-формат цвета бренда",
     "import_error_invalid_neutral_color": "Неверный HEX-формат нейтрального цвета",
-    "import_error_invalid_theme_mode": "Неверный режим темы. Значение должно быть логическим (boolean)."
+    "import_error_invalid_theme_mode": "Неверный режим темы. Значение должно быть логическим (boolean).",
+    "updating_theme": "Обновление темы...",
+    "update_failed": "Не удалось обновить тему. Попробуйте еще раз."
   }
 }

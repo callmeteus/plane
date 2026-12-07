@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Oups ! Une erreur est survenue.",
       "description": "Désolé, la page que vous recherchez est introuvable. Elle a peut-être été supprimée, renommée ou elle est temporairement indisponible."
+    },
+    "not_authorized": {
+      "title": "Oups ! Vous n’êtes pas autorisé à consulter cette page"
     }
   },
   "project_empty_state": {

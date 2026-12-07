@@ -268,6 +268,12 @@
           }
         }
       }
+    },
+    "month_modal": {
+      "validation_error": "Chọn một tháng từ 1 đến 12.",
+      "placeholder": "Nhập số tháng",
+      "unit": "tháng",
+      "submitting": "Đang gửi..."
     }
   }
 }

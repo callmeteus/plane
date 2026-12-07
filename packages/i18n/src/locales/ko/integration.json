@@ -15,7 +15,26 @@
     "select_state": "스테이트 선택",
     "set_state": "스테이트 설정",
     "choose_project": "프로젝트 선택...",
-    "skip_backward_state_movement": "PR 업데이트로 인해 이슈가 이전 상태로 이동하는 것을 방지"
+    "skip_backward_state_movement": "PR 업데이트로 인해 이슈가 이전 상태로 이동하는 것을 방지",
+    "details": {
+      "github": {
+        "installed": "개별 프로젝트에서 GitHub를 활성화하여 특정 저장소와 동기화하세요.",
+        "not_installed": "GitHub를 Plane 워크스페이스에 연결하여 프로젝트 작업 항목을 동기화하세요."
+      },
+      "slack": {
+        "installed": "개별 프로젝트에서 Slack을 활성화하여 특정 채널과 동기화하세요.",
+        "not_installed": "Slack을 Plane 워크스페이스에 연결하여 프로젝트 작업 항목을 동기화하세요."
+      }
+    },
+    "delete_toast": {
+      "success_title": "삭제되었습니다!",
+      "success_message": "{title} 연동이 삭제되었습니다.",
+      "error_message": "{title} 연동을 삭제하지 못했습니다. 다시 시도하세요."
+    },
+    "no_permission": "이 작업을 수행할 권한이 없습니다",
+    "loading_more": "불러오는 중...",
+    "load_more": "클릭하여 더 불러오기...",
+    "logo_alt": "{title} 로고"
   },
   "github_integration": {
     "name": "GitHub",

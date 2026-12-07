@@ -115,7 +115,8 @@
         "choose_estimate_system": "Choisir un système d’estimation",
         "enter_estimate_point": "Saisir une estimation",
         "step": "Étape {step} de {total}",
-        "label": "Créer une estimation"
+        "label": "Créer une estimation",
+        "custom_description": "Créez votre propre système de <0>{name}</0> à partir de zéro."
       },
       "toasts": {
         "created": {

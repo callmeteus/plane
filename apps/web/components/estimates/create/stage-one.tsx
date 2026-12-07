@@ -32,6 +32,10 @@ export function EstimateCreateStageOne(props: TEstimateCreateStageOne) {
   const currentEstimateSystem = ESTIMATE_SYSTEMS[estimateSystem] || undefined;
 
   if (!currentEstimateSystem) return <></>;
+  // the translated sentence marks the estimate system name with <0>…</0>
+  const customDescriptionParts = t("project_settings.estimates.create.custom_description", {
+    name: t(currentEstimateSystem.i18n_name),
+  }).split(/<0>|<\/0>/);
   return (
     <div className="space-y-6">
       <div className="mb-2 gap-2 sm:flex sm:items-center sm:space-y-0 sm:space-x-10">
@@ -84,8 +88,9 @@ export function EstimateCreateStageOne(props: TEstimateCreateStageOne) {
             >
               <p className="text-body-sm-medium">{t("project_settings.estimates.create.custom")}</p>
               <p className="text-caption-sm-regular text-tertiary">
-                {/* TODO: Translate here */}
-                Add your own <span className="lowercase">{currentEstimateSystem.name}</span> from scratch.
+                {customDescriptionParts[0]}
+                <span className="lowercase">{customDescriptionParts[1]}</span>
+                {customDescriptionParts[2]}
               </p>
             </button>
           </div>

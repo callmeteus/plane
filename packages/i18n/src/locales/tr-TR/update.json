@@ -64,6 +64,10 @@
         "title": "Güncelleme güncellenemedi",
         "message": "Güncelleme güncellenemedi. Lütfen tekrar deneyin."
       }
+    },
+    "product_updates_fallback": {
+      "description": "Güncellemeleri yüklerken bir sorun yaşıyoruz. En son güncellemeleri görmek için lütfen değişiklik günlüğümüzü ziyaret edin.",
+      "go_to_changelog": "Değişiklik günlüğüne git"
     }
   }
 }

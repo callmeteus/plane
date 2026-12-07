@@ -953,5 +953,16 @@
     "x_axis_label": "날짜",
     "y_axis_label": "완료"
   },
-  "account_deactivated_successfully": "계정이 비활성화되었습니다."
+  "account_deactivated_successfully": "계정이 비활성화되었습니다.",
+  "instance": {
+    "not_ready": {
+      "title": "Plane에 오신 것을 환영합니다",
+      "description": "인스턴스를 설정하고 첫 번째 워크스페이스를 만들어 프로젝트와 작업 관리를 시작하세요.",
+      "logo_alt": "Plane 로고"
+    },
+    "maintenance": {
+      "title": "Plane이 올바르게 시작되지 않은 것 같습니다!",
+      "description": "일부 서비스가 시작되지 않았을 수 있습니다. 컨테이너 로그를 확인하여 문제를 찾아 해결하세요. 문제가 계속되면 지원팀에 문의하세요."
+    }
+  }
 }

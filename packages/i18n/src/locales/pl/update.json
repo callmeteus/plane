@@ -64,6 +64,10 @@
         "title": "Aktualizacja nie została zaktualizowana",
         "message": "Nie udało się zaktualizować aktualizacji."
       }
+    },
+    "product_updates_fallback": {
+      "description": "Nie udało się pobrać aktualizacji. Odwiedź nasz changelog, aby zobaczyć najnowsze aktualizacje.",
+      "go_to_changelog": "Przejdź do changelogu"
     }
   }
 }

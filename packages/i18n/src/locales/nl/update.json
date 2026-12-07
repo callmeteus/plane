@@ -64,6 +64,10 @@
         "title": "Update niet bijgewerkt",
         "message": "De update kon niet worden bijgewerkt"
       }
+    },
+    "product_updates_fallback": {
+      "description": "We kunnen de updates momenteel niet ophalen. Bekijk onze changelog voor de laatste updates.",
+      "go_to_changelog": "Naar de changelog"
     }
   }
 }

@@ -64,6 +64,10 @@
         "title": "更新情報を編集できませんでした",
         "message": "更新情報を編集できませんでした。"
       }
+    },
+    "product_updates_fallback": {
+      "description": "更新情報を読み込めません。最新の更新情報は変更履歴をご覧ください。",
+      "go_to_changelog": "変更履歴へ移動"
     }
   }
 }

@@ -85,7 +85,8 @@
         "kanban": "Kanban-Layout",
         "calendar": "Kalenderlayout",
         "spreadsheet": "Tabellenlayout",
-        "gantt": "Zeitachsenlayout"
+        "gantt": "Zeitachsenlayout",
+        "gantt_layout": "Gantt-Layout"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "Keine Elemente"
       }
-    }
+    },
+    "add_related_work_items": "Verwandte Arbeitselemente hinzufügen"
   },
   "issue_comment": {
     "empty_state": {

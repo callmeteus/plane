@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Hoppla! Etwas ist schiefgelaufen.",
       "description": "Die gesuchte Seite konnte nicht gefunden werden. Sie wurde möglicherweise entfernt oder umbenannt oder ist vorübergehend nicht verfügbar."
+    },
+    "not_authorized": {
+      "title": "Hoppla! Sie sind nicht berechtigt, diese Seite anzuzeigen"
     }
   },
   "project_empty_state": {

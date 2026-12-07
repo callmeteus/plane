@@ -64,6 +64,10 @@
         "title": "Atualização não atualizada",
         "message": "A atualização não foi atualizada."
       }
+    },
+    "product_updates_fallback": {
+      "description": "Estamos com problemas para carregar as atualizações. Visite nosso changelog para ver as últimas atualizações.",
+      "go_to_changelog": "Ir para o changelog"
     }
   }
 }

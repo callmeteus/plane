@@ -953,5 +953,16 @@
     "x_axis_label": "Ngày",
     "y_axis_label": "Hoàn thành"
   },
-  "account_deactivated_successfully": "Tài khoản đã được vô hiệu hóa thành công."
+  "account_deactivated_successfully": "Tài khoản đã được vô hiệu hóa thành công.",
+  "instance": {
+    "not_ready": {
+      "title": "Chào mừng bạn đến với Plane",
+      "description": "Thiết lập phiên bản của bạn và tạo không gian làm việc đầu tiên để bắt đầu quản lý dự án và công việc.",
+      "logo_alt": "Logo Plane"
+    },
+    "maintenance": {
+      "title": "Có vẻ Plane chưa khởi động đúng cách!",
+      "description": "Một số dịch vụ có thể chưa khởi động được. Vui lòng kiểm tra nhật ký container để xác định và khắc phục sự cố. Nếu vẫn gặp khó khăn, hãy liên hệ với đội ngũ hỗ trợ."
+    }
+  }
 }

@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Ups! Coś poszło nie tak.",
       "description": "Przepraszamy, nie udało się odnaleźć żądanej strony. Mogła zostać usunięta lub przemianowana albo jest chwilowo niedostępna."
+    },
+    "not_authorized": {
+      "title": "Ups! Nie masz uprawnień do wyświetlenia tej strony"
     }
   },
   "project_empty_state": {

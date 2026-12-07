@@ -953,5 +953,16 @@
     "x_axis_label": "Datum",
     "y_axis_label": "Fertigstellung"
   },
-  "account_deactivated_successfully": "Konto erfolgreich deaktiviert."
+  "account_deactivated_successfully": "Konto erfolgreich deaktiviert.",
+  "instance": {
+    "not_ready": {
+      "title": "Willkommen bei Plane",
+      "description": "Richten Sie Ihre Instanz ein und erstellen Sie Ihren ersten Arbeitsbereich, um mit der Verwaltung von Projekten und Arbeit zu beginnen.",
+      "logo_alt": "Plane-Logo"
+    },
+    "maintenance": {
+      "title": "Plane scheint nicht richtig gestartet zu sein!",
+      "description": "Einige Dienste konnten möglicherweise nicht gestartet werden. Prüfen Sie Ihre Container-Logs, um das Problem zu finden und zu beheben. Wenn Sie nicht weiterkommen, wenden Sie sich an unser Support-Team."
+    }
+  }
 }

@@ -115,7 +115,8 @@
         "choose_estimate_system": "Alege un sistem de estimare",
         "enter_estimate_point": "Introdu estimarea",
         "step": "Pasul {step} de {total}",
-        "label": "Creează estimare"
+        "label": "Creează estimare",
+        "custom_description": "Creați un sistem propriu de <0>{name}</0> de la zero."
       },
       "toasts": {
         "created": {

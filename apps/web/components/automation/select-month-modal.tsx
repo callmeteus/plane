@@ -19,6 +19,7 @@ import {
   DialogTitle,
 } from "@makeplane/propel/components/dialog";
 import { InputField } from "@makeplane/propel/components/input-field";
+import { useTranslation } from "@plane/i18n";
 import type { IProject } from "@plane/types";
 
 // types
@@ -32,6 +33,8 @@ type Props = {
 
 export function SelectMonthModal({ type, initialValues, isOpen, handleClose, handleChange }: Props) {
   const { workspaceSlug, projectId } = useParams();
+  // plane hooks
+  const { t } = useTranslation();
 
   const {
     formState: { errors, isSubmitting },
@@ -58,7 +61,7 @@ export function SelectMonthModal({ type, initialValues, isOpen, handleClose, han
       control={control}
       name={name}
       rules={{
-        required: "Select a month between 1 and 12.",
+        required: t("automations.month_modal.validation_error"),
         min: 1,
         max: 12,
       }}
@@ -72,11 +75,11 @@ export function SelectMonthModal({ type, initialValues, isOpen, handleClose, han
           ref={ref}
           size="2xl"
           orientation="vertical"
-          placeholder="Enter Months"
+          placeholder={t("automations.month_modal.placeholder")}
           min={1}
           max={12}
-          endIcon={<span className="text-body-xs-regular text-secondary">Months</span>}
-          error={errors[name] ? "Select a month between 1 and 12." : undefined}
+          endIcon={<span className="text-body-xs-regular text-secondary">{t("automations.month_modal.unit")}</span>}
+          error={errors[name] ? t("automations.month_modal.validation_error") : undefined}
         />
       )}
     />
@@ -94,7 +97,7 @@ export function SelectMonthModal({ type, initialValues, isOpen, handleClose, han
           <DialogMain>
             <DialogHeader>
               <DialogHeading>
-                <DialogTitle>Customize time range</DialogTitle>
+                <DialogTitle>{t("common.customize_time_range")}</DialogTitle>
               </DialogHeading>
             </DialogHeader>
             <DialogBody>
@@ -104,13 +107,13 @@ export function SelectMonthModal({ type, initialValues, isOpen, handleClose, han
             </DialogBody>
           </DialogMain>
           <DialogActions>
-            <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={onClose} />
+            <Button variant="secondary" size="md" stretch="auto" label={t("common.cancel")} onClick={onClose} />
             <Button
               variant="primary"
               size="md"
               stretch="auto"
               type="submit"
-              label={isSubmitting ? "Submitting..." : "Submit"}
+              label={isSubmitting ? t("automations.month_modal.submitting") : t("submit")}
               loading={isSubmitting}
             />
           </DialogActions>

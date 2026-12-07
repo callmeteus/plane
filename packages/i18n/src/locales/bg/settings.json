@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Липсват задължителни полета: primary и background",
     "import_error_invalid_brand_color": "Невалиден hex формат за цвят на марката",
     "import_error_invalid_neutral_color": "Невалиден hex формат за неутрален цвят",
-    "import_error_invalid_theme_mode": "Невалиден режим на темата. Трябва да е булева стойност."
+    "import_error_invalid_theme_mode": "Невалиден режим на темата. Трябва да е булева стойност.",
+    "updating_theme": "Темата се актуализира...",
+    "update_failed": "Темата не можа да бъде актуализирана. Моля, опитайте отново."
   }
 }

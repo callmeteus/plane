@@ -115,7 +115,8 @@
         "choose_estimate_system": "Chọn hệ thống ước tính",
         "enter_estimate_point": "Nhập điểm ước tính",
         "step": "Bước {step} của {total}",
-        "label": "Tạo ước tính"
+        "label": "Tạo ước tính",
+        "custom_description": "Tạo <0>{name}</0> riêng của bạn từ đầu."
       },
       "toasts": {
         "created": {

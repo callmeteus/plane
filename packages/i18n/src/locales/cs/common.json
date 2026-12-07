@@ -953,5 +953,16 @@
     "x_axis_label": "Datum",
     "y_axis_label": "Dokončení"
   },
-  "account_deactivated_successfully": "Účet byl úspěšně deaktivován."
+  "account_deactivated_successfully": "Účet byl úspěšně deaktivován.",
+  "instance": {
+    "not_ready": {
+      "title": "Vítejte v Plane",
+      "description": "Nastavte svou instanci a vytvořte první pracovní prostor, abyste mohli začít spravovat projekty a práci.",
+      "logo_alt": "Logo Plane"
+    },
+    "maintenance": {
+      "title": "Vypadá to, že se Plane nespustil správně!",
+      "description": "Některé služby se možná nespustily. Zkontrolujte logy kontejnerů a najděte a vyřešte problém. Pokud si nevíte rady, obraťte se na náš tým podpory."
+    }
+  }
 }

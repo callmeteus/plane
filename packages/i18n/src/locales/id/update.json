@@ -64,6 +64,10 @@
         "title": "Update tidak berhasil diperbarui",
         "message": "Update tidak berhasil diperbarui."
       }
+    },
+    "product_updates_fallback": {
+      "description": "Kami mengalami kendala saat memuat pembaruan. Silakan kunjungi changelog kami untuk melihat pembaruan terbaru.",
+      "go_to_changelog": "Buka changelog"
     }
   }
 }

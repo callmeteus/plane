@@ -15,7 +15,26 @@
     "select_state": "选择状态",
     "set_state": "设置状态",
     "choose_project": "选择项目...",
-    "skip_backward_state_movement": "防止因 PR 更新将问题移回较早的状态"
+    "skip_backward_state_movement": "防止因 PR 更新将问题移回较早的状态",
+    "details": {
+      "github": {
+        "installed": "在各个项目中启用 GitHub，以便与特定仓库同步。",
+        "not_installed": "将 GitHub 连接到您的 Plane 工作区，以同步项目工作项。"
+      },
+      "slack": {
+        "installed": "在各个项目中启用 Slack，以便与特定频道同步。",
+        "not_installed": "将 Slack 连接到您的 Plane 工作区，以同步项目工作项。"
+      }
+    },
+    "delete_toast": {
+      "success_title": "删除成功！",
+      "success_message": "{title} 集成已成功删除。",
+      "error_message": "无法删除 {title} 集成，请重试。"
+    },
+    "no_permission": "您没有执行此操作的权限",
+    "loading_more": "加载中...",
+    "load_more": "点击加载更多...",
+    "logo_alt": "{title} 标志"
   },
   "github_integration": {
     "name": "GitHub",

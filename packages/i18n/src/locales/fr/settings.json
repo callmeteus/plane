@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Champs obligatoires manquants : primary et background",
     "import_error_invalid_brand_color": "Format hexadécimal de la couleur de marque invalide",
     "import_error_invalid_neutral_color": "Format hexadécimal de la couleur neutre invalide",
-    "import_error_invalid_theme_mode": "Mode de thème invalide. La valeur doit être un booléen."
+    "import_error_invalid_theme_mode": "Mode de thème invalide. La valeur doit être un booléen.",
+    "updating_theme": "Mise à jour du thème...",
+    "update_failed": "Impossible de mettre à jour le thème. Veuillez réessayer."
   }
 }

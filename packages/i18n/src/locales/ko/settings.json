@@ -194,6 +194,8 @@
     "import_error_missing_fields": "필수 필드가 없습니다: primary, background",
     "import_error_invalid_brand_color": "브랜드 색상의 HEX 형식이 올바르지 않습니다",
     "import_error_invalid_neutral_color": "중립 색상의 HEX 형식이 올바르지 않습니다",
-    "import_error_invalid_theme_mode": "테마 모드가 올바르지 않습니다. 불리언 값이어야 합니다."
+    "import_error_invalid_theme_mode": "테마 모드가 올바르지 않습니다. 불리언 값이어야 합니다.",
+    "updating_theme": "테마를 업데이트하는 중...",
+    "update_failed": "테마를 업데이트하지 못했습니다. 다시 시도하세요."
   }
 }

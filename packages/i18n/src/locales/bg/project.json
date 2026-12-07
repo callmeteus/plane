@@ -494,6 +494,73 @@
         "role_change_failed_title": "Все още не можете да промените тази роля."
       }
     },
-    "work_items_archived": "{count, plural, one {# архивиран работен елемент} other {# архивирани работни елемента}} в този проект"
+    "work_items_archived": "{count, plural, one {# архивиран работен елемент} other {# архивирани работни елемента}} в този проект",
+    "cover_image_upload_failed": "Качването на изображението на корицата не бе успешно"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Плъзгането и пускането е налично само при ръчно сортиране",
+    "update_dates_error": "Възникна грешка при актуализиране на датите на блока"
+  },
+  "project_activity": {
+    "priority": "зададе приоритет на <0>{value}</0>",
+    "state": "зададе състояние на <0>{value}</0>",
+    "identifier": "актуализира идентификатора на проекта на <0>{value}</0>",
+    "timezone": "промени часовата зона на проекта на <0>{value}</0>",
+    "name": "преименува проекта на <0>{value}</0>",
+    "archived": "архивира проекта",
+    "restored": "възстанови проекта",
+    "description_updated": "актуализира описанието на проекта",
+    "description_removed": "премахна описанието на проекта",
+    "start_date_set": "зададе начална дата на <0>{value}</0>",
+    "start_date_removed": "премахна началната дата",
+    "target_date_set": "зададе целева дата на <0>{value}</0>",
+    "target_date_removed": "премахна целевата дата",
+    "estimate_set": "зададе точка на оценка <0>{value}</0>",
+    "estimate_removed": "премахна точката на оценка",
+    "estimate_removed_with_value": "премахна точката на оценка <0>{value}</0>",
+    "cycle_to": "{verb} този проект към цикъла",
+    "cycle_from": "{verb} този проект от цикъла",
+    "module_to": "{verb} този проект към модула",
+    "module_from": "{verb} този проект от модула",
+    "label": "{verb} етикета <0>{value}</0>",
+    "page_created": "създаде страницата на проекта <0>{value}</0>",
+    "page_removed": "премахна страницата на проекта <0>{value}</0>",
+    "view_toggled": "{state} изгледа на {view}",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "включи",
+      "disabled": "изключи"
+    },
+    "features": {
+      "project_updates": "актуализациите на проекта",
+      "epics": "Epics",
+      "custom_workflow": "персонализирания работен процес",
+      "time_tracking": "проследяването на времето",
+      "work_item_types": "типовете работни елементи",
+      "inbox": "Intake",
+      "network_access": "мрежовия достъп"
+    },
+    "views": {
+      "module": "модула",
+      "cycle": "цикъла",
+      "issue_views": "работните елементи",
+      "page": "страницата",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "добави",
+      "removed": "премахна",
+      "updated": "актуализира",
+      "created": "създаде",
+      "deleted": "изтри"
+    },
+    "values": {
+      "none": "никакъв",
+      "default": "по подразбиране",
+      "unknown_cycle": "Неизвестен цикъл",
+      "unknown_module": "Неизвестен модул",
+      "untitled_label": "Етикет без заглавие",
+      "untitled_page": "Страница без заглавие"
+    }
   }
 }

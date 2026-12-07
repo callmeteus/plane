@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Missing required fields: primary and background",
     "import_error_invalid_brand_color": "Invalid brand color hex format",
     "import_error_invalid_neutral_color": "Invalid neutral color hex format",
-    "import_error_invalid_theme_mode": "Invalid theme mode. Must be a boolean"
+    "import_error_invalid_theme_mode": "Invalid theme mode. Must be a boolean",
+    "updating_theme": "Updating theme...",
+    "update_failed": "Failed to update theme. Please try again."
   }
 }

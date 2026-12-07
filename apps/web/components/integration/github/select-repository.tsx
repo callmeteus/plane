@@ -9,6 +9,7 @@ import { useParams } from "next/navigation";
 import useSWRInfinite from "swr/infinite";
 import { Button } from "@makeplane/propel/components/button";
 import { Select } from "@plane/blocks/select";
+import { useTranslation } from "@plane/i18n";
 import type { IGithubRepository, IWorkspaceIntegration } from "@plane/types";
 // helpers
 import { truncateText } from "@plane/utils";
@@ -29,6 +30,8 @@ export function SelectRepository(props: Props) {
   const { integration, value, label, onChange, characterLimit = 25 } = props;
   // router
   const { workspaceSlug } = useParams();
+  // plane hooks
+  const { t } = useTranslation();
 
   const getKey = (pageIndex: number) => {
     if (!workspaceSlug || !integration) return;
@@ -77,7 +80,7 @@ export function SelectRepository(props: Props) {
             stretch="full"
             onClick={() => void setSize(size + 1)}
             disabled={isValidating}
-            label={isValidating ? "Loading..." : "Click to load more..."}
+            label={isValidating ? t("integrations.loading_more") : t("integrations.load_more")}
           />
         ) : undefined
       }

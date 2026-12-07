@@ -953,5 +953,16 @@
     "x_axis_label": "日期",
     "y_axis_label": "完成度"
   },
-  "account_deactivated_successfully": "帳戶已成功停用。"
+  "account_deactivated_successfully": "帳戶已成功停用。",
+  "instance": {
+    "not_ready": {
+      "title": "歡迎使用 Plane",
+      "description": "設定您的執行個體並建立第一個工作區，開始管理專案和工作。",
+      "logo_alt": "Plane 標誌"
+    },
+    "maintenance": {
+      "title": "Plane 似乎未正確啟動！",
+      "description": "部分服務可能未能啟動。請檢查容器記錄以找出並解決問題。若仍無法解決，請聯絡我們的支援團隊取得協助。"
+    }
+  }
 }

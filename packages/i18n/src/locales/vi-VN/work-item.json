@@ -85,7 +85,8 @@
         "kanban": "Bố cục kanban",
         "calendar": "Bố cục lịch",
         "spreadsheet": "Bố cục bảng tính",
-        "gantt": "Bố cục dòng thời gian"
+        "gantt": "Bố cục dòng thời gian",
+        "gantt_layout": "Bố cục Gantt"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "Không tìm thấy mục công việc"
       }
-    }
+    },
+    "add_related_work_items": "Thêm mục công việc liên quan"
   },
   "issue_comment": {
     "empty_state": {

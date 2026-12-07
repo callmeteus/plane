@@ -64,6 +64,10 @@
         "title": "Aktualisierung nicht aktualisiert",
         "message": "Aktualisierung konnte nicht aktualisiert werden"
       }
+    },
+    "product_updates_fallback": {
+      "description": "Die Updates können gerade nicht geladen werden. Bitte besuchen Sie unser Changelog, um die neuesten Updates anzuzeigen.",
+      "go_to_changelog": "Zum Changelog"
     }
   }
 }

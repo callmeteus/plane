@@ -194,6 +194,8 @@
     "import_error_missing_fields": "缺少必填字段：primary 和 background",
     "import_error_invalid_brand_color": "品牌色的十六进制格式无效",
     "import_error_invalid_neutral_color": "中性色的十六进制格式无效",
-    "import_error_invalid_theme_mode": "主题模式无效，必须为布尔值。"
+    "import_error_invalid_theme_mode": "主题模式无效，必须为布尔值。",
+    "updating_theme": "正在更新主题...",
+    "update_failed": "无法更新主题，请重试。"
   }
 }

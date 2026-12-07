@@ -953,5 +953,16 @@
     "x_axis_label": "Data",
     "y_axis_label": "Completamento"
   },
-  "account_deactivated_successfully": "Account disattivato con successo."
+  "account_deactivated_successfully": "Account disattivato con successo.",
+  "instance": {
+    "not_ready": {
+      "title": "Benvenuto in Plane",
+      "description": "Configuri la sua istanza e crei il suo primo workspace per iniziare a gestire progetti e attività.",
+      "logo_alt": "Logo di Plane"
+    },
+    "maintenance": {
+      "title": "Sembra che Plane non si sia avviato correttamente!",
+      "description": "Alcuni servizi potrebbero non essersi avviati. Controlli i log dei container per individuare e risolvere il problema. Se ha bisogno di aiuto, contatti il nostro team di supporto."
+    }
+  }
 }

@@ -953,5 +953,16 @@
     "x_axis_label": "Date",
     "y_axis_label": "Achèvement"
   },
-  "account_deactivated_successfully": "Compte désactivé avec succès."
+  "account_deactivated_successfully": "Compte désactivé avec succès.",
+  "instance": {
+    "not_ready": {
+      "title": "Bienvenue sur Plane",
+      "description": "Configurez votre instance et créez votre premier espace de travail pour commencer à gérer vos projets et votre travail.",
+      "logo_alt": "Logo de Plane"
+    },
+    "maintenance": {
+      "title": "Il semble que Plane ne se soit pas lancé correctement !",
+      "description": "Certains services n’ont peut-être pas pu démarrer. Consultez les journaux de vos conteneurs pour identifier et résoudre le problème. Si vous êtes bloqué, contactez notre équipe d’assistance pour obtenir de l’aide."
+    }
+  }
 }

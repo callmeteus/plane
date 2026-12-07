@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Faltan campos obligatorios: primary y background",
     "import_error_invalid_brand_color": "Formato hexadecimal del color de marca no válido",
     "import_error_invalid_neutral_color": "Formato hexadecimal del color neutro no válido",
-    "import_error_invalid_theme_mode": "Modo de tema no válido. Debe ser un booleano."
+    "import_error_invalid_theme_mode": "Modo de tema no válido. Debe ser un booleano.",
+    "updating_theme": "Actualizando tema...",
+    "update_failed": "No se pudo actualizar el tema. Inténtelo de nuevo."
   }
 }

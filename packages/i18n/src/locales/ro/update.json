@@ -64,6 +64,10 @@
         "title": "Actualizare năo actualizată",
         "message": "Actualizarea nu a putut fi actualizată."
       }
+    },
+    "product_updates_fallback": {
+      "description": "Nu putem încărca actualizările. Vizitați changelog-ul nostru pentru a vedea cele mai recente actualizări.",
+      "go_to_changelog": "Accesați changelog-ul"
     }
   }
 }

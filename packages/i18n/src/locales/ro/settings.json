@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Lipsesc câmpurile obligatorii: primary și background",
     "import_error_invalid_brand_color": "Format hex invalid pentru culoarea brandului",
     "import_error_invalid_neutral_color": "Format hex invalid pentru culoarea neutră",
-    "import_error_invalid_theme_mode": "Mod de temă invalid. Trebuie să fie o valoare booleană."
+    "import_error_invalid_theme_mode": "Mod de temă invalid. Trebuie să fie o valoare booleană.",
+    "updating_theme": "Se actualizează tema...",
+    "update_failed": "Nu s-a putut actualiza tema. Încercați din nou."
   }
 }

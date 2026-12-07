@@ -85,7 +85,8 @@
         "kanban": "Układ tablicy",
         "calendar": "Układ kalendarza",
         "spreadsheet": "Układ arkusza",
-        "gantt": "Układ osi czasu"
+        "gantt": "Układ osi czasu",
+        "gantt_layout": "Układ Gantta"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "Brak elementów"
       }
-    }
+    },
+    "add_related_work_items": "Dodaj powiązane elementy pracy"
   },
   "issue_comment": {
     "empty_state": {

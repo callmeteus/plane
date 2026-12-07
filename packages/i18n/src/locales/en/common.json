@@ -953,5 +953,16 @@
     "x_axis_label": "Date",
     "y_axis_label": "Completion"
   },
-  "account_deactivated_successfully": "Account deactivated successfully."
+  "account_deactivated_successfully": "Account deactivated successfully.",
+  "instance": {
+    "not_ready": {
+      "title": "Welcome to Plane",
+      "description": "Set up your instance and create your first workspace to begin managing projects and work.",
+      "logo_alt": "Plane Logo"
+    },
+    "maintenance": {
+      "title": "Looks like Plane didn't start up correctly!",
+      "description": "Some services might have failed to start. Please check your container logs to identify and resolve the issue. If you're stuck, reach out to our support team for more help."
+    }
+  }
 }

@@ -494,6 +494,73 @@
         "role_change_failed_title": "Nie można jeszcze zmienić tej roli."
       }
     },
-    "work_items_archived": "{count, plural, one {# zarchiwizowany element pracy} few {# zarchiwizowane elementy pracy} many {# zarchiwizowanych elementów pracy} other {# zarchiwizowanego elementu pracy}} w tym projekcie"
+    "work_items_archived": "{count, plural, one {# zarchiwizowany element pracy} few {# zarchiwizowane elementy pracy} many {# zarchiwizowanych elementów pracy} other {# zarchiwizowanego elementu pracy}} w tym projekcie",
+    "cover_image_upload_failed": "Nie udało się przesłać obrazu okładki"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Przeciąganie i upuszczanie jest dostępne tylko przy ręcznym sortowaniu",
+    "update_dates_error": "Wystąpił błąd podczas aktualizowania dat bloku"
+  },
+  "project_activity": {
+    "priority": "ustawił priorytet na <0>{value}</0>",
+    "state": "ustawił stan na <0>{value}</0>",
+    "identifier": "zaktualizował identyfikator projektu na <0>{value}</0>",
+    "timezone": "zmienił strefę czasową projektu na <0>{value}</0>",
+    "name": "zmienił nazwę projektu na <0>{value}</0>",
+    "archived": "zarchiwizował projekt",
+    "restored": "przywrócił projekt",
+    "description_updated": "zaktualizował opis projektu",
+    "description_removed": "usunął opis projektu",
+    "start_date_set": "ustawił datę rozpoczęcia na <0>{value}</0>",
+    "start_date_removed": "usunął datę rozpoczęcia",
+    "target_date_set": "ustawił datę docelową na <0>{value}</0>",
+    "target_date_removed": "usunął datę docelową",
+    "estimate_set": "ustawił punkt szacunkowy na <0>{value}</0>",
+    "estimate_removed": "usunął punkt szacunkowy",
+    "estimate_removed_with_value": "usunął punkt szacunkowy <0>{value}</0>",
+    "cycle_to": "{verb} ten projekt do cyklu",
+    "cycle_from": "{verb} ten projekt z cyklu",
+    "module_to": "{verb} ten projekt do modułu",
+    "module_from": "{verb} ten projekt z modułu",
+    "label": "{verb} etykietę <0>{value}</0>",
+    "page_created": "utworzył stronę projektu <0>{value}</0>",
+    "page_removed": "usunął stronę projektu <0>{value}</0>",
+    "view_toggled": "{state} widok {view}",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "włączył",
+      "disabled": "wyłączył"
+    },
+    "features": {
+      "project_updates": "aktualizacje projektu",
+      "epics": "Epiki",
+      "custom_workflow": "niestandardowy przepływ pracy",
+      "time_tracking": "śledzenie czasu",
+      "work_item_types": "typy elementów pracy",
+      "inbox": "Intake",
+      "network_access": "dostęp do sieci"
+    },
+    "views": {
+      "module": "modułu",
+      "cycle": "cyklu",
+      "issue_views": "elementów pracy",
+      "page": "strony",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "dodał",
+      "removed": "usunął",
+      "updated": "zaktualizował",
+      "created": "utworzył",
+      "deleted": "usunął"
+    },
+    "values": {
+      "none": "brak",
+      "default": "domyślną",
+      "unknown_cycle": "Nieznany cykl",
+      "unknown_module": "Nieznany moduł",
+      "untitled_label": "Etykieta bez nazwy",
+      "untitled_page": "Strona bez tytułu"
+    }
   }
 }

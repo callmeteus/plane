@@ -194,6 +194,8 @@
     "import_error_missing_fields": "აკლია სავალდებულო ველები: primary და background",
     "import_error_invalid_brand_color": "ბრენდის ფერის hex ფორმატი არასწორია",
     "import_error_invalid_neutral_color": "ნეიტრალური ფერის hex ფორმატი არასწორია",
-    "import_error_invalid_theme_mode": "თემის რეჟიმი არასწორია. უნდა იყოს ლოგიკური მნიშვნელობა (boolean)."
+    "import_error_invalid_theme_mode": "თემის რეჟიმი არასწორია. უნდა იყოს ლოგიკური მნიშვნელობა (boolean).",
+    "updating_theme": "თემა განახლდება...",
+    "update_failed": "თემის განახლება ვერ მოხერხდა. სცადეთ ხელახლა."
   }
 }

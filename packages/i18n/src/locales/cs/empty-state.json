@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Jejda! Něco se pokazilo.",
       "description": "Omlouváme se, stránku, kterou hledáte, nelze najít. Mohla být odstraněna, přejmenována nebo je dočasně nedostupná."
+    },
+    "not_authorized": {
+      "title": "Jejda! Nemáte oprávnění zobrazit tuto stránku"
     }
   },
   "project_empty_state": {

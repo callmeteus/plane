@@ -115,7 +115,8 @@
         "choose_estimate_system": "选择估算系统",
         "enter_estimate_point": "输入估算点数",
         "step": "步骤 {step} 共 {total}",
-        "label": "创建估算"
+        "label": "创建估算",
+        "custom_description": "从头创建您自己的 <0>{name}</0> 体系。"
       },
       "toasts": {
         "created": {

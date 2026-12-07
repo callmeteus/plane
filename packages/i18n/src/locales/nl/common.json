@@ -953,5 +953,16 @@
     "x_axis_label": "Datum",
     "y_axis_label": "Voltooiing"
   },
-  "account_deactivated_successfully": "Account is gedeactiveerd."
+  "account_deactivated_successfully": "Account is gedeactiveerd.",
+  "instance": {
+    "not_ready": {
+      "title": "Welkom bij Plane",
+      "description": "Stel je instantie in en maak je eerste werkruimte aan om projecten en werk te beheren.",
+      "logo_alt": "Plane-logo"
+    },
+    "maintenance": {
+      "title": "Plane lijkt niet goed te zijn opgestart!",
+      "description": "Sommige services zijn mogelijk niet gestart. Controleer je containerlogs om het probleem te vinden en op te lossen. Lukt het niet? Neem dan contact op met ons supportteam."
+    }
+  }
 }

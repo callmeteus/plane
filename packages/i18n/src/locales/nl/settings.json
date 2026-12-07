@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Verplichte velden ontbreken: primary en background",
     "import_error_invalid_brand_color": "Ongeldig hexformaat voor de merkkleur",
     "import_error_invalid_neutral_color": "Ongeldig hexformaat voor de neutrale kleur",
-    "import_error_invalid_theme_mode": "Ongeldige themamodus. Moet een boolean zijn."
+    "import_error_invalid_theme_mode": "Ongeldige themamodus. Moet een boolean zijn.",
+    "updating_theme": "Thema wordt bijgewerkt...",
+    "update_failed": "Thema kon niet worden bijgewerkt. Probeer het opnieuw."
   }
 }

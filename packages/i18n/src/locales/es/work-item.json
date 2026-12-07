@@ -85,7 +85,8 @@
         "kanban": "Diseño de tablero",
         "calendar": "Diseño de calendario",
         "spreadsheet": "Diseño de tabla",
-        "gantt": "Diseño de línea de tiempo"
+        "gantt": "Diseño de línea de tiempo",
+        "gantt_layout": "Diseño Gantt"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "No se encontraron elementos de trabajo"
       }
-    }
+    },
+    "add_related_work_items": "Añadir elementos de trabajo relacionados"
   },
   "issue_comment": {
     "empty_state": {

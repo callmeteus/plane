@@ -15,7 +15,26 @@
     "select_state": "状態を選択",
     "set_state": "状態を設定",
     "choose_project": "プロジェクトを選択...",
-    "skip_backward_state_movement": "PRの更新により課題が以前の状態に戻ることを防ぐ"
+    "skip_backward_state_movement": "PRの更新により課題が以前の状態に戻ることを防ぐ",
+    "details": {
+      "github": {
+        "installed": "個々のプロジェクトで GitHub を有効にして、特定のリポジトリと同期します。",
+        "not_installed": "GitHub を Plane のワークスペースに接続して、プロジェクトの作業項目を同期します。"
+      },
+      "slack": {
+        "installed": "個々のプロジェクトで Slack を有効にして、特定のチャンネルと同期します。",
+        "not_installed": "Slack を Plane のワークスペースに接続して、プロジェクトの作業項目を同期します。"
+      }
+    },
+    "delete_toast": {
+      "success_title": "正常に削除されました！",
+      "success_message": "{title} 連携を正常に削除しました。",
+      "error_message": "{title} 連携を削除できませんでした。もう一度お試しください。"
+    },
+    "no_permission": "この操作を実行する権限がありません",
+    "loading_more": "読み込み中...",
+    "load_more": "クリックしてさらに読み込む...",
+    "logo_alt": "{title} のロゴ"
   },
   "github_integration": {
     "name": "GitHub",

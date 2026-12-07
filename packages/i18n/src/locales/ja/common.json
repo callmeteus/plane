@@ -953,5 +953,16 @@
     "x_axis_label": "日付",
     "y_axis_label": "完了率"
   },
-  "account_deactivated_successfully": "アカウントを無効化しました。"
+  "account_deactivated_successfully": "アカウントを無効化しました。",
+  "instance": {
+    "not_ready": {
+      "title": "Plane へようこそ",
+      "description": "インスタンスをセットアップし、最初のワークスペースを作成して、プロジェクトと作業の管理を始めましょう。",
+      "logo_alt": "Plane のロゴ"
+    },
+    "maintenance": {
+      "title": "Plane が正しく起動しなかったようです！",
+      "description": "一部のサービスを起動できなかった可能性があります。コンテナーのログを確認して問題を特定し、解決してください。解決できない場合は、サポートチームにお問い合わせください。"
+    }
+  }
 }

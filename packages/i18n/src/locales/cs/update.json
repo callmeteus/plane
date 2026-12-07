@@ -64,6 +64,10 @@
         "title": "Aktualizace nebyla aktualizována",
         "message": "Aktualizace se nepodařilo aktualizovat"
       }
+    },
+    "product_updates_fallback": {
+      "description": "Nepodařilo se načíst aktualizace. Navštivte náš changelog a podívejte se na nejnovější aktualizace.",
+      "go_to_changelog": "Přejít na changelog"
     }
   }
 }

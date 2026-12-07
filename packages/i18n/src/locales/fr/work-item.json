@@ -85,7 +85,8 @@
         "kanban": "Disposition en tableau",
         "calendar": "Disposition en calendrier",
         "spreadsheet": "Disposition en tableau",
-        "gantt": "Disposition en chronologie"
+        "gantt": "Disposition en chronologie",
+        "gantt_layout": "Disposition Gantt"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "Aucun élément de travail trouvé"
       }
-    }
+    },
+    "add_related_work_items": "Ajouter des éléments de travail associés"
   },
   "issue_comment": {
     "empty_state": {

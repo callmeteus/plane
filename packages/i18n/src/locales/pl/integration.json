@@ -15,7 +15,26 @@
     "select_state": "Wybierz stan",
     "set_state": "Ustaw stan",
     "choose_project": "Wybierz projekt...",
-    "skip_backward_state_movement": "Zapobiegaj przenoszeniu zadań do wcześniejszego stanu z powodu aktualizacji PR"
+    "skip_backward_state_movement": "Zapobiegaj przenoszeniu zadań do wcześniejszego stanu z powodu aktualizacji PR",
+    "details": {
+      "github": {
+        "installed": "Włącz GitHub w poszczególnych projektach, aby synchronizować je z określonymi repozytoriami.",
+        "not_installed": "Połącz GitHub z obszarem roboczym Plane, aby synchronizować elementy pracy projektu."
+      },
+      "slack": {
+        "installed": "Włącz Slack w poszczególnych projektach, aby synchronizować je z określonymi kanałami.",
+        "not_installed": "Połącz Slack z obszarem roboczym Plane, aby synchronizować elementy pracy projektu."
+      }
+    },
+    "delete_toast": {
+      "success_title": "Usunięto pomyślnie!",
+      "success_message": "Integracja {title} została pomyślnie usunięta.",
+      "error_message": "Nie udało się usunąć integracji {title}. Spróbuj ponownie."
+    },
+    "no_permission": "Nie masz uprawnień do wykonania tej czynności",
+    "loading_more": "Ładowanie...",
+    "load_more": "Kliknij, aby załadować więcej...",
+    "logo_alt": "Logo {title}"
   },
   "github_integration": {
     "name": "GitHub",

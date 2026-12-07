@@ -85,7 +85,8 @@
         "kanban": "ボードレイアウト",
         "calendar": "カレンダーレイアウト",
         "spreadsheet": "テーブルレイアウト",
-        "gantt": "タイムラインレイアウト"
+        "gantt": "タイムラインレイアウト",
+        "gantt_layout": "ガントレイアウト"
       }
     },
     "states": {
@@ -521,7 +522,8 @@
       "no_issues": {
         "title": "作業項目が見つかりません"
       }
-    }
+    },
+    "add_related_work_items": "関連する作業項目を追加"
   },
   "issue_comment": {
     "empty_state": {

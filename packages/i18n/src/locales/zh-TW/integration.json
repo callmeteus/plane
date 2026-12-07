@@ -15,7 +15,26 @@
     "select_state": "選擇狀態",
     "set_state": "設置狀態",
     "choose_project": "選擇專案...",
-    "skip_backward_state_movement": "防止因 PR 更新而將問題移回較早的狀態"
+    "skip_backward_state_movement": "防止因 PR 更新而將問題移回較早的狀態",
+    "details": {
+      "github": {
+        "installed": "在個別專案中啟用 GitHub，以便與特定儲存庫同步。",
+        "not_installed": "將 GitHub 連接到您的 Plane 工作區，以同步專案工作事項。"
+      },
+      "slack": {
+        "installed": "在個別專案中啟用 Slack，以便與特定頻道同步。",
+        "not_installed": "將 Slack 連接到您的 Plane 工作區，以同步專案工作事項。"
+      }
+    },
+    "delete_toast": {
+      "success_title": "刪除成功！",
+      "success_message": "{title} 整合已成功刪除。",
+      "error_message": "無法刪除 {title} 整合，請再試一次。"
+    },
+    "no_permission": "您沒有執行此操作的權限",
+    "loading_more": "載入中...",
+    "load_more": "點擊載入更多...",
+    "logo_alt": "{title} 標誌"
   },
   "github_integration": {
     "name": "GitHub",

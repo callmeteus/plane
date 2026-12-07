@@ -64,6 +64,10 @@
         "title": "Không thể cập nhật cập nhật",
         "message": "Không thể cập nhật cập nhật. Vui lòng thử lại!"
       }
+    },
+    "product_updates_fallback": {
+      "description": "Chúng tôi đang gặp sự cố khi tải các bản cập nhật. Vui lòng truy cập nhật ký thay đổi để xem các bản cập nhật mới nhất.",
+      "go_to_changelog": "Đến nhật ký thay đổi"
     }
   }
 }

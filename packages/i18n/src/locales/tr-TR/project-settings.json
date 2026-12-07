@@ -115,7 +115,8 @@
         "choose_estimate_system": "Tahmin sistemi seç",
         "enter_estimate_point": "Tahmin puanı girin",
         "step": "Adım {step} / {total}",
-        "label": "Tahmin oluştur"
+        "label": "Tahmin oluştur",
+        "custom_description": "Sıfırdan kendi <0>{name}</0> sisteminizi oluşturun."
       },
       "toasts": {
         "created": {

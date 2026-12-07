@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Kolom wajib belum lengkap: primary dan background",
     "import_error_invalid_brand_color": "Format hex warna merek tidak valid",
     "import_error_invalid_neutral_color": "Format hex warna netral tidak valid",
-    "import_error_invalid_theme_mode": "Mode tema tidak valid. Harus berupa boolean."
+    "import_error_invalid_theme_mode": "Mode tema tidak valid. Harus berupa boolean.",
+    "updating_theme": "Memperbarui tema...",
+    "update_failed": "Gagal memperbarui tema. Silakan coba lagi."
   }
 }

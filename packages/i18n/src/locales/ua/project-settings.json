@@ -115,7 +115,8 @@
         "choose_estimate_system": "Вибрати систему оцінок",
         "enter_estimate_point": "Введіть оцінку",
         "step": "Крок {step} з {total}",
-        "label": "Створити оцінку"
+        "label": "Створити оцінку",
+        "custom_description": "Створіть власну систему: <0>{name}</0> з нуля."
       },
       "toasts": {
         "created": {

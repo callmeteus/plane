@@ -268,6 +268,12 @@
           }
         }
       }
+    },
+    "month_modal": {
+      "validation_error": "Selecteer een maand tussen 1 en 12.",
+      "placeholder": "Voer maanden in",
+      "unit": "maanden",
+      "submitting": "Verzenden..."
     }
   }
 }

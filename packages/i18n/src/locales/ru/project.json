@@ -494,6 +494,73 @@
         "role_change_failed_title": "Вы пока не можете изменить эту роль."
       }
     },
-    "work_items_archived": "{count, plural, one {# архивный рабочий элемент} few {# архивных рабочих элемента} many {# архивных рабочих элементов} other {# архивного рабочего элемента}} в этом проекте"
+    "work_items_archived": "{count, plural, one {# архивный рабочий элемент} few {# архивных рабочих элемента} many {# архивных рабочих элементов} other {# архивного рабочего элемента}} в этом проекте",
+    "cover_image_upload_failed": "Не удалось загрузить изображение обложки"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Перетаскивание доступно только при ручной сортировке",
+    "update_dates_error": "Произошла ошибка при обновлении дат блока"
+  },
+  "project_activity": {
+    "priority": "установил(а) приоритет на <0>{value}</0>",
+    "state": "установил(а) статус на <0>{value}</0>",
+    "identifier": "обновил(а) идентификатор проекта на <0>{value}</0>",
+    "timezone": "изменил(а) часовой пояс проекта на <0>{value}</0>",
+    "name": "переименовал(а) проект в <0>{value}</0>",
+    "archived": "архивировал(а) проект",
+    "restored": "восстановил(а) проект",
+    "description_updated": "обновил(а) описание проекта",
+    "description_removed": "удалил(а) описание проекта",
+    "start_date_set": "установил(а) дату начала на <0>{value}</0>",
+    "start_date_removed": "удалил(а) дату начала",
+    "target_date_set": "установил(а) целевую дату на <0>{value}</0>",
+    "target_date_removed": "удалил(а) целевую дату",
+    "estimate_set": "установил(а) балл оценки на <0>{value}</0>",
+    "estimate_removed": "удалил(а) балл оценки",
+    "estimate_removed_with_value": "удалил(а) балл оценки <0>{value}</0>",
+    "cycle_to": "{verb} этот проект в цикл",
+    "cycle_from": "{verb} этот проект из цикла",
+    "module_to": "{verb} этот проект в модуль",
+    "module_from": "{verb} этот проект из модуля",
+    "label": "{verb} метку <0>{value}</0>",
+    "page_created": "создал(а) страницу проекта <0>{value}</0>",
+    "page_removed": "удалил(а) страницу проекта <0>{value}</0>",
+    "view_toggled": "{state} представление {view}",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "включил(а)",
+      "disabled": "отключил(а)"
+    },
+    "features": {
+      "project_updates": "обновления проекта",
+      "epics": "Эпики",
+      "custom_workflow": "пользовательский рабочий процесс",
+      "time_tracking": "учет времени",
+      "work_item_types": "типы рабочих элементов",
+      "inbox": "Intake",
+      "network_access": "сетевой доступ"
+    },
+    "views": {
+      "module": "модуля",
+      "cycle": "цикла",
+      "issue_views": "рабочих элементов",
+      "page": "страницы",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "добавил(а)",
+      "removed": "удалил(а)",
+      "updated": "обновил(а)",
+      "created": "создал(а)",
+      "deleted": "удалил(а)"
+    },
+    "values": {
+      "none": "нет",
+      "default": "по умолчанию",
+      "unknown_cycle": "Неизвестный цикл",
+      "unknown_module": "Неизвестный модуль",
+      "untitled_label": "Метка без названия",
+      "untitled_page": "Страница без названия"
+    }
   }
 }

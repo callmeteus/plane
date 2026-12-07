@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Відсутні обов’язкові поля: primary та background",
     "import_error_invalid_brand_color": "Неправильний формат HEX для кольору бренду",
     "import_error_invalid_neutral_color": "Неправильний формат HEX для нейтрального кольору",
-    "import_error_invalid_theme_mode": "Неправильний режим теми. Має бути логічне значення (boolean)."
+    "import_error_invalid_theme_mode": "Неправильний режим теми. Має бути логічне значення (boolean).",
+    "updating_theme": "Оновлення теми...",
+    "update_failed": "Не вдалося оновити тему. Спробуйте ще раз."
   }
 }

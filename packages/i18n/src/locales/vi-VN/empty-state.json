@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Rất tiếc! Đã xảy ra lỗi.",
       "description": "Xin lỗi, không tìm thấy trang bạn đang tìm. Trang có thể đã bị xóa, đổi tên hoặc tạm thời không khả dụng."
+    },
+    "not_authorized": {
+      "title": "Ồ! Bạn không có quyền xem trang này"
     }
   },
   "project_empty_state": {

@@ -64,6 +64,10 @@
         "title": "업데이트 업데이트 실패",
         "message": "업데이트를 업데이트할 수 없습니다."
       }
+    },
+    "product_updates_fallback": {
+      "description": "업데이트를 불러오는 데 문제가 있습니다. 최신 업데이트는 변경 로그에서 확인하세요.",
+      "go_to_changelog": "변경 로그로 이동"
     }
   }
 }

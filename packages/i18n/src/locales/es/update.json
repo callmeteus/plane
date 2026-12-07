@@ -64,6 +64,10 @@
         "title": "Actualización no actualizada",
         "message": "No se pudo actualizar la actualización"
       }
+    },
+    "product_updates_fallback": {
+      "description": "Tenemos problemas para cargar las actualizaciones. Visite nuestro registro de cambios para ver las últimas actualizaciones.",
+      "go_to_changelog": "Ir al registro de cambios"
     }
   }
 }

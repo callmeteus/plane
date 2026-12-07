@@ -494,6 +494,73 @@
         "role_change_failed_title": "Túto rolu zatiaľ nemožno zmeniť."
       }
     },
-    "work_items_archived": "{count, plural, one {# archivovaná pracovná položka} few {# archivované pracovné položky} many {# archivovanej pracovnej položky} other {# archivovaných pracovných položiek}} v tomto projekte"
+    "work_items_archived": "{count, plural, one {# archivovaná pracovná položka} few {# archivované pracovné položky} many {# archivovanej pracovnej položky} other {# archivovaných pracovných položiek}} v tomto projekte",
+    "cover_image_upload_failed": "Nahratie obrázka obálky zlyhalo"
+  },
+  "gantt": {
+    "drag_disabled_when_not_manual": "Presúvanie je povolené iba pri ručnom triedení",
+    "update_dates_error": "Pri aktualizácii dátumov bloku došlo k chybe"
+  },
+  "project_activity": {
+    "priority": "nastavil(a) prioritu na <0>{value}</0>",
+    "state": "nastavil(a) stav na <0>{value}</0>",
+    "identifier": "aktualizoval(a) identifikátor projektu na <0>{value}</0>",
+    "timezone": "zmenil(a) časové pásmo projektu na <0>{value}</0>",
+    "name": "premenoval(a) projekt na <0>{value}</0>",
+    "archived": "archivoval(a) projekt",
+    "restored": "obnovil(a) projekt",
+    "description_updated": "aktualizoval(a) popis projektu",
+    "description_removed": "odstránil(a) popis projektu",
+    "start_date_set": "nastavil(a) dátum začiatku na <0>{value}</0>",
+    "start_date_removed": "odstránil(a) dátum začiatku",
+    "target_date_set": "nastavil(a) cieľový dátum na <0>{value}</0>",
+    "target_date_removed": "odstránil(a) cieľový dátum",
+    "estimate_set": "nastavil(a) bod odhadu na <0>{value}</0>",
+    "estimate_removed": "odstránil(a) bod odhadu",
+    "estimate_removed_with_value": "odstránil(a) bod odhadu <0>{value}</0>",
+    "cycle_to": "{verb} tento projekt do cyklu",
+    "cycle_from": "{verb} tento projekt z cyklu",
+    "module_to": "{verb} tento projekt do modulu",
+    "module_from": "{verb} tento projekt z modulu",
+    "label": "{verb} štítok <0>{value}</0>",
+    "page_created": "vytvoril(a) stránku projektu <0>{value}</0>",
+    "page_removed": "odstránil(a) stránku projektu <0>{value}</0>",
+    "view_toggled": "{state} zobrazenie {view}",
+    "toggled": "{state} {feature}",
+    "states": {
+      "enabled": "povolil(a)",
+      "disabled": "zakázal(a)"
+    },
+    "features": {
+      "project_updates": "aktualizácie projektu",
+      "epics": "Epiky",
+      "custom_workflow": "vlastný pracovný postup",
+      "time_tracking": "sledovanie času",
+      "work_item_types": "typy pracovných položiek",
+      "inbox": "Intake",
+      "network_access": "prístup k sieti"
+    },
+    "views": {
+      "module": "modulov",
+      "cycle": "cyklov",
+      "issue_views": "pracovných položiek",
+      "page": "stránok",
+      "intake": "Intake"
+    },
+    "verbs": {
+      "added": "pridal(a)",
+      "removed": "odstránil(a)",
+      "updated": "aktualizoval(a)",
+      "created": "vytvoril(a)",
+      "deleted": "vymazal(a)"
+    },
+    "values": {
+      "none": "žiadne",
+      "default": "predvolené",
+      "unknown_cycle": "Neznámy cyklus",
+      "unknown_module": "Neznámy modul",
+      "untitled_label": "Štítok bez názvu",
+      "untitled_page": "Stránka bez názvu"
+    }
   }
 }

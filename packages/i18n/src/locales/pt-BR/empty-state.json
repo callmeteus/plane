@@ -32,6 +32,9 @@
     "not_found_page": {
       "title": "Ops! Algo deu errado.",
       "description": "Desculpe, não foi possível encontrar a página que você procura. Ela pode ter sido removida, renomeada ou estar temporariamente indisponível."
+    },
+    "not_authorized": {
+      "title": "Ops! Você não tem autorização para visualizar esta página"
     }
   },
   "project_empty_state": {

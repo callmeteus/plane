@@ -194,6 +194,8 @@
     "import_error_missing_fields": "Brakuje wymaganych pól: primary i background",
     "import_error_invalid_brand_color": "Nieprawidłowy format hex koloru marki",
     "import_error_invalid_neutral_color": "Nieprawidłowy format hex koloru neutralnego",
-    "import_error_invalid_theme_mode": "Nieprawidłowy tryb motywu. Wartość musi być logiczna (boolean)."
+    "import_error_invalid_theme_mode": "Nieprawidłowy tryb motywu. Wartość musi być logiczna (boolean).",
+    "updating_theme": "Aktualizowanie motywu...",
+    "update_failed": "Nie udało się zaktualizować motywu. Spróbuj ponownie."
   }
 }
