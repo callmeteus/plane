@@ -174,7 +174,8 @@ class ProjectMemberSerializer(BaseSerializer):
     class Meta:
         model = ProjectMember
         fields = "__all__"
-        read_only_fields = ["deleted_at", "created_by", "updated_by"]
+        # is_direct/direct_role are managed by plane.utils.team_access
+        read_only_fields = ["deleted_at", "created_by", "updated_by", "is_direct", "direct_role"]
 
 
 class ProjectMemberPreferenceSerializer(BaseSerializer):
@@ -197,6 +198,7 @@ class ProjectMemberAdminSerializer(BaseSerializer):
     class Meta:
         model = ProjectMember
         fields = "__all__"
+        read_only_fields = ["is_direct", "direct_role"]
 
 
 class ProjectMemberRoleSerializer(DynamicBaseSerializer):

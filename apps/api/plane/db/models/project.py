@@ -272,6 +272,11 @@ class ProjectMember(ProjectBaseModel):
     preferences = models.JSONField(default=get_default_preferences)
     sort_order = models.FloatField(default=65535)
     is_active = models.BooleanField(default=True)
+    # Access granted directly (not only through a team). Team sync keeps the row active while
+    # the member is direct or a team grants them access; see plane.utils.team_access.
+    is_direct = models.BooleanField(default=True)
+    # The direct role when a team raised `role` above it; null means the direct role equals `role`
+    direct_role = models.PositiveSmallIntegerField(choices=ROLE_CHOICES, null=True, blank=True)
 
     def save(self, *args, **kwargs):
         if self._state.adding and self.member:

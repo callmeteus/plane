@@ -3,6 +3,7 @@
 # See the LICENSE file for details.
 
 from .base import BaseSerializer
+from .team import TeamSerializer, TeamProjectAccessSerializer
 from .user import (
     UserSerializer,
     UserLiteSerializer,

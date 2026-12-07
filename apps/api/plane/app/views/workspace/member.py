@@ -24,6 +24,7 @@ from plane.app.serializers import (
 from plane.app.views.base import BaseAPIView
 from plane.db.models import Project, ProjectMember, WorkspaceMember, DraftIssue
 from plane.utils.cache import invalidate_cache
+from plane.utils.team_access import remove_member_from_workspace_teams, sync_team_project_access
 
 from .. import BaseViewSet
 
@@ -131,10 +132,12 @@ class WorkSpaceMemberViewSet(BaseViewSet):
             if is_guest:
                 ProjectMember.objects.filter(
                     workspace_id=workspace_member.workspace_id, member_id=workspace_member.member_id
-                ).update(role=ROLE.GUEST.value, updated_at=timezone.now())
+                ).update(role=ROLE.GUEST.value, direct_role=None, updated_at=timezone.now())
             workspace_member.role = role
             # Write only these columns so a concurrent removal or view_props save isn't reverted.
             workspace_member.save(update_fields=["role", "updated_at", "updated_by"])
+            # team grants are capped by the workspace role: re-apply them with the new one
+            sync_team_project_access(workspace_member.workspace_id, user_ids=[workspace_member.member_id])
 
         return Response(WorkSpaceMemberSerializer(workspace_member).data, status=status.HTTP_200_OK)
 
@@ -174,6 +177,7 @@ class WorkSpaceMemberViewSet(BaseViewSet):
         _ = ProjectMember.objects.filter(
             workspace__slug=slug, member_id=workspace_member.member_id, is_active=True
         ).update(is_active=False, updated_at=timezone.now())
+        remove_member_from_workspace_teams(workspace_member.workspace_id, workspace_member.member_id)
 
         workspace_member.is_active = False
         workspace_member.save()
@@ -215,6 +219,7 @@ class WorkSpaceMemberViewSet(BaseViewSet):
         _ = ProjectMember.objects.filter(
             workspace__slug=slug, member_id=workspace_member.member_id, is_active=True
         ).update(is_active=False, updated_at=timezone.now())
+        remove_member_from_workspace_teams(workspace_member.workspace_id, workspace_member.member_id)
 
         # # Deactivate the user
         workspace_member.is_active = False

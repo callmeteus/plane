@@ -34,6 +34,7 @@ from plane.db.models import (
 )
 from plane.db.models.project import ProjectNetwork
 from plane.utils.host import base_host
+from plane.utils.team_access import sync_team_project_access
 
 
 class ProjectInvitationsViewset(BaseViewSet):
@@ -169,7 +170,14 @@ class UserProjectInvitationsViewset(BaseViewSet):
         # same role a new joiner gets; a previous project role is not restored.
         _ = ProjectMember.objects.filter(
             workspace__slug=slug, project_id__in=validated_project_ids, member=request.user, is_active=False
-        ).update(is_active=True, role=workspace_role, updated_by=request.user, updated_at=timezone.now())
+        ).update(
+            is_active=True,
+            role=workspace_role,
+            is_direct=True,
+            direct_role=None,
+            updated_by=request.user,
+            updated_at=timezone.now(),
+        )
 
         ProjectMember.objects.bulk_create(
             [
@@ -197,6 +205,8 @@ class UserProjectInvitationsViewset(BaseViewSet):
             ],
             ignore_conflicts=True,
         )
+
+        sync_team_project_access(workspace.id, project_ids=validated_project_ids, user_ids=[request.user.id])
 
         return Response({"message": "Projects joined successfully"}, status=status.HTTP_201_CREATED)
 
@@ -282,7 +292,10 @@ class ProjectJoinEndpoint(BaseAPIView):
                     # stale role on a deactivated row must not survive the rejoin.
                     project_member.is_active = True
                     project_member.role = project_invite.role
+                    project_member.is_direct = True
+                    project_member.direct_role = None
                     project_member.save()
+                sync_team_project_access(project_invite.workspace_id, project_ids=[project_id], user_ids=[user.id])
 
                 return Response(
                     {"message": "Project Invitation Accepted"},
