@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {chu kỳ} other {chu kỳ}}",
-    "no_cycle": "Không có chu kỳ"
+    "no_cycle": "Không có chu kỳ",
+    "issue_title_tooltip": "Tiêu đề: {name}",
+    "target_date_tooltip": "Ngày mục tiêu: {date}",
+    "no_labels": "Không có nhãn",
+    "pending_points": "Điểm đang chờ - {count}",
+    "pending_work_items": "Mục công việc đang chờ - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {mục công việc đã đóng} other {mục công việc đã đóng}}",
+    "work_items_count": "{count, plural, one {# mục công việc} other {# mục công việc}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# mục công việc đã hủy bị loại khỏi báo cáo này.} other {# mục công việc đã hủy bị loại khỏi báo cáo này.}}",
+    "chart": {
+      "burndown": "Burndown",
+      "burnup": "Burnup"
+    },
+    "status_filter_label": "Trạng thái chu kỳ",
+    "members_count": "{count, plural, one {# thành viên} other {# thành viên}}",
+    "search_for_cycle": "Tìm kiếm chu kỳ...",
+    "completed_not_editable": "Không thể chỉnh sửa chu kỳ đã hoàn thành.",
+    "transfer_success": "Đã chuyển mục công việc thành công",
+    "transfer_error": "Không thể chuyển mục công việc. Vui lòng thử lại.",
+    "transfer_fetch_error": "Không thể lấy chi tiết chu kỳ",
+    "created_success": "Đã tạo chu kỳ thành công.",
+    "create_error": "Lỗi khi tạo chu kỳ. Vui lòng thử lại.",
+    "update_error": "Lỗi khi cập nhật chu kỳ. Vui lòng thử lại.",
+    "already_exists_error": "Bạn đã có một chu kỳ trong các ngày đã chọn. Nếu muốn tạo chu kỳ nháp, hãy xóa ngày.",
+    "deleted_success": "Đã xóa chu kỳ thành công.",
+    "delete_error": "Đã xảy ra lỗi. Vui lòng thử lại sau.",
+    "delete": {
+      "title": "Xóa chu kỳ",
+      "content_prefix": "Bạn có chắc chắn muốn xóa chu kỳ \"",
+      "content_suffix": "\"? Mọi dữ liệu liên quan đến chu kỳ sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác."
+    },
+    "archive": {
+      "title": "Lưu trữ chu kỳ {name}",
+      "content": "Bạn có chắc chắn muốn lưu trữ chu kỳ không? Tất cả nội dung lưu trữ có thể được khôi phục sau.",
+      "error": "Không thể lưu trữ chu kỳ. Vui lòng thử lại."
+    },
+    "transfer_work_items": "Chuyển các mục công việc"
   },
   "active_cycle_analytics": {
     "empty_state": {

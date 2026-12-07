@@ -9,6 +9,50 @@
         "points_done": "{completed} of {scope, plural, one {# point} other {# points}} done",
         "empty": "Add work items to the module to track progress."
       }
+    },
+    "favorite": "Favorite",
+    "issue_count": {
+      "empty": "0 work items",
+      "completed": "{count, plural, one {# Work item} other {# Work items}}",
+      "progress": "{completed}/{total} Work items"
+    },
+    "toast": {
+      "created_success": "Module created successfully.",
+      "create_error": "Module could not be created. Please try again.",
+      "updated_success": "Module updated successfully.",
+      "update_error": "Module could not be updated. Please try again.",
+      "deleted_success": "Module deleted successfully.",
+      "archive_error": "Module could not be archived. Please try again.",
+      "restore_error": "Module could not be restored. Please try again.",
+      "restore_success_message": "Your module can be found in project modules.",
+      "favorite_adding": "Adding module to favorites...",
+      "favorite_added": "Module added to favorites.",
+      "favorite_add_error": "Couldn't add the module to favorites. Please try again.",
+      "favorite_removing": "Removing module from favorites...",
+      "favorite_removed": "Module removed from favorites.",
+      "favorite_remove_error": "Couldn't remove the module from favorites. Please try again.",
+      "link_copied_title": "Link Copied!",
+      "link_copied_message": "Module link copied to clipboard.",
+      "link_created": "Module link created successfully.",
+      "link_updated": "Module link updated successfully.",
+      "link_deleted": "Module link deleted successfully.",
+      "link_delete_error": "Some error occurred"
+    },
+    "archive": {
+      "title": "Archive module {name}",
+      "content": "Are you sure you want to archive the module? All your archives can be restored later."
+    },
+    "delete": {
+      "content_prefix": "Are you sure you want to delete module \"",
+      "content_suffix": "\"? All of the data related to the module will be permanently removed. This action cannot be undone."
+    },
+    "links": {
+      "title_placeholder": "What you'd like to see this link as",
+      "adding": "Adding link",
+      "updating": "Updating link",
+      "added": "Added {time}",
+      "added_by": "Added {time} by {name}",
+      "added_by_bot": "Added {time} by {name} Bot"
     }
   }
 }

@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {Ciclu} other {Cicluri}}",
-    "no_cycle": "Niciun ciclu"
+    "no_cycle": "Niciun ciclu",
+    "issue_title_tooltip": "Titlu: {name}",
+    "target_date_tooltip": "Data țintă: {date}",
+    "no_labels": "Nicio etichetă",
+    "pending_points": "Puncte în așteptare - {count}",
+    "pending_work_items": "Activități în așteptare - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {activitate închisă} few {activități închise} other {de activități închise}}",
+    "work_items_count": "{count, plural, one {# activitate} few {# activități} other {# de activități}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# activitate anulată este exclusă din acest raport.} few {# activități anulate sunt excluse din acest raport.} other {# de activități anulate sunt excluse din acest raport.}}",
+    "chart": {
+      "burndown": "Burndown",
+      "burnup": "Burnup"
+    },
+    "status_filter_label": "Starea ciclului",
+    "members_count": "{count, plural, one {# membru} few {# membri} other {# de membri}}",
+    "search_for_cycle": "Caută un ciclu...",
+    "completed_not_editable": "Ciclurile finalizate nu pot fi editate.",
+    "transfer_success": "Activitățile au fost transferate cu succes",
+    "transfer_error": "Nu s-au putut transfera activitățile. Încearcă din nou.",
+    "transfer_fetch_error": "Nu se pot prelua detaliile ciclului",
+    "created_success": "Ciclul a fost creat cu succes.",
+    "create_error": "Eroare la crearea ciclului. Încearcă din nou.",
+    "update_error": "Eroare la actualizarea ciclului. Încearcă din nou.",
+    "already_exists_error": "Aveți deja un ciclu în intervalul de date indicat. Dacă doriți să creați un ciclu ciornă, eliminați datele.",
+    "deleted_success": "Ciclul a fost șters cu succes.",
+    "delete_error": "A apărut o eroare. Încearcă din nou mai târziu.",
+    "delete": {
+      "title": "Șterge ciclul",
+      "content_prefix": "Sigur doriți să ștergeți ciclul „",
+      "content_suffix": "”? Toate datele legate de ciclu vor fi șterse definitiv. Această acțiune nu poate fi anulată."
+    },
+    "archive": {
+      "title": "Arhivează ciclul {name}",
+      "content": "Sigur doriți să arhivați ciclul? Toate arhivele pot fi restaurate ulterior.",
+      "error": "Ciclul nu a putut fi arhivat. Încearcă din nou."
+    },
+    "transfer_work_items": "Transferă elemente de lucru"
   },
   "active_cycle_analytics": {
     "empty_state": {

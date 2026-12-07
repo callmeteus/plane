@@ -9,6 +9,50 @@
         "points_done": "Hotovo {completed} z {scope, plural, one {# bodu} few {# bodov} many {# bodu} other {# bodov}}",
         "empty": "Pridajte do modulu pracovné položky a sledujte priebeh."
       }
+    },
+    "favorite": "Obľúbené",
+    "issue_count": {
+      "empty": "0 pracovných položiek",
+      "completed": "{count, plural, one {# pracovná položka} few {# pracovné položky} many {# pracovnej položky} other {# pracovných položiek}}",
+      "progress": "{completed}/{total} pracovných položiek"
+    },
+    "toast": {
+      "created_success": "Modul bol úspešne vytvorený.",
+      "create_error": "Modul sa nepodarilo vytvoriť. Skúste to znova.",
+      "updated_success": "Modul bol úspešne aktualizovaný.",
+      "update_error": "Modul sa nepodarilo aktualizovať. Skúste to znova.",
+      "deleted_success": "Modul bol úspešne odstránený.",
+      "archive_error": "Modul sa nepodarilo archivovať. Skúste to znova.",
+      "restore_error": "Modul sa nepodarilo obnoviť. Skúste to znova.",
+      "restore_success_message": "Váš modul nájdete v moduloch projektu.",
+      "favorite_adding": "Pridávanie modulu do obľúbených...",
+      "favorite_added": "Modul bol pridaný do obľúbených.",
+      "favorite_add_error": "Modul sa nepodarilo pridať do obľúbených. Skúste to znova.",
+      "favorite_removing": "Odstraňovanie modulu z obľúbených...",
+      "favorite_removed": "Modul bol odstránený z obľúbených.",
+      "favorite_remove_error": "Modul sa nepodarilo odstrániť z obľúbených. Skúste to znova.",
+      "link_copied_title": "Odkaz skopírovaný!",
+      "link_copied_message": "Odkaz na modul bol skopírovaný do schránky.",
+      "link_created": "Odkaz na modul bol úspešne vytvorený.",
+      "link_updated": "Odkaz na modul bol úspešne aktualizovaný.",
+      "link_deleted": "Odkaz na modul bol úspešne odstránený.",
+      "link_delete_error": "Došlo k chybe"
+    },
+    "archive": {
+      "title": "Archivovať modul {name}",
+      "content": "Naozaj chcete modul archivovať? Všetky archivované položky je možné neskôr obnoviť."
+    },
+    "delete": {
+      "content_prefix": "Naozaj chcete odstrániť modul „",
+      "content_suffix": "“? Všetky údaje súvisiace s modulom budú natrvalo odstránené. Túto akciu nie je možné vrátiť späť."
+    },
+    "links": {
+      "title_placeholder": "Ako chcete tento odkaz zobrazovať",
+      "adding": "Pridávanie odkazu",
+      "updating": "Aktualizácia odkazu",
+      "added": "Pridané {time}",
+      "added_by": "Pridané {time} od {name}",
+      "added_by_bot": "Pridané {time} od {name} Bot"
     }
   }
 }

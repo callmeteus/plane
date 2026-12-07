@@ -9,6 +9,50 @@
         "points_done": "Ukończono {completed} z {scope, plural, one {# punktu} few {# punktów} many {# punktów} other {# punktu}}",
         "empty": "Dodanie elementów pracy do modułu pozwoli śledzić postęp."
       }
+    },
+    "favorite": "Ulubione",
+    "issue_count": {
+      "empty": "0 elementów pracy",
+      "completed": "{count, plural, one {# element pracy} few {# elementy pracy} many {# elementów pracy} other {# elementu pracy}}",
+      "progress": "{completed}/{total} elementów pracy"
+    },
+    "toast": {
+      "created_success": "Moduł został pomyślnie utworzony.",
+      "create_error": "Nie udało się utworzyć modułu. Spróbuj ponownie.",
+      "updated_success": "Moduł został pomyślnie zaktualizowany.",
+      "update_error": "Nie udało się zaktualizować modułu. Spróbuj ponownie.",
+      "deleted_success": "Moduł został pomyślnie usunięty.",
+      "archive_error": "Nie udało się zarchiwizować modułu. Spróbuj ponownie.",
+      "restore_error": "Nie udało się przywrócić modułu. Spróbuj ponownie.",
+      "restore_success_message": "Twój moduł znajdziesz w modułach projektu.",
+      "favorite_adding": "Dodawanie modułu do ulubionych...",
+      "favorite_added": "Dodano moduł do ulubionych.",
+      "favorite_add_error": "Nie udało się dodać modułu do ulubionych. Spróbuj ponownie.",
+      "favorite_removing": "Usuwanie modułu z ulubionych...",
+      "favorite_removed": "Usunięto moduł z ulubionych.",
+      "favorite_remove_error": "Nie udało się usunąć modułu z ulubionych. Spróbuj ponownie.",
+      "link_copied_title": "Link skopiowany!",
+      "link_copied_message": "Link do modułu skopiowany do schowka.",
+      "link_created": "Link do modułu został pomyślnie utworzony.",
+      "link_updated": "Link do modułu został pomyślnie zaktualizowany.",
+      "link_deleted": "Link do modułu został pomyślnie usunięty.",
+      "link_delete_error": "Wystąpił błąd"
+    },
+    "archive": {
+      "title": "Archiwizuj moduł {name}",
+      "content": "Czy na pewno chcesz zarchiwizować moduł? Wszystkie archiwa można później przywrócić."
+    },
+    "delete": {
+      "content_prefix": "Czy na pewno chcesz usunąć moduł „",
+      "content_suffix": "”? Wszystkie dane związane z modułem zostaną trwale usunięte. Tej operacji nie można cofnąć."
+    },
+    "links": {
+      "title_placeholder": "Jak ma wyglądać ten link",
+      "adding": "Dodawanie linku",
+      "updating": "Aktualizowanie linku",
+      "added": "Dodano {time}",
+      "added_by": "Dodano {time} przez {name}",
+      "added_by_bot": "Dodano {time} przez {name} Bot"
     }
   }
 }

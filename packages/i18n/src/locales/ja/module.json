@@ -9,6 +9,50 @@
         "points_done": "{scope, plural, one {# ポイント} other {# ポイント}}中 {completed} ポイント完了",
         "empty": "進捗を追跡するには、モジュールに作業項目を追加してください。"
       }
+    },
+    "favorite": "お気に入り",
+    "issue_count": {
+      "empty": "0 件の作業項目",
+      "completed": "{count, plural, one {# 件の作業項目} other {# 件の作業項目}}",
+      "progress": "{completed}/{total} 件の作業項目"
+    },
+    "toast": {
+      "created_success": "モジュールが正常に作成されました。",
+      "create_error": "モジュールを作成できませんでした。もう一度お試しください。",
+      "updated_success": "モジュールが正常に更新されました。",
+      "update_error": "モジュールを更新できませんでした。もう一度お試しください。",
+      "deleted_success": "モジュールが正常に削除されました。",
+      "archive_error": "モジュールをアーカイブできませんでした。もう一度お試しください。",
+      "restore_error": "モジュールを復元できませんでした。もう一度お試しください。",
+      "restore_success_message": "モジュールはプロジェクトのモジュールに表示されます。",
+      "favorite_adding": "モジュールをお気に入りに追加しています...",
+      "favorite_added": "モジュールをお気に入りに追加しました。",
+      "favorite_add_error": "モジュールをお気に入りに追加できませんでした。もう一度お試しください。",
+      "favorite_removing": "モジュールをお気に入りから削除しています...",
+      "favorite_removed": "モジュールをお気に入りから削除しました。",
+      "favorite_remove_error": "モジュールをお気に入りから削除できませんでした。もう一度お試しください。",
+      "link_copied_title": "リンクをコピーしました！",
+      "link_copied_message": "モジュールのリンクをクリップボードにコピーしました。",
+      "link_created": "モジュールのリンクが正常に作成されました。",
+      "link_updated": "モジュールのリンクが正常に更新されました。",
+      "link_deleted": "モジュールのリンクが正常に削除されました。",
+      "link_delete_error": "エラーが発生しました"
+    },
+    "archive": {
+      "title": "モジュール {name} をアーカイブ",
+      "content": "モジュールをアーカイブしてもよろしいですか？アーカイブしたものは後から復元できます。"
+    },
+    "delete": {
+      "content_prefix": "モジュール「",
+      "content_suffix": "」を本当に削除しますか？モジュールに関連するすべてのデータが完全に削除されます。この操作は元に戻せません。"
+    },
+    "links": {
+      "title_placeholder": "このリンクの表示名",
+      "adding": "リンクを追加中",
+      "updating": "リンクを更新中",
+      "added": "{time}に追加",
+      "added_by": "{time}に{name}が追加",
+      "added_by_bot": "{time}に{name} Botが追加"
     }
   }
 }

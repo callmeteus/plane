@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {Cyklus} few {Cykly} other {Cyklů}}",
-    "no_cycle": "Žádný cyklus"
+    "no_cycle": "Žádný cyklus",
+    "issue_title_tooltip": "Název: {name}",
+    "target_date_tooltip": "Cílové datum: {date}",
+    "no_labels": "Žádné štítky",
+    "pending_points": "Čekající body - {count}",
+    "pending_work_items": "Čekající pracovní položky - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {uzavřená pracovní položka} few {uzavřené pracovní položky} many {uzavřené pracovní položky} other {uzavřených pracovních položek}}",
+    "work_items_count": "{count, plural, one {# pracovní položka} few {# pracovní položky} many {# pracovní položky} other {# pracovních položek}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# zrušená pracovní položka je vyloučena z tohoto přehledu.} few {# zrušené pracovní položky jsou vyloučeny z tohoto přehledu.} many {# zrušené pracovní položky jsou vyloučeny z tohoto přehledu.} other {# zrušených pracovních položek je vyloučeno z tohoto přehledu.}}",
+    "chart": {
+      "burndown": "Burndown",
+      "burnup": "Burnup"
+    },
+    "status_filter_label": "Stav cyklu",
+    "members_count": "{count, plural, one {# člen} few {# členové} many {# členů} other {# členů}}",
+    "search_for_cycle": "Hledat cyklus...",
+    "completed_not_editable": "Dokončené cykly nelze upravovat.",
+    "transfer_success": "Pracovní položky byly úspěšně přesunuty",
+    "transfer_error": "Pracovní položky se nepodařilo přesunout. Zkuste to prosím znovu.",
+    "transfer_fetch_error": "Nepodařilo se načíst podrobnosti cyklu",
+    "created_success": "Cyklus byl úspěšně vytvořen.",
+    "create_error": "Chyba při vytváření cyklu. Zkuste to prosím znovu.",
+    "update_error": "Chyba při aktualizaci cyklu. Zkuste to prosím znovu.",
+    "already_exists_error": "Pro zadaná data již máte cyklus. Pokud chcete vytvořit koncept cyklu, odstraňte data.",
+    "deleted_success": "Cyklus byl úspěšně smazán.",
+    "delete_error": "Něco se pokazilo. Zkuste to prosím později.",
+    "delete": {
+      "title": "Smazat cyklus",
+      "content_prefix": "Opravdu chcete smazat cyklus „",
+      "content_suffix": "“? Všechna data související s cyklem budou trvale odstraněna. Tuto akci nelze vrátit zpět."
+    },
+    "archive": {
+      "title": "Archivovat cyklus {name}",
+      "content": "Opravdu chcete cyklus archivovat? Všechny archivované položky lze později obnovit.",
+      "error": "Cyklus se nepodařilo archivovat. Zkuste to prosím znovu."
+    },
+    "transfer_work_items": "Přenos pracovních položek"
   },
   "active_cycle_analytics": {
     "empty_state": {

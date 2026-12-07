@@ -9,6 +9,50 @@
         "points_done": "{completed} von {scope, plural, one {# Punkt} other {# Punkten}} erledigt",
         "empty": "Fügen Sie dem Modul Arbeitselemente hinzu, um den Fortschritt zu verfolgen."
       }
+    },
+    "favorite": "Favorit",
+    "issue_count": {
+      "empty": "0 Arbeitselemente",
+      "completed": "{count, plural, one {# Arbeitselement} other {# Arbeitselemente}}",
+      "progress": "{completed}/{total} Arbeitselemente"
+    },
+    "toast": {
+      "created_success": "Modul erfolgreich erstellt.",
+      "create_error": "Das Modul konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+      "updated_success": "Modul erfolgreich aktualisiert.",
+      "update_error": "Das Modul konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+      "deleted_success": "Modul erfolgreich gelöscht.",
+      "archive_error": "Das Modul konnte nicht archiviert werden. Bitte versuchen Sie es erneut.",
+      "restore_error": "Das Modul konnte nicht wiederhergestellt werden. Bitte versuchen Sie es erneut.",
+      "restore_success_message": "Ihr Modul finden Sie in den Modulen des Projekts.",
+      "favorite_adding": "Modul wird zu Favoriten hinzugefügt...",
+      "favorite_added": "Modul zu Favoriten hinzugefügt.",
+      "favorite_add_error": "Das Modul konnte nicht zu den Favoriten hinzugefügt werden. Bitte versuchen Sie es erneut.",
+      "favorite_removing": "Modul wird aus Favoriten entfernt...",
+      "favorite_removed": "Modul aus Favoriten entfernt.",
+      "favorite_remove_error": "Das Modul konnte nicht aus den Favoriten entfernt werden. Bitte versuchen Sie es erneut.",
+      "link_copied_title": "Link kopiert!",
+      "link_copied_message": "Modul-Link in die Zwischenablage kopiert.",
+      "link_created": "Modul-Link erfolgreich erstellt.",
+      "link_updated": "Modul-Link erfolgreich aktualisiert.",
+      "link_deleted": "Modul-Link erfolgreich gelöscht.",
+      "link_delete_error": "Ein Fehler ist aufgetreten"
+    },
+    "archive": {
+      "title": "Modul {name} archivieren",
+      "content": "Möchten Sie das Modul wirklich archivieren? Alle Archive können später wiederhergestellt werden."
+    },
+    "delete": {
+      "content_prefix": "Möchten Sie das Modul „",
+      "content_suffix": "“ wirklich löschen? Alle mit dem Modul verbundenen Daten werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "links": {
+      "title_placeholder": "Wie dieser Link angezeigt werden soll",
+      "adding": "Link wird hinzugefügt",
+      "updating": "Link wird aktualisiert",
+      "added": "Hinzugefügt {time}",
+      "added_by": "Hinzugefügt {time} von {name}",
+      "added_by_bot": "Hinzugefügt {time} von {name} Bot"
     }
   }
 }

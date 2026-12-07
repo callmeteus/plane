@@ -375,7 +375,8 @@
   "copied_to_clipboard_description": "URL успішно скопійовано в буфер обміну",
   "toast": {
     "success": "Успіх!",
-    "error": "Помилка!"
+    "error": "Помилка!",
+    "warning": "Увага!"
   },
   "links": {
     "toasts": {

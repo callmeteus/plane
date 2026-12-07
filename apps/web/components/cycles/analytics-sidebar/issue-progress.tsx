@@ -30,16 +30,16 @@ type TCycleAnalyticsProgress = {
 };
 type Options = {
   value: string;
-  label: string;
+  i18n_label: string;
 };
 
 export const cycleEstimateOptions: Options[] = [
-  { value: "issues", label: "Work items" },
-  { value: "points", label: "Estimates" },
+  { value: "issues", i18n_label: "common.work_items" },
+  { value: "points", i18n_label: "common.estimates" },
 ];
 export const cycleChartOptions: Options[] = [
-  { value: "burndown", label: "Burn-down" },
-  { value: "burnup", label: "Burn-up" },
+  { value: "burndown", i18n_label: "cycle.chart.burndown" },
+  { value: "burnup", i18n_label: "cycle.chart.burnup" },
 ];
 
 export const validateCycleSnapshot = (cycleDetails: ICycle | null): ICycle | null => {

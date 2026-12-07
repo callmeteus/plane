@@ -9,6 +9,50 @@
         "points_done": "已完成 {completed}/{scope, plural, one {# 點} other {# 點}}",
         "empty": "將工作事項加入模組以追蹤進度。"
       }
+    },
+    "favorite": "我的最愛",
+    "issue_count": {
+      "empty": "0 個工作事項",
+      "completed": "{count, plural, one {# 個工作事項} other {# 個工作事項}}",
+      "progress": "{completed}/{total} 個工作事項"
+    },
+    "toast": {
+      "created_success": "模組建立成功。",
+      "create_error": "無法建立模組，請再試一次。",
+      "updated_success": "模組更新成功。",
+      "update_error": "無法更新模組，請再試一次。",
+      "deleted_success": "模組已成功刪除。",
+      "archive_error": "無法封存模組，請再試一次。",
+      "restore_error": "無法還原模組，請再試一次。",
+      "restore_success_message": "您可以在專案模組中找到此模組。",
+      "favorite_adding": "正在將模組加入我的最愛...",
+      "favorite_added": "模組已加入我的最愛。",
+      "favorite_add_error": "無法將模組加入我的最愛，請再試一次。",
+      "favorite_removing": "正在將模組從我的最愛移除...",
+      "favorite_removed": "模組已從我的最愛移除。",
+      "favorite_remove_error": "無法將模組從我的最愛移除，請再試一次。",
+      "link_copied_title": "連結已複製！",
+      "link_copied_message": "模組連結已複製到剪貼簿。",
+      "link_created": "模組連結建立成功。",
+      "link_updated": "模組連結更新成功。",
+      "link_deleted": "模組連結已成功刪除。",
+      "link_delete_error": "發生一些錯誤"
+    },
+    "archive": {
+      "title": "封存模組 {name}",
+      "content": "確定要封存此模組嗎？所有封存內容之後都可以還原。"
+    },
+    "delete": {
+      "content_prefix": "確定要刪除模組「",
+      "content_suffix": "」嗎？模組的所有相關資料都將被永久刪除。此操作無法復原。"
+    },
+    "links": {
+      "title_placeholder": "希望如何顯示此連結",
+      "adding": "正在新增連結",
+      "updating": "正在更新連結",
+      "added": "新增於{time}",
+      "added_by": "由 {name} 新增於{time}",
+      "added_by_bot": "由 {name} Bot 新增於{time}"
     }
   }
 }

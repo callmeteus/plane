@@ -9,6 +9,50 @@
         "points_done": "{completed} sur {scope, plural, one {# point} many {# de points} other {# points}} terminés",
         "empty": "Ajoutez des éléments de travail au module pour suivre la progression."
       }
+    },
+    "favorite": "Favori",
+    "issue_count": {
+      "empty": "0 élément de travail",
+      "completed": "{count, plural, one {# élément de travail} many {# d’éléments de travail} other {# éléments de travail}}",
+      "progress": "{completed}/{total} éléments de travail"
+    },
+    "toast": {
+      "created_success": "Module créé avec succès.",
+      "create_error": "Impossible de créer le module. Veuillez réessayer.",
+      "updated_success": "Module mis à jour avec succès.",
+      "update_error": "Impossible de mettre à jour le module. Veuillez réessayer.",
+      "deleted_success": "Module supprimé avec succès.",
+      "archive_error": "Impossible d’archiver le module. Veuillez réessayer.",
+      "restore_error": "Impossible de restaurer le module. Veuillez réessayer.",
+      "restore_success_message": "Vous retrouverez votre module dans les modules du projet.",
+      "favorite_adding": "Ajout du module aux favoris...",
+      "favorite_added": "Module ajouté aux favoris.",
+      "favorite_add_error": "Impossible d’ajouter le module aux favoris. Veuillez réessayer.",
+      "favorite_removing": "Suppression du module des favoris...",
+      "favorite_removed": "Module retiré des favoris.",
+      "favorite_remove_error": "Impossible de retirer le module des favoris. Veuillez réessayer.",
+      "link_copied_title": "Lien copié !",
+      "link_copied_message": "Lien du module copié dans le presse-papiers.",
+      "link_created": "Lien du module créé avec succès.",
+      "link_updated": "Lien du module mis à jour avec succès.",
+      "link_deleted": "Lien du module supprimé avec succès.",
+      "link_delete_error": "Une erreur s’est produite"
+    },
+    "archive": {
+      "title": "Archiver le module {name}",
+      "content": "Voulez-vous vraiment archiver le module ? Toutes vos archives pourront être restaurées ultérieurement."
+    },
+    "delete": {
+      "content_prefix": "Voulez-vous vraiment supprimer le module « ",
+      "content_suffix": " » ? Toutes les données liées au module seront définitivement supprimées. Cette action est irréversible."
+    },
+    "links": {
+      "title_placeholder": "Comment souhaitez-vous afficher ce lien",
+      "adding": "Ajout du lien",
+      "updating": "Mise à jour du lien",
+      "added": "Ajouté {time}",
+      "added_by": "Ajouté {time} par {name}",
+      "added_by_bot": "Ajouté {time} par {name} Bot"
     }
   }
 }

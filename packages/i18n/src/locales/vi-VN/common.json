@@ -375,7 +375,8 @@
   "copied_to_clipboard_description": "URL đã được sao chép thành công vào bảng tạm của bạn",
   "toast": {
     "success": "Thành công!",
-    "error": "Lỗi!"
+    "error": "Lỗi!",
+    "warning": "Cảnh báo!"
   },
   "links": {
     "toasts": {

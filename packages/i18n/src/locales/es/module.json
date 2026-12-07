@@ -9,6 +9,50 @@
         "points_done": "{completed} de {scope, plural, one {# punto} other {# puntos}} completados",
         "empty": "Agregue elementos de trabajo al módulo para hacer seguimiento del progreso."
       }
+    },
+    "favorite": "Favorito",
+    "issue_count": {
+      "empty": "0 elementos de trabajo",
+      "completed": "{count, plural, one {# elemento de trabajo} other {# elementos de trabajo}}",
+      "progress": "{completed}/{total} elementos de trabajo"
+    },
+    "toast": {
+      "created_success": "Módulo creado correctamente.",
+      "create_error": "No se pudo crear el módulo. Inténtelo de nuevo.",
+      "updated_success": "Módulo actualizado correctamente.",
+      "update_error": "No se pudo actualizar el módulo. Inténtelo de nuevo.",
+      "deleted_success": "Módulo eliminado correctamente.",
+      "archive_error": "No se pudo archivar el módulo. Inténtelo de nuevo.",
+      "restore_error": "No se pudo restaurar el módulo. Inténtelo de nuevo.",
+      "restore_success_message": "Puede encontrar su módulo en los módulos del proyecto.",
+      "favorite_adding": "Agregando módulo a favoritos...",
+      "favorite_added": "Módulo agregado a favoritos.",
+      "favorite_add_error": "No se pudo agregar el módulo a favoritos. Inténtelo de nuevo.",
+      "favorite_removing": "Quitando módulo de favoritos...",
+      "favorite_removed": "Módulo eliminado de favoritos.",
+      "favorite_remove_error": "No se pudo quitar el módulo de favoritos. Inténtelo de nuevo.",
+      "link_copied_title": "¡Enlace copiado!",
+      "link_copied_message": "Enlace del módulo copiado al portapapeles.",
+      "link_created": "Enlace del módulo creado correctamente.",
+      "link_updated": "Enlace del módulo actualizado correctamente.",
+      "link_deleted": "Enlace del módulo eliminado correctamente.",
+      "link_delete_error": "Se produjo un error"
+    },
+    "archive": {
+      "title": "Archivar módulo {name}",
+      "content": "¿Seguro que desea archivar el módulo? Todos sus archivos podrán restaurarse más adelante."
+    },
+    "delete": {
+      "content_prefix": "¿Seguro que desea eliminar el módulo \"",
+      "content_suffix": "\"? Todos los datos relacionados con el módulo se eliminarán de forma permanente. Esta acción no se puede deshacer."
+    },
+    "links": {
+      "title_placeholder": "Cómo le gustaría ver este enlace",
+      "adding": "Agregando enlace",
+      "updating": "Actualizando enlace",
+      "added": "Agregado {time}",
+      "added_by": "Agregado {time} por {name}",
+      "added_by_bot": "Agregado {time} por {name} Bot"
     }
   }
 }

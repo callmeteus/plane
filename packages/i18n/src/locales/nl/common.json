@@ -375,7 +375,8 @@
   "copied_to_clipboard_description": "De URL is gekopieerd naar je klembord",
   "toast": {
     "success": "Gelukt!",
-    "error": "Fout!"
+    "error": "Fout!",
+    "warning": "Waarschuwing!"
   },
   "links": {
     "toasts": {

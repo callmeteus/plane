@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {Ciclo} other {Ciclos}}",
-    "no_cycle": "Sin ciclo"
+    "no_cycle": "Sin ciclo",
+    "issue_title_tooltip": "Título: {name}",
+    "target_date_tooltip": "Fecha objetivo: {date}",
+    "no_labels": "Sin etiquetas",
+    "pending_points": "Puntos pendientes - {count}",
+    "pending_work_items": "Elementos de trabajo pendientes - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {elemento de trabajo cerrado} other {elementos de trabajo cerrados}}",
+    "work_items_count": "{count, plural, one {# elemento de trabajo} other {# elementos de trabajo}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# elemento de trabajo cancelado se excluye de este informe.} other {# elementos de trabajo cancelados se excluyen de este informe.}}",
+    "chart": {
+      "burndown": "Burndown",
+      "burnup": "Burnup"
+    },
+    "status_filter_label": "Estado del ciclo",
+    "members_count": "{count, plural, one {# miembro} other {# miembros}}",
+    "search_for_cycle": "Buscar un ciclo...",
+    "completed_not_editable": "Los ciclos completados no se pueden editar.",
+    "transfer_success": "Los elementos de trabajo se transfirieron correctamente",
+    "transfer_error": "No se pudieron transferir los elementos de trabajo. Inténtelo de nuevo.",
+    "transfer_fetch_error": "No se pudieron obtener los detalles del ciclo",
+    "created_success": "Ciclo creado correctamente.",
+    "create_error": "Error al crear el ciclo. Inténtelo de nuevo.",
+    "update_error": "Error al actualizar el ciclo. Inténtelo de nuevo.",
+    "already_exists_error": "Ya tiene un ciclo en las fechas indicadas. Si desea crear un ciclo en borrador, elimine las fechas.",
+    "deleted_success": "Ciclo eliminado correctamente.",
+    "delete_error": "Algo salió mal. Inténtelo de nuevo más tarde.",
+    "delete": {
+      "title": "Eliminar ciclo",
+      "content_prefix": "¿Seguro que desea eliminar el ciclo \"",
+      "content_suffix": "\"? Todos los datos relacionados con el ciclo se eliminarán de forma permanente. Esta acción no se puede deshacer."
+    },
+    "archive": {
+      "title": "Archivar ciclo {name}",
+      "content": "¿Seguro que desea archivar el ciclo? Todos sus archivos podrán restaurarse más adelante.",
+      "error": "No se pudo archivar el ciclo. Inténtelo de nuevo."
+    },
+    "transfer_work_items": "Transferir elementos de trabajo"
   },
   "active_cycle_analytics": {
     "empty_state": {

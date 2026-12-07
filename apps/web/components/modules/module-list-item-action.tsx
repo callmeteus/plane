@@ -67,18 +67,19 @@ export const ModuleListItemAction = observer(function ModuleListItemAction(props
       () => {
         // open favorites menu if closed
         if (!storedValue) toggleFavoriteMenu(true);
+        return;
       }
     );
 
     setPromiseToast(addToFavoritePromise, {
-      loading: "Adding module to favorites...",
+      loading: t("module.toast.favorite_adding"),
       success: {
-        title: "Success!",
-        message: () => "Module added to favorites.",
+        title: t("toast.success"),
+        message: () => t("module.toast.favorite_added"),
       },
       error: {
-        title: "Error!",
-        message: () => "Couldn't add the module to favorites. Please try again.",
+        title: t("toast.error"),
+        message: () => t("module.toast.favorite_add_error"),
       },
     });
   };
@@ -95,14 +96,14 @@ export const ModuleListItemAction = observer(function ModuleListItemAction(props
     );
 
     setPromiseToast(removeFromFavoritePromise, {
-      loading: "Removing module from favorites...",
+      loading: t("module.toast.favorite_removing"),
       success: {
-        title: "Success!",
-        message: () => "Module removed from favorites.",
+        title: t("toast.success"),
+        message: () => t("module.toast.favorite_removed"),
       },
       error: {
-        title: "Error!",
-        message: () => "Couldn't remove the module from favorites. Please try again.",
+        title: t("toast.error"),
+        message: () => t("module.toast.favorite_remove_error"),
       },
     });
   };
@@ -114,15 +115,16 @@ export const ModuleListItemAction = observer(function ModuleListItemAction(props
       .then(() => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Module updated successfully.",
+          title: t("toast.success"),
+          message: t("module.toast.updated_success"),
         });
+        return;
       })
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: err?.detail ?? "Module could not be updated. Please try again.",
+          title: t("toast.error"),
+          message: err?.detail ?? t("module.toast.update_error"),
         });
       });
   };
@@ -164,7 +166,7 @@ export const ModuleListItemAction = observer(function ModuleListItemAction(props
         {moduleLeadDetails ? (
           <ButtonAvatars showTooltip={false} userIds={moduleLeadDetails?.id} />
         ) : (
-          <Tooltip label="No lead">
+          <Tooltip label={t("workspace_projects.card.no_lead")}>
             <LeadOutline className="size-4 shrink-0 text-tertiary" />
           </Tooltip>
         )}

@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {サイクル} other {サイクル}}",
-    "no_cycle": "サイクルなし"
+    "no_cycle": "サイクルなし",
+    "issue_title_tooltip": "タイトル：{name}",
+    "target_date_tooltip": "目標日：{date}",
+    "no_labels": "ラベルなし",
+    "pending_points": "保留中のポイント - {count}",
+    "pending_work_items": "保留中の作業項目 - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {クローズ済みの作業項目} other {クローズ済みの作業項目}}",
+    "work_items_count": "{count, plural, one {# 件の作業項目} other {# 件の作業項目}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# 件のキャンセルされた作業項目は、このレポートから除外されています。} other {# 件のキャンセルされた作業項目は、このレポートから除外されています。}}",
+    "chart": {
+      "burndown": "バーンダウン",
+      "burnup": "バーンアップ"
+    },
+    "status_filter_label": "サイクルのステータス",
+    "members_count": "{count, plural, one {# 人のメンバー} other {# 人のメンバー}}",
+    "search_for_cycle": "サイクルを検索...",
+    "completed_not_editable": "完了したサイクルは編集できません。",
+    "transfer_success": "作業項目が正常に移行されました",
+    "transfer_error": "作業項目を移行できませんでした。もう一度お試しください。",
+    "transfer_fetch_error": "サイクルの詳細を取得できません",
+    "created_success": "サイクルが正常に作成されました。",
+    "create_error": "サイクルの作成中にエラーが発生しました。もう一度お試しください。",
+    "update_error": "サイクルの更新中にエラーが発生しました。もう一度お試しください。",
+    "already_exists_error": "指定した日付にはすでにサイクルがあります。下書きのサイクルを作成する場合は、日付を削除してください。",
+    "deleted_success": "サイクルが正常に削除されました。",
+    "delete_error": "問題が発生しました。しばらくしてから再度お試しください。",
+    "delete": {
+      "title": "サイクルを削除",
+      "content_prefix": "サイクル「",
+      "content_suffix": "」を本当に削除しますか？サイクルに関連するすべてのデータが完全に削除されます。この操作は元に戻せません。"
+    },
+    "archive": {
+      "title": "サイクル {name} をアーカイブ",
+      "content": "サイクルをアーカイブしてもよろしいですか？アーカイブしたものは後から復元できます。",
+      "error": "サイクルをアーカイブできませんでした。もう一度お試しください。"
+    },
+    "transfer_work_items": "作業項目を転送"
   },
   "active_cycle_analytics": {
     "empty_state": {

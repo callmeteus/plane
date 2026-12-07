@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {Cykl} few {Cykle} other {Cyklów}}",
-    "no_cycle": "Brak cyklu"
+    "no_cycle": "Brak cyklu",
+    "issue_title_tooltip": "Tytuł: {name}",
+    "target_date_tooltip": "Data docelowa: {date}",
+    "no_labels": "Brak etykiet",
+    "pending_points": "Oczekujące punkty - {count}",
+    "pending_work_items": "Oczekujące elementy pracy - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {zamknięty element pracy} few {zamknięte elementy pracy} many {zamkniętych elementów pracy} other {zamkniętego elementu pracy}}",
+    "work_items_count": "{count, plural, one {# element pracy} few {# elementy pracy} many {# elementów pracy} other {# elementu pracy}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# anulowany element pracy jest wykluczony z tego raportu.} few {# anulowane elementy pracy są wykluczone z tego raportu.} many {# anulowanych elementów pracy są wykluczone z tego raportu.} other {# anulowanych elementów pracy są wykluczone z tego raportu.}}",
+    "chart": {
+      "burndown": "Burndown",
+      "burnup": "Burnup"
+    },
+    "status_filter_label": "Status cyklu",
+    "members_count": "{count, plural, one {# członek} few {# członkowie} many {# członków} other {# członka}}",
+    "search_for_cycle": "Szukaj cyklu...",
+    "completed_not_editable": "Zakończonych cykli nie można edytować.",
+    "transfer_success": "Elementy pracy zostały pomyślnie przeniesione",
+    "transfer_error": "Nie udało się przenieść elementów pracy. Spróbuj ponownie.",
+    "transfer_fetch_error": "Nie udało się pobrać szczegółów cyklu",
+    "created_success": "Cykl został pomyślnie utworzony.",
+    "create_error": "Błąd podczas tworzenia cyklu. Spróbuj ponownie.",
+    "update_error": "Błąd podczas aktualizacji cyklu. Spróbuj ponownie.",
+    "already_exists_error": "Masz już cykl w podanych datach. Jeśli chcesz utworzyć cykl roboczy, usuń daty.",
+    "deleted_success": "Cykl został pomyślnie usunięty.",
+    "delete_error": "Coś poszło nie tak. Spróbuj ponownie później.",
+    "delete": {
+      "title": "Usuń cykl",
+      "content_prefix": "Czy na pewno chcesz usunąć cykl „",
+      "content_suffix": "”? Wszystkie dane związane z cyklem zostaną trwale usunięte. Tej operacji nie można cofnąć."
+    },
+    "archive": {
+      "title": "Archiwizuj cykl {name}",
+      "content": "Czy na pewno chcesz zarchiwizować cykl? Wszystkie archiwa można później przywrócić.",
+      "error": "Nie udało się zarchiwizować cyklu. Spróbuj ponownie."
+    },
+    "transfer_work_items": "Przenieś elementy pracy"
   },
   "active_cycle_analytics": {
     "empty_state": {

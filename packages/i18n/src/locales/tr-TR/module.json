@@ -9,6 +9,50 @@
         "points_done": "{scope, plural, one {# puandan} other {# puandan}} {completed} puan tamamlandı",
         "empty": "İlerlemeyi takip etmek için modüle iş öğeleri ekleyin."
       }
+    },
+    "favorite": "Favori",
+    "issue_count": {
+      "empty": "0 iş öğesi",
+      "completed": "{count, plural, one {# iş öğesi} other {# iş öğesi}}",
+      "progress": "{completed}/{total} iş öğesi"
+    },
+    "toast": {
+      "created_success": "Modül başarıyla oluşturuldu.",
+      "create_error": "Modül oluşturulamadı. Lütfen tekrar deneyin.",
+      "updated_success": "Modül başarıyla güncellendi.",
+      "update_error": "Modül güncellenemedi. Lütfen tekrar deneyin.",
+      "deleted_success": "Modül başarıyla silindi.",
+      "archive_error": "Modül arşivlenemedi. Lütfen tekrar deneyin.",
+      "restore_error": "Modül geri yüklenemedi. Lütfen tekrar deneyin.",
+      "restore_success_message": "Modülünüz projenin modüllerinde bulunabilir.",
+      "favorite_adding": "Modül favorilere ekleniyor...",
+      "favorite_added": "Modül favorilere eklendi.",
+      "favorite_add_error": "Modül favorilere eklenemedi. Lütfen tekrar deneyin.",
+      "favorite_removing": "Modül favorilerden kaldırılıyor...",
+      "favorite_removed": "Modül favorilerden kaldırıldı.",
+      "favorite_remove_error": "Modül favorilerden kaldırılamadı. Lütfen tekrar deneyin.",
+      "link_copied_title": "Bağlantı kopyalandı!",
+      "link_copied_message": "Modül bağlantısı panoya kopyalandı.",
+      "link_created": "Modül bağlantısı başarıyla oluşturuldu.",
+      "link_updated": "Modül bağlantısı başarıyla güncellendi.",
+      "link_deleted": "Modül bağlantısı başarıyla silindi.",
+      "link_delete_error": "Bir hata oluştu"
+    },
+    "archive": {
+      "title": "{name} modülünü arşivle",
+      "content": "Modülü arşivlemek istediğinizden emin misiniz? Tüm arşivler daha sonra geri yüklenebilir."
+    },
+    "delete": {
+      "content_prefix": "Modülü \"",
+      "content_suffix": "\" silmek istediğinizden emin misiniz? Modülle ilgili tüm veriler kalıcı olarak silinecektir. Bu işlem geri alınamaz."
+    },
+    "links": {
+      "title_placeholder": "Bu bağlantının nasıl görünmesini istersiniz",
+      "adding": "Bağlantı ekleniyor",
+      "updating": "Bağlantı güncelleniyor",
+      "added": "{time} eklendi",
+      "added_by": "{name} tarafından {time} eklendi",
+      "added_by_bot": "{name} Bot tarafından {time} eklendi"
     }
   }
 }

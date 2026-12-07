@@ -64,15 +64,16 @@ export const CreateUpdateModuleModal = observer(function CreateUpdateModuleModal
         handleClose();
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Module created successfully.",
+          title: t("toast.success"),
+          message: t("module.toast.created_success"),
         });
+        return;
       })
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: err?.detail ?? err?.error ?? "Module could not be created. Please try again.",
+          title: t("toast.error"),
+          message: err?.detail ?? err?.error ?? t("module.toast.create_error"),
         });
       });
   };
@@ -87,15 +88,16 @@ export const CreateUpdateModuleModal = observer(function CreateUpdateModuleModal
 
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Module updated successfully.",
+          title: t("toast.success"),
+          message: t("module.toast.updated_success"),
         });
+        return;
       })
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: err?.detail ?? err?.error ?? "Module could not be updated. Please try again.",
+          title: t("toast.error"),
+          message: err?.detail ?? err?.error ?? t("module.toast.update_error"),
         });
       });
   };

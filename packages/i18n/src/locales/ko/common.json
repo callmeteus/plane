@@ -375,7 +375,8 @@
   "copied_to_clipboard_description": "URL이 클립보드에 성공적으로 복사되었습니다",
   "toast": {
     "success": "성공!",
-    "error": "오류!"
+    "error": "오류!",
+    "warning": "경고!"
   },
   "links": {
     "toasts": {

@@ -9,6 +9,50 @@
         "points_done": "{completed} de {scope, plural, one {# ponto} many {# de pontos} other {# pontos}} concluídos",
         "empty": "Adicione itens de trabalho ao módulo para acompanhar o progresso."
       }
+    },
+    "favorite": "Favorito",
+    "issue_count": {
+      "empty": "0 itens de trabalho",
+      "completed": "{count, plural, one {# item de trabalho} many {# de itens de trabalho} other {# itens de trabalho}}",
+      "progress": "{completed}/{total} itens de trabalho"
+    },
+    "toast": {
+      "created_success": "Módulo criado com sucesso.",
+      "create_error": "Não foi possível criar o módulo. Tente novamente.",
+      "updated_success": "Módulo atualizado com sucesso.",
+      "update_error": "Não foi possível atualizar o módulo. Tente novamente.",
+      "deleted_success": "Módulo excluído com sucesso.",
+      "archive_error": "Não foi possível arquivar o módulo. Tente novamente.",
+      "restore_error": "Não foi possível restaurar o módulo. Tente novamente.",
+      "restore_success_message": "Seu módulo pode ser encontrado nos módulos do projeto.",
+      "favorite_adding": "Adicionando módulo aos favoritos...",
+      "favorite_added": "Módulo adicionado aos favoritos.",
+      "favorite_add_error": "Não foi possível adicionar o módulo aos favoritos. Tente novamente.",
+      "favorite_removing": "Removendo módulo dos favoritos...",
+      "favorite_removed": "Módulo removido dos favoritos.",
+      "favorite_remove_error": "Não foi possível remover o módulo dos favoritos. Tente novamente.",
+      "link_copied_title": "Link copiado!",
+      "link_copied_message": "Link do módulo copiado para a área de transferência.",
+      "link_created": "Link do módulo criado com sucesso.",
+      "link_updated": "Link do módulo atualizado com sucesso.",
+      "link_deleted": "Link do módulo excluído com sucesso.",
+      "link_delete_error": "Ocorreu um erro"
+    },
+    "archive": {
+      "title": "Arquivar módulo {name}",
+      "content": "Tem certeza de que deseja arquivar o módulo? Os itens arquivados podem ser restaurados depois."
+    },
+    "delete": {
+      "content_prefix": "Tem certeza de que deseja excluir o módulo \"",
+      "content_suffix": "\"? Todos os dados relacionados ao módulo serão removidos permanentemente. Esta ação não pode ser desfeita."
+    },
+    "links": {
+      "title_placeholder": "Como você quer que este link apareça",
+      "adding": "Adicionando link",
+      "updating": "Atualizando link",
+      "added": "Adicionado {time}",
+      "added_by": "Adicionado {time} por {name}",
+      "added_by_bot": "Adicionado {time} por {name} Bot"
     }
   }
 }

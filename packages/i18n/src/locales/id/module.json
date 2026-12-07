@@ -9,6 +9,50 @@
         "points_done": "{completed} dari {scope, plural, one {# poin} other {# poin}} selesai",
         "empty": "Tambahkan item kerja ke modul untuk melacak progres."
       }
+    },
+    "favorite": "Favorit",
+    "issue_count": {
+      "empty": "0 item kerja",
+      "completed": "{count, plural, one {# item kerja} other {# item kerja}}",
+      "progress": "{completed}/{total} item kerja"
+    },
+    "toast": {
+      "created_success": "Modul berhasil dibuat.",
+      "create_error": "Modul tidak dapat dibuat. Silakan coba lagi.",
+      "updated_success": "Modul berhasil diperbarui.",
+      "update_error": "Modul tidak dapat diperbarui. Silakan coba lagi.",
+      "deleted_success": "Modul berhasil dihapus.",
+      "archive_error": "Modul tidak dapat diarsipkan. Silakan coba lagi.",
+      "restore_error": "Modul tidak dapat dipulihkan. Silakan coba lagi.",
+      "restore_success_message": "Modul Anda dapat ditemukan di modul proyek.",
+      "favorite_adding": "Menambahkan modul ke favorit...",
+      "favorite_added": "Modul ditambahkan ke favorit.",
+      "favorite_add_error": "Tidak dapat menambahkan modul ke favorit. Silakan coba lagi.",
+      "favorite_removing": "Menghapus modul dari favorit...",
+      "favorite_removed": "Modul dihapus dari favorit.",
+      "favorite_remove_error": "Tidak dapat menghapus modul dari favorit. Silakan coba lagi.",
+      "link_copied_title": "Tautan disalin!",
+      "link_copied_message": "Tautan modul disalin ke papan klip.",
+      "link_created": "Tautan modul berhasil dibuat.",
+      "link_updated": "Tautan modul berhasil diperbarui.",
+      "link_deleted": "Tautan modul berhasil dihapus.",
+      "link_delete_error": "Terjadi kesalahan"
+    },
+    "archive": {
+      "title": "Arsipkan modul {name}",
+      "content": "Anda yakin ingin mengarsipkan modul? Semua arsip Anda dapat dipulihkan nanti."
+    },
+    "delete": {
+      "content_prefix": "Anda yakin ingin menghapus modul \"",
+      "content_suffix": "\"? Semua data yang terkait dengan modul akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan."
+    },
+    "links": {
+      "title_placeholder": "Bagaimana Anda ingin tautan ini ditampilkan",
+      "adding": "Menambahkan tautan",
+      "updating": "Memperbarui tautan",
+      "added": "Ditambahkan {time}",
+      "added_by": "Ditambahkan {time} oleh {name}",
+      "added_by_bot": "Ditambahkan {time} oleh {name} Bot"
     }
   }
 }

@@ -9,6 +9,50 @@
         "points_done": "已完成 {completed}/{scope, plural, one {# 点} other {# 点}}",
         "empty": "向模块添加工作项以跟踪进度。"
       }
+    },
+    "favorite": "收藏",
+    "issue_count": {
+      "empty": "0 个工作项",
+      "completed": "{count, plural, one {# 个工作项} other {# 个工作项}}",
+      "progress": "{completed}/{total} 个工作项"
+    },
+    "toast": {
+      "created_success": "模块创建成功。",
+      "create_error": "无法创建模块，请重试。",
+      "updated_success": "模块更新成功。",
+      "update_error": "无法更新模块，请重试。",
+      "deleted_success": "模块已成功删除。",
+      "archive_error": "无法归档模块，请重试。",
+      "restore_error": "无法恢复模块，请重试。",
+      "restore_success_message": "您可以在项目模块中找到该模块。",
+      "favorite_adding": "正在将模块添加到收藏...",
+      "favorite_added": "模块已添加到收藏。",
+      "favorite_add_error": "无法将模块添加到收藏，请重试。",
+      "favorite_removing": "正在将模块从收藏中移除...",
+      "favorite_removed": "模块已从收藏中移除。",
+      "favorite_remove_error": "无法将模块从收藏中移除，请重试。",
+      "link_copied_title": "链接已复制！",
+      "link_copied_message": "模块链接已复制到剪贴板。",
+      "link_created": "模块链接创建成功。",
+      "link_updated": "模块链接更新成功。",
+      "link_deleted": "模块链接已成功删除。",
+      "link_delete_error": "发生了一些错误"
+    },
+    "archive": {
+      "title": "归档模块 {name}",
+      "content": "确定要归档此模块吗？所有归档内容之后都可以恢复。"
+    },
+    "delete": {
+      "content_prefix": "确定要删除模块\"",
+      "content_suffix": "\"吗？模块的所有相关数据都将被永久删除。此操作无法撤销。"
+    },
+    "links": {
+      "title_placeholder": "希望如何显示此链接",
+      "adding": "正在添加链接",
+      "updating": "正在更新链接",
+      "added": "添加于{time}",
+      "added_by": "由 {name} 添加于{time}",
+      "added_by_bot": "由 {name} Bot 添加于{time}"
     }
   }
 }

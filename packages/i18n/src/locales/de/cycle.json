@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {Zyklus} few {Zyklen} other {Zyklen}}",
-    "no_cycle": "Kein Zyklus"
+    "no_cycle": "Kein Zyklus",
+    "issue_title_tooltip": "Titel: {name}",
+    "target_date_tooltip": "Zieldatum: {date}",
+    "no_labels": "Keine Labels",
+    "pending_points": "Ausstehende Punkte - {count}",
+    "pending_work_items": "Ausstehende Arbeitselemente - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {Arbeitselement geschlossen} other {Arbeitselemente geschlossen}}",
+    "work_items_count": "{count, plural, one {# Arbeitselement} other {# Arbeitselemente}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# storniertes Arbeitselement ist aus diesem Bericht ausgeschlossen.} other {# stornierte Arbeitselemente sind aus diesem Bericht ausgeschlossen.}}",
+    "chart": {
+      "burndown": "Burndown",
+      "burnup": "Burnup"
+    },
+    "status_filter_label": "Status des Zyklus",
+    "members_count": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
+    "search_for_cycle": "Nach einem Zyklus suchen...",
+    "completed_not_editable": "Abgeschlossene Zyklen können nicht bearbeitet werden.",
+    "transfer_success": "Arbeitselemente wurden erfolgreich übertragen",
+    "transfer_error": "Arbeitselemente konnten nicht übertragen werden. Bitte versuchen Sie es erneut.",
+    "transfer_fetch_error": "Zyklusdetails konnten nicht abgerufen werden",
+    "created_success": "Zyklus erfolgreich erstellt.",
+    "create_error": "Fehler beim Erstellen des Zyklus. Bitte versuchen Sie es erneut.",
+    "update_error": "Fehler beim Aktualisieren des Zyklus. Bitte versuchen Sie es erneut.",
+    "already_exists_error": "Sie haben bereits einen Zyklus für die angegebenen Daten. Wenn Sie einen Entwurfszyklus erstellen möchten, entfernen Sie die Daten.",
+    "deleted_success": "Zyklus erfolgreich gelöscht.",
+    "delete_error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.",
+    "delete": {
+      "title": "Zyklus löschen",
+      "content_prefix": "Möchten Sie den Zyklus „",
+      "content_suffix": "“ wirklich löschen? Alle mit dem Zyklus verbundenen Daten werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "archive": {
+      "title": "Zyklus {name} archivieren",
+      "content": "Möchten Sie den Zyklus wirklich archivieren? Alle Archive können später wiederhergestellt werden.",
+      "error": "Der Zyklus konnte nicht archiviert werden. Bitte versuchen Sie es erneut."
+    },
+    "transfer_work_items": "Arbeitselemente übertragen"
   },
   "active_cycle_analytics": {
     "empty_state": {

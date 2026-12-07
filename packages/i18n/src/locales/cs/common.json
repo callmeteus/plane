@@ -375,7 +375,8 @@
   "copied_to_clipboard_description": "URL byla úspěšně zkopírována do schránky",
   "toast": {
     "success": "Úspěch!",
-    "error": "Chyba!"
+    "error": "Chyba!",
+    "warning": "Upozornění!"
   },
   "links": {
     "toasts": {

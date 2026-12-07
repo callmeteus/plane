@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {Cycle} other {Cycles}}",
-    "no_cycle": "Pas de cycle"
+    "no_cycle": "Pas de cycle",
+    "issue_title_tooltip": "Titre : {name}",
+    "target_date_tooltip": "Date cible : {date}",
+    "no_labels": "Aucune étiquette",
+    "pending_points": "Points en attente - {count}",
+    "pending_work_items": "Éléments de travail en attente - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {élément de travail fermé} many {éléments de travail fermés} other {éléments de travail fermés}}",
+    "work_items_count": "{count, plural, one {# élément de travail} many {# d’éléments de travail} other {# éléments de travail}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# élément de travail annulé est exclu de ce rapport.} many {# d’éléments de travail annulés sont exclus de ce rapport.} other {# éléments de travail annulés sont exclus de ce rapport.}}",
+    "chart": {
+      "burndown": "Burndown",
+      "burnup": "Burnup"
+    },
+    "status_filter_label": "Statut du cycle",
+    "members_count": "{count, plural, one {# membre} many {# membres} other {# membres}}",
+    "search_for_cycle": "Rechercher un cycle...",
+    "completed_not_editable": "Les cycles terminés ne sont pas modifiables.",
+    "transfer_success": "Les éléments de travail ont été transférés avec succès",
+    "transfer_error": "Impossible de transférer les éléments de travail. Veuillez réessayer.",
+    "transfer_fetch_error": "Impossible de récupérer les détails du cycle",
+    "created_success": "Cycle créé avec succès.",
+    "create_error": "Erreur lors de la création du cycle. Veuillez réessayer.",
+    "update_error": "Erreur lors de la mise à jour du cycle. Veuillez réessayer.",
+    "already_exists_error": "Vous avez déjà un cycle sur ces dates. Si vous souhaitez créer un brouillon de cycle, supprimez les dates.",
+    "deleted_success": "Cycle supprimé avec succès.",
+    "delete_error": "Une erreur s’est produite. Veuillez réessayer plus tard.",
+    "delete": {
+      "title": "Supprimer le cycle",
+      "content_prefix": "Voulez-vous vraiment supprimer le cycle « ",
+      "content_suffix": " » ? Toutes les données liées au cycle seront définitivement supprimées. Cette action est irréversible."
+    },
+    "archive": {
+      "title": "Archiver le cycle {name}",
+      "content": "Voulez-vous vraiment archiver le cycle ? Toutes vos archives pourront être restaurées ultérieurement.",
+      "error": "Impossible d’archiver le cycle. Veuillez réessayer."
+    },
+    "transfer_work_items": "Transférer les éléments de travail"
   },
   "active_cycle_analytics": {
     "empty_state": {

@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {Cycle} other {Cycles}}",
-    "no_cycle": "No cycle"
+    "no_cycle": "No cycle",
+    "issue_title_tooltip": "Title: {name}",
+    "target_date_tooltip": "Target Date: {date}",
+    "no_labels": "No labels",
+    "pending_points": "Pending points - {count}",
+    "pending_work_items": "Pending work items - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {Work item closed} other {Work items closed}}",
+    "work_items_count": "{count, plural, one {# Work item} other {# Work items}}",
+    "cancelled_work_items_excluded": "{count, plural, one {# cancelled work item is excluded from this report.} other {# cancelled work items are excluded from this report.}}",
+    "chart": {
+      "burndown": "Burn-down",
+      "burnup": "Burn-up"
+    },
+    "status_filter_label": "Status of the cycle",
+    "members_count": "{count, plural, one {# Member} other {# Members}}",
+    "search_for_cycle": "Search for a cycle...",
+    "completed_not_editable": "Completed cycles are not editable.",
+    "transfer_success": "Work items have been transferred successfully",
+    "transfer_error": "Unable to transfer work items. Please try again.",
+    "transfer_fetch_error": "Unable to fetch cycle details",
+    "created_success": "Cycle created successfully.",
+    "create_error": "Error in creating cycle. Please try again.",
+    "update_error": "Error in updating cycle. Please try again.",
+    "already_exists_error": "You already have a cycle on the given dates, if you want to create a draft cycle, remove the dates.",
+    "deleted_success": "Cycle deleted successfully.",
+    "delete_error": "Something went wrong please try again later.",
+    "delete": {
+      "title": "Delete cycle",
+      "content_prefix": "Are you sure you want to delete cycle \"",
+      "content_suffix": "\"? All of the data related to the cycle will be permanently removed. This action cannot be undone."
+    },
+    "archive": {
+      "title": "Archive cycle {name}",
+      "content": "Are you sure you want to archive the cycle? All your archives can be restored later.",
+      "error": "Cycle could not be archived. Please try again."
+    },
+    "transfer_work_items": "Transfer work items"
   },
   "active_cycle_analytics": {
     "empty_state": {

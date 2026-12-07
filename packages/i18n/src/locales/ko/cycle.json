@@ -20,7 +20,43 @@
   },
   "cycle": {
     "label": "{count, plural, one {주기} other {주기}}",
-    "no_cycle": "주기 없음"
+    "no_cycle": "주기 없음",
+    "issue_title_tooltip": "제목: {name}",
+    "target_date_tooltip": "목표 날짜: {date}",
+    "no_labels": "레이블 없음",
+    "pending_points": "대기 중인 포인트 - {count}",
+    "pending_work_items": "대기 중인 작업 항목 - {count}",
+    "closed_work_items": "{closed}/{total} {closed, plural, one {완료된 작업 항목} other {완료된 작업 항목}}",
+    "work_items_count": "{count, plural, one {# 작업 항목} other {# 작업 항목}}",
+    "cancelled_work_items_excluded": "{count, plural, one {취소된 작업 항목 #개가 이 보고서에서 제외됩니다.} other {취소된 작업 항목 #개가 이 보고서에서 제외됩니다.}}",
+    "chart": {
+      "burndown": "번다운",
+      "burnup": "번업"
+    },
+    "status_filter_label": "사이클 상태",
+    "members_count": "{count, plural, one {# 멤버} other {# 멤버}}",
+    "search_for_cycle": "사이클 검색...",
+    "completed_not_editable": "완료된 사이클은 편집할 수 없습니다.",
+    "transfer_success": "작업 항목이 성공적으로 이전되었습니다",
+    "transfer_error": "작업 항목을 이전할 수 없습니다. 다시 시도해 주세요.",
+    "transfer_fetch_error": "사이클 세부 정보를 가져올 수 없습니다",
+    "created_success": "사이클이 성공적으로 생성되었습니다.",
+    "create_error": "사이클을 만드는 중 오류가 발생했습니다. 다시 시도해 주세요.",
+    "update_error": "사이클을 업데이트하는 중 오류가 발생했습니다. 다시 시도해 주세요.",
+    "already_exists_error": "지정한 날짜에 이미 사이클이 있습니다. 초안 사이클을 만들려면 날짜를 삭제하세요.",
+    "deleted_success": "사이클이 성공적으로 삭제되었습니다.",
+    "delete_error": "문제가 발생했습니다. 나중에 다시 시도해 주세요.",
+    "delete": {
+      "title": "사이클 삭제",
+      "content_prefix": "사이클 \"",
+      "content_suffix": "\"을(를) 정말 삭제하시겠습니까? 사이클과 관련된 모든 데이터가 영구적으로 삭제되며, 이 작업은 되돌릴 수 없습니다."
+    },
+    "archive": {
+      "title": "사이클 {name} 아카이브",
+      "content": "사이클을 아카이브하시겠습니까? 아카이브된 항목은 나중에 복원할 수 있습니다.",
+      "error": "사이클을 아카이브할 수 없습니다. 다시 시도해 주세요."
+    },
+    "transfer_work_items": "작업 항목 이전"
   },
   "active_cycle_analytics": {
     "empty_state": {
