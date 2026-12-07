@@ -141,7 +141,10 @@ export const DisplayFiltersSelection = observer(function DisplayFiltersSelection
               [key]: val,
             })
           }
-          enabledExtraOptions={layoutDisplayFiltersOptions?.extra_options.values}
+          enabledExtraOptions={(layoutDisplayFiltersOptions?.extra_options.values ?? []).filter(
+            // grouping by parent already shows each parent's children, so the hierarchy option doesn't apply
+            (option) => option !== "show_hierarchy" || displayFilters?.group_by !== "parent"
+          )}
         />
       )}
     </>

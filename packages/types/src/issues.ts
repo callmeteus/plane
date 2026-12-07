@@ -126,11 +126,14 @@ export type GroupByColumnTypes =
   | "labels"
   | "assignees"
   | "created_by"
-  | "team_project";
+  | "team_project"
+  | "parent";
 
 export type TGetColumns = {
   isWorkspaceLevel?: boolean;
   projectId?: string;
+  /** Group ids returned by the server, for groupings whose columns come from the data (e.g. parent). */
+  groupIds?: string[];
 };
 
 export interface IGroupByColumn {

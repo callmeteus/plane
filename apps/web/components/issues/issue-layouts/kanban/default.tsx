@@ -120,6 +120,7 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
     includeNone: true,
     isWorkspaceLevel: isWorkspaceLevel(storeType),
     isEpic: isEpic,
+    groupIds: Object.keys(groupedIssueIds ?? {}),
   });
 
   if (!list) return null;

@@ -23,6 +23,7 @@ export type TIssueGroupByOptions =
   | "module"
   | "target_date"
   | "team_project"
+  | "parent"
   | null;
 
 export type TIssueOrderByOptions =
@@ -75,6 +76,7 @@ export type TIssueParams =
   | "target_date"
   | "project"
   | "team_project"
+  | "parent"
   | "group_by"
   | "sub_group_by"
   | "order_by"

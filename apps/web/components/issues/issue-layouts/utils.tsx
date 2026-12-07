@@ -7,7 +7,7 @@
 
 import type { CSSProperties } from "react";
 import { extractInstruction } from "@atlaskit/pragmatic-drag-and-drop-hitbox/tree-item";
-import { clone, isNil, pull, uniq, concat } from "lodash-es";
+import { clone, isNil, pull, uniq, concat, sortBy } from "lodash-es";
 import scrollIntoView from "smooth-scroll-into-view-if-needed";
 import type { FC } from "react";
 import {
@@ -111,6 +111,8 @@ type TGetGroupByColumns = {
   isWorkspaceLevel: boolean;
   isEpic?: boolean;
   projectId?: string;
+  /** Group ids returned by the server, for groupings whose columns come from the data (e.g. parent). */
+  groupIds?: string[];
 };
 
 // NOTE: Type of groupBy is different compared to what's being passed from the components.
@@ -122,6 +124,7 @@ export const getGroupByColumns = ({
   isWorkspaceLevel,
   isEpic = false,
   projectId,
+  groupIds,
 }: TGetGroupByColumns): IGroupByColumn[] | undefined => {
   // If no groupBy is specified and includeNone is true, return "All Issues" group
   if (!groupBy && includeNone) {
@@ -141,7 +144,7 @@ export const getGroupByColumns = ({
   // Map of group by options to their corresponding column getter functions
   const groupByColumnMap: Record<
     GroupByColumnTypes,
-    ({ isWorkspaceLevel, projectId }: TGetColumns) => IGroupByColumn[] | undefined
+    ({ isWorkspaceLevel, projectId, groupIds }: TGetColumns) => IGroupByColumn[] | undefined
   > = {
     project: getProjectColumns,
     cycle: getCycleColumns,
@@ -153,10 +156,11 @@ export const getGroupByColumns = ({
     assignees: getAssigneeColumns,
     created_by: getCreatedByColumns,
     team_project: getTeamProjectColumns,
+    parent: getParentColumns,
   };
 
   // Get and return the columns for the specified group by option
-  return groupByColumnMap[groupBy]?.({ isWorkspaceLevel, projectId });
+  return groupByColumnMap[groupBy]?.({ isWorkspaceLevel, projectId, groupIds });
 };
 
 const getProjectColumns = (): IGroupByColumn[] | undefined => {
@@ -331,6 +335,30 @@ const getAssigneeColumns = ({ isWorkspaceLevel, projectId }: TGetColumns): IGrou
   }
 
   return assigneeColumns;
+};
+
+/** One column per parent the server grouped by (ordered by identifier), then the work items without a parent. */
+const getParentColumns = ({ groupIds }: TGetColumns): IGroupByColumn[] | undefined => {
+  if (!groupIds) return;
+  const { getIssueById } = store.issue.issues;
+  const { getProjectIdentifierById } = store.projectRoot.project;
+  const parentColumns = sortBy(
+    groupIds
+      .filter((groupId) => groupId !== "None")
+      .map((parentId) => {
+        const parent = getIssueById(parentId);
+        const identifier = parent ? `${getProjectIdentifierById(parent.project_id)}-${parent.sequence_id}` : "";
+        return {
+          id: parentId,
+          name: parent ? `${identifier} ${parent.name}` : "Work item",
+          icon: <WorkItemsOutline className="size-3.5 text-tertiary" />,
+          payload: { parent_id: parentId },
+          sequenceId: parent?.sequence_id ?? Number.MAX_SAFE_INTEGER,
+        };
+      }),
+    "sequenceId"
+  ).map(({ sequenceId: _sequenceId, ...column }) => column);
+  return [...parentColumns, { id: "None", name: "None", icon: undefined, payload: {} }];
 };
 
 const getCreatedByColumns = (): IGroupByColumn[] | undefined => {

@@ -94,6 +94,7 @@ export const List = observer(function List(props: IList) {
     includeNone: true,
     isWorkspaceLevel: isWorkspaceLevel(storeType),
     isEpic: isEpic,
+    groupIds: Object.keys(groupedIssueIds ?? {}),
   });
 
   // Enable Auto Scroll for Main Kanban
