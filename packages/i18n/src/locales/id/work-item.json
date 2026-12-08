@@ -489,7 +489,13 @@
       "all_epics": "Semua Epik",
       "cycle_completed_drop_error": "Item kerja tidak dapat dipindahkan ke siklus yang sudah selesai"
     },
-    "toggle_workspace_level_search": "Aktifkan atau nonaktifkan pencarian tingkat ruang kerja"
+    "toggle_workspace_level_search": "Aktifkan atau nonaktifkan pencarian tingkat ruang kerja",
+    "sidebar": {
+      "information": "Informasi",
+      "reporter": "Pelapor"
+    },
+    "created_time_ago": "Dibuat {time}",
+    "completed_time_ago": "Selesai {time}"
   },
   "sub_work_item": {
     "update": {

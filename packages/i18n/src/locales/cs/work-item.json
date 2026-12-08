@@ -489,7 +489,13 @@
       "all_epics": "Všechny epiky",
       "cycle_completed_drop_error": "Položku práce nelze přesunout do dokončených cyklů"
     },
-    "toggle_workspace_level_search": "Přepnout vyhledávání na úrovni pracovního prostoru"
+    "toggle_workspace_level_search": "Přepnout vyhledávání na úrovni pracovního prostoru",
+    "sidebar": {
+      "information": "Informace",
+      "reporter": "Nahlásil"
+    },
+    "created_time_ago": "Vytvořeno {time}",
+    "completed_time_ago": "Dokončeno {time}"
   },
   "sub_work_item": {
     "update": {

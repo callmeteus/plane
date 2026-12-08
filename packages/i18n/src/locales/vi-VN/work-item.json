@@ -489,7 +489,13 @@
       "all_epics": "Tất cả Epic",
       "cycle_completed_drop_error": "Không thể di chuyển mục công việc đến chu kỳ đã hoàn thành"
     },
-    "toggle_workspace_level_search": "Bật/tắt tìm kiếm ở cấp không gian làm việc"
+    "toggle_workspace_level_search": "Bật/tắt tìm kiếm ở cấp không gian làm việc",
+    "sidebar": {
+      "information": "Thông tin",
+      "reporter": "Người báo cáo"
+    },
+    "created_time_ago": "Đã tạo {time}",
+    "completed_time_ago": "Đã hoàn thành {time}"
   },
   "sub_work_item": {
     "update": {

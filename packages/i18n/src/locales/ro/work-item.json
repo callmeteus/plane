@@ -489,7 +489,13 @@
       "all_epics": "Toate Epic-urile",
       "cycle_completed_drop_error": "Elementul de lucru nu poate fi mutat în cicluri finalizate"
     },
-    "toggle_workspace_level_search": "Activați sau dezactivați căutarea la nivelul spațiului de lucru"
+    "toggle_workspace_level_search": "Activați sau dezactivați căutarea la nivelul spațiului de lucru",
+    "sidebar": {
+      "information": "Informații",
+      "reporter": "Raportor"
+    },
+    "created_time_ago": "Creat {time}",
+    "completed_time_ago": "Finalizat {time}"
   },
   "sub_work_item": {
     "update": {

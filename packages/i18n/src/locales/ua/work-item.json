@@ -489,7 +489,13 @@
       "all_epics": "Усі Епіки",
       "cycle_completed_drop_error": "Неможливо перемістити елемент роботи до завершених циклів"
     },
-    "toggle_workspace_level_search": "Перемкнути пошук на рівні робочого простору"
+    "toggle_workspace_level_search": "Перемкнути пошук на рівні робочого простору",
+    "sidebar": {
+      "information": "Інформація",
+      "reporter": "Автор"
+    },
+    "created_time_ago": "Створено {time}",
+    "completed_time_ago": "Завершено {time}"
   },
   "sub_work_item": {
     "update": {
