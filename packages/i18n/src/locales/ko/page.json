@@ -133,7 +133,22 @@
       "text_colors": "텍스트 색상",
       "background_colors": "배경 색상",
       "remove_text_color": "텍스트 색상 제거",
-      "remove_background_color": "배경 색상 제거"
+      "remove_background_color": "배경 색상 제거",
+      "heading": "제목 {level}",
+      "align_left": "왼쪽 정렬",
+      "align_center": "가운데 정렬",
+      "align_right": "오른쪽 정렬",
+      "bold": "굵게",
+      "italic": "기울임꼴",
+      "underline": "밑줄",
+      "strikethrough": "취소선",
+      "bulleted_list": "글머리 기호 목록",
+      "numbered_list": "번호 매기기 목록",
+      "to_do_list": "할 일 목록",
+      "quote": "인용",
+      "code": "코드",
+      "table": "표",
+      "image": "이미지"
     },
     "options": {
       "full_width": "전체 너비",
@@ -149,7 +164,8 @@
       "answering": "AI가 응답하는 중입니다...",
       "tell_ai": "AI에게 할 작업을 입력하세요...",
       "replace_selection": "선택 영역 바꾸기",
-      "pi_is_writing": "Pi가 작성하는 중"
+      "pi_is_writing": "Pi가 작성하는 중",
+      "pi_is_generating_response": "Pi가 응답을 생성하는 중"
     }
   },
   "page_header": {

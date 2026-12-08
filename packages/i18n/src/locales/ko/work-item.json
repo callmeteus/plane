@@ -399,11 +399,11 @@
         "relates_to_removed": "다음과의 관계를 제거함"
       },
       "inbox": {
-        "declined": "인테이크에서 이 작업 항목을 거절했습니다.",
+        "declined": "Intake에서 이 작업 항목을 거절했습니다.",
         "snoozed": "이 작업 항목을 스누즈했습니다.",
-        "accepted": "인테이크에서 이 작업 항목을 수락했습니다.",
-        "declined_duplicate": "중복 작업 항목으로 표시하여 인테이크에서 이 작업 항목을 거절했습니다.",
-        "updated_status": "인테이크 작업 항목 상태를 업데이트했습니다."
+        "accepted": "Intake에서 이 작업 항목을 수락했습니다.",
+        "declined_duplicate": "중복 작업 항목으로 표시하여 Intake에서 이 작업 항목을 거절했습니다.",
+        "updated_status": "Intake 작업 항목 상태를 업데이트했습니다."
       }
     },
     "links": {

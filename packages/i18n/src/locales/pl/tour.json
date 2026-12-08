@@ -94,11 +94,11 @@
     },
     "intake": {
       "step_zero": {
-        "title": "Usprawnij zgłoszenia dzięki przyjmowaniu",
+        "title": "Usprawnij zgłoszenia dzięki Intake",
         "description": "Funkcja dostępna tylko w Plane, która pozwala Gościom tworzyć elementy pracy dla błędów, zgłoszeń lub biletów."
       },
       "step_one": {
-        "title": "Otwarte/zamknięte zgłoszenia przyjmowania",
+        "title": "Otwarte/zamknięte zgłoszenia Intake",
         "description": "Oczekujące zgłoszenia pozostają w karcie Otwarte, a po rozpatrzeniu przez administratora lub członka przechodzą do Zamknięte."
       },
       "step_two": {

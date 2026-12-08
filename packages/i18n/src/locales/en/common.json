@@ -768,7 +768,11 @@
     "delete_label": "Delete label",
     "remove_from_group": "Remove from group",
     "label_could_not_be_deleted": "Label could not be deleted. Please try again.",
-    "delete_label_title": "Delete Label"
+    "delete_label_title": "Delete Label",
+    "items": {
+      "title": "{count, plural, one {Item} other {Items}}",
+      "label": "{count, plural, one {item} other {items}}"
+    }
   },
   "chart": {
     "x_axis": "X-axis",
@@ -964,5 +968,54 @@
       "title": "Looks like Plane didn't start up correctly!",
       "description": "Some services might have failed to start. Please check your container logs to identify and resolve the issue. If you're stuck, reach out to our support team for more help."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "January",
+      "february": "February",
+      "march": "March",
+      "april": "April",
+      "may": "May",
+      "june": "June",
+      "july": "July",
+      "august": "August",
+      "september": "September",
+      "october": "October",
+      "november": "November",
+      "december": "December"
+    },
+    "months_short": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    },
+    "days": {
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday"
+    },
+    "days_short": {
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    },
+    "week_number": "Week {number}"
   }
 }

@@ -8,6 +8,7 @@ import { cloneDeep, uniqBy } from "lodash-es";
 // plane imports
 import type { ChartDataType } from "@plane/types";
 // local imports
+import type { TGanttLabelData } from "../data";
 import { months } from "../data";
 import { getNumberOfDaysBetweenTwoDates, getNumberOfDaysInMonth } from "./helpers";
 import type { IWeekBlock } from "./week-view";
@@ -17,12 +18,7 @@ export interface IMonthBlock {
   today: boolean;
   month: number;
   days: number;
-  monthData: {
-    key: number;
-    shortTitle: string;
-    title: string;
-  };
-  title: string;
+  monthData: TGanttLabelData;
   year: number;
 }
 
@@ -138,6 +134,8 @@ export const getMonthsBetweenTwoDates = (startDate: Date, endDate: Date): IMonth
 
   const currentDate = new Date(startYear, startMonth);
 
+  // `currentDate` advances through `setMonth` at the end of the loop, which the rule cannot see
+  // oxlint-disable-next-line no-unmodified-loop-condition
   while (currentDate <= endDate) {
     const currentYear = currentDate.getFullYear();
     const currentMonth = currentDate.getMonth();
@@ -146,7 +144,6 @@ export const getMonthsBetweenTwoDates = (startDate: Date, endDate: Date): IMonth
       year: currentYear,
       month: currentMonth,
       monthData: months[currentMonth],
-      title: `${months[currentMonth].title} ${currentYear}`,
       days: getNumberOfDaysInMonth(currentMonth, currentYear),
       today: todayMonth === currentMonth && todayYear === currentYear,
     });

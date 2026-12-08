@@ -101,12 +101,12 @@
       "description": "Archivujte stránky, které nejsou na vašem radaru. Přistupte k nim zde, když budete potřebovat."
     },
     "intake_sidebar": {
-      "title": "Zaznamenejte příchozí požadavky",
+      "title": "Zaznamenejte požadavky Intake",
       "description": "Odesílejte nové požadavky k přezkoumání, stanovení priorit a sledování v rámci pracovního postupu vašeho projektu.",
-      "cta_primary": "Vytvořit příchozí požadavek"
+      "cta_primary": "Vytvořit požadavek Intake"
     },
     "intake_main": {
-      "title": "Vyberte příchozí pracovní položku pro zobrazení jejích podrobností"
+      "title": "Vyberte pracovní položku Intake pro zobrazení jejích podrobností"
     },
     "epics": {
       "title": "Přeměňte složité projekty na strukturované epiky.",
@@ -180,7 +180,7 @@
       "title": "Vytvořte moduly pro organizaci své práce a sledování pokroku napříč různými fázemi."
     },
     "analytics_no_intake": {
-      "title": "Nastavte příjem pro správu příchozích požadavků a sledování, jak jsou přijímány a odmítány"
+      "title": "Nastavte Intake pro správu příchozích požadavků a sledování, jak jsou přijímány a odmítány"
     },
     "home_widget_stickies": {
       "title": "Poznamenejte si nápad, zachyťte aha moment nebo zaznamenejte náhlý nápad. Přidejte poznámku a začněte."

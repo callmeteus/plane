@@ -13,7 +13,7 @@ import { Icon } from "@makeplane/propel/components/icon";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { TextButton } from "@makeplane/propel/components/text-button";
 import { WorkspaceAvatar } from "@makeplane/propel/components/workspace-avatar";
-import { ORGANIZATION_SIZE, EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
+import { getOrganizationSizeLabel, ORGANIZATION_SIZE, EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { EditOutline } from "@makeplane/propel/icons";
@@ -239,7 +239,7 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
                     <SelectContent side="bottom" align="end">
                       <SelectList>
                         {ORGANIZATION_SIZE.map((item) => (
-                          <SelectItem key={item} value={item} size="lg" label={item} />
+                          <SelectItem key={item} value={item} size="lg" label={getOrganizationSizeLabel(item, t)} />
                         ))}
                       </SelectList>
                     </SelectContent>

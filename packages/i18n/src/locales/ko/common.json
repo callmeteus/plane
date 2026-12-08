@@ -218,7 +218,7 @@
   "cycles": "주기",
   "modules": "모듈",
   "pages": "페이지",
-  "intake": "접수",
+  "intake": "Intake",
   "renew": "갱신",
   "preview": "미리보기",
   "time_tracking": "시간 추적",
@@ -768,7 +768,11 @@
     "delete_label": "레이블 삭제",
     "remove_from_group": "그룹에서 제거",
     "label_could_not_be_deleted": "레이블을 삭제할 수 없습니다. 다시 시도해 주세요.",
-    "delete_label_title": "레이블 삭제"
+    "delete_label_title": "레이블 삭제",
+    "items": {
+      "title": "{count, plural, one {항목} other {항목}}",
+      "label": "{count, plural, one {항목} other {항목}}"
+    }
   },
   "chart": {
     "x_axis": "X축",
@@ -964,5 +968,54 @@
       "title": "Plane이 올바르게 시작되지 않은 것 같습니다!",
       "description": "일부 서비스가 시작되지 않았을 수 있습니다. 컨테이너 로그를 확인하여 문제를 찾아 해결하세요. 문제가 계속되면 지원팀에 문의하세요."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "1월",
+      "february": "2월",
+      "march": "3월",
+      "april": "4월",
+      "may": "5월",
+      "june": "6월",
+      "july": "7월",
+      "august": "8월",
+      "september": "9월",
+      "october": "10월",
+      "november": "11월",
+      "december": "12월"
+    },
+    "months_short": {
+      "jan": "1월",
+      "feb": "2월",
+      "mar": "3월",
+      "apr": "4월",
+      "may": "5월",
+      "jun": "6월",
+      "jul": "7월",
+      "aug": "8월",
+      "sep": "9월",
+      "oct": "10월",
+      "nov": "11월",
+      "dec": "12월"
+    },
+    "days": {
+      "sunday": "일요일",
+      "monday": "월요일",
+      "tuesday": "화요일",
+      "wednesday": "수요일",
+      "thursday": "목요일",
+      "friday": "금요일",
+      "saturday": "토요일"
+    },
+    "days_short": {
+      "sun": "일",
+      "mon": "월",
+      "tue": "화",
+      "wed": "수",
+      "thu": "목",
+      "fri": "금",
+      "sat": "토"
+    },
+    "week_number": "{number}주"
   }
 }

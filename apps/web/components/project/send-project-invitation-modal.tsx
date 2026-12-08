@@ -169,8 +169,7 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
     // Update the role to the workspace role when member ID changes
     const workspaceMemberDetails = getWorkspaceMemberDetails(memberId);
     const workspaceRole = workspaceMemberDetails?.role ?? 5;
-    const newValue = ROLE[workspaceRole].toUpperCase();
-    setValue(`members.${index}.role`, EUserPermissions[newValue as keyof typeof EUserPermissions]);
+    setValue(`members.${index}.role`, workspaceRole as EUserPermissions);
   };
 
   return (
@@ -244,7 +243,7 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                                     tooltip={{ emptyContent: t("project.invite.select_role") }}
                                   >
                                     <span className="min-w-0 grow truncate text-left capitalize">
-                                      {value ? ROLE[value] : t("project.invite.select_role")}
+                                      {value ? t(ROLE[value]) : t("project.invite.select_role")}
                                     </span>
                                   </Select.Trigger>
                                 </Select>

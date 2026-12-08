@@ -101,9 +101,9 @@
       "description": "Archiwizuj strony, które nie są na Twoim radarze. Uzyskaj do nich dostęp tutaj, gdy będzie to potrzebne."
     },
     "intake_sidebar": {
-      "title": "Rejestruj zgłoszenia przyjmowane",
+      "title": "Rejestruj zgłoszenia Intake",
       "description": "Przesyłaj nowe zgłoszenia do przeglądu, ustalania priorytetów i śledzenia w ramach przepływu pracy Twojego projektu.",
-      "cta_primary": "Utwórz zgłoszenie przyjmowane"
+      "cta_primary": "Utwórz zgłoszenie Intake"
     },
     "intake_main": {
       "title": "Wybierz element roboczy Intake, aby wyświetlić jego szczegóły"
@@ -180,7 +180,7 @@
       "title": "Utwórz moduły, aby organizować swoją pracę i śledzić postępy przez różne fazy."
     },
     "analytics_no_intake": {
-      "title": "Skonfiguruj przyjmowanie, aby zarządzać przychodzącymi zgłoszeniami i śledzić, jak są akceptowane i odrzucane"
+      "title": "Skonfiguruj Intake, aby zarządzać przychodzącymi zgłoszeniami i śledzić, jak są akceptowane i odrzucane"
     },
     "home_widget_stickies": {
       "title": "Zapisz pomysł, uchwć moment olśnienia lub nagraj falę mózgową. Dodaj notatkę, aby rozpocząć."

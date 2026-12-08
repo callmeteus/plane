@@ -218,7 +218,7 @@
   "cycles": "Siklus",
   "modules": "Modul",
   "pages": "Halaman",
-  "intake": "Penerimaan",
+  "intake": "Intake",
   "renew": "Perpanjang",
   "preview": "Pratinjau",
   "time_tracking": "Pelacakan waktu",
@@ -768,7 +768,11 @@
     "delete_label": "Hapus label",
     "remove_from_group": "Hapus dari grup",
     "label_could_not_be_deleted": "Label tidak dapat dihapus. Silakan coba lagi.",
-    "delete_label_title": "Hapus label"
+    "delete_label_title": "Hapus label",
+    "items": {
+      "title": "{count, plural, one {Item} other {Item}}",
+      "label": "{count, plural, one {item} other {item}}"
+    }
   },
   "chart": {
     "x_axis": "Sumbu-X",
@@ -964,5 +968,54 @@
       "title": "Sepertinya Plane tidak berjalan dengan benar!",
       "description": "Beberapa layanan mungkin gagal dimulai. Silakan periksa log container Anda untuk menemukan dan mengatasi masalahnya. Jika masih kesulitan, hubungi tim dukungan kami."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "Januari",
+      "february": "Februari",
+      "march": "Maret",
+      "april": "April",
+      "may": "Mei",
+      "june": "Juni",
+      "july": "Juli",
+      "august": "Agustus",
+      "september": "September",
+      "october": "Oktober",
+      "november": "November",
+      "december": "Desember"
+    },
+    "months_short": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "Mei",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Agu",
+      "sep": "Sep",
+      "oct": "Okt",
+      "nov": "Nov",
+      "dec": "Des"
+    },
+    "days": {
+      "sunday": "Minggu",
+      "monday": "Senin",
+      "tuesday": "Selasa",
+      "wednesday": "Rabu",
+      "thursday": "Kamis",
+      "friday": "Jumat",
+      "saturday": "Sabtu"
+    },
+    "days_short": {
+      "sun": "Min",
+      "mon": "Sen",
+      "tue": "Sel",
+      "wed": "Rab",
+      "thu": "Kam",
+      "fri": "Jum",
+      "sat": "Sab"
+    },
+    "week_number": "Minggu {number}"
   }
 }

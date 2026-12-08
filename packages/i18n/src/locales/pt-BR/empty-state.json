@@ -101,12 +101,12 @@
       "description": "Arquive páginas que não estão no seu radar. Acesse-as aqui quando necessário."
     },
     "intake_sidebar": {
-      "title": "Registrar solicitações de Entrada",
+      "title": "Registrar solicitações de Intake",
       "description": "Envie novas solicitações para serem revisadas, priorizadas e rastreadas dentro do fluxo de trabalho do seu projeto.",
-      "cta_primary": "Criar solicitação de Entrada"
+      "cta_primary": "Criar solicitação de Intake"
     },
     "intake_main": {
-      "title": "Selecione um item de trabalho de Entrada para ver seus detalhes"
+      "title": "Selecione um item de trabalho de Intake para ver seus detalhes"
     },
     "epics": {
       "title": "Transforme projetos complexos em épicos estruturados.",
@@ -180,7 +180,7 @@
       "title": "Crie módulos para organizar seu trabalho e acompanhar o progresso em diferentes estágios."
     },
     "analytics_no_intake": {
-      "title": "Configure a entrada para gerenciar solicitações recebidas e rastrear como elas são aceitas e rejeitadas"
+      "title": "Configure o Intake para gerenciar solicitações recebidas e rastrear como elas são aceitas e rejeitadas"
     },
     "home_widget_stickies": {
       "title": "Anote uma ideia, capture um momento de inspiração ou registre um lampejo. Adicione um adesivo para começar."

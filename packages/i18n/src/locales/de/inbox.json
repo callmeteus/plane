@@ -62,10 +62,10 @@
       "updated_at": "Aktualisiert am",
       "id": "ID"
     },
-    "label": "Eingang",
-    "page_label": "{workspace} - Eingang",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Angenommenes Arbeitselement erstellen"
+      "title": "Intake-Arbeitselement erstellen"
     },
     "tabs": {
       "open": "Offen",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "Keine passenden Arbeitselemente",
-        "description": "Kein Element passt zum Eingang-Filter. Erstellen Sie ein neues."
+        "description": "Kein Element passt zum Filter im Intake. Erstellen Sie ein neues."
       },
       "detail": {
         "title": "Wählen Sie ein Arbeitselement, um Details anzuzeigen."

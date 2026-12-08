@@ -133,7 +133,22 @@
       "text_colors": "文字色",
       "background_colors": "背景色",
       "remove_text_color": "文字色を削除",
-      "remove_background_color": "背景色を削除"
+      "remove_background_color": "背景色を削除",
+      "heading": "見出し{level}",
+      "align_left": "左揃え",
+      "align_center": "中央揃え",
+      "align_right": "右揃え",
+      "bold": "太字",
+      "italic": "斜体",
+      "underline": "下線",
+      "strikethrough": "取り消し線",
+      "bulleted_list": "箇条書きリスト",
+      "numbered_list": "番号付きリスト",
+      "to_do_list": "ToDoリスト",
+      "quote": "引用",
+      "code": "コード",
+      "table": "表",
+      "image": "画像"
     },
     "options": {
       "full_width": "全幅",
@@ -149,7 +164,8 @@
       "answering": "AI が回答しています...",
       "tell_ai": "AI に実行してほしいことを入力...",
       "replace_selection": "選択範囲を置き換え",
-      "pi_is_writing": "Pi が執筆中"
+      "pi_is_writing": "Pi が執筆中",
+      "pi_is_generating_response": "Pi が応答を生成中"
     }
   },
   "page_header": {

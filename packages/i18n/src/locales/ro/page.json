@@ -133,7 +133,22 @@
       "text_colors": "Culori text",
       "background_colors": "Culori de fundal",
       "remove_text_color": "Elimină culoarea textului",
-      "remove_background_color": "Elimină culoarea de fundal"
+      "remove_background_color": "Elimină culoarea de fundal",
+      "heading": "Titlu {level}",
+      "align_left": "Aliniere la stânga",
+      "align_center": "Aliniere la centru",
+      "align_right": "Aliniere la dreapta",
+      "bold": "Îngroșat",
+      "italic": "Cursiv",
+      "underline": "Subliniat",
+      "strikethrough": "Tăiat",
+      "bulleted_list": "Listă cu marcatori",
+      "numbered_list": "Listă numerotată",
+      "to_do_list": "Listă de sarcini",
+      "quote": "Citat",
+      "code": "Cod",
+      "table": "Tabel",
+      "image": "Imagine"
     },
     "options": {
       "full_width": "Lățime completă",
@@ -149,7 +164,8 @@
       "answering": "AI răspunde...",
       "tell_ai": "Spuneți AI-ului ce trebuie să facă...",
       "replace_selection": "Înlocuiește selecția",
-      "pi_is_writing": "Pi scrie"
+      "pi_is_writing": "Pi scrie",
+      "pi_is_generating_response": "Pi generează un răspuns"
     }
   },
   "page_header": {

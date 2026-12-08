@@ -229,8 +229,11 @@
         "success_message": "Ước lượng đã được gỡ khỏi dự án của bạn.",
         "error_message": "Không thể xóa ước lượng. Vui lòng thử lại.",
         "title": "Xóa hệ thống ước lượng",
-        "button": "Xóa ước lượng"
-      }
+        "button": "Xóa ước lượng",
+        "error_title": "Xóa ước tính thất bại"
+      },
+      "archived_description": "Ước tính đã có thay đổi. Đây là các ước tính từ phiên bản cũ của bạn và hiện không còn được sử dụng. Tìm hiểu thêm về chúng tại",
+      "archived_docs_link": "đây."
     },
     "automations": {
       "label": "Tự động hóa",
@@ -408,18 +411,18 @@
         "toggle_description": "Thành viên dự án sẽ có thể tạo và chỉnh sửa trang."
       },
       "intake": {
-        "intake_responsibility": "Trách nhiệm tiếp nhận",
-        "intake_sources": "Nguồn tiếp nhận",
-        "title": "Tiếp nhận",
-        "short_title": "Tiếp nhận",
+        "intake_responsibility": "Trách nhiệm Intake",
+        "intake_sources": "Nguồn Intake",
+        "title": "Intake",
+        "short_title": "Intake",
         "description": "Cho phép những người không phải thành viên chia sẻ lỗi, phản hồi và đề xuất; mà không làm gián đoạn quy trình làm việc của bạn.",
-        "toggle_title": "Bật tiếp nhận",
-        "toggle_description": "Cho phép thành viên dự án tạo yêu cầu tiếp nhận trong ứng dụng.",
+        "toggle_title": "Bật Intake",
+        "toggle_description": "Cho phép thành viên dự án tạo yêu cầu Intake trong ứng dụng.",
         "toggle_tooltip_on": "Yêu cầu Quản trị viên Dự án bật tính năng này.",
         "toggle_tooltip_off": "Yêu cầu Quản trị viên Dự án tắt tính năng này.",
         "notify_assignee": {
           "title": "Thông báo người được chỉ định",
-          "description": "Đối với yêu cầu tiếp nhận mới, người được chỉ định mặc định sẽ được cảnh báo qua thông báo"
+          "description": "Đối với yêu cầu Intake mới, người được chỉ định mặc định sẽ được cảnh báo qua thông báo"
         },
         "in_app": {
           "title": "Trong ứng dụng",
@@ -446,10 +449,10 @@
           "select_properties": "Chọn thuộc tính",
           "search_placeholder": "Tìm thuộc tính",
           "toasts": {
-            "success_create": "Đã tạo biểu mẫu tiếp nhận thành công",
-            "success_update": "Đã cập nhật biểu mẫu tiếp nhận thành công",
-            "error_create": "Không thể tạo biểu mẫu tiếp nhận",
-            "error_update": "Không thể cập nhật biểu mẫu tiếp nhận"
+            "success_create": "Đã tạo biểu mẫu Intake thành công",
+            "success_update": "Đã cập nhật biểu mẫu Intake thành công",
+            "error_create": "Không thể tạo biểu mẫu Intake",
+            "error_update": "Không thể cập nhật biểu mẫu Intake"
           }
         },
         "toasts": {

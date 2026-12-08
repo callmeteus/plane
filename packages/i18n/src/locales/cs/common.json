@@ -218,7 +218,7 @@
   "cycles": "Cykly",
   "modules": "Moduly",
   "pages": "Stránky",
-  "intake": "Příjem",
+  "intake": "Intake",
   "renew": "Obnovit",
   "preview": "Náhled",
   "time_tracking": "Sledování času",
@@ -768,7 +768,11 @@
     "delete_label": "Smazat štítek",
     "remove_from_group": "Odebrat ze skupiny",
     "label_could_not_be_deleted": "Štítek nelze smazat. Zkuste to prosím znovu.",
-    "delete_label_title": "Smazat štítek"
+    "delete_label_title": "Smazat štítek",
+    "items": {
+      "title": "{count, plural, one {Položka} few {Položky} many {Položky} other {Položek}}",
+      "label": "{count, plural, one {položka} few {položky} many {položky} other {položek}}"
+    }
   },
   "chart": {
     "x_axis": "Osa X",
@@ -964,5 +968,54 @@
       "title": "Vypadá to, že se Plane nespustil správně!",
       "description": "Některé služby se možná nespustily. Zkontrolujte logy kontejnerů a najděte a vyřešte problém. Pokud si nevíte rady, obraťte se na náš tým podpory."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "leden",
+      "february": "únor",
+      "march": "březen",
+      "april": "duben",
+      "may": "květen",
+      "june": "červen",
+      "july": "červenec",
+      "august": "srpen",
+      "september": "září",
+      "october": "říjen",
+      "november": "listopad",
+      "december": "prosinec"
+    },
+    "months_short": {
+      "jan": "led",
+      "feb": "úno",
+      "mar": "bře",
+      "apr": "dub",
+      "may": "kvě",
+      "jun": "čvn",
+      "jul": "čvc",
+      "aug": "srp",
+      "sep": "zář",
+      "oct": "říj",
+      "nov": "lis",
+      "dec": "pro"
+    },
+    "days": {
+      "sunday": "neděle",
+      "monday": "pondělí",
+      "tuesday": "úterý",
+      "wednesday": "středa",
+      "thursday": "čtvrtek",
+      "friday": "pátek",
+      "saturday": "sobota"
+    },
+    "days_short": {
+      "sun": "ne",
+      "mon": "po",
+      "tue": "út",
+      "wed": "st",
+      "thu": "čt",
+      "fri": "pá",
+      "sat": "so"
+    },
+    "week_number": "Týden {number}"
   }
 }

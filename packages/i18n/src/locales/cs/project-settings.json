@@ -229,8 +229,11 @@
         "success_message": "Odhad byl odebrán z vašeho projektu.",
         "error_message": "Odhad nelze smazat. Zkuste to prosím znovu.",
         "title": "Smazat systém odhadů",
-        "button": "Smazat odhad"
-      }
+        "button": "Smazat odhad",
+        "error_title": "Smazání odhadu se nezdařilo"
+      },
+      "archived_description": "Odhady prošly změnou. Jde o odhady z vašich starších verzí, které se již nepoužívají. Více o nich si přečtěte",
+      "archived_docs_link": "zde."
     },
     "automations": {
       "label": "Automatizace",
@@ -408,18 +411,18 @@
         "toggle_description": "Členové projektu budou moci vytvářet a upravovat stránky."
       },
       "intake": {
-        "intake_responsibility": "Odpovědnost za příjem",
-        "intake_sources": "Zdroje příjmu",
-        "title": "Příjem",
-        "short_title": "Příjem",
+        "intake_responsibility": "Odpovědnost za Intake",
+        "intake_sources": "Zdroje Intake",
+        "title": "Intake",
+        "short_title": "Intake",
         "description": "Umožněte nečlenům sdílet chyby, zpětnou vazbu a návrhy; bez narušení vašeho pracovního postupu.",
-        "toggle_title": "Povolit příjem",
-        "toggle_description": "Povolit členům projektu vytvářet žádosti o příjem v aplikaci.",
+        "toggle_title": "Povolit Intake",
+        "toggle_description": "Povolit členům projektu vytvářet žádosti Intake v aplikaci.",
         "toggle_tooltip_on": "Požádejte správce projektu, aby to zapnul.",
         "toggle_tooltip_off": "Požádejte správce projektu, aby to vypnul.",
         "notify_assignee": {
           "title": "Upozornit přiřazené",
-          "description": "Pro novou žádost o příjem budou výchozí přiřazení upozorněni prostřednictvím oznámení"
+          "description": "Pro novou žádost Intake budou výchozí přiřazení upozorněni prostřednictvím oznámení"
         },
         "in_app": {
           "title": "V aplikaci",
@@ -446,10 +449,10 @@
           "select_properties": "Vybrat vlastnosti",
           "search_placeholder": "Hledat vlastnosti",
           "toasts": {
-            "success_create": "Formulář příjmu byl úspěšně vytvořen",
-            "success_update": "Formulář příjmu byl úspěšně aktualizován",
-            "error_create": "Nepodařilo se vytvořit formulář příjmu",
-            "error_update": "Nepodařilo se aktualizovat formulář příjmu"
+            "success_create": "Formulář Intake byl úspěšně vytvořen",
+            "success_update": "Formulář Intake byl úspěšně aktualizován",
+            "error_create": "Nepodařilo se vytvořit formulář Intake",
+            "error_update": "Nepodařilo se aktualizovat formulář Intake"
           }
         },
         "toasts": {

@@ -218,7 +218,7 @@
   "cycles": "Döngüler",
   "modules": "Modüller",
   "pages": "Sayfalar",
-  "intake": "Talep",
+  "intake": "Intake",
   "renew": "Yenile",
   "preview": "Önizleme",
   "time_tracking": "Zaman Takibi",
@@ -768,7 +768,11 @@
     "delete_label": "Etiketi sil",
     "remove_from_group": "Gruptan kaldır",
     "label_could_not_be_deleted": "Etiket silinemedi. Lütfen tekrar deneyin.",
-    "delete_label_title": "Etiketi sil"
+    "delete_label_title": "Etiketi sil",
+    "items": {
+      "title": "{count, plural, one {Öğe} other {Öğe}}",
+      "label": "{count, plural, one {öğe} other {öğe}}"
+    }
   },
   "chart": {
     "x_axis": "X ekseni",
@@ -964,5 +968,54 @@
       "title": "Plane düzgün şekilde başlatılmamış gibi görünüyor!",
       "description": "Bazı hizmetler başlatılamamış olabilir. Sorunu bulmak ve çözmek için lütfen kapsayıcı günlüklerini kontrol edin. Hâlâ sorun yaşıyorsanız daha fazla yardım için destek ekibimizle iletişime geçin."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "Ocak",
+      "february": "Şubat",
+      "march": "Mart",
+      "april": "Nisan",
+      "may": "Mayıs",
+      "june": "Haziran",
+      "july": "Temmuz",
+      "august": "Ağustos",
+      "september": "Eylül",
+      "october": "Ekim",
+      "november": "Kasım",
+      "december": "Aralık"
+    },
+    "months_short": {
+      "jan": "Oca",
+      "feb": "Şub",
+      "mar": "Mar",
+      "apr": "Nis",
+      "may": "May",
+      "jun": "Haz",
+      "jul": "Tem",
+      "aug": "Ağu",
+      "sep": "Eyl",
+      "oct": "Eki",
+      "nov": "Kas",
+      "dec": "Ara"
+    },
+    "days": {
+      "sunday": "Pazar",
+      "monday": "Pazartesi",
+      "tuesday": "Salı",
+      "wednesday": "Çarşamba",
+      "thursday": "Perşembe",
+      "friday": "Cuma",
+      "saturday": "Cumartesi"
+    },
+    "days_short": {
+      "sun": "Paz",
+      "mon": "Pzt",
+      "tue": "Sal",
+      "wed": "Çar",
+      "thu": "Per",
+      "fri": "Cum",
+      "sat": "Cmt"
+    },
+    "week_number": "Hafta {number}"
   }
 }

@@ -10,7 +10,7 @@ import { Controller, useForm } from "react-hook-form";
 // constants
 import { Field } from "@makeplane/propel/components/field";
 import { Input, InputGroup } from "@makeplane/propel/components/input";
-import { ORGANIZATION_SIZE, RESTRICTED_URLS } from "@plane/constants";
+import { getOrganizationSizeLabel, ORGANIZATION_SIZE, RESTRICTED_URLS } from "@plane/constants";
 // types
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/elements/button";
@@ -250,7 +250,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
                   onChange={onChange}
                   getValues={() => ORGANIZATION_SIZE}
                   getOptionValue={(item) => item}
-                  getOptionLabel={(item) => item}
+                  getOptionLabel={(item) => getOrganizationSizeLabel(item, t)}
                   showSearch={false}
                   pinSelected={false}
                   placeholder={t("workspace_creation.form.organization_size.placeholder")}
@@ -258,7 +258,9 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
                   <Select.Trigger<string> id="organization_size" variant="select-xl">
                     {(selected) => (
                       <span className="grow truncate text-left">
-                        {selected[0] ?? (
+                        {selected[0] ? (
+                          getOrganizationSizeLabel(selected[0], t)
+                        ) : (
                           <span className="text-placeholder">
                             {t("workspace_creation.form.organization_size.placeholder")}
                           </span>

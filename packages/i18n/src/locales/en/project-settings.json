@@ -229,8 +229,11 @@
         "success_message": "Estimate has been removed from your project.",
         "error_message": "We were unable to delete the estimate, please try again.",
         "title": "Delete Estimate System",
-        "button": "Delete Estimate"
-      }
+        "button": "Delete Estimate",
+        "error_title": "Estimate deletion failed"
+      },
+      "archived_description": "Estimates have gone through a change, these are the estimates you had in your older versions which were not in use. Read more about them",
+      "archived_docs_link": "here."
     },
     "automations": {
       "label": "Automations",

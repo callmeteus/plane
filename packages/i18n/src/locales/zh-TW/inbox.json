@@ -62,10 +62,10 @@
       "updated_at": "更新時間",
       "id": "ID"
     },
-    "label": "進件",
-    "page_label": "{workspace} - 進件",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "建立進件工作事項"
+      "title": "建立 Intake 工作事項"
     },
     "tabs": {
       "open": "開啟",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "沒有符合的工作事項",
-        "description": "沒有工作事項符合進件中套用的篩選條件。建立新工作事項。"
+        "description": "沒有工作事項符合 Intake 中套用的篩選條件。建立新工作事項。"
       },
       "detail": {
         "title": "選擇工作事項以檢視其詳細資訊。"

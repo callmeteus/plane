@@ -62,10 +62,10 @@
       "updated_at": "Aggiornato il",
       "id": "ID"
     },
-    "label": "Accoglienza",
-    "page_label": "{workspace} - Accoglienza",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Crea elemento di lavoro per l'accoglienza"
+      "title": "Crea elemento di lavoro per Intake"
     },
     "tabs": {
       "open": "Aperto",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "Nessun elemento di lavoro corrispondente",
-        "description": "Nessun elemento di lavoro corrisponde al filtro applicato in accoglienza. Crea un nuovo elemento di lavoro."
+        "description": "Nessun elemento di lavoro corrisponde al filtro applicato in Intake. Crea un nuovo elemento di lavoro."
       },
       "detail": {
         "title": "Seleziona un elemento di lavoro per visualizzarne i dettagli."

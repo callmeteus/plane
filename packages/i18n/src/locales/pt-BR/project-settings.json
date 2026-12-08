@@ -229,8 +229,11 @@
         "success_message": "A estimativa foi removida do seu projeto.",
         "error_message": "Não foi possível excluir a estimativa. Tente novamente.",
         "title": "Excluir sistema de estimativas",
-        "button": "Excluir estimativa"
-      }
+        "button": "Excluir estimativa",
+        "error_title": "Falha ao excluir estimativa"
+      },
+      "archived_description": "As estimativas passaram por uma mudança. Estas são as estimativas das suas versões anteriores que não estão em uso. Leia mais sobre elas",
+      "archived_docs_link": "aqui."
     },
     "automations": {
       "label": "Automações",
@@ -408,18 +411,18 @@
         "toggle_description": "Os membros do projeto poderão criar e editar páginas."
       },
       "intake": {
-        "intake_responsibility": "Responsabilidade de recebimento",
-        "intake_sources": "Fontes de recebimento",
-        "title": "Recepção",
-        "short_title": "Recepção",
+        "intake_responsibility": "Responsabilidade de Intake",
+        "intake_sources": "Fontes de Intake",
+        "title": "Intake",
+        "short_title": "Intake",
         "description": "Permita que não membros compartilhem bugs, feedback e sugestões; sem interromper seu fluxo de trabalho.",
-        "toggle_title": "Ativar recepção",
-        "toggle_description": "Permitir que membros do projeto criem solicitações de recepção no aplicativo.",
+        "toggle_title": "Ativar Intake",
+        "toggle_description": "Permitir que membros do projeto criem solicitações de Intake no aplicativo.",
         "toggle_tooltip_on": "Peça ao administrador do projeto para ativar.",
         "toggle_tooltip_off": "Peça ao administrador do projeto para desativar.",
         "notify_assignee": {
           "title": "Notificar responsáveis",
-          "description": "Para uma nova solicitação de recebimento, os responsáveis padrão serão alertados via notificações"
+          "description": "Para uma nova solicitação de Intake, os responsáveis padrão serão alertados via notificações"
         },
         "in_app": {
           "title": "No aplicativo",
@@ -446,10 +449,10 @@
           "select_properties": "Selecionar propriedades",
           "search_placeholder": "Pesquisar propriedades",
           "toasts": {
-            "success_create": "Formulário de recebimento criado com sucesso",
-            "success_update": "Formulário de recebimento atualizado com sucesso",
-            "error_create": "Falha ao criar formulário de recebimento",
-            "error_update": "Falha ao atualizar formulário de recebimento"
+            "success_create": "Formulário de Intake criado com sucesso",
+            "success_update": "Formulário de Intake atualizado com sucesso",
+            "error_create": "Falha ao criar formulário de Intake",
+            "error_update": "Falha ao atualizar formulário de Intake"
           }
         },
         "toasts": {

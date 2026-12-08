@@ -62,10 +62,10 @@
       "updated_at": "Дата обновления",
       "id": "ID"
     },
-    "label": "Входящие",
-    "page_label": "{workspace} - Входящие",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Создать входящий рабочий элемент"
+      "title": "Создать рабочий элемент Intake"
     },
     "tabs": {
       "open": "Открытые",

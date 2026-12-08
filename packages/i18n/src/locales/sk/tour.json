@@ -94,11 +94,11 @@
     },
     "intake": {
       "step_zero": {
-        "title": "Zjednodušte žiadosti s príjmom",
+        "title": "Zjednodušte žiadosti s Intake",
         "description": "Funkcia exkluzívne pre Plane, ktorá umožňuje Hostiam vytvárať pracovné položky pre chyby, žiadosti alebo tikety."
       },
       "step_one": {
-        "title": "Otvorené/zatvorené žiadosti o príjem",
+        "title": "Otvorené/zatvorené žiadosti Intake",
         "description": "Čakajúce žiadosti zostávajú na karte Otvorené a po vybavení správcom alebo členom sa presunú do Zatvorené."
       },
       "step_two": {

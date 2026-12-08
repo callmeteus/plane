@@ -26,6 +26,7 @@ type ChartViewRootProps = {
   border: boolean;
   title: string;
   loaderTitle: string;
+  formatCount?: (count: number) => string;
   blockIds: string[];
   blockUpdateHandler: (block: any, payload: IBlockUpdateData) => void;
   blockToRender: (data: any) => React.ReactNode;
@@ -53,6 +54,13 @@ const timelineViewHelpers = {
   quarter: quarterView,
 };
 
+const updateCurrentLeftScrollPosition = (width: number) => {
+  const scrollContainer = document.querySelector("#gantt-container") as HTMLDivElement;
+  if (!scrollContainer) return;
+
+  scrollContainer.scrollLeft = width + scrollContainer?.scrollLeft;
+};
+
 export const ChartViewRoot = observer(function ChartViewRoot(props: ChartViewRootProps) {
   const {
     border,
@@ -60,6 +68,7 @@ export const ChartViewRoot = observer(function ChartViewRoot(props: ChartViewRoo
     blockIds,
     loadMoreBlocks,
     loaderTitle,
+    formatCount,
     blockUpdateHandler,
     sidebarToRender,
     blockToRender,
@@ -171,13 +180,6 @@ export const ChartViewRoot = observer(function ChartViewRoot(props: ChartViewRoo
     setItemsContainerWidth(width + scrollContainer?.scrollLeft);
   };
 
-  const updateCurrentLeftScrollPosition = (width: number) => {
-    const scrollContainer = document.querySelector("#gantt-container") as HTMLDivElement;
-    if (!scrollContainer) return;
-
-    scrollContainer.scrollLeft = width + scrollContainer?.scrollLeft;
-  };
-
   const handleScrollToCurrentSelectedDate = (currentState: ChartDataType, date: Date) => {
     const scrollContainer = document.querySelector("#gantt-container") as HTMLDivElement;
     if (!scrollContainer) return;
@@ -211,6 +213,7 @@ export const ChartViewRoot = observer(function ChartViewRoot(props: ChartViewRoo
         handleChartView={(key) => updateCurrentViewRenderPayload(null, key)}
         handleToday={handleToday}
         loaderTitle={loaderTitle}
+        formatCount={formatCount}
         showToday={showToday}
       />
       <GanttChartMainContent

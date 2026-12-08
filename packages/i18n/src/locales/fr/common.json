@@ -768,7 +768,11 @@
     "delete_label": "Supprimer l'étiquette",
     "remove_from_group": "Retirer du groupe",
     "label_could_not_be_deleted": "L'étiquette n'a pas pu être supprimée. Veuillez réessayer.",
-    "delete_label_title": "Supprimer l'étiquette"
+    "delete_label_title": "Supprimer l'étiquette",
+    "items": {
+      "title": "{count, plural, one {Élément} many {Éléments} other {Éléments}}",
+      "label": "{count, plural, one {élément} many {éléments} other {éléments}}"
+    }
   },
   "chart": {
     "x_axis": "Axe X",
@@ -964,5 +968,54 @@
       "title": "Il semble que Plane ne se soit pas lancé correctement !",
       "description": "Certains services n’ont peut-être pas pu démarrer. Consultez les journaux de vos conteneurs pour identifier et résoudre le problème. Si vous êtes bloqué, contactez notre équipe d’assistance pour obtenir de l’aide."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "janvier",
+      "february": "février",
+      "march": "mars",
+      "april": "avril",
+      "may": "mai",
+      "june": "juin",
+      "july": "juillet",
+      "august": "août",
+      "september": "septembre",
+      "october": "octobre",
+      "november": "novembre",
+      "december": "décembre"
+    },
+    "months_short": {
+      "jan": "janv.",
+      "feb": "févr.",
+      "mar": "mars",
+      "apr": "avr.",
+      "may": "mai",
+      "jun": "juin",
+      "jul": "juil.",
+      "aug": "août",
+      "sep": "sept.",
+      "oct": "oct.",
+      "nov": "nov.",
+      "dec": "déc."
+    },
+    "days": {
+      "sunday": "dimanche",
+      "monday": "lundi",
+      "tuesday": "mardi",
+      "wednesday": "mercredi",
+      "thursday": "jeudi",
+      "friday": "vendredi",
+      "saturday": "samedi"
+    },
+    "days_short": {
+      "sun": "dim.",
+      "mon": "lun.",
+      "tue": "mar.",
+      "wed": "mer.",
+      "thu": "jeu.",
+      "fri": "ven.",
+      "sat": "sam."
+    },
+    "week_number": "Semaine {number}"
   }
 }

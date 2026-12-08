@@ -133,7 +133,22 @@
       "text_colors": "Metin renkleri",
       "background_colors": "Arka plan renkleri",
       "remove_text_color": "Metin rengini kaldır",
-      "remove_background_color": "Arka plan rengini kaldır"
+      "remove_background_color": "Arka plan rengini kaldır",
+      "heading": "Başlık {level}",
+      "align_left": "Sola hizala",
+      "align_center": "Ortala",
+      "align_right": "Sağa hizala",
+      "bold": "Kalın",
+      "italic": "İtalik",
+      "underline": "Altı çizili",
+      "strikethrough": "Üstü çizili",
+      "bulleted_list": "Madde işaretli liste",
+      "numbered_list": "Numaralı liste",
+      "to_do_list": "Yapılacaklar listesi",
+      "quote": "Alıntı",
+      "code": "Kod",
+      "table": "Tablo",
+      "image": "Görsel"
     },
     "options": {
       "full_width": "Tam genişlik",
@@ -149,7 +164,8 @@
       "answering": "AI yanıt veriyor...",
       "tell_ai": "AI'ya ne yapması gerektiğini yazın...",
       "replace_selection": "Seçimi değiştir",
-      "pi_is_writing": "Pi yazıyor"
+      "pi_is_writing": "Pi yazıyor",
+      "pi_is_generating_response": "Pi yanıt oluşturuyor"
     }
   },
   "page_header": {

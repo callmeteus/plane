@@ -94,11 +94,11 @@
     },
     "intake": {
       "step_zero": {
-        "title": "Simplifică cererile cu admitere",
+        "title": "Simplifică cererile cu Intake",
         "description": "O funcție exclusivă Plane care permite Oaspeților să creeze elemente de lucru pentru erori, cereri sau tichete."
       },
       "step_one": {
-        "title": "Cereri de admitere deschise/închise",
+        "title": "Cereri Intake deschise/închise",
         "description": "Cererile în așteptare rămân în fila Deschise, iar odată ce sunt abordate de un administrator sau membru, se mută la Închise."
       },
       "step_two": {

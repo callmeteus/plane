@@ -300,8 +300,8 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "Príjem nie je povolený",
-        "description": "Aktivujte príjem v nastaveniach projektu pre správu požiadaviek.",
+        "title": "Intake nie je povolený",
+        "description": "Aktivujte Intake v nastaveniach projektu pre správu požiadaviek.",
         "primary_button": {
           "text": "Spravovať funkcie"
         }

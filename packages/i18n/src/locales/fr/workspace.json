@@ -14,7 +14,8 @@
       },
       "organization_size": {
         "label": "Combien de personnes utiliseront cet espace de travail ?",
-        "placeholder": "Sélectionnez une plage"
+        "placeholder": "Sélectionnez une plage",
+        "just_myself": "Moi uniquement"
       }
     },
     "errors": {
@@ -142,14 +143,14 @@
       },
       "intake_trends": {
         "title": "Pas encore de données",
-        "description": "Les analyses des tendances d'entrée apparaîtront ici. Ajoutez des éléments de travail à l'entrée pour commencer à suivre les tendances."
+        "description": "Les analyses des tendances Intake apparaîtront ici. Ajoutez des éléments de travail à l’Intake pour commencer à suivre les tendances."
       }
     },
     "upgrade_to_plan": "Passez à {plan} pour débloquer {tab}",
     "workitem_resolved_vs_pending": "Éléments de travail résolus vs en attente",
     "projects_by_status": "Projets par statut",
     "active_users": "Utilisateurs actifs",
-    "intake_trends": "Tendances des admissions"
+    "intake_trends": "Tendances Intake"
   },
   "workspace_projects": {
     "label": "{count, plural, one {Projet} other {Projets}}",

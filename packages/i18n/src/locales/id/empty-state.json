@@ -101,12 +101,12 @@
       "description": "Arsipkan halaman yang tidak ada dalam radar Anda. Akses di sini saat dibutuhkan."
     },
     "intake_sidebar": {
-      "title": "Catat permintaan Masuk",
+      "title": "Catat permintaan Intake",
       "description": "Kirim permintaan baru untuk ditinjau, diprioritaskan, dan dilacak dalam alur kerja proyek Anda.",
-      "cta_primary": "Buat permintaan Masuk"
+      "cta_primary": "Buat permintaan Intake"
     },
     "intake_main": {
-      "title": "Pilih item kerja Masuk untuk melihat detailnya"
+      "title": "Pilih item kerja Intake untuk melihat detailnya"
     },
     "epics": {
       "title": "Ubah proyek kompleks menjadi epik terstruktur.",
@@ -180,7 +180,7 @@
       "title": "Buat modul untuk mengorganisir pekerjaan Anda dan melacak kemajuan di berbagai tahap."
     },
     "analytics_no_intake": {
-      "title": "Siapkan masukan untuk mengelola permintaan masuk dan melacak bagaimana mereka diterima dan ditolak"
+      "title": "Siapkan Intake untuk mengelola permintaan masuk dan melacak bagaimana mereka diterima dan ditolak"
     },
     "home_widget_stickies": {
       "title": "Catat ide, tangkap inspirasi, atau rekam pemikiran. Tambahkan catatan untuk memulai."

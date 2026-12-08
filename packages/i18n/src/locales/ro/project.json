@@ -300,8 +300,8 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "Funcția Cereri nu este activată pentru proiect.",
-        "description": "Funcția Cereri te ajută să gestionezi cererile care vin în proiectul tău și să le adaugi ca activități în fluxul tău. Activează Cereri din setările proiectului pentru a gestiona cererile.",
+        "title": "Funcția Intake nu este activată pentru proiect.",
+        "description": "Funcția Intake te ajută să gestionezi cererile care vin în proiectul tău și să le adaugi ca activități în fluxul tău. Activează Intake din setările proiectului pentru a gestiona cererile.",
         "primary_button": {
           "text": "Gestionează funcțiile"
         }

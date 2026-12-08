@@ -218,7 +218,7 @@
   "cycles": "Zyklen",
   "modules": "Module",
   "pages": "Seiten",
-  "intake": "Eingang",
+  "intake": "Intake",
   "renew": "Erneuern",
   "preview": "Vorschau",
   "time_tracking": "Zeiterfassung",
@@ -768,7 +768,11 @@
     "delete_label": "Label löschen",
     "remove_from_group": "Aus Gruppe entfernen",
     "label_could_not_be_deleted": "Das Label konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
-    "delete_label_title": "Label löschen"
+    "delete_label_title": "Label löschen",
+    "items": {
+      "title": "{count, plural, one {Element} other {Elemente}}",
+      "label": "{count, plural, one {Element} other {Elemente}}"
+    }
   },
   "chart": {
     "x_axis": "X-Achse",
@@ -964,5 +968,54 @@
       "title": "Plane scheint nicht richtig gestartet zu sein!",
       "description": "Einige Dienste konnten möglicherweise nicht gestartet werden. Prüfen Sie Ihre Container-Logs, um das Problem zu finden und zu beheben. Wenn Sie nicht weiterkommen, wenden Sie sich an unser Support-Team."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "Januar",
+      "february": "Februar",
+      "march": "März",
+      "april": "April",
+      "may": "Mai",
+      "june": "Juni",
+      "july": "Juli",
+      "august": "August",
+      "september": "September",
+      "october": "Oktober",
+      "november": "November",
+      "december": "Dezember"
+    },
+    "months_short": {
+      "jan": "Jan.",
+      "feb": "Feb.",
+      "mar": "März",
+      "apr": "Apr.",
+      "may": "Mai",
+      "jun": "Juni",
+      "jul": "Juli",
+      "aug": "Aug.",
+      "sep": "Sept.",
+      "oct": "Okt.",
+      "nov": "Nov.",
+      "dec": "Dez."
+    },
+    "days": {
+      "sunday": "Sonntag",
+      "monday": "Montag",
+      "tuesday": "Dienstag",
+      "wednesday": "Mittwoch",
+      "thursday": "Donnerstag",
+      "friday": "Freitag",
+      "saturday": "Samstag"
+    },
+    "days_short": {
+      "sun": "So.",
+      "mon": "Mo.",
+      "tue": "Di.",
+      "wed": "Mi.",
+      "thu": "Do.",
+      "fri": "Fr.",
+      "sat": "Sa."
+    },
+    "week_number": "Woche {number}"
   }
 }

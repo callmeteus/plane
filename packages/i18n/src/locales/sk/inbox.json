@@ -62,10 +62,10 @@
       "updated_at": "Aktualizované dňa",
       "id": "ID"
     },
-    "label": "Príjem",
-    "page_label": "{workspace} - Príjem",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Vytvoriť prijatú pracovnú položku"
+      "title": "Vytvoriť pracovnú položku Intake"
     },
     "tabs": {
       "open": "Otvorené",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "Žiadne zodpovedajúce pracovné položky",
-        "description": "Žiadna položka nezodpovedá filtru v príjme. Vytvorte novú."
+        "description": "Žiadna položka nezodpovedá filtru v Intake. Vytvorte novú."
       },
       "detail": {
         "title": "Vyberte pracovnú položku pre zobrazenie detailov."

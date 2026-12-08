@@ -218,7 +218,7 @@
   "cycles": "Chu kỳ",
   "modules": "Mô-đun",
   "pages": "Trang",
-  "intake": "Thu thập",
+  "intake": "Intake",
   "renew": "Gia hạn",
   "preview": "Xem trước",
   "time_tracking": "Theo dõi thời gian",
@@ -768,7 +768,11 @@
     "delete_label": "Xóa nhãn",
     "remove_from_group": "Gỡ khỏi nhóm",
     "label_could_not_be_deleted": "Không thể xóa nhãn. Vui lòng thử lại.",
-    "delete_label_title": "Xóa nhãn"
+    "delete_label_title": "Xóa nhãn",
+    "items": {
+      "title": "{count, plural, one {Mục} other {Mục}}",
+      "label": "{count, plural, one {mục} other {mục}}"
+    }
   },
   "chart": {
     "x_axis": "Trục X",
@@ -964,5 +968,54 @@
       "title": "Có vẻ Plane chưa khởi động đúng cách!",
       "description": "Một số dịch vụ có thể chưa khởi động được. Vui lòng kiểm tra nhật ký container để xác định và khắc phục sự cố. Nếu vẫn gặp khó khăn, hãy liên hệ với đội ngũ hỗ trợ."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "Tháng Một",
+      "february": "Tháng Hai",
+      "march": "Tháng Ba",
+      "april": "Tháng Tư",
+      "may": "Tháng Năm",
+      "june": "Tháng Sáu",
+      "july": "Tháng Bảy",
+      "august": "Tháng Tám",
+      "september": "Tháng Chín",
+      "october": "Tháng Mười",
+      "november": "Tháng Mười Một",
+      "december": "Tháng Mười Hai"
+    },
+    "months_short": {
+      "jan": "thg 1",
+      "feb": "thg 2",
+      "mar": "thg 3",
+      "apr": "thg 4",
+      "may": "thg 5",
+      "jun": "thg 6",
+      "jul": "thg 7",
+      "aug": "thg 8",
+      "sep": "thg 9",
+      "oct": "thg 10",
+      "nov": "thg 11",
+      "dec": "thg 12"
+    },
+    "days": {
+      "sunday": "Chủ Nhật",
+      "monday": "Thứ Hai",
+      "tuesday": "Thứ Ba",
+      "wednesday": "Thứ Tư",
+      "thursday": "Thứ Năm",
+      "friday": "Thứ Sáu",
+      "saturday": "Thứ Bảy"
+    },
+    "days_short": {
+      "sun": "CN",
+      "mon": "Th 2",
+      "tue": "Th 3",
+      "wed": "Th 4",
+      "thu": "Th 5",
+      "fri": "Th 6",
+      "sat": "Th 7"
+    },
+    "week_number": "Tuần {number}"
   }
 }

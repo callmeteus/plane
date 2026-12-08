@@ -62,10 +62,10 @@
       "updated_at": "更新时间",
       "id": "ID"
     },
-    "label": "收集",
-    "page_label": "{workspace} - 收集",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "创建收集工作项"
+      "title": "创建 Intake 工作项"
     },
     "tabs": {
       "open": "未处理",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "没有匹配的工作项",
-        "description": "收集中没有符合筛选条件的工作项。创建新工作项。"
+        "description": "Intake 中没有符合筛选条件的工作项。创建新工作项。"
       },
       "detail": {
         "title": "选择一个工作项以查看其详细信息。"

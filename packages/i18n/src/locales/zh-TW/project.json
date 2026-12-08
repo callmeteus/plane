@@ -300,8 +300,8 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "進件功能未啟用於此專案。",
-        "description": "進件可協助您管理專案的傳入請求，並將它們新增為工作流程中的工作事項。從專案設定啟用進件以管理請求。",
+        "title": "Intake 功能未啟用於此專案。",
+        "description": "Intake 可協助您管理專案的傳入請求，並將它們新增為工作流程中的工作事項。從專案設定啟用 Intake 以管理請求。",
         "primary_button": {
           "text": "管理功能"
         }

@@ -94,11 +94,11 @@
     },
     "intake": {
       "step_zero": {
-        "title": "Đơn giản hóa yêu cầu với tiếp nhận",
+        "title": "Đơn giản hóa yêu cầu với Intake",
         "description": "Tính năng chỉ dành cho Plane cho phép Khách tạo các mục công việc cho lỗi, yêu cầu hoặc vé."
       },
       "step_one": {
-        "title": "Yêu cầu tiếp nhận mở/đóng",
+        "title": "Yêu cầu Intake mở/đóng",
         "description": "Các yêu cầu đang chờ vẫn ở tab Mở, và sau khi được quản trị viên hoặc thành viên xử lý, chúng chuyển sang Đóng."
       },
       "step_two": {

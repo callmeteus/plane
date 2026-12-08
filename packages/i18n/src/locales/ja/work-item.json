@@ -399,11 +399,11 @@
         "relates_to_removed": "次との関連を削除"
       },
       "inbox": {
-        "declined": "インテイクからこの作業項目を辞退しました。",
+        "declined": "Intakeからこの作業項目を辞退しました。",
         "snoozed": "この作業項目をスヌーズしました。",
-        "accepted": "インテイクからこの作業項目を承認しました。",
-        "declined_duplicate": "インテイクからこの作業項目を辞退し、重複する作業項目としてマークしました。",
-        "updated_status": "インテイクの作業項目のステータスを更新しました。"
+        "accepted": "Intakeからこの作業項目を承認しました。",
+        "declined_duplicate": "Intakeからこの作業項目を辞退し、重複する作業項目としてマークしました。",
+        "updated_status": "Intakeの作業項目のステータスを更新しました。"
       }
     },
     "links": {

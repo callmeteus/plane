@@ -300,8 +300,8 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "L'accoglienza non è abilitata per il progetto.",
-        "description": "L'accoglienza ti aiuta a gestire le richieste in entrata per il tuo progetto e ad aggiungerle come elementi di lavoro nel tuo flusso. Abilita l'accoglienza dalle impostazioni del progetto per gestire le richieste.",
+        "title": "Intake non è abilitato per il progetto.",
+        "description": "Intake ti aiuta a gestire le richieste in entrata per il tuo progetto e ad aggiungerle come elementi di lavoro nel tuo flusso. Abilita Intake dalle impostazioni del progetto per gestire le richieste.",
         "primary_button": {
           "text": "Gestisci funzionalità"
         }

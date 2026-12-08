@@ -14,7 +14,8 @@
       },
       "organization_size": {
         "label": "Có bao nhiêu người sẽ sử dụng không gian làm việc này?",
-        "placeholder": "Chọn một phạm vi"
+        "placeholder": "Chọn một phạm vi",
+        "just_myself": "Chỉ mình tôi"
       }
     },
     "errors": {
@@ -149,7 +150,7 @@
     "workitem_resolved_vs_pending": "Mục công việc đã giải quyết vs đang chờ",
     "projects_by_status": "Dự án theo trạng thái",
     "active_users": "Người dùng hoạt động",
-    "intake_trends": "Xu hướng tiếp nhận"
+    "intake_trends": "Xu hướng Intake"
   },
   "workspace_projects": {
     "label": "{count, plural, one {dự án} other {dự án}}",

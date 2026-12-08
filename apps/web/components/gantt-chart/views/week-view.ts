@@ -7,18 +7,13 @@
 //
 import type { ChartDataType } from "@plane/types";
 import { EStartOfTheWeek } from "@plane/types";
-import { months, generateWeeks } from "../data";
+import type { TGanttLabelData } from "../data";
+import { generateWeeks } from "../data";
 import { getNumberOfDaysBetweenTwoDates, getWeekNumberByDate } from "./helpers";
 export interface IDayBlock {
   date: Date;
   day: number;
-  dayData: {
-    key: number;
-    shortTitle: string;
-    title: string;
-    abbreviation: string;
-  };
-  title: string;
+  dayData: TGanttLabelData;
   today: boolean;
 }
 
@@ -27,9 +22,7 @@ export interface IWeekBlock {
   weekNumber: number;
   weekData: {
     shortTitle: string;
-    title: string;
   };
-  title: string;
   startDate: Date;
   endDate: Date;
   startMonth: number;
@@ -145,6 +138,8 @@ export const getWeeksBetweenTwoDates = (
   const diff = (day + 7 - startOfWeek) % 7; // Calculate days to subtract to get to startOfWeek
   currentDate.setDate(currentDate.getDate() - diff);
 
+  // `currentDate` advances through `setDate` at the end of the loop, which the rule cannot see
+  // oxlint-disable-next-line no-unmodified-loop-condition
   while (currentDate <= endDate) {
     const weekStartDate = new Date(currentDate.getTime());
     const weekEndDate = new Date(currentDate.getTime() + 6 * 24 * 60 * 60 * 1000);
@@ -161,19 +156,14 @@ export const getWeeksBetweenTwoDates = (
       weekNumber,
       weekData: {
         shortTitle: `w${weekNumber}`,
-        title: `Week ${weekNumber}`,
       },
-      title:
-        monthAtStartOfTheWeek === monthAtEndOfTheWeek
-          ? `${months[monthAtStartOfTheWeek].abbreviation} ${yearAtStartOfTheWeek}`
-          : `${months[monthAtStartOfTheWeek].abbreviation} ${yearAtStartOfTheWeek} - ${months[monthAtEndOfTheWeek].abbreviation} ${yearAtEndOfTheWeek}`,
       startMonth: monthAtStartOfTheWeek,
       startYear: yearAtStartOfTheWeek,
       endMonth: monthAtEndOfTheWeek,
       endYear: yearAtEndOfTheWeek,
       startDate: weekStartDate,
       endDate: weekEndDate,
-      today: today >= weekStartDate && today <= weekEndDate ? true : false,
+      today: today >= weekStartDate && today <= weekEndDate,
     });
 
     currentDate.setDate(currentDate.getDate() + 7);
@@ -198,7 +188,6 @@ const populateDaysForWeek = (startDate: Date, startOfWeek: EStartOfTheWeek = ESt
       date: new Date(currentDate),
       day: currentDate.getDay(),
       dayData: weekDays[i],
-      title: `${weekDays[i].abbreviation} ${currentDate.getDate()}`,
       today: today.setHours(0, 0, 0, 0) == currentDate.setHours(0, 0, 0, 0),
     });
     currentDate.setDate(currentDate.getDate() + 1);

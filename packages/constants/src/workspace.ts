@@ -9,6 +9,16 @@ import { EUserWorkspaceRoles } from "@plane/types";
 
 export const ORGANIZATION_SIZE: string[] = ["Just myself", "2-10", "11-50", "51-200", "201-500", "500+"];
 
+// i18n keys for the organization size options that are words; numeric ranges are shown as-is
+export const ORGANIZATION_SIZE_I18N_KEYS: Record<string, string | undefined> = {
+  "Just myself": "workspace_creation.form.organization_size.just_myself",
+};
+
+export const getOrganizationSizeLabel = (size: string, translate: (key: string) => string): string => {
+  const key = ORGANIZATION_SIZE_I18N_KEYS[size];
+  return key ? translate(key) : size;
+};
+
 export const RESTRICTED_URLS: string[] = [
   "404",
   "accounts",
@@ -77,10 +87,11 @@ export const RESTRICTED_URLS: string[] = [
   "instance",
 ];
 
+// i18n keys for the workspace role labels (values are translation keys, render with t())
 export const ROLE = {
-  [EUserWorkspaceRoles.GUEST]: "Guest",
-  [EUserWorkspaceRoles.MEMBER]: "Member",
-  [EUserWorkspaceRoles.ADMIN]: "Admin",
+  [EUserWorkspaceRoles.GUEST]: "role_details.guest.title",
+  [EUserWorkspaceRoles.MEMBER]: "role_details.member.title",
+  [EUserWorkspaceRoles.ADMIN]: "role_details.admin.title",
 };
 
 export const ROLE_DETAILS = {

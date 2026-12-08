@@ -37,14 +37,14 @@ export function TeamRoleSelect(props: Props) {
         if (key) onChange(Number(key) as EUserProjectRoles);
       }}
       getOptionValue={(option) => option.key}
-      getOptionLabel={(option) => option.label}
+      getOptionLabel={(option) => t(option.label)}
       placeholder={t("role")}
       showSearch={false}
       pinSelected={false}
       disabled={disabled}
     >
       <Select.Trigger<TRoleOption> variant="select-ghost-md">
-        <span className="min-w-0 grow truncate text-left">{selected?.label ?? t("role")}</span>
+        <span className="min-w-0 grow truncate text-left">{selected ? t(selected.label) : t("role")}</span>
       </Select.Trigger>
     </Select>
   );

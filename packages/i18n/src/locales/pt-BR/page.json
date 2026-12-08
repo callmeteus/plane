@@ -133,7 +133,22 @@
       "text_colors": "Cores do texto",
       "background_colors": "Cores de fundo",
       "remove_text_color": "Remover cor do texto",
-      "remove_background_color": "Remover cor de fundo"
+      "remove_background_color": "Remover cor de fundo",
+      "heading": "Título {level}",
+      "align_left": "Alinhar à esquerda",
+      "align_center": "Centralizar",
+      "align_right": "Alinhar à direita",
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "underline": "Sublinhado",
+      "strikethrough": "Tachado",
+      "bulleted_list": "Lista com marcadores",
+      "numbered_list": "Lista numerada",
+      "to_do_list": "Lista de tarefas",
+      "quote": "Citação",
+      "code": "Código",
+      "table": "Tabela",
+      "image": "Imagem"
     },
     "options": {
       "full_width": "Largura total",
@@ -149,7 +164,8 @@
       "answering": "A AI está respondendo...",
       "tell_ai": "Diga à AI o que fazer...",
       "replace_selection": "Substituir seleção",
-      "pi_is_writing": "Pi está escrevendo"
+      "pi_is_writing": "Pi está escrevendo",
+      "pi_is_generating_response": "Pi está gerando uma resposta"
     }
   },
   "page_header": {

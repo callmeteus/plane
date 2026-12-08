@@ -14,7 +14,8 @@
       },
       "organization_size": {
         "label": "有多少人會使用這個工作區？",
-        "placeholder": "選擇一個範圍"
+        "placeholder": "選擇一個範圍",
+        "just_myself": "僅我一人"
       }
     },
     "errors": {
@@ -142,14 +143,14 @@
       },
       "intake_trends": {
         "title": "尚無資料",
-        "description": "引入趨勢分析將顯示在此處。將工作項目加入引入以開始追蹤趨勢。"
+        "description": "Intake 趨勢分析將顯示在此處。將工作項目加入 Intake 以開始追蹤趨勢。"
       }
     },
     "upgrade_to_plan": "升級至 {plan} 以解鎖 {tab}",
     "workitem_resolved_vs_pending": "已解決 vs 待處理的工作項目",
     "projects_by_status": "按狀態分類的專案",
     "active_users": "活躍使用者",
-    "intake_trends": "入學趨勢"
+    "intake_trends": "Intake 趨勢"
   },
   "workspace_projects": {
     "label": "{count, plural, one {專案} other {專案}}",

@@ -23,6 +23,7 @@ import type { ToolbarMenuItem } from "@plane/editor";
 import { TOOLBAR_ITEMS, TYPOGRAPHY_ITEMS } from "@plane/editor";
 // local imports
 import { ColorDropdown } from "./color-dropdown";
+import { getToolbarItemLabel } from "./labels";
 import { useTranslation } from "@plane/i18n";
 
 type Props = {
@@ -39,6 +40,9 @@ type ToolbarItemProps = {
 
 const ToolbarItem = React.memo(function ToolbarItem(props: ToolbarItemProps) {
   const { item, isActive, isInsertAction, executeCommand } = props;
+  // translation
+  const { t } = useTranslation();
+  const label = getToolbarItemLabel(item.renderKey, item.name, t);
 
   const handleClick = () =>
     // TODO: update this while toolbar homogenization
@@ -50,12 +54,12 @@ const ToolbarItem = React.memo(function ToolbarItem(props: ToolbarItemProps) {
   const icon = <Icon icon={item.icon} />;
 
   return (
-    <Tooltip label={item.name} shortcut={item.shortcut?.join(" + ")}>
+    <Tooltip label={label} shortcut={item.shortcut?.join(" + ")}>
       {isInsertAction ? (
-        <ToolbarButton aria-label={item.name} icon={icon} onClick={handleClick} />
+        <ToolbarButton aria-label={label} icon={icon} onClick={handleClick} />
       ) : (
         <ToolbarToggle
-          aria-label={item.name}
+          aria-label={label}
           render={<button className="data-pressed:text-icon-secondary!" />}
           icon={icon}
           pressed={!!isActive}
@@ -122,12 +126,18 @@ export function PageToolbar(props: Props) {
       <div className="animate-in fade-in relative -top-px flex h-header items-center overflow-x-auto duration-200">
         <Toolbar size="md" elevation="flat" aria-label={t("page_editor.toolbar.formatting_toolbar")}>
           <Menu>
-            <ToolbarMenuTrigger label={activeTypography?.name || t("page_editor.toolbar.text_fallback")} />
+            <ToolbarMenuTrigger
+              label={
+                activeTypography
+                  ? getToolbarItemLabel(activeTypography.renderKey, activeTypography.name, t)
+                  : t("page_editor.toolbar.text_fallback")
+              }
+            />
             <MenuContent side="bottom" align="start">
               {TYPOGRAPHY_ITEMS.map((item) => (
                 <MenuItem
                   key={item.renderKey}
-                  label={item.name}
+                  label={getToolbarItemLabel(item.renderKey, item.name, t)}
                   icon={<Icon icon={item.icon} />}
                   selected={activeTypography?.itemKey === item.itemKey}
                   onClick={() => {

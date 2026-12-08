@@ -133,7 +133,22 @@
       "text_colors": "Text colors",
       "background_colors": "Background colors",
       "remove_text_color": "Remove text color",
-      "remove_background_color": "Remove background color"
+      "remove_background_color": "Remove background color",
+      "heading": "Heading {level}",
+      "align_left": "Left align",
+      "align_center": "Center align",
+      "align_right": "Right align",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "strikethrough": "Strikethrough",
+      "bulleted_list": "Bulleted list",
+      "numbered_list": "Numbered list",
+      "to_do_list": "To-do list",
+      "quote": "Quote",
+      "code": "Code",
+      "table": "Table",
+      "image": "Image"
     },
     "options": {
       "full_width": "Full width",
@@ -149,7 +164,8 @@
       "answering": "AI is answering...",
       "tell_ai": "Tell AI what to do...",
       "replace_selection": "Replace selection",
-      "pi_is_writing": "Pi is writing"
+      "pi_is_writing": "Pi is writing",
+      "pi_is_generating_response": "Pi is generating response"
     }
   },
   "page_header": {

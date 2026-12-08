@@ -229,8 +229,11 @@
         "success_message": "De schatting is uit uw project verwijderd.",
         "error_message": "We konden de schatting niet verwijderen. Probeer het opnieuw.",
         "title": "Schattingssysteem verwijderen",
-        "button": "Schatting verwijderen"
-      }
+        "button": "Schatting verwijderen",
+        "error_title": "Verwijderen van schatting mislukt"
+      },
+      "archived_description": "Schattingen zijn gewijzigd. Dit zijn de schattingen uit je oudere versies die niet meer in gebruik zijn. Lees meer erover",
+      "archived_docs_link": "hier."
     },
     "automations": {
       "label": "Automatiseringen",

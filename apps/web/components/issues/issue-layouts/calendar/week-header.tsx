@@ -8,6 +8,7 @@ import { observer } from "mobx-react";
 import { EStartOfTheWeek } from "@plane/types";
 import { getOrderedDays } from "@plane/utils";
 import { DAYS_LIST } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 // helpers
 // hooks
 import { useUserProfile } from "@/hooks/store/user";
@@ -19,6 +20,8 @@ type Props = {
 
 export const CalendarWeekHeader = observer(function CalendarWeekHeader(props: Props) {
   const { isLoading, showWeekends } = props;
+  // translation
+  const { t } = useTranslation();
   // hooks
   const { data } = useUserProfile();
   const startOfWeek = data?.start_of_the_week;
@@ -40,8 +43,11 @@ export const CalendarWeekHeader = observer(function CalendarWeekHeader(props: Pr
           return null;
 
         return (
-          <div key={day.shortTitle} className="flex h-11 items-center justify-center bg-layer-1 px-4 md:justify-end">
-            {day.shortTitle}
+          <div
+            key={day.i18n_short_title}
+            className="flex h-11 items-center justify-center bg-layer-1 px-4 md:justify-end"
+          >
+            {t(day.i18n_short_title)}
           </div>
         );
       })}

@@ -101,12 +101,12 @@
       "description": "Radarınızda olmayan sayfaları arşivleyin. Gerektiğinde buradan erişin."
     },
     "intake_sidebar": {
-      "title": "Giriş isteklerini kaydedin",
+      "title": "Intake isteklerini kaydedin",
       "description": "Projenizin iş akışı içinde incelenmek, önceliklendirilmek ve takip edilmek üzere yeni istekler gönderin.",
-      "cta_primary": "Giriş isteği oluştur"
+      "cta_primary": "Intake isteği oluştur"
     },
     "intake_main": {
-      "title": "Ayrıntılarını görmek için bir Giriş iş öğesi seçin"
+      "title": "Ayrıntılarını görmek için bir Intake iş öğesi seçin"
     },
     "epics": {
       "title": "Karmaşık projeleri yapılandırılmış destanlara dönüştürün.",
@@ -180,7 +180,7 @@
       "title": "Çalışmanızı organize etmek ve farklı aşamalarda ilerlemeyi takip etmek için modüller oluşturun."
     },
     "analytics_no_intake": {
-      "title": "Gelen istekleri yönetmek ve bunların nasıl kabul edildiğini ve reddedildiğini izlemek için giriş ayarlayın"
+      "title": "Gelen istekleri yönetmek ve bunların nasıl kabul edildiğini ve reddedildiğini izlemek için Intake'i ayarlayın"
     },
     "home_widget_stickies": {
       "title": "Bir fikir yazın, bir aha anını yakalayın veya bir beyin dalgasını kaydedin. Başlamak için yapışkan not ekleyin."

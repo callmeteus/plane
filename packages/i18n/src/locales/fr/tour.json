@@ -94,11 +94,11 @@
     },
     "intake": {
       "step_zero": {
-        "title": "Rationalisez les demandes avec la réception",
+        "title": "Rationalisez les demandes avec Intake",
         "description": "Une fonctionnalité exclusive de Plane qui permet aux Invités de créer des éléments de travail pour les bugs, demandes ou tickets."
       },
       "step_one": {
-        "title": "Demandes de réception ouvertes/fermées",
+        "title": "Demandes Intake ouvertes/fermées",
         "description": "Les demandes en attente restent dans l onglet Ouvertes, et une fois traitées par un administrateur ou un membre, elles passent à Fermées."
       },
       "step_two": {

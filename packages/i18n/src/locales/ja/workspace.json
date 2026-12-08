@@ -14,7 +14,8 @@
       },
       "organization_size": {
         "label": "このワークスペースを何人で使用しますか？",
-        "placeholder": "範囲を選択"
+        "placeholder": "範囲を選択",
+        "just_myself": "自分だけ"
       }
     },
     "errors": {
@@ -142,7 +143,7 @@
       },
       "intake_trends": {
         "title": "データがまだありません",
-        "description": "インテークの傾向分析がここに表示されます。作業項目をインテークに追加して傾向の追跡を開始してください。"
+        "description": "Intakeの傾向分析がここに表示されます。作業項目をIntakeに追加して傾向の追跡を開始してください。"
       }
     },
     "upgrade_to_plan": "{tab} をアンロックするには {plan} にアップグレードしてください",

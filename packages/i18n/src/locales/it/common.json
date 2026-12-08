@@ -218,7 +218,7 @@
   "cycles": "Cicli",
   "modules": "Moduli",
   "pages": "Pagine",
-  "intake": "Accoglienza",
+  "intake": "Intake",
   "renew": "Rinnova",
   "preview": "Anteprima",
   "time_tracking": "Tracciamento del tempo",
@@ -768,7 +768,11 @@
     "delete_label": "Elimina etichetta",
     "remove_from_group": "Rimuovi dal gruppo",
     "label_could_not_be_deleted": "Impossibile eliminare l'etichetta. Riprovi.",
-    "delete_label_title": "Elimina etichetta"
+    "delete_label_title": "Elimina etichetta",
+    "items": {
+      "title": "{count, plural, one {Elemento} many {Elementi} other {Elementi}}",
+      "label": "{count, plural, one {elemento} many {elementi} other {elementi}}"
+    }
   },
   "chart": {
     "x_axis": "Asse X",
@@ -964,5 +968,54 @@
       "title": "Sembra che Plane non si sia avviato correttamente!",
       "description": "Alcuni servizi potrebbero non essersi avviati. Controlli i log dei container per individuare e risolvere il problema. Se ha bisogno di aiuto, contatti il nostro team di supporto."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "gennaio",
+      "february": "febbraio",
+      "march": "marzo",
+      "april": "aprile",
+      "may": "maggio",
+      "june": "giugno",
+      "july": "luglio",
+      "august": "agosto",
+      "september": "settembre",
+      "october": "ottobre",
+      "november": "novembre",
+      "december": "dicembre"
+    },
+    "months_short": {
+      "jan": "gen",
+      "feb": "feb",
+      "mar": "mar",
+      "apr": "apr",
+      "may": "mag",
+      "jun": "giu",
+      "jul": "lug",
+      "aug": "ago",
+      "sep": "set",
+      "oct": "ott",
+      "nov": "nov",
+      "dec": "dic"
+    },
+    "days": {
+      "sunday": "domenica",
+      "monday": "lunedì",
+      "tuesday": "martedì",
+      "wednesday": "mercoledì",
+      "thursday": "giovedì",
+      "friday": "venerdì",
+      "saturday": "sabato"
+    },
+    "days_short": {
+      "sun": "dom",
+      "mon": "lun",
+      "tue": "mar",
+      "wed": "mer",
+      "thu": "gio",
+      "fri": "ven",
+      "sat": "sab"
+    },
+    "week_number": "Settimana {number}"
   }
 }

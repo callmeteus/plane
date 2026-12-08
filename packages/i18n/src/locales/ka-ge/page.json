@@ -133,7 +133,22 @@
       "text_colors": "ტექსტის ფერები",
       "background_colors": "ფონის ფერები",
       "remove_text_color": "ტექსტის ფერის მოშორება",
-      "remove_background_color": "ფონის ფერის მოშორება"
+      "remove_background_color": "ფონის ფერის მოშორება",
+      "heading": "სათაური {level}",
+      "align_left": "მარცხნივ გასწორება",
+      "align_center": "ცენტრში გასწორება",
+      "align_right": "მარჯვნივ გასწორება",
+      "bold": "მუქი",
+      "italic": "დახრილი",
+      "underline": "ხაზგასმული",
+      "strikethrough": "გადახაზული",
+      "bulleted_list": "ჩამონათვალი",
+      "numbered_list": "ნუმერირებული სია",
+      "to_do_list": "საქმეების სია",
+      "quote": "ციტატა",
+      "code": "კოდი",
+      "table": "ცხრილი",
+      "image": "სურათი"
     },
     "options": {
       "full_width": "მთელი სიგანე",
@@ -149,7 +164,8 @@
       "answering": "AI პასუხობს...",
       "tell_ai": "AI-სთვის მიუთითეთ, რა უნდა გააკეთოს...",
       "replace_selection": "მონიშნულის ჩანაცვლება",
-      "pi_is_writing": "Pi წერს"
+      "pi_is_writing": "Pi წერს",
+      "pi_is_generating_response": "Pi პასუხს აგენერირებს"
     }
   },
   "page_header": {

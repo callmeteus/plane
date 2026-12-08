@@ -14,7 +14,8 @@
       },
       "organization_size": {
         "label": "이 작업 공간을 사용할 사람 수",
-        "placeholder": "범위 선택"
+        "placeholder": "범위 선택",
+        "just_myself": "나만"
       }
     },
     "errors": {
@@ -142,14 +143,14 @@
       },
       "intake_trends": {
         "title": "아직 데이터가 없습니다",
-        "description": "인테이크 트렌드 분석이 여기에 표시됩니다. 작업 항목을 인테이크에 추가하여 트렌드를 추적하세요."
+        "description": "Intake 트렌드 분석이 여기에 표시됩니다. 작업 항목을 Intake에 추가하여 트렌드 추적을 시작하세요."
       }
     },
     "upgrade_to_plan": "{tab} 잠금 해제를 위해 {plan}(으)로 업그레이드하세요",
     "workitem_resolved_vs_pending": "해결된 vs 대기 중인 작업 항목",
     "projects_by_status": "상태별 프로젝트",
     "active_users": "활성 사용자",
-    "intake_trends": "수용 추세"
+    "intake_trends": "Intake 트렌드"
   },
   "workspace_projects": {
     "label": "{count, plural, one {프로젝트} other {프로젝트}}",

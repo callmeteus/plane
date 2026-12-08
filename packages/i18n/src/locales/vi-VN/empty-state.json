@@ -101,12 +101,12 @@
       "description": "Lưu trữ các trang không nằm trong tầm quan sát của bạn. Truy cập chúng ở đây khi cần."
     },
     "intake_sidebar": {
-      "title": "Ghi lại yêu cầu Tiếp nhận",
+      "title": "Ghi lại yêu cầu Intake",
       "description": "Gửi các yêu cầu mới để được xem xét, ưu tiên và theo dõi trong quy trình làm việc của dự án.",
-      "cta_primary": "Tạo yêu cầu Tiếp nhận"
+      "cta_primary": "Tạo yêu cầu Intake"
     },
     "intake_main": {
-      "title": "Chọn một mục công việc Tiếp nhận để xem chi tiết của nó"
+      "title": "Chọn một mục công việc Intake để xem chi tiết của nó"
     },
     "epics": {
       "title": "Biến các dự án phức tạp thành các câu chuyện sử thi có cấu trúc.",
@@ -180,7 +180,7 @@
       "title": "Tạo mô-đun để tổ chức công việc của bạn và theo dõi tiến độ qua các giai đoạn khác nhau."
     },
     "analytics_no_intake": {
-      "title": "Thiết lập tiếp nhận để quản lý các yêu cầu đến và theo dõi cách chúng được chấp nhận và từ chối"
+      "title": "Thiết lập Intake để quản lý các yêu cầu đến và theo dõi cách chúng được chấp nhận và từ chối"
     },
     "home_widget_stickies": {
       "title": "Ghi lại một ý tưởng, ghi lại khoảnh khắc sáng tạo hoặc ghi lại ý nghĩ. Thêm ghi chú dán để bắt đầu."

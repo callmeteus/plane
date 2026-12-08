@@ -94,11 +94,11 @@
     },
     "intake": {
       "step_zero": {
-        "title": "Alımla istekleri kolaylaştırın",
+        "title": "Intake ile istekleri kolaylaştırın",
         "description": "Konukların hatalar, istekler veya biletler için çalışma öğeleri oluşturmasına olanak tanıyan Plane a özel bir özellik."
       },
       "step_one": {
-        "title": "Açık/kapalı alım istekleri",
+        "title": "Açık/kapalı Intake istekleri",
         "description": "Bekleyen istekler Açık sekmesinde kalır ve bir yönetici veya üye tarafından ele alındıktan sonra Kapalı a taşınır."
       },
       "step_two": {

@@ -133,7 +133,22 @@
       "text_colors": "Кольори тексту",
       "background_colors": "Кольори фону",
       "remove_text_color": "Прибрати колір тексту",
-      "remove_background_color": "Прибрати колір фону"
+      "remove_background_color": "Прибрати колір фону",
+      "heading": "Заголовок {level}",
+      "align_left": "Вирівняти ліворуч",
+      "align_center": "Вирівняти по центру",
+      "align_right": "Вирівняти праворуч",
+      "bold": "Жирний",
+      "italic": "Курсив",
+      "underline": "Підкреслений",
+      "strikethrough": "Закреслений",
+      "bulleted_list": "Маркований список",
+      "numbered_list": "Нумерований список",
+      "to_do_list": "Список завдань",
+      "quote": "Цитата",
+      "code": "Код",
+      "table": "Таблиця",
+      "image": "Зображення"
     },
     "options": {
       "full_width": "На всю ширину",
@@ -149,7 +164,8 @@
       "answering": "AI відповідає...",
       "tell_ai": "Вкажіть AI, що потрібно зробити...",
       "replace_selection": "Замінити виділене",
-      "pi_is_writing": "Pi пише"
+      "pi_is_writing": "Pi пише",
+      "pi_is_generating_response": "Pi генерує відповідь"
     }
   },
   "page_header": {

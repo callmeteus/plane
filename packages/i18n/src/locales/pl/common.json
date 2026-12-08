@@ -218,7 +218,7 @@
   "cycles": "Cykle",
   "modules": "Moduły",
   "pages": "Strony",
-  "intake": "Zgłoszenia",
+  "intake": "Intake",
   "renew": "Odnów",
   "preview": "Podgląd",
   "time_tracking": "Śledzenie czasu",
@@ -768,7 +768,11 @@
     "delete_label": "Usuń etykietę",
     "remove_from_group": "Usuń z grupy",
     "label_could_not_be_deleted": "Nie udało się usunąć etykiety. Proszę spróbować ponownie.",
-    "delete_label_title": "Usuń etykietę"
+    "delete_label_title": "Usuń etykietę",
+    "items": {
+      "title": "{count, plural, one {Element} few {Elementy} many {Elementów} other {Elementy}}",
+      "label": "{count, plural, one {element} few {elementy} many {elementów} other {elementu}}"
+    }
   },
   "chart": {
     "x_axis": "Oś X",
@@ -964,5 +968,54 @@
       "title": "Wygląda na to, że Plane nie uruchomił się poprawnie!",
       "description": "Niektóre usługi mogły nie wystartować. Sprawdź logi kontenerów, aby znaleźć i rozwiązać problem. Jeśli nie możesz sobie poradzić, skontaktuj się z naszym zespołem wsparcia."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "styczeń",
+      "february": "luty",
+      "march": "marzec",
+      "april": "kwiecień",
+      "may": "maj",
+      "june": "czerwiec",
+      "july": "lipiec",
+      "august": "sierpień",
+      "september": "wrzesień",
+      "october": "październik",
+      "november": "listopad",
+      "december": "grudzień"
+    },
+    "months_short": {
+      "jan": "sty",
+      "feb": "lut",
+      "mar": "mar",
+      "apr": "kwi",
+      "may": "maj",
+      "jun": "cze",
+      "jul": "lip",
+      "aug": "sie",
+      "sep": "wrz",
+      "oct": "paź",
+      "nov": "lis",
+      "dec": "gru"
+    },
+    "days": {
+      "sunday": "niedziela",
+      "monday": "poniedziałek",
+      "tuesday": "wtorek",
+      "wednesday": "środa",
+      "thursday": "czwartek",
+      "friday": "piątek",
+      "saturday": "sobota"
+    },
+    "days_short": {
+      "sun": "niedz.",
+      "mon": "pon.",
+      "tue": "wt.",
+      "wed": "śr.",
+      "thu": "czw.",
+      "fri": "pt.",
+      "sat": "sob."
+    },
+    "week_number": "Tydzień {number}"
   }
 }
