@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { Calendar } from "@makeplane/propel/components/calendar";
+import { formatDisplayDate, formatLocalizedDateRange } from "@plane/utils";
 import type { DateSelectCommonProps } from "./date-select-shell";
 import { DateSelectShell } from "./date-select-shell";
 import { buildDisabledMatchers, DEFAULT_DATE_FORMAT_TOKEN } from "./date-select.utils";
@@ -76,6 +77,11 @@ const MERGE_TOKENS: Record<string, { sameYear: MergeTokenPair; sameMonth: MergeT
 function mergeRangeLabel(range: DateRangeValue, from: string, to: string, formatToken: string): string {
   const joined = from && to ? `${from} - ${to}` : from || to;
   if (!range.from || !range.to || !from || !to) return joined;
+  // other languages merge the shared parts their own way ("24–28 de jan. de 2025")
+  if (formatToken === DEFAULT_DATE_FORMAT_TOKEN) {
+    const localized = formatLocalizedDateRange(range.from, range.to);
+    if (localized) return localized;
+  }
   if (range.from.getFullYear() !== range.to.getFullYear()) return joined;
   const tokens = MERGE_TOKENS[formatToken];
   if (!tokens) return joined;
@@ -110,8 +116,8 @@ export function DateRangeSelect(props: DateRangeSelectProps) {
   // sees a range it did not ask for.
   const [draft, setDraft] = useState<DateRangeValue | null>(null);
   // derived values
-  const from = value.from ? format(value.from, formatToken) : "";
-  const to = value.to ? format(value.to, formatToken) : "";
+  const from = value.from ? formatDisplayDate(value.from, formatToken) : "";
+  const to = value.to ? formatDisplayDate(value.to, formatToken) : "";
   const joined = from && to ? `${from} - ${to}` : from || to;
   const formatted = props.formatLabel
     ? props.formatLabel(value, { from, to })

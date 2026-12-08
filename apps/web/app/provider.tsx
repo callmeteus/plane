@@ -12,6 +12,7 @@ import { TranslationProvider } from "@plane/i18n";
 import { PlaneToastProvider } from "@plane/blocks/toast";
 // mobx store provider
 import { StoreProvider } from "@/lib/store-context";
+import { DateLocaleWrapper } from "@/lib/wrappers/date-locale-wrapper";
 
 // lazy imports
 const AppProgressBar = lazy(function AppProgressBar() {
@@ -40,15 +41,17 @@ export function AppProvider(props: IAppProvider) {
         <TranslationProvider>
           {/* The toast viewport is a provider that calls `useTranslation`, so it sits inside
               TranslationProvider and wraps everything that can raise a toast. */}
-          <PlaneToastProvider>
-            <StoreWrapper>
-              <InstanceWrapper>
-                <Suspense>
-                  <SWRConfig value={WEB_SWR_CONFIG}>{children}</SWRConfig>
-                </Suspense>
-              </InstanceWrapper>
-            </StoreWrapper>
-          </PlaneToastProvider>
+          <DateLocaleWrapper>
+            <PlaneToastProvider>
+              <StoreWrapper>
+                <InstanceWrapper>
+                  <Suspense>
+                    <SWRConfig value={WEB_SWR_CONFIG}>{children}</SWRConfig>
+                  </Suspense>
+                </InstanceWrapper>
+              </StoreWrapper>
+            </PlaneToastProvider>
+          </DateLocaleWrapper>
         </TranslationProvider>
       </>
     </StoreProvider>
