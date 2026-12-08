@@ -32,7 +32,6 @@ import { NameDescriptionUpdateStatus } from "../issue-update-status";
 import { PeekOverviewProperties } from "../peek-overview/properties";
 import { IssueTitleInput } from "../title-input";
 import { DescriptionOverflow } from "./description-overflow";
-import { IssueDetailMetaRow } from "./detail-meta-row";
 import { IssueActivity } from "./issue-activity";
 import { IssueParentDetail } from "./parent";
 import { IssueReaction } from "./reactions";
@@ -139,14 +138,6 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
             readOnlyClassName="text-h3-semibold"
           />
         </div>
-
-        <IssueDetailMetaRow
-          workspaceSlug={workspaceSlug}
-          projectId={projectId}
-          issueId={issueId}
-          issueOperations={issueOperations}
-          disabled={isArchived || !isEditable}
-        />
 
         {descriptionState === "loading" ? (
           <Loader className="space-y-2">

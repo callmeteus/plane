@@ -27,7 +27,6 @@ import { WorkItemVersionService } from "@/services/issue";
 // local components
 import type { TIssueOperations } from "../issue-detail";
 import { DescriptionOverflow } from "../issue-detail/description-overflow";
-import { IssueDetailMetaRow } from "../issue-detail/detail-meta-row";
 import { IssueParentDetail } from "../issue-detail/parent";
 import { IssueReaction } from "../issue-detail/reactions";
 import { IssueTitleInput } from "../title-input";
@@ -114,14 +113,6 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
         value={issue.name}
         containerClassName="-ml-3 [&_textarea]:block [&_textarea]:px-3 [&_textarea]:text-h4-semibold"
         readOnlyClassName="text-h4-semibold"
-      />
-
-      <IssueDetailMetaRow
-        workspaceSlug={workspaceSlug}
-        projectId={issue.project_id}
-        issueId={issueId}
-        issueOperations={issueOperations}
-        disabled={disabled || isArchived}
       />
 
       <DescriptionOverflow>

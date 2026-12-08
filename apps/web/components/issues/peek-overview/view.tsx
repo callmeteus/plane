@@ -205,28 +205,30 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
               {/* content */}
               <div
                 className={cn(
-                  "vertical-scrollbar relative scrollbar-md h-full w-full overflow-hidden overflow-y-auto",
+                  "vertical-scrollbar @container relative scrollbar-md h-full w-full overflow-hidden overflow-y-auto",
                   {
                     "opacity-75": is_archived,
                   }
                 )}
               >
-                {["side-peek", "modal"].includes(peekMode) ? (
-                  <div className="relative flex flex-col px-8 py-5">
-                    <div className="pb-6">
-                      <PeekOverviewIssueDetails
-                        editorRef={editorRef}
-                        workspaceSlug={workspaceSlug}
-                        projectId={projectId}
-                        issueId={issueId}
-                        issueOperations={issueOperations}
-                        disabled={disabled}
-                        isArchived={is_archived}
-                        isSubmitting={isSubmitting}
-                        setIsSubmitting={(value) => setIsSubmitting(value)}
-                      />
-                    </div>
+                {/* Jira-like: the properties sit in a column beside the content whenever the peek is wide
+                    enough (container query), and right after the description when it is narrow */}
+                <div className="relative grid grid-cols-1 gap-x-8 px-8 py-5 [grid-template-areas:'details'_'props'_'widgets'_'activity'] @3xl:grid-cols-[minmax(0,1fr)_320px] @3xl:grid-rows-[auto_auto_1fr] @3xl:[grid-template-areas:'details_props'_'widgets_props'_'activity_props']">
+                  <div className="min-w-0 pb-6 [grid-area:details]">
+                    <PeekOverviewIssueDetails
+                      editorRef={editorRef}
+                      workspaceSlug={workspaceSlug}
+                      projectId={projectId}
+                      issueId={issueId}
+                      issueOperations={issueOperations}
+                      disabled={disabled}
+                      isArchived={is_archived}
+                      isSubmitting={isSubmitting}
+                      setIsSubmitting={(value) => setIsSubmitting(value)}
+                    />
+                  </div>
 
+                  <div className="min-w-0 [grid-area:widgets]">
                     <IssueDetailWidgets
                       workspaceSlug={workspaceSlug}
                       projectId={projectId}
@@ -234,7 +236,14 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
                       disabled={disabled || is_archived}
                       issueServiceType={EIssueServiceType.ISSUES}
                     />
+                  </div>
 
+                  <aside
+                    className={cn(
+                      "min-w-0 [grid-area:props] @3xl:sticky @3xl:top-0 @3xl:self-start @3xl:border-l @3xl:border-subtle @3xl:pl-6",
+                      { "pointer-events-none": is_archived }
+                    )}
+                  >
                     <PeekOverviewProperties
                       workspaceSlug={workspaceSlug}
                       projectId={projectId}
@@ -242,7 +251,9 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
                       issueOperations={issueOperations}
                       disabled={disabled || is_archived}
                     />
+                  </aside>
 
+                  <div className="min-w-0 [grid-area:activity]">
                     <IssueActivity
                       workspaceSlug={workspaceSlug}
                       projectId={projectId}
@@ -250,56 +261,7 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
                       disabled={is_archived}
                     />
                   </div>
-                ) : (
-                  <div className="vertical-scrollbar scrollbar-sm flex h-full w-full overflow-auto">
-                    <div className="relative h-full min-w-0 flex-1 space-y-6 overflow-auto p-4 py-5">
-                      <div className="space-y-3">
-                        <PeekOverviewIssueDetails
-                          editorRef={editorRef}
-                          workspaceSlug={workspaceSlug}
-                          projectId={projectId}
-                          issueId={issueId}
-                          issueOperations={issueOperations}
-                          disabled={disabled}
-                          isArchived={is_archived}
-                          isSubmitting={isSubmitting}
-                          setIsSubmitting={(value) => setIsSubmitting(value)}
-                        />
-
-                        <div className="py-2">
-                          <IssueDetailWidgets
-                            workspaceSlug={workspaceSlug}
-                            projectId={projectId}
-                            issueId={issueId}
-                            disabled={disabled}
-                            issueServiceType={EIssueServiceType.ISSUES}
-                          />
-                        </div>
-
-                        <IssueActivity
-                          workspaceSlug={workspaceSlug}
-                          projectId={projectId}
-                          issueId={issueId}
-                          disabled={is_archived}
-                        />
-                      </div>
-                    </div>
-                    <div
-                      className={cn(
-                        "vertical-scrollbar scrollbar-sm h-full w-[400px] shrink-0 overflow-y-auto border-l border-subtle p-4 py-5",
-                        { "pointer-events-none": is_archived }
-                      )}
-                    >
-                      <PeekOverviewProperties
-                        workspaceSlug={workspaceSlug}
-                        projectId={projectId}
-                        issueId={issueId}
-                        issueOperations={issueOperations}
-                        disabled={disabled || is_archived}
-                      />
-                    </div>
-                  </div>
-                )}
+                </div>
               </div>
             </>
           )}
