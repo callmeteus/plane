@@ -489,7 +489,13 @@
       "all_epics": "Всички епици",
       "cycle_completed_drop_error": "Работният елемент не може да бъде преместен в завършени цикли"
     },
-    "toggle_workspace_level_search": "Превключване на търсенето на ниво работно пространство"
+    "toggle_workspace_level_search": "Превключване на търсенето на ниво работно пространство",
+    "sidebar": {
+      "information": "Информация",
+      "reporter": "Докладващ"
+    },
+    "created_time_ago": "Създадено {time}",
+    "completed_time_ago": "Завършено {time}"
   },
   "sub_work_item": {
     "update": {

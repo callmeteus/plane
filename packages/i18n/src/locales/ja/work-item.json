@@ -489,7 +489,13 @@
       "all_epics": "すべてのエピック",
       "cycle_completed_drop_error": "完了したサイクルには作業項目を移動できません"
     },
-    "toggle_workspace_level_search": "ワークスペースレベルの検索を切り替え"
+    "toggle_workspace_level_search": "ワークスペースレベルの検索を切り替え",
+    "sidebar": {
+      "information": "情報",
+      "reporter": "報告者"
+    },
+    "created_time_ago": "作成: {time}",
+    "completed_time_ago": "完了: {time}"
   },
   "sub_work_item": {
     "update": {

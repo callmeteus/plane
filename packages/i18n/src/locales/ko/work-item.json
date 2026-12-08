@@ -489,7 +489,13 @@
       "all_epics": "모든 에픽",
       "cycle_completed_drop_error": "완료된 사이클로는 작업 항목을 이동할 수 없습니다"
     },
-    "toggle_workspace_level_search": "워크스페이스 수준 검색 전환"
+    "toggle_workspace_level_search": "워크스페이스 수준 검색 전환",
+    "sidebar": {
+      "information": "정보",
+      "reporter": "보고자"
+    },
+    "created_time_ago": "생성: {time}",
+    "completed_time_ago": "완료: {time}"
   },
   "sub_work_item": {
     "update": {

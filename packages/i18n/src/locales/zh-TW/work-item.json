@@ -489,7 +489,13 @@
       "all_epics": "所有史詩",
       "cycle_completed_drop_error": "無法將工作項目移至已完成的週期"
     },
-    "toggle_workspace_level_search": "切換工作區層級搜尋"
+    "toggle_workspace_level_search": "切換工作區層級搜尋",
+    "sidebar": {
+      "information": "資訊",
+      "reporter": "回報人"
+    },
+    "created_time_ago": "建立於 {time}",
+    "completed_time_ago": "完成於 {time}"
   },
   "sub_work_item": {
     "update": {

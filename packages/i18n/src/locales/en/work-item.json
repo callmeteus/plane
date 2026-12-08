@@ -489,7 +489,13 @@
       "all_epics": "All Epics",
       "cycle_completed_drop_error": "Work item cannot be moved to completed cycles"
     },
-    "toggle_workspace_level_search": "Toggle workspace level search"
+    "toggle_workspace_level_search": "Toggle workspace level search",
+    "sidebar": {
+      "information": "Information",
+      "reporter": "Reporter"
+    },
+    "created_time_ago": "Created {time}",
+    "completed_time_ago": "Completed {time}"
   },
   "sub_work_item": {
     "update": {

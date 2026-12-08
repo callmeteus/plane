@@ -489,7 +489,13 @@
       "all_epics": "Tüm Epikler",
       "cycle_completed_drop_error": "İş öğesi tamamlanmış döngülere taşınamaz"
     },
-    "toggle_workspace_level_search": "Çalışma alanı düzeyinde aramayı aç/kapat"
+    "toggle_workspace_level_search": "Çalışma alanı düzeyinde aramayı aç/kapat",
+    "sidebar": {
+      "information": "Bilgiler",
+      "reporter": "Bildiren"
+    },
+    "created_time_ago": "Oluşturuldu: {time}",
+    "completed_time_ago": "Tamamlandı: {time}"
   },
   "sub_work_item": {
     "update": {

@@ -8,8 +8,6 @@ import { observer } from "mobx-react";
 // plane imports
 import {
   AssigneeOutline,
-  CompletedAtOutline,
-  CreatedAtOutline,
   CyclesOutline,
   DueDateOutline,
   EstimateOutline,
@@ -18,9 +16,9 @@ import {
   ParentOutline,
   PriorityOutline,
   StartDateOutline,
-  UpdatedAtOutline,
   UserOutline,
 } from "@makeplane/propel/icons";
+import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { DateSelect } from "@plane/blocks/property-select";
 import { useTranslation } from "@plane/i18n";
 import {
@@ -33,6 +31,7 @@ import {
 } from "@plane/utils";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
+import { ButtonAvatars } from "@/components/dropdowns/member/avatar";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
 import { MemberSelect } from "@/components/dropdowns/member/member-select";
 import { PrioritySelect } from "@/components/dropdowns/priority/priority-select";
@@ -58,8 +57,6 @@ type Props = {
   issueId: string;
   issueOperations: TIssueOperations;
   disabled: boolean;
-  /** Show "Updated <time ago>" beside the Properties title (detail page). */
-  showUpdatedMeta?: boolean;
 };
 
 const AUDIT_DATE_FORMAT = "MMM d, yyyy h:mma";
@@ -68,11 +65,12 @@ const formatAuditDate = (date: string | null | undefined) =>
   date ? renderFormattedDate(new Date(date), AUDIT_DATE_FORMAT) : undefined;
 
 /**
- * Work item properties shared by the detail page sidebar and the peek overview: grouped into
- * collapsible "Details" and "Project structure" sections, followed by created/updated metadata.
+ * Work item properties shared by the detail page sidebar and the peek overview, laid out like Jira:
+ * the status on top, a "Details" card with the fields people edit most, an "Information" card, and
+ * the created/updated times at the bottom.
  */
 export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSections(props: Props) {
-  const { workspaceSlug, projectId, issueId, issueOperations, disabled, showUpdatedMeta = false } = props;
+  const { workspaceSlug, projectId, issueId, issueOperations, disabled } = props;
   // hooks
   const { t } = useTranslation();
   const { getProjectById } = useProject();
@@ -89,41 +87,22 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
 
   const projectDetails = getProjectById(issue.project_id);
   const createdByDetails = getUserDetails(issue.created_by);
-  const createdByName = createdByDetails?.display_name?.includes("-intake") ? "Plane" : createdByDetails?.display_name;
+  const isIntakeBot = !!createdByDetails?.display_name?.includes("-intake");
+  const createdByName = isIntakeBot ? "Plane" : createdByDetails?.display_name;
   const stateDetails = getStateById(issue.state_id);
   const startDate = getDate(issue.start_date) ?? undefined;
   const targetDate = getDate(issue.target_date) ?? undefined;
   const update = (data: Parameters<TIssueOperations["update"]>[3]) =>
     issueOperations.update(workspaceSlug, projectId, issueId, data);
-  const hasProjectStructureProperties = !!projectDetails?.cycle_view || !!projectDetails?.module_view;
 
-  const auditRows = [
-    createdByName ? { key: "created_by", icon: UserOutline, text: `${t("common.created_by")} ${createdByName}` } : null,
-    formatAuditDate(issue.created_at)
-      ? {
-          key: "created_on",
-          icon: CreatedAtOutline,
-          text: `${t("common.created_on")} ${formatAuditDate(issue.created_at)}`,
-        }
-      : null,
-    formatAuditDate(issue.updated_at)
-      ? {
-          key: "updated_on",
-          icon: UpdatedAtOutline,
-          text: `${t("common.updated_on")} ${formatAuditDate(issue.updated_at)}`,
-        }
-      : null,
-    formatAuditDate(issue.completed_at)
-      ? {
-          key: "completed_on",
-          icon: CompletedAtOutline,
-          text: `${t("common.completed_on")} ${formatAuditDate(issue.completed_at)}`,
-        }
-      : null,
-  ].filter((row) => row !== null);
+  const timestamps = [
+    { key: "created", date: issue.created_at, label: "issue.created_time_ago" },
+    { key: "updated", date: issue.updated_at, label: "issue.updated_time_ago" },
+    { key: "completed", date: issue.completed_at, label: "issue.completed_time_ago" },
+  ].filter((row) => !!row.date);
 
   return (
-    <div className="flex w-full flex-col gap-5">
+    <div className="flex w-full flex-col gap-4">
       {/* Jira-like: the status sits on top of the side panel as a button */}
       <div className={cn("flex", { "opacity-60": disabled })}>
         <StateSelect
@@ -138,16 +117,7 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
         />
       </div>
 
-      <div className="flex w-full items-center justify-between gap-2">
-        <h5 className="text-body-sm-semibold text-primary">{t("common.properties")}</h5>
-        {showUpdatedMeta && issue.updated_at && (
-          <span className="truncate text-caption-sm-regular text-tertiary">
-            {t("issue.updated_time_ago", { time: calculateTimeAgo(issue.updated_at) })}
-          </span>
-        )}
-      </div>
-
-      <div className={cn("flex flex-col gap-5", { "opacity-60": disabled })}>
+      <div className={cn("flex flex-col gap-3", { "opacity-60": disabled })}>
         <IssueDetailSidebarGroup label={t("common.details")}>
           <SidebarPropertyListItem icon={AssigneeOutline} label={t("common.assignees")}>
             <MemberSelect
@@ -218,6 +188,43 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
             />
           </SidebarPropertyListItem>
 
+          {projectDetails?.cycle_view && (
+            <SidebarPropertyListItem icon={CyclesOutline} label={t("common.cycle")}>
+              <IssueCycleSelect
+                className="h-8 w-full grow"
+                workspaceSlug={workspaceSlug}
+                projectId={projectId}
+                issueId={issueId}
+                issueOperations={issueOperations}
+                disabled={disabled}
+              />
+            </SidebarPropertyListItem>
+          )}
+
+          {projectDetails?.module_view && (
+            <SidebarPropertyListItem icon={ModuleOutline} label={t("common.modules")}>
+              <IssueModuleSelect
+                className="w-full grow"
+                workspaceSlug={workspaceSlug}
+                projectId={projectId}
+                issueId={issueId}
+                issueOperations={issueOperations}
+                disabled={disabled}
+              />
+            </SidebarPropertyListItem>
+          )}
+        </IssueDetailSidebarGroup>
+
+        <IssueDetailSidebarGroup label={t("issue.sidebar.information")}>
+          {createdByName && (
+            <SidebarPropertyListItem icon={UserOutline} label={t("issue.sidebar.reporter")}>
+              <div className="flex h-8 min-w-0 items-center gap-2 px-2 text-body-xs-regular text-primary">
+                {!isIntakeBot && <ButtonAvatars showTooltip={false} userIds={issue.created_by} />}
+                <span className="truncate">{createdByName}</span>
+              </div>
+            </SidebarPropertyListItem>
+          )}
+
           <SidebarPropertyListItem icon={LabelsOutline} label={t("common.labels")}>
             <IssueLabel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} disabled={disabled} />
           </SidebarPropertyListItem>
@@ -226,9 +233,7 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
             <SidebarPropertyListItem icon={EstimateOutline} label={t("common.estimate")}>
               <EstimateSelect
                 value={issue.estimate_point ?? undefined}
-                onChange={(val: string | null) =>
-                  issueOperations.update(workspaceSlug, projectId, issueId, { estimate_point: val })
-                }
+                onChange={(estimate_point: string | null) => update({ estimate_point })}
                 projectId={projectId}
                 disabled={disabled}
                 variant="select-ghost-md"
@@ -239,49 +244,16 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
             </SidebarPropertyListItem>
           )}
         </IssueDetailSidebarGroup>
-
-        {hasProjectStructureProperties && (
-          <>
-            <div className="w-full border-t border-subtle" />
-
-            <IssueDetailSidebarGroup label={t("common.project_structure")}>
-              {projectDetails?.cycle_view && (
-                <SidebarPropertyListItem icon={CyclesOutline} label={t("common.cycle")}>
-                  <IssueCycleSelect
-                    className="h-8 w-full grow"
-                    workspaceSlug={workspaceSlug}
-                    projectId={projectId}
-                    issueId={issueId}
-                    issueOperations={issueOperations}
-                    disabled={disabled}
-                  />
-                </SidebarPropertyListItem>
-              )}
-
-              {projectDetails?.module_view && (
-                <SidebarPropertyListItem icon={ModuleOutline} label={t("common.modules")}>
-                  <IssueModuleSelect
-                    className="w-full grow"
-                    workspaceSlug={workspaceSlug}
-                    projectId={projectId}
-                    issueId={issueId}
-                    issueOperations={issueOperations}
-                    disabled={disabled}
-                  />
-                </SidebarPropertyListItem>
-              )}
-            </IssueDetailSidebarGroup>
-          </>
-        )}
       </div>
 
-      {auditRows.length > 0 && (
-        <div className={cn("flex flex-col gap-1 py-6", { "opacity-60": disabled })}>
-          {auditRows.map((row) => (
-            <div key={row.key} className="flex items-center gap-2 rounded-sm py-1">
-              <row.icon className="size-3.5 shrink-0 text-placeholder" />
-              <span className="text-caption-md-regular text-placeholder">{row.text}</span>
-            </div>
+      {timestamps.length > 0 && (
+        <div className="flex flex-col gap-1 px-1 pb-4">
+          {timestamps.map((row) => (
+            <Tooltip key={row.key} label={formatAuditDate(row.date)}>
+              <span className="w-fit text-caption-md-regular text-placeholder">
+                {t(row.label, { time: calculateTimeAgo(row.date) })}
+              </span>
+            </Tooltip>
           ))}
         </div>
       )}

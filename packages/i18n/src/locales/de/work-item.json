@@ -489,7 +489,13 @@
       "all_epics": "Alle Epics",
       "cycle_completed_drop_error": "Arbeitselement kann nicht in abgeschlossene Zyklen verschoben werden"
     },
-    "toggle_workspace_level_search": "Suche auf Arbeitsbereichsebene ein- oder ausschalten"
+    "toggle_workspace_level_search": "Suche auf Arbeitsbereichsebene ein- oder ausschalten",
+    "sidebar": {
+      "information": "Informationen",
+      "reporter": "Ersteller"
+    },
+    "created_time_ago": "Erstellt {time}",
+    "completed_time_ago": "Abgeschlossen {time}"
   },
   "sub_work_item": {
     "update": {

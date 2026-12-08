@@ -489,7 +489,13 @@
       "all_epics": "Wszystkie Epiki",
       "cycle_completed_drop_error": "Nie można przenieść elementu pracy do zakończonych cykli"
     },
-    "toggle_workspace_level_search": "Przełącz wyszukiwanie na poziomie przestrzeni roboczej"
+    "toggle_workspace_level_search": "Przełącz wyszukiwanie na poziomie przestrzeni roboczej",
+    "sidebar": {
+      "information": "Informacje",
+      "reporter": "Zgłaszający"
+    },
+    "created_time_ago": "Utworzono {time}",
+    "completed_time_ago": "Ukończono {time}"
   },
   "sub_work_item": {
     "update": {

@@ -489,7 +489,13 @@
       "all_epics": "Alle Epics",
       "cycle_completed_drop_error": "Werkitem kan niet naar voltooide cycli worden verplaatst"
     },
-    "toggle_workspace_level_search": "Zoeken op werkruimteniveau in- of uitschakelen"
+    "toggle_workspace_level_search": "Zoeken op werkruimteniveau in- of uitschakelen",
+    "sidebar": {
+      "information": "Informatie",
+      "reporter": "Melder"
+    },
+    "created_time_ago": "Aangemaakt {time}",
+    "completed_time_ago": "Voltooid {time}"
   },
   "sub_work_item": {
     "update": {

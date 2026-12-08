@@ -489,7 +489,13 @@
       "all_epics": "ყველა ეპიკი",
       "cycle_completed_drop_error": "სამუშაო ერთეულის გადატანა დასრულებულ ციკლებში შეუძლებელია"
     },
-    "toggle_workspace_level_search": "სამუშაო სივრცის დონის ძიების ჩართვა/გამორთვა"
+    "toggle_workspace_level_search": "სამუშაო სივრცის დონის ძიების ჩართვა/გამორთვა",
+    "sidebar": {
+      "information": "ინფორმაცია",
+      "reporter": "ავტორი"
+    },
+    "created_time_ago": "შეიქმნა {time}",
+    "completed_time_ago": "დასრულდა {time}"
   },
   "sub_work_item": {
     "update": {

@@ -489,7 +489,13 @@
       "all_epics": "所有史诗",
       "cycle_completed_drop_error": "无法将工作项移动到已完成的周期"
     },
-    "toggle_workspace_level_search": "切换工作区级别搜索"
+    "toggle_workspace_level_search": "切换工作区级别搜索",
+    "sidebar": {
+      "information": "信息",
+      "reporter": "报告人"
+    },
+    "created_time_ago": "创建于 {time}",
+    "completed_time_ago": "完成于 {time}"
   },
   "sub_work_item": {
     "update": {

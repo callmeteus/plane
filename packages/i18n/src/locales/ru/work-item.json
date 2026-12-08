@@ -489,7 +489,13 @@
       "all_epics": "Все Эпики",
       "cycle_completed_drop_error": "Невозможно переместить элемент работы в завершённые циклы"
     },
-    "toggle_workspace_level_search": "Переключить поиск на уровне рабочего пространства"
+    "toggle_workspace_level_search": "Переключить поиск на уровне рабочего пространства",
+    "sidebar": {
+      "information": "Информация",
+      "reporter": "Автор"
+    },
+    "created_time_ago": "Создано {time}",
+    "completed_time_ago": "Завершено {time}"
   },
   "sub_work_item": {
     "update": {

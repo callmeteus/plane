@@ -489,7 +489,13 @@
       "all_epics": "Tutti gli Epic",
       "cycle_completed_drop_error": "Impossibile spostare l'elemento di lavoro in cicli completati"
     },
-    "toggle_workspace_level_search": "Attiva o disattiva la ricerca a livello di spazio di lavoro"
+    "toggle_workspace_level_search": "Attiva o disattiva la ricerca a livello di spazio di lavoro",
+    "sidebar": {
+      "information": "Informazioni",
+      "reporter": "Segnalatore"
+    },
+    "created_time_ago": "Creato {time}",
+    "completed_time_ago": "Completato {time}"
   },
   "sub_work_item": {
     "update": {
