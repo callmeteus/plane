@@ -7,27 +7,44 @@
 import { observer } from "mobx-react";
 // plane imports
 import {
+  AssigneeOutline,
   CompletedAtOutline,
   CreatedAtOutline,
   CyclesOutline,
+  DueDateOutline,
   EstimateOutline,
   LabelsOutline,
   ModuleOutline,
   ParentOutline,
+  PriorityOutline,
+  StartDateOutline,
   UpdatedAtOutline,
   UserOutline,
 } from "@makeplane/propel/icons";
+import { DateSelect } from "@plane/blocks/property-select";
 import { useTranslation } from "@plane/i18n";
-import { calculateTimeAgo, cn, renderFormattedDate } from "@plane/utils";
+import {
+  calculateTimeAgo,
+  cn,
+  getDate,
+  getIssueDueDateClassName,
+  renderFormattedDate,
+  renderFormattedPayloadDate,
+} from "@plane/utils";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
+import { MemberSelect } from "@/components/dropdowns/member/member-select";
+import { PrioritySelect } from "@/components/dropdowns/priority/priority-select";
+import { StateSelect } from "@/components/dropdowns/state/state-select";
 import { IssueParentSelectRoot } from "@/components/issues/parent-select-root";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 import { useProject } from "@/hooks/store/use-project";
+import { useProjectState } from "@/hooks/store/use-project-state";
+import { useUserProfile } from "@/hooks/store/user";
 // local imports
 import { IssueCycleSelect } from "./cycle-select";
 import { IssueLabel } from "./label";
@@ -64,6 +81,8 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
     issue: { getIssueById },
   } = useIssueDetail();
   const { getUserDetails } = useMember();
+  const { getStateById } = useProjectState();
+  const { data: userProfile } = useUserProfile();
   // derived values
   const issue = getIssueById(issueId);
   if (!issue) return null;
@@ -71,6 +90,11 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
   const projectDetails = getProjectById(issue.project_id);
   const createdByDetails = getUserDetails(issue.created_by);
   const createdByName = createdByDetails?.display_name?.includes("-intake") ? "Plane" : createdByDetails?.display_name;
+  const stateDetails = getStateById(issue.state_id);
+  const startDate = getDate(issue.start_date) ?? undefined;
+  const targetDate = getDate(issue.target_date) ?? undefined;
+  const update = (data: Parameters<TIssueOperations["update"]>[3]) =>
+    issueOperations.update(workspaceSlug, projectId, issueId, data);
   const hasProjectStructureProperties = !!projectDetails?.cycle_view || !!projectDetails?.module_view;
 
   const auditRows = [
@@ -100,6 +124,20 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
 
   return (
     <div className="flex w-full flex-col gap-5">
+      {/* Jira-like: the status sits on top of the side panel as a button */}
+      <div className={cn("flex", { "opacity-60": disabled })}>
+        <StateSelect
+          testId="work-item-state-select"
+          value={issue.state_id}
+          onChange={(state_id) => update({ state_id })}
+          projectId={projectId}
+          disabled={disabled}
+          variant="select-md"
+          className="w-fit max-w-full"
+          tooltip
+        />
+      </div>
+
       <div className="flex w-full items-center justify-between gap-2">
         <h5 className="text-body-sm-semibold text-primary">{t("common.properties")}</h5>
         {showUpdatedMeta && issue.updated_at && (
@@ -111,6 +149,64 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
 
       <div className={cn("flex flex-col gap-5", { "opacity-60": disabled })}>
         <IssueDetailSidebarGroup label={t("common.details")}>
+          <SidebarPropertyListItem icon={AssigneeOutline} label={t("common.assignees")}>
+            <MemberSelect
+              testId="work-item-assignee-select"
+              value={issue.assignee_ids ?? []}
+              onChange={(assignee_ids) => update({ assignee_ids })}
+              disabled={disabled}
+              projectId={projectId}
+              placeholder={t("issue.add.assignee")}
+              multiple
+              variant="select-ghost-md"
+              className="h-8 w-full"
+              multipleLabel={(count) => t("issue.assignee_count", { count })}
+              tooltip={{ heading: t("common.assignees") }}
+            />
+          </SidebarPropertyListItem>
+
+          <SidebarPropertyListItem icon={PriorityOutline} label={t("common.priority")}>
+            <PrioritySelect
+              testId="work-item-priority-select"
+              value={issue.priority}
+              onChange={(priority) => update({ priority })}
+              disabled={disabled}
+              variant="select-ghost-md"
+              className="h-8 w-full"
+              tooltip
+            />
+          </SidebarPropertyListItem>
+
+          <SidebarPropertyListItem icon={StartDateOutline} label={t("common.order_by.start_date")}>
+            <DateSelect
+              testId="work-item-start-date-select"
+              placeholder={t("issue.add.start_date")}
+              value={startDate ?? null}
+              onChange={(date) => update({ start_date: date ? renderFormattedPayloadDate(date) : null })}
+              maxDate={targetDate}
+              disabled={disabled}
+              clearable
+              weekStartsOn={userProfile?.start_of_the_week}
+              variant="select-ghost-md"
+              className="h-8 w-full"
+            />
+          </SidebarPropertyListItem>
+
+          <SidebarPropertyListItem icon={DueDateOutline} label={t("common.order_by.due_date")}>
+            <DateSelect
+              testId="work-item-due-date-select"
+              placeholder={t("issue.add.due_date")}
+              value={targetDate ?? null}
+              onChange={(date) => update({ target_date: date ? renderFormattedPayloadDate(date) : null })}
+              minDate={startDate}
+              disabled={disabled}
+              clearable
+              weekStartsOn={userProfile?.start_of_the_week}
+              variant="select-ghost-md"
+              className={cn("h-8 w-full", getIssueDueDateClassName(issue.target_date, stateDetails?.group))}
+            />
+          </SidebarPropertyListItem>
+
           <SidebarPropertyListItem icon={ParentOutline} label={t("common.parent")}>
             <IssueParentSelectRoot
               className="w-full grow"
