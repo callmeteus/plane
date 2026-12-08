@@ -5,7 +5,13 @@
  */
 
 import { afterEach, describe, expect, it } from "vitest";
-import { formatDisplayDate, formatLocalizedTimeAgo, getDateLocale, setDateLocale } from "./date-locale";
+import {
+  formatDisplayDate,
+  formatLocalizedTimeAgo,
+  getCalendarFormatters,
+  getDateLocale,
+  setDateLocale,
+} from "./date-locale";
 import { calculateTimeAgo, formatDateRange, renderFormattedDate, renderFormattedDateWithoutYear } from "./datetime";
 
 const date = new Date(2026, 0, 7);
@@ -59,5 +65,15 @@ describe("date locale", () => {
     setDateLocale(undefined);
     expect(formatLocalizedTimeAgo(date, now)).toBeUndefined();
     expect(calculateTimeAgo(new Date(Date.now() - 3 * 24 * 3600 * 1000))).toBe("3 days ago");
+  });
+
+  it("labels the date picker in the language", () => {
+    expect(getCalendarFormatters()).toBeUndefined();
+    setDateLocale("pt-BR");
+    const formatters = getCalendarFormatters();
+    expect(formatters?.formatCaption(date)).toBe("Janeiro de 2026");
+    expect(formatters?.formatMonthDropdown(new Date(2026, 11, 1))).toBe("Dez.");
+    // 2026-01-04 is a Sunday
+    expect(formatters?.formatWeekdayName(new Date(2026, 0, 4))).toBe("Dom.");
   });
 });

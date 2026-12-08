@@ -87,3 +87,31 @@ export const formatLocalizedTimeAgo = (date: Date, now: Date = new Date()): stri
   // under a minute reads as "now" rather than a count of seconds
   return formatter.format(0, "second");
 };
+
+/** Date-picker label formatters, structurally compatible with react-day-picker's `formatters`. */
+export type TCalendarFormatters = {
+  formatCaption: (month: Date) => string;
+  formatWeekdayName: (weekday: Date) => string;
+  formatMonthDropdown: (month: Date) => string;
+};
+
+// month names are lowercase in many languages; a calendar heading reads better capitalized
+const capitalize = (value: string, locale: string) =>
+  value ? value.charAt(0).toLocaleUpperCase(locale) + value.slice(1) : value;
+
+/**
+ * Month, weekday and caption labels for the date picker in the current locale. Returns `undefined`
+ * when no locale is set, so the picker keeps its English labels.
+ */
+export const getCalendarFormatters = (): TCalendarFormatters | undefined => {
+  const locale = displayDateLocale;
+  if (!locale) return undefined;
+  const caption = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const month = new Intl.DateTimeFormat(locale, { month: "short" });
+  return {
+    formatCaption: (date) => capitalize(caption.format(date), locale),
+    formatWeekdayName: (date) => capitalize(weekday.format(date), locale),
+    formatMonthDropdown: (date) => capitalize(month.format(date), locale),
+  };
+};
