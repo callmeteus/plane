@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 import { Calendar } from "@makeplane/propel/components/calendar";
-import { formatDisplayDate } from "@plane/utils";
+import { formatDisplayDate, getCalendarFormatters } from "@plane/utils";
 import type { DateSelectCommonProps } from "./date-select-shell";
 import { DateSelectShell } from "./date-select-shell";
 import { buildDisabledMatchers, DEFAULT_DATE_FORMAT_TOKEN } from "./date-select.utils";
@@ -62,6 +62,7 @@ export function DateSelect(props: DateSelectProps) {
       }}
     >
       <Calendar
+        formatters={getCalendarFormatters()}
         mode="single"
         selected={value ?? undefined}
         defaultMonth={value ?? defaultMonth}
