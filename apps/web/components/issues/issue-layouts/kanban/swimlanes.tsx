@@ -29,6 +29,7 @@ import { useWorkFlowFDragNDrop } from "@/components/workflow";
 import type { TRenderQuickActions } from "../list/list-view-types";
 import type { GroupDropLocation } from "../utils";
 import { getGroupByColumns, isWorkspaceLevel } from "../utils";
+import { useGroupByParentDetails } from "../use-group-by-parent-details";
 import { useTranslation } from "@plane/i18n";
 import {
   KANBAN_SWIMLANE_COLLAPSED_COLUMN_WIDTH,
@@ -38,6 +39,7 @@ import {
 } from "./collapsed-column-trigger";
 import { KanBan } from "./default";
 import { HeaderGroupByCard } from "./headers/group-by-card";
+import { ParentSwimlaneHeader } from "./headers/parent-swimlane-header";
 import { HeaderSubGroupByCard } from "./headers/sub-group-by-card";
 
 interface ISubGroupSwimlaneHeader {
@@ -271,15 +273,25 @@ const SubGroupSwimlane = observer(function SubGroupSwimlane(props: ISubGroupSwim
                 <div className="relative flex w-full items-center bg-layer-1">
                   <div className="absolute inset-y-0 right-1 left-1 rounded-lg border border-subtle bg-surface-1" />
                   <Row variant={ERowVariant.HUGGING} className="sticky left-0 flex-shrink-0 px-3">
-                    <HeaderSubGroupByCard
-                      column_id={_list.id}
-                      icon={_list.icon}
-                      title={_list.name}
-                      count={issueCount}
-                      collapsedGroups={collapsedGroups}
-                      handleCollapsedGroups={handleCollapsedGroups}
-                      sub_group_by={sub_group_by}
-                    />
+                    {sub_group_by === "parent" && _list.id !== "None" ? (
+                      <ParentSwimlaneHeader
+                        parentId={_list.id}
+                        count={issueCount}
+                        collapsedGroups={collapsedGroups}
+                        handleCollapsedGroups={handleCollapsedGroups}
+                        canEdit={canEditProperties(issuesMap[_list.id]?.project_id ?? undefined)}
+                      />
+                    ) : (
+                      <HeaderSubGroupByCard
+                        column_id={_list.id}
+                        icon={_list.icon}
+                        title={_list.name}
+                        count={issueCount}
+                        collapsedGroups={collapsedGroups}
+                        handleCollapsedGroups={handleCollapsedGroups}
+                        sub_group_by={sub_group_by}
+                      />
+                    )}
                   </Row>
                 </div>
               </Row>
@@ -389,12 +401,25 @@ export const KanBanSwimLanes = observer(function KanBanSwimLanes(props: IKanBanS
   const storeType = useIssueStoreType();
   // derived values
   const { t } = useTranslation();
+  // sub-grouped data is { [groupId]: { [subGroupId]: issueIds } }
+  const groupIds = Object.keys(groupedIssueIds ?? {});
+  const subGroupIds = sub_group_by
+    ? [
+        ...new Set(
+          Object.values((groupedIssueIds ?? {}) as TSubGroupedIssues).flatMap((subGroups) =>
+            Object.keys(subGroups ?? {})
+          )
+        ),
+      ]
+    : [];
+  // swimlanes by parent show the parent's key, title and status, so fetch parents the board didn't load
+  useGroupByParentDetails(sub_group_by ?? undefined, subGroupIds);
   const groupByList = getGroupByColumns({
     groupBy: group_by as GroupByColumnTypes,
     includeNone: true,
     isWorkspaceLevel: isWorkspaceLevel(storeType),
     isEpic: isEpic,
-    groupIds: Object.keys(groupedIssueIds ?? {}),
+    groupIds,
     t,
   });
   const subGroupByList = getGroupByColumns({
@@ -402,6 +427,7 @@ export const KanBanSwimLanes = observer(function KanBanSwimLanes(props: IKanBanS
     includeNone: true,
     isWorkspaceLevel: isWorkspaceLevel(storeType),
     isEpic: isEpic,
+    groupIds: subGroupIds,
     t,
   });
 
