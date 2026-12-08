@@ -9,100 +9,100 @@ import { EStartOfTheWeek } from "@plane/types";
 
 export const MONTHS_LIST: {
   [monthNumber: number]: {
-    shortTitle: string;
-    title: string;
+    i18n_short_title: string;
+    i18n_title: string;
   };
 } = {
   1: {
-    shortTitle: "Jan",
-    title: "January",
+    i18n_short_title: "calendar.months_short.jan",
+    i18n_title: "calendar.months.january",
   },
   2: {
-    shortTitle: "Feb",
-    title: "February",
+    i18n_short_title: "calendar.months_short.feb",
+    i18n_title: "calendar.months.february",
   },
   3: {
-    shortTitle: "Mar",
-    title: "March",
+    i18n_short_title: "calendar.months_short.mar",
+    i18n_title: "calendar.months.march",
   },
   4: {
-    shortTitle: "Apr",
-    title: "April",
+    i18n_short_title: "calendar.months_short.apr",
+    i18n_title: "calendar.months.april",
   },
   5: {
-    shortTitle: "May",
-    title: "May",
+    i18n_short_title: "calendar.months_short.may",
+    i18n_title: "calendar.months.may",
   },
   6: {
-    shortTitle: "Jun",
-    title: "June",
+    i18n_short_title: "calendar.months_short.jun",
+    i18n_title: "calendar.months.june",
   },
   7: {
-    shortTitle: "Jul",
-    title: "July",
+    i18n_short_title: "calendar.months_short.jul",
+    i18n_title: "calendar.months.july",
   },
   8: {
-    shortTitle: "Aug",
-    title: "August",
+    i18n_short_title: "calendar.months_short.aug",
+    i18n_title: "calendar.months.august",
   },
   9: {
-    shortTitle: "Sep",
-    title: "September",
+    i18n_short_title: "calendar.months_short.sep",
+    i18n_title: "calendar.months.september",
   },
   10: {
-    shortTitle: "Oct",
-    title: "October",
+    i18n_short_title: "calendar.months_short.oct",
+    i18n_title: "calendar.months.october",
   },
   11: {
-    shortTitle: "Nov",
-    title: "November",
+    i18n_short_title: "calendar.months_short.nov",
+    i18n_title: "calendar.months.november",
   },
   12: {
-    shortTitle: "Dec",
-    title: "December",
+    i18n_short_title: "calendar.months_short.dec",
+    i18n_title: "calendar.months.december",
   },
 };
 
 export const DAYS_LIST: {
   [dayIndex: number]: {
-    shortTitle: string;
-    title: string;
+    i18n_short_title: string;
+    i18n_title: string;
     value: EStartOfTheWeek;
   };
 } = {
   1: {
-    shortTitle: "Sun",
-    title: "Sunday",
+    i18n_short_title: "calendar.days_short.sun",
+    i18n_title: "calendar.days.sunday",
     value: EStartOfTheWeek.SUNDAY,
   },
   2: {
-    shortTitle: "Mon",
-    title: "Monday",
+    i18n_short_title: "calendar.days_short.mon",
+    i18n_title: "calendar.days.monday",
     value: EStartOfTheWeek.MONDAY,
   },
   3: {
-    shortTitle: "Tue",
-    title: "Tuesday",
+    i18n_short_title: "calendar.days_short.tue",
+    i18n_title: "calendar.days.tuesday",
     value: EStartOfTheWeek.TUESDAY,
   },
   4: {
-    shortTitle: "Wed",
-    title: "Wednesday",
+    i18n_short_title: "calendar.days_short.wed",
+    i18n_title: "calendar.days.wednesday",
     value: EStartOfTheWeek.WEDNESDAY,
   },
   5: {
-    shortTitle: "Thu",
-    title: "Thursday",
+    i18n_short_title: "calendar.days_short.thu",
+    i18n_title: "calendar.days.thursday",
     value: EStartOfTheWeek.THURSDAY,
   },
   6: {
-    shortTitle: "Fri",
-    title: "Friday",
+    i18n_short_title: "calendar.days_short.fri",
+    i18n_title: "calendar.days.friday",
     value: EStartOfTheWeek.FRIDAY,
   },
   7: {
-    shortTitle: "Sat",
-    title: "Saturday",
+    i18n_short_title: "calendar.days_short.sat",
+    i18n_title: "calendar.days.saturday",
     value: EStartOfTheWeek.SATURDAY,
   },
 };

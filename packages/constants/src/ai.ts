@@ -8,6 +8,6 @@ export enum AI_EDITOR_TASKS {
   ASK_ANYTHING = "ASK_ANYTHING",
 }
 
-export const LOADING_TEXTS = {
-  [AI_EDITOR_TASKS.ASK_ANYTHING]: "Pi is generating response",
+export const LOADING_TEXTS_I18N_KEYS = {
+  [AI_EDITOR_TASKS.ASK_ANYTHING]: "page_editor.ai.pi_is_generating_response",
 } satisfies { [key in AI_EDITOR_TASKS]: string };

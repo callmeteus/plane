@@ -133,7 +133,22 @@
       "text_colors": "Warna teks",
       "background_colors": "Warna latar",
       "remove_text_color": "Hapus warna teks",
-      "remove_background_color": "Hapus warna latar"
+      "remove_background_color": "Hapus warna latar",
+      "heading": "Judul {level}",
+      "align_left": "Rata kiri",
+      "align_center": "Rata tengah",
+      "align_right": "Rata kanan",
+      "bold": "Tebal",
+      "italic": "Miring",
+      "underline": "Garis bawah",
+      "strikethrough": "Coret",
+      "bulleted_list": "Daftar berpoin",
+      "numbered_list": "Daftar bernomor",
+      "to_do_list": "Daftar tugas",
+      "quote": "Kutipan",
+      "code": "Kode",
+      "table": "Tabel",
+      "image": "Gambar"
     },
     "options": {
       "full_width": "Lebar penuh",
@@ -149,7 +164,8 @@
       "answering": "AI sedang merespons...",
       "tell_ai": "Beri tahu AI apa yang harus dilakukan...",
       "replace_selection": "Ganti pilihan",
-      "pi_is_writing": "Pi sedang menulis"
+      "pi_is_writing": "Pi sedang menulis",
+      "pi_is_generating_response": "Pi sedang membuat respons"
     }
   },
   "page_header": {

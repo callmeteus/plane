@@ -94,11 +94,11 @@
     },
     "intake": {
       "step_zero": {
-        "title": "Optimiza solicitudes con recepción",
+        "title": "Optimiza solicitudes con Intake",
         "description": "Una característica exclusiva de Plane que permite a los Invitados crear elementos de trabajo para errores, solicitudes o tickets."
       },
       "step_one": {
-        "title": "Solicitudes de recepción abiertas/cerradas",
+        "title": "Solicitudes de Intake abiertas/cerradas",
         "description": "Las solicitudes pendientes permanecen en la pestaña Abiertas, y una vez atendidas por un administrador o miembro, se mueven a Cerradas."
       },
       "step_two": {

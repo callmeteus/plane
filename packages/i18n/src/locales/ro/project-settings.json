@@ -229,8 +229,11 @@
         "success_message": "Estimarea a fost eliminată din proiectul dumneavoastră.",
         "error_message": "Nu am putut șterge estimarea. Încercați din nou.",
         "title": "Șterge sistemul de estimare",
-        "button": "Șterge estimarea"
-      }
+        "button": "Șterge estimarea",
+        "error_title": "Ștergerea estimării a eșuat"
+      },
+      "archived_description": "Estimările au suferit o modificare. Acestea sunt estimările din versiunile tale anterioare care nu mai sunt folosite. Citește mai multe despre ele",
+      "archived_docs_link": "aici."
     },
     "automations": {
       "label": "Automatizări",
@@ -408,18 +411,18 @@
         "toggle_description": "Membrii proiectului vor putea crea și edita pagini."
       },
       "intake": {
-        "intake_responsibility": "Responsabilitate de primire",
-        "intake_sources": "Surse de primire",
-        "title": "Recepție",
-        "short_title": "Recepție",
+        "intake_responsibility": "Responsabilitate Intake",
+        "intake_sources": "Surse Intake",
+        "title": "Intake",
+        "short_title": "Intake",
         "description": "Permiteți non-membrilor să partajeze erori, feedback și sugestii; fără a perturba fluxul de lucru.",
-        "toggle_title": "Activați recepția",
-        "toggle_description": "Permiteți membrilor proiectului să creeze solicitări de recepție în aplicație.",
+        "toggle_title": "Activați Intake",
+        "toggle_description": "Permiteți membrilor proiectului să creeze solicitări Intake în aplicație.",
         "toggle_tooltip_on": "Solicitați administratorului proiectului să activeze.",
         "toggle_tooltip_off": "Solicitați administratorului proiectului să dezactiveze.",
         "notify_assignee": {
           "title": "Notifică persoanele desemnate",
-          "description": "Pentru o nouă cerere de primire, persoanele desemnate implicit vor fi alertate prin notificări"
+          "description": "Pentru o nouă solicitare Intake, persoanele desemnate implicit vor fi alertate prin notificări"
         },
         "in_app": {
           "title": "În aplicație",
@@ -446,10 +449,10 @@
           "select_properties": "Selectați proprietăți",
           "search_placeholder": "Căutați proprietăți",
           "toasts": {
-            "success_create": "Formularul de primire a fost creat cu succes",
-            "success_update": "Formularul de primire a fost actualizat cu succes",
-            "error_create": "Crearea formularului de primire a eșuat",
-            "error_update": "Actualizarea formularului de primire a eșuat"
+            "success_create": "Formularul Intake a fost creat cu succes",
+            "success_update": "Formularul Intake a fost actualizat cu succes",
+            "error_create": "Crearea formularului Intake a eșuat",
+            "error_update": "Actualizarea formularului Intake a eșuat"
           }
         },
         "toasts": {

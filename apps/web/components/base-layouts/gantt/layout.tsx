@@ -6,6 +6,7 @@
 
 import { useCallback, useMemo } from "react";
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 import { GANTT_TIMELINE_TYPE } from "@plane/types";
 import type {
   IBaseLayoutsGanttItem,
@@ -39,14 +40,20 @@ export const BaseGanttLayout = observer(function BaseGanttLayout<T extends IBase
     showAllBlocks = false,
     showToday = true,
     border = false,
-    title = "Items",
-    loaderTitle = "items",
+    title,
+    loaderTitle,
     quickAdd,
     loadMoreItems,
     isLoading: _isLoading,
     className,
     timelineType: timelineTypeKey = GANTT_TIMELINE_TYPE.ISSUE,
   } = props;
+  // translation (plural-aware: the loader title is shown next to the item count)
+  const { t } = useTranslation();
+  const resolvedTitle = title ?? t("common.items.title", { count: 2 });
+  const resolvedLoaderTitle = loaderTitle ?? t("common.items.label", { count: 2 });
+  // without a caller-provided noun, the counter uses the real count so the plural form is right
+  const formatCount = loaderTitle ? undefined : (count: number) => `${count} ${t("common.items.label", { count })}`;
 
   // Flatten all grouped item IDs into a single array for gantt
   // Gantt doesn't typically show groups, it shows all items on a timeline
@@ -120,8 +127,9 @@ export const BaseGanttLayout = observer(function BaseGanttLayout<T extends IBase
       <div className={cn("h-full w-full", className)}>
         <GanttChartRoot
           border={border}
-          title={title}
-          loaderTitle={loaderTitle}
+          title={resolvedTitle}
+          loaderTitle={resolvedLoaderTitle}
+          formatCount={formatCount}
           blockIds={blockIds}
           blockUpdateHandler={handleBlockUpdate}
           blockToRender={blockToRender}

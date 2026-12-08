@@ -133,7 +133,22 @@
       "text_colors": "Textfarben",
       "background_colors": "Hintergrundfarben",
       "remove_text_color": "Textfarbe entfernen",
-      "remove_background_color": "Hintergrundfarbe entfernen"
+      "remove_background_color": "Hintergrundfarbe entfernen",
+      "heading": "Überschrift {level}",
+      "align_left": "Linksbündig",
+      "align_center": "Zentriert",
+      "align_right": "Rechtsbündig",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "underline": "Unterstrichen",
+      "strikethrough": "Durchgestrichen",
+      "bulleted_list": "Aufzählung",
+      "numbered_list": "Nummerierte Liste",
+      "to_do_list": "To-do-Liste",
+      "quote": "Zitat",
+      "code": "Code",
+      "table": "Tabelle",
+      "image": "Bild"
     },
     "options": {
       "full_width": "Volle Breite",
@@ -149,7 +164,8 @@
       "answering": "AI antwortet...",
       "tell_ai": "Geben Sie AI eine Anweisung...",
       "replace_selection": "Auswahl ersetzen",
-      "pi_is_writing": "Pi schreibt"
+      "pi_is_writing": "Pi schreibt",
+      "pi_is_generating_response": "Pi generiert eine Antwort"
     }
   },
   "page_header": {

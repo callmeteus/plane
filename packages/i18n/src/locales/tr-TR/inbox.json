@@ -62,10 +62,10 @@
       "updated_at": "Güncelleme tarihi",
       "id": "ID"
     },
-    "label": "Talep",
-    "page_label": "{workspace} - Talep",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Talep iş öğesi oluştur"
+      "title": "Intake iş öğesi oluştur"
     },
     "tabs": {
       "open": "Açık",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "Eşleşen iş öğesi yok",
-        "description": "Talep bölümünde uygulanan filtreyle eşleşen iş öğesi yok. Yeni bir iş öğesi oluşturun."
+        "description": "Intake bölümünde uygulanan filtreyle eşleşen iş öğesi yok. Yeni bir iş öğesi oluşturun."
       },
       "detail": {
         "title": "Detaylarını görüntülemek için bir iş öğesi seçin."

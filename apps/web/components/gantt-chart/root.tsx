@@ -16,6 +16,8 @@ type GanttChartRootProps = {
   border?: boolean;
   title: string;
   loaderTitle: string;
+  /** Builds the "N items" counter in the header; defaults to "<count> <loaderTitle>". */
+  formatCount?: (count: number) => string;
   blockIds: string[];
   blockUpdateHandler: (block: any, payload: IBlockUpdateData) => void;
   blockToRender: (data: any) => React.ReactNode;
@@ -43,6 +45,7 @@ export const GanttChartRoot = observer(function GanttChartRoot(props: GanttChart
     title,
     blockIds,
     loaderTitle = "blocks",
+    formatCount,
     blockUpdateHandler,
     sidebarToRender,
     blockToRender,
@@ -68,7 +71,7 @@ export const GanttChartRoot = observer(function GanttChartRoot(props: GanttChart
   // update the timeline store with updated blockIds
   useEffect(() => {
     setBlockIds(blockIds);
-  }, [blockIds]);
+  }, [blockIds, setBlockIds]);
 
   return (
     <ChartViewRoot
@@ -78,6 +81,7 @@ export const GanttChartRoot = observer(function GanttChartRoot(props: GanttChart
       loadMoreBlocks={loadMoreBlocks}
       canLoadMoreBlocks={canLoadMoreBlocks}
       loaderTitle={loaderTitle}
+      formatCount={formatCount}
       blockUpdateHandler={blockUpdateHandler}
       sidebarToRender={sidebarToRender}
       blockToRender={blockToRender}

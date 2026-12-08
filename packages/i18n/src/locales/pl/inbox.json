@@ -62,10 +62,10 @@
       "updated_at": "Zaktualizowano dnia",
       "id": "ID"
     },
-    "label": "Zgłoszenia",
-    "page_label": "{workspace} - Zgłoszenia",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Utwórz przyjęty element pracy"
+      "title": "Utwórz element pracy Intake"
     },
     "tabs": {
       "open": "Otwarte",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "Brak pasujących elementów pracy",
-        "description": "Żaden element nie pasuje do filtra w zgłoszeniach. Utwórz nowy."
+        "description": "Żaden element nie pasuje do filtra w Intake. Utwórz nowy."
       },
       "detail": {
         "title": "Wybierz element pracy, aby zobaczyć szczegóły."

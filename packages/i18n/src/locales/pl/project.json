@@ -300,8 +300,8 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "Zgłoszenia nie są włączone",
-        "description": "Włącz zgłoszenia w ustawieniach projektu, aby zarządzać prośbami.",
+        "title": "Intake nie jest włączony dla projektu",
+        "description": "Włącz Intake w ustawieniach projektu, aby zarządzać prośbami.",
         "primary_button": {
           "text": "Zarządzaj funkcjami"
         }

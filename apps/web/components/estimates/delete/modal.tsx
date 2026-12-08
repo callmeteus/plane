@@ -63,7 +63,7 @@ export const DeleteEstimateModal = observer(function DeleteEstimateModal(props: 
       setButtonLoader(false);
       setToast({
         type: "error",
-        title: t("project_settings.estimates.toasts.created.error.title"),
+        title: t("project_settings.estimates.delete.error_title"),
         message: t("project_settings.estimates.delete.error_message"),
       });
     }
@@ -106,7 +106,7 @@ export const DeleteEstimateModal = observer(function DeleteEstimateModal(props: 
             onClick={handleClose}
             disabled={buttonLoader}
             stretch="auto"
-            label="Cancel"
+            label={t("cancel")}
           />
           <Button
             variant="danger"

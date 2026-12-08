@@ -229,8 +229,11 @@
         "success_message": "La estimación se ha quitado de su proyecto.",
         "error_message": "No pudimos eliminar la estimación. Por favor, inténtelo de nuevo.",
         "title": "Eliminar sistema de estimación",
-        "button": "Eliminar estimación"
-      }
+        "button": "Eliminar estimación",
+        "error_title": "Error al eliminar la estimación"
+      },
+      "archived_description": "Las estimaciones han cambiado. Estas son las estimaciones de versiones anteriores que ya no se usan. Lea más sobre ellas",
+      "archived_docs_link": "aquí."
     },
     "automations": {
       "label": "Automatizaciones",
@@ -408,18 +411,18 @@
         "toggle_description": "Los miembros del proyecto podrán crear y editar páginas."
       },
       "intake": {
-        "intake_responsibility": "Responsabilidad de ingreso",
-        "intake_sources": "Fuentes de ingreso",
-        "title": "Recepción",
-        "short_title": "Recepción",
+        "intake_responsibility": "Responsabilidad de Intake",
+        "intake_sources": "Fuentes de Intake",
+        "title": "Intake",
+        "short_title": "Intake",
         "description": "Permite que los no miembros compartan errores, comentarios y sugerencias; sin interrumpir tu flujo de trabajo.",
-        "toggle_title": "Habilitar recepción",
-        "toggle_description": "Permitir a los miembros del proyecto crear solicitudes de recepción en la aplicación.",
+        "toggle_title": "Habilitar Intake",
+        "toggle_description": "Permitir a los miembros del proyecto crear solicitudes de Intake en la aplicación.",
         "toggle_tooltip_on": "Pide a tu administrador del proyecto que active esto.",
         "toggle_tooltip_off": "Pide a tu administrador del proyecto que desactive esto.",
         "notify_assignee": {
           "title": "Notificar asignados",
-          "description": "Para una nueva solicitud de ingreso, los asignados predeterminados serán alertados mediante notificaciones"
+          "description": "Para una nueva solicitud de Intake, los asignados predeterminados serán alertados mediante notificaciones"
         },
         "in_app": {
           "title": "En la aplicación",
@@ -446,10 +449,10 @@
           "select_properties": "Seleccionar propiedades",
           "search_placeholder": "Buscar propiedades",
           "toasts": {
-            "success_create": "Formulario de ingreso creado correctamente",
-            "success_update": "Formulario de ingreso actualizado correctamente",
-            "error_create": "Error al crear el formulario de ingreso",
-            "error_update": "Error al actualizar el formulario de ingreso"
+            "success_create": "Formulario de Intake creado correctamente",
+            "success_update": "Formulario de Intake actualizado correctamente",
+            "error_create": "Error al crear el formulario de Intake",
+            "error_update": "Error al actualizar el formulario de Intake"
           }
         },
         "toasts": {

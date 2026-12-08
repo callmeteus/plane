@@ -62,10 +62,10 @@
       "updated_at": "Diperbarui pada",
       "id": "ID"
     },
-    "label": "Pendapat",
-    "page_label": "{workspace} - Pendapat",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Buat item kerja pendapat"
+      "title": "Buat item kerja Intake"
     },
     "tabs": {
       "open": "Terbuka",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "Tidak ada item kerja yang cocok",
-        "description": "Tidak ada item kerja yang cocok dengan filter yang diterapkan dalam pendapat. Buat item kerja baru."
+        "description": "Tidak ada item kerja yang cocok dengan filter yang diterapkan di Intake. Buat item kerja baru."
       },
       "detail": {
         "title": "Pilih item kerja untuk melihat detailnya."

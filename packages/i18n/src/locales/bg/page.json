@@ -133,7 +133,22 @@
       "text_colors": "Цветове на текста",
       "background_colors": "Цветове на фона",
       "remove_text_color": "Премахни цвета на текста",
-      "remove_background_color": "Премахни цвета на фона"
+      "remove_background_color": "Премахни цвета на фона",
+      "heading": "Заглавие {level}",
+      "align_left": "Подравняване вляво",
+      "align_center": "Подравняване в центъра",
+      "align_right": "Подравняване вдясно",
+      "bold": "Удебелен",
+      "italic": "Курсив",
+      "underline": "Подчертан",
+      "strikethrough": "Зачертан",
+      "bulleted_list": "Списък с точки",
+      "numbered_list": "Списък с номера",
+      "to_do_list": "Списък със задачи",
+      "quote": "Цитат",
+      "code": "Код",
+      "table": "Таблица",
+      "image": "Изображение"
     },
     "options": {
       "full_width": "Пълна ширина",
@@ -149,7 +164,8 @@
       "answering": "AI отговаря...",
       "tell_ai": "Посочете на AI какво да направи...",
       "replace_selection": "Замени избраното",
-      "pi_is_writing": "Pi пише"
+      "pi_is_writing": "Pi пише",
+      "pi_is_generating_response": "Pi генерира отговор"
     }
   },
   "page_header": {

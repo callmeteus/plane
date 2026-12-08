@@ -94,11 +94,11 @@
     },
     "intake": {
       "step_zero": {
-        "title": "使用接收簡化請求",
+        "title": "使用 Intake 簡化請求",
         "description": "Plane專有功能，允許訪客為錯誤、請求或工單創建工作項。"
       },
       "step_one": {
-        "title": "打開/關閉接收請求",
+        "title": "打開/關閉 Intake 請求",
         "description": "待處理的請求保留在「打開」標籤中，一旦由管理員或成員處理，它們將移至「關閉」。"
       },
       "step_two": {

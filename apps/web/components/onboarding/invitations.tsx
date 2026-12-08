@@ -94,7 +94,7 @@ export function Invitations(props: Props) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-body-xs-medium">{truncateText(invitedWorkspace?.name, 30)}</div>
-                  <p className="text-caption-sm-regular text-secondary">{ROLE[invitation.role]}</p>
+                  <p className="text-caption-sm-regular text-secondary">{t(ROLE[invitation.role])}</p>
                 </div>
                 <span className="pointer-events-none flex-shrink-0">
                   <Checkbox

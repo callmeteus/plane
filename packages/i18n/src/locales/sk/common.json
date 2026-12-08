@@ -218,7 +218,7 @@
   "cycles": "Cykly",
   "modules": "Moduly",
   "pages": "Stránky",
-  "intake": "Príjem",
+  "intake": "Intake",
   "renew": "Obnoviť",
   "preview": "Náhľad",
   "time_tracking": "Sledovanie času",
@@ -768,7 +768,11 @@
     "delete_label": "Odstrániť štítok",
     "remove_from_group": "Odstrániť zo skupiny",
     "label_could_not_be_deleted": "Štítok sa nepodarilo odstrániť. Skúste to prosím znova.",
-    "delete_label_title": "Odstrániť štítok"
+    "delete_label_title": "Odstrániť štítok",
+    "items": {
+      "title": "{count, plural, one {Položka} few {Položky} many {Položky} other {Položiek}}",
+      "label": "{count, plural, one {položka} few {položky} many {položky} other {položiek}}"
+    }
   },
   "chart": {
     "x_axis": "Os X",
@@ -964,5 +968,54 @@
       "title": "Vyzerá to, že sa Plane nespustil správne!",
       "description": "Niektoré služby sa možno nespustili. Skontrolujte logy kontajnerov a nájdite a vyriešte problém. Ak si neviete poradiť, obráťte sa na náš tím podpory."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "január",
+      "february": "február",
+      "march": "marec",
+      "april": "apríl",
+      "may": "máj",
+      "june": "jún",
+      "july": "júl",
+      "august": "august",
+      "september": "september",
+      "october": "október",
+      "november": "november",
+      "december": "december"
+    },
+    "months_short": {
+      "jan": "jan",
+      "feb": "feb",
+      "mar": "mar",
+      "apr": "apr",
+      "may": "máj",
+      "jun": "jún",
+      "jul": "júl",
+      "aug": "aug",
+      "sep": "sep",
+      "oct": "okt",
+      "nov": "nov",
+      "dec": "dec"
+    },
+    "days": {
+      "sunday": "nedeľa",
+      "monday": "pondelok",
+      "tuesday": "utorok",
+      "wednesday": "streda",
+      "thursday": "štvrtok",
+      "friday": "piatok",
+      "saturday": "sobota"
+    },
+    "days_short": {
+      "sun": "ne",
+      "mon": "po",
+      "tue": "ut",
+      "wed": "st",
+      "thu": "št",
+      "fri": "pi",
+      "sat": "so"
+    },
+    "week_number": "Týždeň {number}"
   }
 }

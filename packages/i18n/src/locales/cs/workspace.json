@@ -14,7 +14,8 @@
       },
       "organization_size": {
         "label": "Kolik lidí bude tento prostor používat?",
-        "placeholder": "Vyberte rozsah"
+        "placeholder": "Vyberte rozsah",
+        "just_myself": "Jen já"
       }
     },
     "errors": {
@@ -142,14 +143,14 @@
       },
       "intake_trends": {
         "title": "Zatím žádná data",
-        "description": "Analýza trendů příjmu se zobrazí zde. Přidejte pracovní položky do příjmu, abyste mohli sledovat trendy."
+        "description": "Analýza trendů Intake se zobrazí zde. Přidejte pracovní položky do Intake, abyste mohli sledovat trendy."
       }
     },
     "upgrade_to_plan": "Přejděte na plán {plan}, abyste odemkli kartu {tab}",
     "workitem_resolved_vs_pending": "Vyřešené vs. čekající pracovní položky",
     "projects_by_status": "Projekty podle stavu",
     "active_users": "Aktivní uživatelé",
-    "intake_trends": "Trendy příjmů"
+    "intake_trends": "Trendy Intake"
   },
   "workspace_projects": {
     "label": "{count, plural, one {Projekt} few {Projekty} other {Projektů}}",

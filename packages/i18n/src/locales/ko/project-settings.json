@@ -229,8 +229,11 @@
         "success_message": "프로젝트에서 추정치가 제거되었습니다.",
         "error_message": "추정치를 삭제할 수 없습니다. 다시 시도해 주세요.",
         "title": "추정 시스템 삭제",
-        "button": "추정치 삭제"
-      }
+        "button": "추정치 삭제",
+        "error_title": "견적 삭제 실패"
+      },
+      "archived_description": "견적이 변경되었습니다. 이는 이전 버전에서 사용되었지만 현재 사용되지 않는 견적입니다. 이에 대해 자세히 알아보려면",
+      "archived_docs_link": "여기."
     },
     "automations": {
       "label": "자동화",
@@ -408,18 +411,18 @@
         "toggle_description": "프로젝트 멤버가 페이지를 생성하고 편집할 수 있습니다."
       },
       "intake": {
-        "intake_responsibility": "인테이크 책임",
-        "intake_sources": "인테이크 소스",
-        "title": "접수",
-        "short_title": "접수",
+        "intake_responsibility": "Intake 책임",
+        "intake_sources": "Intake 소스",
+        "title": "Intake",
+        "short_title": "Intake",
         "description": "워크플로를 방해하지 않고 비회원이 버그, 피드백 및 제안을 공유할 수 있도록 합니다.",
-        "toggle_title": "접수 활성화",
-        "toggle_description": "프로젝트 멤버가 앱 내에서 접수 요청을 생성할 수 있도록 허용합니다.",
+        "toggle_title": "Intake 활성화",
+        "toggle_description": "프로젝트 멤버가 앱 내에서 Intake 요청을 생성할 수 있도록 허용합니다.",
         "toggle_tooltip_on": "프로젝트 관리자에게 활성화를 요청하세요.",
         "toggle_tooltip_off": "프로젝트 관리자에게 비활성화를 요청하세요.",
         "notify_assignee": {
           "title": "담당자에게 알림",
-          "description": "새로운 인테이크 요청의 경우 기본 담당자가 알림을 통해 알림을 받습니다"
+          "description": "새로운 Intake 요청의 경우 기본 담당자가 알림을 통해 알림을 받습니다"
         },
         "in_app": {
           "title": "앱 내",
@@ -446,10 +449,10 @@
           "select_properties": "속성 선택",
           "search_placeholder": "속성 검색",
           "toasts": {
-            "success_create": "인테이크 양식이 성공적으로 생성되었습니다",
-            "success_update": "인테이크 양식이 성공적으로 업데이트되었습니다",
-            "error_create": "인테이크 양식 생성에 실패했습니다",
-            "error_update": "인테이크 양식 업데이트에 실패했습니다"
+            "success_create": "Intake 양식이 성공적으로 생성되었습니다",
+            "success_update": "Intake 양식이 성공적으로 업데이트되었습니다",
+            "error_create": "Intake 양식 생성에 실패했습니다",
+            "error_update": "Intake 양식 업데이트에 실패했습니다"
           }
         },
         "toasts": {

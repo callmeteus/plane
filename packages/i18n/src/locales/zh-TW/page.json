@@ -133,7 +133,22 @@
       "text_colors": "文字顏色",
       "background_colors": "背景顏色",
       "remove_text_color": "移除文字顏色",
-      "remove_background_color": "移除背景顏色"
+      "remove_background_color": "移除背景顏色",
+      "heading": "標題{level}",
+      "align_left": "靠左對齊",
+      "align_center": "置中對齊",
+      "align_right": "靠右對齊",
+      "bold": "粗體",
+      "italic": "斜體",
+      "underline": "底線",
+      "strikethrough": "刪除線",
+      "bulleted_list": "項目符號清單",
+      "numbered_list": "編號清單",
+      "to_do_list": "待辦清單",
+      "quote": "引用",
+      "code": "程式碼",
+      "table": "表格",
+      "image": "圖片"
     },
     "options": {
       "full_width": "全寬",
@@ -149,7 +164,8 @@
       "answering": "AI 正在回覆...",
       "tell_ai": "告訴 AI 要做什麼...",
       "replace_selection": "取代所選內容",
-      "pi_is_writing": "Pi 正在撰寫"
+      "pi_is_writing": "Pi 正在撰寫",
+      "pi_is_generating_response": "Pi 正在產生回覆"
     }
   },
   "page_header": {

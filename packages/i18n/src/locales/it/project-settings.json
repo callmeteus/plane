@@ -229,8 +229,11 @@
         "success_message": "La stima è stata rimossa dal progetto.",
         "error_message": "Impossibile eliminare la stima. Riprovi.",
         "title": "Elimina sistema di stima",
-        "button": "Elimina stima"
-      }
+        "button": "Elimina stima",
+        "error_title": "Eliminazione della stima non riuscita"
+      },
+      "archived_description": "Le stime hanno subito una modifica. Queste sono le stime delle versioni precedenti che non sono più in uso. Per saperne di più",
+      "archived_docs_link": "qui."
     },
     "automations": {
       "label": "Automatizzazioni",
@@ -408,18 +411,18 @@
         "toggle_description": "I membri del progetto potranno creare e modificare pagine."
       },
       "intake": {
-        "intake_responsibility": "Responsabilità di accettazione",
-        "intake_sources": "Fonti di accettazione",
-        "title": "Ricezione",
-        "short_title": "Ricezione",
+        "intake_responsibility": "Responsabilità di Intake",
+        "intake_sources": "Fonti di Intake",
+        "title": "Intake",
+        "short_title": "Intake",
         "description": "Consenti ai non membri di condividere bug, feedback e suggerimenti; senza interrompere il tuo flusso di lavoro.",
-        "toggle_title": "Abilita ricezione",
-        "toggle_description": "Consenti ai membri del progetto di creare richieste di ricezione nell'app.",
+        "toggle_title": "Abilita Intake",
+        "toggle_description": "Consenti ai membri del progetto di creare richieste Intake nell'app.",
         "toggle_tooltip_on": "Chiedi all'admin del progetto di attivarlo.",
         "toggle_tooltip_off": "Chiedi all'admin del progetto di disattivarlo.",
         "notify_assignee": {
           "title": "Notifica assegnatari",
-          "description": "Per una nuova richiesta di accettazione, gli assegnatari predefiniti saranno avvisati tramite notifiche"
+          "description": "Per una nuova richiesta Intake, gli assegnatari predefiniti saranno avvisati tramite notifiche"
         },
         "in_app": {
           "title": "In-app",
@@ -446,10 +449,10 @@
           "select_properties": "Seleziona proprietà",
           "search_placeholder": "Cerca proprietà",
           "toasts": {
-            "success_create": "Modulo di accettazione creato con successo",
-            "success_update": "Modulo di accettazione aggiornato con successo",
-            "error_create": "Impossibile creare il modulo di accettazione",
-            "error_update": "Impossibile aggiornare il modulo di accettazione"
+            "success_create": "Modulo Intake creato con successo",
+            "success_update": "Modulo Intake aggiornato con successo",
+            "error_create": "Impossibile creare il modulo Intake",
+            "error_update": "Impossibile aggiornare il modulo Intake"
           }
         },
         "toasts": {

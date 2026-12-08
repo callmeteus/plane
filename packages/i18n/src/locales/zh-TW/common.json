@@ -218,7 +218,7 @@
   "cycles": "週期",
   "modules": "模組",
   "pages": "頁面",
-  "intake": "進件",
+  "intake": "Intake",
   "renew": "更新",
   "preview": "預覽",
   "time_tracking": "時間追蹤",
@@ -768,7 +768,11 @@
     "delete_label": "刪除標籤",
     "remove_from_group": "從群組中移除",
     "label_could_not_be_deleted": "無法刪除標籤，請再試一次。",
-    "delete_label_title": "刪除標籤"
+    "delete_label_title": "刪除標籤",
+    "items": {
+      "title": "{count, plural, one {項目} other {項目}}",
+      "label": "{count, plural, one {項目} other {項目}}"
+    }
   },
   "chart": {
     "x_axis": "X 軸",
@@ -964,5 +968,54 @@
       "title": "Plane 似乎未正確啟動！",
       "description": "部分服務可能未能啟動。請檢查容器記錄以找出並解決問題。若仍無法解決，請聯絡我們的支援團隊取得協助。"
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "一月",
+      "february": "二月",
+      "march": "三月",
+      "april": "四月",
+      "may": "五月",
+      "june": "六月",
+      "july": "七月",
+      "august": "八月",
+      "september": "九月",
+      "october": "十月",
+      "november": "十一月",
+      "december": "十二月"
+    },
+    "months_short": {
+      "jan": "1月",
+      "feb": "2月",
+      "mar": "3月",
+      "apr": "4月",
+      "may": "5月",
+      "jun": "6月",
+      "jul": "7月",
+      "aug": "8月",
+      "sep": "9月",
+      "oct": "10月",
+      "nov": "11月",
+      "dec": "12月"
+    },
+    "days": {
+      "sunday": "星期日",
+      "monday": "星期一",
+      "tuesday": "星期二",
+      "wednesday": "星期三",
+      "thursday": "星期四",
+      "friday": "星期五",
+      "saturday": "星期六"
+    },
+    "days_short": {
+      "sun": "週日",
+      "mon": "週一",
+      "tue": "週二",
+      "wed": "週三",
+      "thu": "週四",
+      "fri": "週五",
+      "sat": "週六"
+    },
+    "week_number": "第{number}週"
   }
 }

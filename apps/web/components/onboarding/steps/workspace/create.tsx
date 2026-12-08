@@ -8,7 +8,7 @@ import { useState } from "react";
 import { observer } from "mobx-react";
 import { Controller, useForm } from "react-hook-form";
 // plane imports
-import { ORGANIZATION_SIZE, RESTRICTED_URLS } from "@plane/constants";
+import { getOrganizationSizeLabel, ORGANIZATION_SIZE, RESTRICTED_URLS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { InputField } from "@makeplane/propel/components/input-field";
@@ -240,7 +240,7 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
                   {ORGANIZATION_SIZE.map((size) => (
                     <Toggle
                       key={size}
-                      label={size}
+                      label={getOrganizationSizeLabel(size, t)}
                       size="md"
                       startIcon={<Icon icon={TickCircleOutline} />}
                       pressed={value === size}

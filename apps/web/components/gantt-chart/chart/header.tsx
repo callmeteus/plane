@@ -27,14 +27,24 @@ type Props = {
   handleChartView: (view: TGanttViews) => void;
   handleToday: () => void;
   loaderTitle: string;
+  /** Builds the "N items" counter, so the noun can agree with the real count in every language. */
+  formatCount?: (count: number) => string;
   toggleFullScreenMode: () => void;
   showToday: boolean;
 };
 
 export const GanttChartHeader = observer(function GanttChartHeader(props: Props) {
   const { t } = useTranslation();
-  const { blockIds, fullScreenMode, handleChartView, handleToday, loaderTitle, toggleFullScreenMode, showToday } =
-    props;
+  const {
+    blockIds,
+    fullScreenMode,
+    handleChartView,
+    handleToday,
+    loaderTitle,
+    formatCount,
+    toggleFullScreenMode,
+    showToday,
+  } = props;
   // chart hook
   const { currentView } = useTimeLineChartStore();
 
@@ -45,7 +55,7 @@ export const GanttChartHeader = observer(function GanttChartHeader(props: Props)
     >
       <div className="ml-auto">
         <div className="ml-auto text-caption-sm-medium text-tertiary">
-          {blockIds ? `${blockIds.length} ${loaderTitle}` : t("common.loading")}
+          {blockIds ? (formatCount?.(blockIds.length) ?? `${blockIds.length} ${loaderTitle}`) : t("common.loading")}
         </div>
       </div>
 

@@ -62,10 +62,10 @@
       "updated_at": "업데이트일",
       "id": "ID"
     },
-    "label": "접수",
-    "page_label": "{workspace} - 접수",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "접수 작업 항목 생성"
+      "title": "Intake 작업 항목 생성"
     },
     "tabs": {
       "open": "열기",

@@ -12,6 +12,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@makeplane/propel/compo
 import { ToolbarMenuTriggerButton, ToolbarMenuTriggerLabel } from "@makeplane/propel/components/toolbar";
 // plane editor
 import { COLORS_LIST } from "@plane/editor";
+import { getToolbarColorLabel } from "./labels";
 import type { TEditorCommands } from "@plane/editor";
 // helpers
 import { cn } from "@plane/utils";
@@ -50,7 +51,7 @@ export const ColorDropdown = memo(function ColorDropdown(props: Props) {
               <button
                 key={color.key}
                 type="button"
-                aria-label={color.label}
+                aria-label={getToolbarColorLabel(color.key, color.label, t)}
                 aria-pressed={isColorActive("text-color", color.key)}
                 className={cn(
                   "size-6 shrink-0 rounded-sm border-xs border-subtle transition-opacity hover:opacity-60",
@@ -78,7 +79,7 @@ export const ColorDropdown = memo(function ColorDropdown(props: Props) {
               <button
                 key={color.key}
                 type="button"
-                aria-label={color.label}
+                aria-label={getToolbarColorLabel(color.key, color.label, t)}
                 aria-pressed={isColorActive("background-color", color.key)}
                 className={cn(
                   "size-6 shrink-0 rounded-sm border-xs border-subtle transition-opacity hover:opacity-60",

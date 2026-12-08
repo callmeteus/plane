@@ -768,7 +768,11 @@
     "delete_label": "Label verwijderen",
     "remove_from_group": "Uit groep verwijderen",
     "label_could_not_be_deleted": "Het label kon niet worden verwijderd. Probeer het opnieuw.",
-    "delete_label_title": "Label verwijderen"
+    "delete_label_title": "Label verwijderen",
+    "items": {
+      "title": "{count, plural, one {Item} other {Items}}",
+      "label": "{count, plural, one {item} other {items}}"
+    }
   },
   "chart": {
     "x_axis": "X-as",
@@ -964,5 +968,54 @@
       "title": "Plane lijkt niet goed te zijn opgestart!",
       "description": "Sommige services zijn mogelijk niet gestart. Controleer je containerlogs om het probleem te vinden en op te lossen. Lukt het niet? Neem dan contact op met ons supportteam."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "januari",
+      "february": "februari",
+      "march": "maart",
+      "april": "april",
+      "may": "mei",
+      "june": "juni",
+      "july": "juli",
+      "august": "augustus",
+      "september": "september",
+      "october": "oktober",
+      "november": "november",
+      "december": "december"
+    },
+    "months_short": {
+      "jan": "jan",
+      "feb": "feb",
+      "mar": "mrt",
+      "apr": "apr",
+      "may": "mei",
+      "jun": "jun",
+      "jul": "jul",
+      "aug": "aug",
+      "sep": "sep",
+      "oct": "okt",
+      "nov": "nov",
+      "dec": "dec"
+    },
+    "days": {
+      "sunday": "zondag",
+      "monday": "maandag",
+      "tuesday": "dinsdag",
+      "wednesday": "woensdag",
+      "thursday": "donderdag",
+      "friday": "vrijdag",
+      "saturday": "zaterdag"
+    },
+    "days_short": {
+      "sun": "zo",
+      "mon": "ma",
+      "tue": "di",
+      "wed": "wo",
+      "thu": "do",
+      "fri": "vr",
+      "sat": "za"
+    },
+    "week_number": "Week {number}"
   }
 }

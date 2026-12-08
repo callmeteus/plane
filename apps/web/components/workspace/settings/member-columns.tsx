@@ -134,7 +134,7 @@ export const AccountTypeColumn = observer(function AccountTypeColumn(props: Acco
         </div>
       ) : isRoleNonEditable ? (
         <div className="flex w-32">
-          <span>{ROLE[rowData.role]}</span>
+          <span>{t(ROLE[rowData.role])}</span>
         </div>
       ) : (
         <Controller
@@ -167,7 +167,7 @@ export const AccountTypeColumn = observer(function AccountTypeColumn(props: Acco
                 pinSelected={false}
               >
                 <Select.Trigger<TRoleOption> variant="select-ghost-md">
-                  <span className="min-w-0 flex-1 truncate text-left">{ROLE[rowData.role]}</span>
+                  <span className="min-w-0 flex-1 truncate text-left">{t(ROLE[rowData.role])}</span>
                 </Select.Trigger>
               </Select>
             </div>

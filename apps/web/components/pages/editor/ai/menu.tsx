@@ -20,7 +20,7 @@ import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { cn } from "@plane/utils";
 import { RichTextEditor } from "@/components/editor/rich-text";
 // plane web constants
-import { AI_EDITOR_TASKS, LOADING_TEXTS } from "@plane/constants";
+import { AI_EDITOR_TASKS, LOADING_TEXTS_I18N_KEYS } from "@plane/constants";
 // plane web services
 import type { TTaskPayload } from "@/services/ai.service";
 import { AIService } from "@/services/ai.service";
@@ -278,7 +278,7 @@ export function EditorAIMenu(props: Props) {
                   </div>
                 ) : (
                   <p className="text-body-xs-regular text-secondary">
-                    {activeTask ? LOADING_TEXTS[activeTask] : t("page_editor.ai.pi_is_writing")}...
+                    {activeTask ? t(LOADING_TEXTS_I18N_KEYS[activeTask]) : t("page_editor.ai.pi_is_writing")}...
                   </p>
                 )}
               </div>

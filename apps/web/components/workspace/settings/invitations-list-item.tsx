@@ -86,7 +86,7 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
       setToast({
         type: "error",
         title: t("toast.error"),
-        message: error?.error || t("common.something_went_wrong_please_try_again"),
+        message: error?.error || t("something_went_wrong_please_try_again"),
       });
     }
   };
@@ -180,7 +180,7 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
                 variant="pill-sm"
                 appendIcon={hasRoleChangeAccess ? <ChevronDownOutline /> : undefined}
               >
-                <span className="min-w-0 truncate">{ROLE[invitationDetails.role]}</span>
+                <span className="min-w-0 truncate">{t(ROLE[invitationDetails.role])}</span>
               </Select.Trigger>
             </Select>
           </SelectDropdownPlacementContext.Provider>

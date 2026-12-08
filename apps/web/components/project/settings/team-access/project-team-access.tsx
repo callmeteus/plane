@@ -172,7 +172,7 @@ export const ProjectTeamAccess = observer(function ProjectTeamAccess(props: Prop
                   {isProjectAdmin ? (
                     <TeamRoleSelect value={access.role} onChange={(role) => void handleRoleChange(access, role)} />
                   ) : (
-                    <span className="text-body-xs-regular text-secondary">{ROLE[access.role]}</span>
+                    <span className="text-body-xs-regular text-secondary">{t(ROLE[access.role])}</span>
                   )}
                 </div>
                 {isProjectAdmin && (

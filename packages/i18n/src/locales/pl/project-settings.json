@@ -229,8 +229,11 @@
         "success_message": "Szacunek został usunięty z projektu.",
         "error_message": "Nie udało się usunąć szacunku. Proszę spróbować ponownie.",
         "title": "Usuń system szacunków",
-        "button": "Usuń szacunek"
-      }
+        "button": "Usuń szacunek",
+        "error_title": "Nie udało się usunąć szacunku"
+      },
+      "archived_description": "Szacunki zostały zmienione. To szacunki z Twoich starszych wersji, które nie są już używane. Więcej na ich temat przeczytasz",
+      "archived_docs_link": "tutaj."
     },
     "automations": {
       "label": "Automatyzacja",
@@ -408,18 +411,18 @@
         "toggle_description": "Członkowie projektu będą mogli tworzyć i edytować strony."
       },
       "intake": {
-        "intake_responsibility": "Odpowiedzialność za przyjęcie",
-        "intake_sources": "Źródła przyjęć",
-        "title": "Odbiór",
-        "short_title": "Odbiór",
+        "intake_responsibility": "Odpowiedzialność za Intake",
+        "intake_sources": "Źródła Intake",
+        "title": "Intake",
+        "short_title": "Intake",
         "description": "Pozwól osobom niebędącym członkami dzielić się błędami, opiniami i sugestiami; bez zakłócania przepływu pracy.",
-        "toggle_title": "Włącz odbiór",
-        "toggle_description": "Pozwól członkom projektu tworzyć żądania odbioru w aplikacji.",
+        "toggle_title": "Włącz Intake",
+        "toggle_description": "Pozwól członkom projektu tworzyć żądania Intake w aplikacji.",
         "toggle_tooltip_on": "Poproś administratora projektu o włączenie.",
         "toggle_tooltip_off": "Poproś administratora projektu o wyłączenie.",
         "notify_assignee": {
           "title": "Powiadom przypisanych",
-          "description": "Dla nowego żądania przyjęcia domyślni przypisani zostaną powiadomieni poprzez powiadomienia"
+          "description": "Dla nowego żądania Intake domyślni przypisani zostaną powiadomieni poprzez powiadomienia"
         },
         "in_app": {
           "title": "W aplikacji",
@@ -446,10 +449,10 @@
           "select_properties": "Wybierz właściwości",
           "search_placeholder": "Szukaj właściwości",
           "toasts": {
-            "success_create": "Formularz przyjęcia utworzony pomyślnie",
-            "success_update": "Formularz przyjęcia zaktualizowany pomyślnie",
-            "error_create": "Nie udało się utworzyć formularza przyjęcia",
-            "error_update": "Nie udało się zaktualizować formularza przyjęcia"
+            "success_create": "Formularz Intake utworzony pomyślnie",
+            "success_update": "Formularz Intake zaktualizowany pomyślnie",
+            "error_create": "Nie udało się utworzyć formularza Intake",
+            "error_update": "Nie udało się zaktualizować formularza Intake"
           }
         },
         "toasts": {

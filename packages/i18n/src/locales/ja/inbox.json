@@ -62,10 +62,10 @@
       "updated_at": "更新日",
       "id": "ID"
     },
-    "label": "インテーク",
-    "page_label": "{workspace} - インテーク",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "インテーク作業項目を作成"
+      "title": "Intake作業項目を作成"
     },
     "tabs": {
       "open": "オープン",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "一致する作業項目がありません",
-        "description": "インテークに適用されたフィルターに一致する作業項目がありません。新しい作業項目を作成してください。"
+        "description": "Intakeに適用されたフィルターに一致する作業項目がありません。新しい作業項目を作成してください。"
       },
       "detail": {
         "title": "詳細を表示する作業項目を選択してください。"

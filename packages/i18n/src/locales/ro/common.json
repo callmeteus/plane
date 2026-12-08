@@ -218,7 +218,7 @@
   "cycles": "Cicluri",
   "modules": "Module",
   "pages": "Documentație",
-  "intake": "Cereri",
+  "intake": "Intake",
   "renew": "Reînnoiește",
   "preview": "Previzualizare",
   "time_tracking": "Monitorizare timp",
@@ -768,7 +768,11 @@
     "delete_label": "Șterge eticheta",
     "remove_from_group": "Elimină din grup",
     "label_could_not_be_deleted": "Eticheta nu a putut fi ștearsă. Încercați din nou.",
-    "delete_label_title": "Șterge eticheta"
+    "delete_label_title": "Șterge eticheta",
+    "items": {
+      "title": "{count, plural, one {Element} few {Elemente} other {Elemente}}",
+      "label": "{count, plural, one {element} few {elemente} other {de elemente}}"
+    }
   },
   "chart": {
     "x_axis": "axa-X",
@@ -964,5 +968,54 @@
       "title": "Se pare că Plane nu a pornit corect!",
       "description": "Este posibil ca unele servicii să nu fi pornit. Verificați jurnalele containerelor pentru a identifica și rezolva problema. Dacă aveți nevoie de ajutor, contactați echipa de asistență."
     }
+  },
+  "calendar": {
+    "months": {
+      "january": "ianuarie",
+      "february": "februarie",
+      "march": "martie",
+      "april": "aprilie",
+      "may": "mai",
+      "june": "iunie",
+      "july": "iulie",
+      "august": "august",
+      "september": "septembrie",
+      "october": "octombrie",
+      "november": "noiembrie",
+      "december": "decembrie"
+    },
+    "months_short": {
+      "jan": "ian.",
+      "feb": "feb.",
+      "mar": "mar.",
+      "apr": "apr.",
+      "may": "mai",
+      "jun": "iun.",
+      "jul": "iul.",
+      "aug": "aug.",
+      "sep": "sept.",
+      "oct": "oct.",
+      "nov": "nov.",
+      "dec": "dec."
+    },
+    "days": {
+      "sunday": "duminică",
+      "monday": "luni",
+      "tuesday": "marți",
+      "wednesday": "miercuri",
+      "thursday": "joi",
+      "friday": "vineri",
+      "saturday": "sâmbătă"
+    },
+    "days_short": {
+      "sun": "du.",
+      "mon": "lu.",
+      "tue": "ma.",
+      "wed": "mi.",
+      "thu": "jo.",
+      "fri": "vi.",
+      "sat": "sâ."
+    },
+    "week_number": "Săptămâna {number}"
   }
 }

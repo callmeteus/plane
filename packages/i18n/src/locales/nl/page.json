@@ -133,7 +133,22 @@
       "text_colors": "Tekstkleuren",
       "background_colors": "Achtergrondkleuren",
       "remove_text_color": "Tekstkleur verwijderen",
-      "remove_background_color": "Achtergrondkleur verwijderen"
+      "remove_background_color": "Achtergrondkleur verwijderen",
+      "heading": "Kop {level}",
+      "align_left": "Links uitlijnen",
+      "align_center": "Centreren",
+      "align_right": "Rechts uitlijnen",
+      "bold": "Vet",
+      "italic": "Cursief",
+      "underline": "Onderstreept",
+      "strikethrough": "Doorgehaald",
+      "bulleted_list": "Opsommingslijst",
+      "numbered_list": "Genummerde lijst",
+      "to_do_list": "To-dolijst",
+      "quote": "Citaat",
+      "code": "Code",
+      "table": "Tabel",
+      "image": "Afbeelding"
     },
     "options": {
       "full_width": "Volledige breedte",
@@ -149,7 +164,8 @@
       "answering": "AI antwoordt...",
       "tell_ai": "Vertel AI wat het moet doen...",
       "replace_selection": "Selectie vervangen",
-      "pi_is_writing": "Pi schrijft"
+      "pi_is_writing": "Pi schrijft",
+      "pi_is_generating_response": "Pi genereert een antwoord"
     }
   },
   "page_header": {

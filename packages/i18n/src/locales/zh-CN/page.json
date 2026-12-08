@@ -133,7 +133,22 @@
       "text_colors": "文字颜色",
       "background_colors": "背景颜色",
       "remove_text_color": "移除文字颜色",
-      "remove_background_color": "移除背景颜色"
+      "remove_background_color": "移除背景颜色",
+      "heading": "标题{level}",
+      "align_left": "左对齐",
+      "align_center": "居中对齐",
+      "align_right": "右对齐",
+      "bold": "粗体",
+      "italic": "斜体",
+      "underline": "下划线",
+      "strikethrough": "删除线",
+      "bulleted_list": "项目符号列表",
+      "numbered_list": "编号列表",
+      "to_do_list": "待办列表",
+      "quote": "引用",
+      "code": "代码",
+      "table": "表格",
+      "image": "图片"
     },
     "options": {
       "full_width": "全宽",
@@ -149,7 +164,8 @@
       "answering": "AI 正在回复...",
       "tell_ai": "告诉 AI 要做什么...",
       "replace_selection": "替换所选内容",
-      "pi_is_writing": "Pi 正在撰写"
+      "pi_is_writing": "Pi 正在撰写",
+      "pi_is_generating_response": "Pi 正在生成回复"
     }
   },
   "page_header": {

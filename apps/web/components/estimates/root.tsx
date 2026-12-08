@@ -110,15 +110,14 @@ export const EstimateRoot = observer(function EstimateRoot(props: TEstimateRoot)
                 title={t("project_settings.estimates.archived_title")}
                 description={
                   <>
-                    Estimates have gone through a change, these are the estimates you had in your older versions which
-                    were not in use. Read more about them&nbsp;
+                    {t("project_settings.estimates.archived_description")}&nbsp;
                     <AnchorButton
                       variant="primary"
                       size="sm"
                       href="https://docs.plane.so/core-concepts/projects/run-project#estimate"
                       target="_blank"
                       rel="noreferrer"
-                      label="here."
+                      label={t("project_settings.estimates.archived_docs_link")}
                     />
                   </>
                 }

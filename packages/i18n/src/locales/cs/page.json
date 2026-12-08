@@ -133,7 +133,22 @@
       "text_colors": "Barvy textu",
       "background_colors": "Barvy pozadí",
       "remove_text_color": "Odebrat barvu textu",
-      "remove_background_color": "Odebrat barvu pozadí"
+      "remove_background_color": "Odebrat barvu pozadí",
+      "heading": "Nadpis {level}",
+      "align_left": "Zarovnat vlevo",
+      "align_center": "Zarovnat na střed",
+      "align_right": "Zarovnat vpravo",
+      "bold": "Tučné",
+      "italic": "Kurzíva",
+      "underline": "Podtržené",
+      "strikethrough": "Přeškrtnuté",
+      "bulleted_list": "Odrážkový seznam",
+      "numbered_list": "Číslovaný seznam",
+      "to_do_list": "Seznam úkolů",
+      "quote": "Citace",
+      "code": "Kód",
+      "table": "Tabulka",
+      "image": "Obrázek"
     },
     "options": {
       "full_width": "Celá šířka",
@@ -149,7 +164,8 @@
       "answering": "AI odpovídá...",
       "tell_ai": "Napište AI, co má udělat...",
       "replace_selection": "Nahradit výběr",
-      "pi_is_writing": "Pi píše"
+      "pi_is_writing": "Pi píše",
+      "pi_is_generating_response": "Pi generuje odpověď"
     }
   },
   "page_header": {

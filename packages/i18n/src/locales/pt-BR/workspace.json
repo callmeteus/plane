@@ -14,7 +14,8 @@
       },
       "organization_size": {
         "label": "Quantas pessoas usarão este workspace?",
-        "placeholder": "Selecione um intervalo"
+        "placeholder": "Selecione um intervalo",
+        "just_myself": "Somente eu"
       }
     },
     "errors": {
@@ -149,7 +150,7 @@
     "workitem_resolved_vs_pending": "Itens de trabalho resolvidos vs pendentes",
     "projects_by_status": "Projetos por status",
     "active_users": "Usuários ativos",
-    "intake_trends": "Tendências de entrada"
+    "intake_trends": "Tendências de Intake"
   },
   "workspace_projects": {
     "label": "{count, plural, one {Projeto} other {Projetos}}",

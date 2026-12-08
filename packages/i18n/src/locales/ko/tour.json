@@ -94,11 +94,11 @@
     },
     "intake": {
       "step_zero": {
-        "title": "접수로 요청 간소화",
+        "title": "Intake 기능으로 요청 간소화",
         "description": "게스트가 버그, 요청 또는 티켓에 대한 작업 항목을 만들 수 있는 Plane 전용 기능입니다."
       },
       "step_one": {
-        "title": "열린/닫힌 접수 요청",
+        "title": "열린/닫힌 Intake 요청",
         "description": "대기 중인 요청은 열기 탭에 유지되며 관리자 또는 구성원이 처리하면 닫힘으로 이동합니다."
       },
       "step_two": {

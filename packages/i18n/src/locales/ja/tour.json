@@ -94,7 +94,7 @@
     },
     "intake": {
       "step_zero": {
-        "title": "インテークでリクエストを効率化",
+        "title": "Intakeでリクエストを効率化",
         "description": "ゲストがバグ、リクエスト、またはチケットの作業項目を作成できるPlane専用の機能です。"
       },
       "step_one": {

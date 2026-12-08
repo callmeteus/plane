@@ -300,8 +300,8 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "项目未启用收集功能。",
-        "description": "收集功能帮助您管理项目的传入请求，并将其添加为工作流中的工作项。从项目设置启用收集功能以管理请求。",
+        "title": "项目未启用 Intake 功能。",
+        "description": "Intake 功能帮助您管理项目的传入请求，并将其添加为工作流中的工作项。从项目设置启用 Intake 功能以管理请求。",
         "primary_button": {
           "text": "管理功能"
         }

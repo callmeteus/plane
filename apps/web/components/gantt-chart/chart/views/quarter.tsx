@@ -6,15 +6,19 @@
 
 import { observer } from "mobx-react";
 // plane utils
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 // hooks
 import { useTimeLineChartStore } from "@/hooks/use-timeline-chart";
 //
 import { HEADER_HEIGHT, SIDEBAR_WIDTH } from "../../constants";
+import { getQuarterMonthsRangeLabel } from "../../data";
 import type { IMonthBlock, IQuarterMonthBlock } from "../../views";
 import { groupMonthsToQuarters } from "../../views";
 
 export const QuarterChartView = observer(function QuarterChartView(_props: any) {
+  // translation
+  const { t } = useTranslation();
   const { currentViewData, renderView } = useTimeLineChartStore();
   const monthBlocks: IMonthBlock[] = renderView;
 
@@ -23,7 +27,7 @@ export const QuarterChartView = observer(function QuarterChartView(_props: any) 
   return (
     <div className={`absolute top-0 left-0 flex h-max min-h-full w-max`}>
       {currentViewData &&
-        quarterBlocks?.map((quarterBlock, rootIndex) => (
+        quarterBlocks?.map((quarterBlock) => (
           <div key={`month-${quarterBlock.quarterNumber}-${quarterBlock.year}`} className="relative flex flex-col">
             {/** Header Div */}
             <div
@@ -40,12 +44,12 @@ export const QuarterChartView = observer(function QuarterChartView(_props: any) 
                     left: `${SIDEBAR_WIDTH}px`,
                   }}
                 >
-                  {quarterBlock?.title}
+                  {`${getQuarterMonthsRangeLabel(quarterBlock.quarterNumber, t)} ${quarterBlock.year}`}
                   {quarterBlock.today && (
                     <span
                       className={cn("ml-2 rounded-sm bg-accent-primary px-1 text-caption-2xs-medium text-on-color")}
                     >
-                      Current
+                      {t("current")}
                     </span>
                   )}
                 </div>
@@ -55,9 +59,9 @@ export const QuarterChartView = observer(function QuarterChartView(_props: any) 
               </div>
               {/** Months Sub title */}
               <div className="flex h-5 w-full">
-                {quarterBlock?.children?.map((monthBlock, index) => (
+                {quarterBlock?.children?.map((monthBlock) => (
                   <div
-                    key={`sub-title-${rootIndex}-${index}`}
+                    key={`sub-title-${monthBlock.year}-${monthBlock.month}`}
                     className={cn(
                       "flex flex-shrink-0 justify-center border-r-[0.5px] border-subtle-1 text-center capitalize",
                       {
@@ -72,7 +76,7 @@ export const QuarterChartView = observer(function QuarterChartView(_props: any) 
                           "rounded-lg bg-accent-primary px-2 text-on-color": monthBlock.today,
                         })}
                       >
-                        {monthBlock.monthData.shortTitle}
+                        {t(monthBlock.monthData.i18n_short_title)}
                       </span>
                     </div>
                   </div>
@@ -81,9 +85,9 @@ export const QuarterChartView = observer(function QuarterChartView(_props: any) 
             </div>
             {/** Month Columns */}
             <div className="flex h-full w-full flex-grow">
-              {quarterBlock?.children?.map((monthBlock, index) => (
+              {quarterBlock?.children?.map((monthBlock) => (
                 <div
-                  key={`column-${rootIndex}-${index}`}
+                  key={`column-${monthBlock.year}-${monthBlock.month}`}
                   className={cn("h-full overflow-hidden border-r-[0.5px] border-subtle-1", {
                     "bg-accent-primary/20": monthBlock.today,
                   })}

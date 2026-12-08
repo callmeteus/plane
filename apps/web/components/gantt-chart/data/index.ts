@@ -8,35 +8,172 @@
 import type { WeekMonthDataType, ChartDataType, TGanttViews } from "@plane/types";
 import { EStartOfTheWeek } from "@plane/types";
 
+// Week day and month entries keep English identifiers (`shortTitle`/`title`) for logic; display text is
+// rendered from the translation keys in `i18n_title` / `i18n_short_title`.
+export type TGanttLabelData = WeekMonthDataType & { i18n_title: string; i18n_short_title: string };
+
 // constants
-export const generateWeeks = (startOfWeek: EStartOfTheWeek = EStartOfTheWeek.SUNDAY): WeekMonthDataType[] => [
+export const generateWeeks = (startOfWeek: EStartOfTheWeek = EStartOfTheWeek.SUNDAY): TGanttLabelData[] => [
   ...weeks.slice(startOfWeek),
   ...weeks.slice(0, startOfWeek),
 ];
 
-export const weeks: WeekMonthDataType[] = [
-  { key: 0, shortTitle: "sun", title: "sunday", abbreviation: "Su" },
-  { key: 1, shortTitle: "mon", title: "monday", abbreviation: "M" },
-  { key: 2, shortTitle: "tue", title: "tuesday", abbreviation: "T" },
-  { key: 3, shortTitle: "wed", title: "wednesday", abbreviation: "W" },
-  { key: 4, shortTitle: "thurs", title: "thursday", abbreviation: "Th" },
-  { key: 5, shortTitle: "fri", title: "friday", abbreviation: "F" },
-  { key: 6, shortTitle: "sat", title: "saturday", abbreviation: "Sa" },
+export const weeks: TGanttLabelData[] = [
+  {
+    key: 0,
+    shortTitle: "sun",
+    title: "sunday",
+    abbreviation: "Su",
+    i18n_title: "calendar.days.sunday",
+    i18n_short_title: "calendar.days_short.sun",
+  },
+  {
+    key: 1,
+    shortTitle: "mon",
+    title: "monday",
+    abbreviation: "M",
+    i18n_title: "calendar.days.monday",
+    i18n_short_title: "calendar.days_short.mon",
+  },
+  {
+    key: 2,
+    shortTitle: "tue",
+    title: "tuesday",
+    abbreviation: "T",
+    i18n_title: "calendar.days.tuesday",
+    i18n_short_title: "calendar.days_short.tue",
+  },
+  {
+    key: 3,
+    shortTitle: "wed",
+    title: "wednesday",
+    abbreviation: "W",
+    i18n_title: "calendar.days.wednesday",
+    i18n_short_title: "calendar.days_short.wed",
+  },
+  {
+    key: 4,
+    shortTitle: "thurs",
+    title: "thursday",
+    abbreviation: "Th",
+    i18n_title: "calendar.days.thursday",
+    i18n_short_title: "calendar.days_short.thu",
+  },
+  {
+    key: 5,
+    shortTitle: "fri",
+    title: "friday",
+    abbreviation: "F",
+    i18n_title: "calendar.days.friday",
+    i18n_short_title: "calendar.days_short.fri",
+  },
+  {
+    key: 6,
+    shortTitle: "sat",
+    title: "saturday",
+    abbreviation: "Sa",
+    i18n_title: "calendar.days.saturday",
+    i18n_short_title: "calendar.days_short.sat",
+  },
 ];
 
-export const months: WeekMonthDataType[] = [
-  { key: 0, shortTitle: "jan", title: "january", abbreviation: "Jan" },
-  { key: 1, shortTitle: "feb", title: "february", abbreviation: "Feb" },
-  { key: 2, shortTitle: "mar", title: "march", abbreviation: "Mar" },
-  { key: 3, shortTitle: "apr", title: "april", abbreviation: "Apr" },
-  { key: 4, shortTitle: "may", title: "may", abbreviation: "May" },
-  { key: 5, shortTitle: "jun", title: "june", abbreviation: "Jun" },
-  { key: 6, shortTitle: "jul", title: "july", abbreviation: "Jul" },
-  { key: 7, shortTitle: "aug", title: "august", abbreviation: "Aug" },
-  { key: 8, shortTitle: "sept", title: "september", abbreviation: "Sept" },
-  { key: 9, shortTitle: "oct", title: "october", abbreviation: "Oct" },
-  { key: 10, shortTitle: "nov", title: "november", abbreviation: "Nov" },
-  { key: 11, shortTitle: "dec", title: "december", abbreviation: "Dec" },
+export const months: TGanttLabelData[] = [
+  {
+    key: 0,
+    shortTitle: "jan",
+    title: "january",
+    abbreviation: "Jan",
+    i18n_title: "calendar.months.january",
+    i18n_short_title: "calendar.months_short.jan",
+  },
+  {
+    key: 1,
+    shortTitle: "feb",
+    title: "february",
+    abbreviation: "Feb",
+    i18n_title: "calendar.months.february",
+    i18n_short_title: "calendar.months_short.feb",
+  },
+  {
+    key: 2,
+    shortTitle: "mar",
+    title: "march",
+    abbreviation: "Mar",
+    i18n_title: "calendar.months.march",
+    i18n_short_title: "calendar.months_short.mar",
+  },
+  {
+    key: 3,
+    shortTitle: "apr",
+    title: "april",
+    abbreviation: "Apr",
+    i18n_title: "calendar.months.april",
+    i18n_short_title: "calendar.months_short.apr",
+  },
+  {
+    key: 4,
+    shortTitle: "may",
+    title: "may",
+    abbreviation: "May",
+    i18n_title: "calendar.months.may",
+    i18n_short_title: "calendar.months_short.may",
+  },
+  {
+    key: 5,
+    shortTitle: "jun",
+    title: "june",
+    abbreviation: "Jun",
+    i18n_title: "calendar.months.june",
+    i18n_short_title: "calendar.months_short.jun",
+  },
+  {
+    key: 6,
+    shortTitle: "jul",
+    title: "july",
+    abbreviation: "Jul",
+    i18n_title: "calendar.months.july",
+    i18n_short_title: "calendar.months_short.jul",
+  },
+  {
+    key: 7,
+    shortTitle: "aug",
+    title: "august",
+    abbreviation: "Aug",
+    i18n_title: "calendar.months.august",
+    i18n_short_title: "calendar.months_short.aug",
+  },
+  {
+    key: 8,
+    shortTitle: "sept",
+    title: "september",
+    abbreviation: "Sept",
+    i18n_title: "calendar.months.september",
+    i18n_short_title: "calendar.months_short.sep",
+  },
+  {
+    key: 9,
+    shortTitle: "oct",
+    title: "october",
+    abbreviation: "Oct",
+    i18n_title: "calendar.months.october",
+    i18n_short_title: "calendar.months_short.oct",
+  },
+  {
+    key: 10,
+    shortTitle: "nov",
+    title: "november",
+    abbreviation: "Nov",
+    i18n_title: "calendar.months.november",
+    i18n_short_title: "calendar.months_short.nov",
+  },
+  {
+    key: 11,
+    shortTitle: "dec",
+    title: "december",
+    abbreviation: "Dec",
+    i18n_title: "calendar.months.december",
+    i18n_short_title: "calendar.months_short.dec",
+  },
 ];
 
 export const quarters: WeekMonthDataType[] = [
@@ -45,6 +182,20 @@ export const quarters: WeekMonthDataType[] = [
   { key: 2, shortTitle: "Q3", title: "Jul - Sept", abbreviation: "Q3" },
   { key: 3, shortTitle: "Q4", title: "Oct - Dec", abbreviation: "Q4" },
 ];
+
+/** Display label for a week header range, e.g. "Jan 2026 - Feb 2026" */
+export const getWeekMonthRangeLabel = (
+  block: { startMonth: number; startYear: number; endMonth: number; endYear: number },
+  translate: (key: string) => string
+) => {
+  const start = `${translate(months[block.startMonth].i18n_short_title)} ${block.startYear}`;
+  if (block.startMonth === block.endMonth) return start;
+  return `${start} - ${translate(months[block.endMonth].i18n_short_title)} ${block.endYear}`;
+};
+
+/** Display label for a quarter, e.g. "Jan - Mar" */
+export const getQuarterMonthsRangeLabel = (quarterNumber: number, translate: (key: string) => string) =>
+  `${translate(months[quarterNumber * 3].i18n_short_title)} - ${translate(months[quarterNumber * 3 + 2].i18n_short_title)}`;
 
 export const charCapitalize = (word: string) => `${word.charAt(0).toUpperCase()}${word.substring(1)}`;
 

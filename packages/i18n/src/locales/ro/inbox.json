@@ -62,10 +62,10 @@
       "updated_at": "Actualizată la",
       "id": "ID"
     },
-    "label": "Cereri",
-    "page_label": "{workspace} - Cereri",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Creează o cerere în Cereri"
+      "title": "Creează un element de lucru Intake"
     },
     "tabs": {
       "open": "Deschise",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "Nicio cerere gasită",
-        "description": "Nicio cerere nu se potrivește cu filtrul aplicat în Cereri. Creează o cerere nouă."
+        "description": "Nicio cerere nu se potrivește cu filtrul aplicat în Intake. Creează o cerere nouă."
       },
       "detail": {
         "title": "Selectează o cerere pentru a-i vedea detaliile."

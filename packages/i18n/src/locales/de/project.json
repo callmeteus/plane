@@ -300,8 +300,8 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "Eingang ist nicht aktiviert",
-        "description": "Aktivieren Sie den Eingang in den Projekteinstellungen, um Anfragen zu verwalten.",
+        "title": "Intake ist nicht aktiviert",
+        "description": "Aktivieren Sie Intake in den Projekteinstellungen, um Anfragen zu verwalten.",
         "primary_button": {
           "text": "Funktionen verwalten"
         }

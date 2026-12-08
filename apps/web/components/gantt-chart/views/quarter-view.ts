@@ -15,7 +15,6 @@ export interface IQuarterMonthBlock {
   children: IMonthBlock[];
   quarterNumber: number;
   shortTitle: string;
-  title: string;
   year: number;
   today: boolean;
 }
@@ -138,7 +137,6 @@ export const groupMonthsToQuarters = (monthBlocks: IMonthBlock[]): IQuarterMonth
         children: [monthBlock],
         quarterNumber,
         shortTitle: quarterData.shortTitle,
-        title: `${quarterData.title} ${year}`,
         year,
         today: todayQuarterNumber === quarterNumber && todayYear === year,
       };

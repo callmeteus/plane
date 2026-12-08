@@ -94,11 +94,11 @@
     },
     "intake": {
       "step_zero": {
-        "title": "Zefektivněte požadavky s příjmem",
+        "title": "Zefektivněte požadavky pomocí Intake",
         "description": "Funkce pouze v Plane, která umožňuje hostům vytvářet pracovní položky pro chyby, požadavky nebo tikety."
       },
       "step_one": {
-        "title": "Otevřené/uzavřené požadavky příjmu",
+        "title": "Otevřené/uzavřené požadavky Intake",
         "description": "Čekající požadavky zůstávají na kartě Otevřené a jakmile je vyřeší správce nebo člen, přesunou se do Zavřené."
       },
       "step_two": {

@@ -101,12 +101,12 @@
       "description": "Arhivați paginile care nu sunt în radar-ul dvs. Accesați-le aici când este necesar."
     },
     "intake_sidebar": {
-      "title": "Înregistrați solicitări de Admitere",
+      "title": "Înregistrați solicitări Intake",
       "description": "Trimiteți solicitări noi pentru a fi revizuite, prioritizate și urmărite în cadrul fluxului de lucru al proiectului dvs.",
-      "cta_primary": "Creați solicitare de Admitere"
+      "cta_primary": "Creați solicitare Intake"
     },
     "intake_main": {
-      "title": "Selectați un element de lucru de Admitere pentru a vedea detaliile"
+      "title": "Selectați un element de lucru Intake pentru a vedea detaliile"
     },
     "epics": {
       "title": "Transformați proiecte complexe în epopei structurate.",
@@ -180,7 +180,7 @@
       "title": "Creați module pentru a vă organiza munca și a urmări progresul în diferite etape."
     },
     "analytics_no_intake": {
-      "title": "Configurați admiterea pentru a gestiona solicitările primite și a urmări cum sunt acceptate și respinse"
+      "title": "Configurați Intake pentru a gestiona solicitările primite și a urmări cum sunt acceptate și respinse"
     },
     "home_widget_stickies": {
       "title": "Notați o idee, capturați un moment de inspirație sau înregistrați o idee genială. Adăugați un notă pentru a începe."

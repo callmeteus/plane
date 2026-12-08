@@ -62,10 +62,10 @@
       "updated_at": "Thời gian cập nhật",
       "id": "ID"
     },
-    "label": "Thu thập",
-    "page_label": "{workspace} - Thu thập",
+    "label": "Intake",
+    "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Tạo mục công việc thu thập"
+      "title": "Tạo mục công việc Intake"
     },
     "tabs": {
       "open": "Chưa xử lý",
@@ -82,7 +82,7 @@
       },
       "sidebar_filter": {
         "title": "Không có mục công việc phù hợp",
-        "description": "Không có mục công việc trong thu thập phù hợp với bộ lọc của bạn. Tạo mục công việc mới."
+        "description": "Không có mục công việc trong Intake phù hợp với bộ lọc của bạn. Tạo mục công việc mới."
       },
       "detail": {
         "title": "Chọn một mục công việc để xem chi tiết."
