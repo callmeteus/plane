@@ -15,6 +15,7 @@ export type TWorkspaceSettingsTabs =
   | "members"
   | "teams"
   | "permissions"
+  | "identity_groups"
   | "export"
   | "webhooks";
 export type TWorkspaceSettingsItem = {

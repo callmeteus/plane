@@ -78,6 +78,7 @@
         "remove_confirmation": "確定要移除 {name} 嗎？移除後，對方將無法再存取此工作區。此操作無法復原。",
         "role_required": "必須選擇角色。",
         "suspended": "已暫停",
+        "via_identity_group": "透過 {provider} 群組",
         "toasts": {
           "invitation_removed": "邀請已成功移除。",
           "role_update_error": "更新成員角色時發生錯誤，請再試一次。"
@@ -153,6 +154,37 @@
             "title": "邀請成員",
             "description": "以不高於自身的角色邀請他人加入工作區。"
           }
+        }
+      },
+      "identity_groups": {
+        "title": "身分提供者群組",
+        "heading": "{provider} 群組",
+        "description": "這些 {provider} 群組中的人員使用 {provider} 登入時，會以所選角色加入此工作區。",
+        "oidc_disabled": "此 Plane 執行個體未啟用身分提供者（OIDC）登入。請聯絡執行個體管理員進行設定，然後在此處連結群組。",
+        "sync_note": "變更會在每個人下次使用 {provider} 登入時生效。屆時不再屬於任何已連結群組的人員將離開工作區。透過邀請加入的成員永遠不會被移除。",
+        "columns": {
+          "group": "群組",
+          "role": "角色"
+        },
+        "form": {
+          "group_name": "群組名稱",
+          "group_name_placeholder": "精確的群組名稱，例如 Engineering",
+          "add": "新增群組"
+        },
+        "empty": {
+          "title": "尚未連結任何群組",
+          "description": "新增一個 {provider} 群組，讓群組內的人員登入時加入此工作區。"
+        },
+        "remove": "移除群組",
+        "delete": {
+          "title": "移除群組",
+          "content": "確定要移除「{name}」嗎？透過此群組加入的人員將在下次登入時離開工作區，除非其他已連結的群組仍包含他們。"
+        },
+        "toasts": {
+          "added": "已新增群組。",
+          "updated": "已更新角色。",
+          "removed": "已移除群組。",
+          "add_error": "無法新增此群組。請確認它是否已連結。"
         }
       },
       "exports": {

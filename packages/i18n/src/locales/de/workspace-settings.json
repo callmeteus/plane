@@ -78,6 +78,7 @@
         "remove_confirmation": "Möchten Sie {name} wirklich entfernen? Die Person hat dann keinen Zugriff mehr auf diesen Arbeitsbereich. Diese Aktion kann nicht rückgängig gemacht werden.",
         "role_required": "Rolle ist erforderlich.",
         "suspended": "Gesperrt",
+        "via_identity_group": "Über {provider}-Gruppe",
         "toasts": {
           "invitation_removed": "Einladung erfolgreich entfernt.",
           "role_update_error": "Beim Aktualisieren der Mitgliedsrolle ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
@@ -153,6 +154,37 @@
             "title": "Mitglieder einladen",
             "description": "Personen in den Workspace einladen, höchstens mit der eigenen Rolle."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Identity-Provider-Gruppen",
+        "heading": "{provider}-Gruppen",
+        "description": "Personen in diesen {provider}-Gruppen treten diesem Workspace mit der gewählten Rolle bei, wenn sie sich mit {provider} anmelden.",
+        "oidc_disabled": "Die Anmeldung über einen Identity Provider (OIDC) ist in dieser Plane-Instanz deaktiviert. Bitten Sie den Instanz-Administrator, sie einzurichten, und verknüpfen Sie dann hier die Gruppen.",
+        "sync_note": "Änderungen gelten ab der nächsten Anmeldung der jeweiligen Person mit {provider}. Wer dann in keiner verknüpften Gruppe mehr ist, verlässt den Workspace. Per Einladung hinzugefügte Mitglieder werden nie entfernt.",
+        "columns": {
+          "group": "Gruppe",
+          "role": "Rolle"
+        },
+        "form": {
+          "group_name": "Gruppenname",
+          "group_name_placeholder": "Exakter Gruppenname, z. B. Engineering",
+          "add": "Gruppe hinzufügen"
+        },
+        "empty": {
+          "title": "Noch keine Gruppen verknüpft",
+          "description": "Fügen Sie eine {provider}-Gruppe hinzu, damit deren Personen bei der Anmeldung diesem Workspace beitreten."
+        },
+        "remove": "Gruppe entfernen",
+        "delete": {
+          "title": "Gruppe entfernen",
+          "content": "{name} entfernen? Personen, die über diese Gruppe beigetreten sind, verlassen den Workspace bei ihrer nächsten Anmeldung, sofern keine andere verknüpfte Gruppe sie noch enthält."
+        },
+        "toasts": {
+          "added": "Gruppe hinzugefügt.",
+          "updated": "Rolle aktualisiert.",
+          "removed": "Gruppe entfernt.",
+          "add_error": "Die Gruppe konnte nicht hinzugefügt werden. Prüfen Sie, ob sie bereits verknüpft ist."
         }
       },
       "exports": {

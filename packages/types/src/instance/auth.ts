@@ -64,7 +64,8 @@ export type TInstanceOidcAuthenticationConfigurationKeys =
   | "OIDC_CLIENT_ID"
   | "OIDC_CLIENT_SECRET"
   | "OIDC_ALLOW_SIGNUP"
-  | "ENABLE_OIDC_SYNC";
+  | "ENABLE_OIDC_SYNC"
+  | "OIDC_GROUPS_CLAIM";
 
 export type TInstanceAuthenticationConfigurationKeys =
   | TInstanceGoogleAuthenticationConfigurationKeys

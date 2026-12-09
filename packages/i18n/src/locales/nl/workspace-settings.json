@@ -78,6 +78,7 @@
         "remove_confirmation": "Weet je zeker dat je {name} wilt verwijderen? Deze persoon heeft dan geen toegang meer tot deze werkruimte. Deze actie kan niet ongedaan worden gemaakt.",
         "role_required": "Rol is verplicht.",
         "suspended": "Geschorst",
+        "via_identity_group": "Via {provider}-groep",
         "toasts": {
           "invitation_removed": "Uitnodiging succesvol verwijderd.",
           "role_update_error": "Er is een fout opgetreden bij het bijwerken van de rol van het lid. Probeer het opnieuw."
@@ -153,6 +154,37 @@
             "title": "Leden uitnodigen",
             "description": "Mensen uitnodigen voor de werkruimte, met hoogstens de eigen rol."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Groepen van de identity provider",
+        "heading": "{provider}-groepen",
+        "description": "Mensen in deze {provider}-groepen worden lid van deze werkruimte met de gekozen rol wanneer ze inloggen met {provider}.",
+        "oidc_disabled": "Inloggen via een identity provider (OIDC) staat uit op deze Plane-instantie. Vraag de beheerder van de instantie om het in te stellen en koppel daarna hier de groepen.",
+        "sync_note": "Wijzigingen gelden vanaf de volgende keer dat iemand inlogt met {provider}. Wie dan in geen enkele gekoppelde groep meer zit, verlaat de werkruimte. Leden die via een uitnodiging zijn toegevoegd, worden nooit verwijderd.",
+        "columns": {
+          "group": "Groep",
+          "role": "Rol"
+        },
+        "form": {
+          "group_name": "Groepsnaam",
+          "group_name_placeholder": "Exacte groepsnaam, bijv. Engineering",
+          "add": "Groep toevoegen"
+        },
+        "empty": {
+          "title": "Nog geen groepen gekoppeld",
+          "description": "Voeg een {provider}-groep toe zodat de mensen daarin bij het inloggen lid worden van deze werkruimte."
+        },
+        "remove": "Groep verwijderen",
+        "delete": {
+          "title": "Groep verwijderen",
+          "content": "{name} verwijderen? Wie via deze groep lid is geworden, verlaat de werkruimte bij de volgende keer inloggen, tenzij een andere gekoppelde groep hen nog bevat."
+        },
+        "toasts": {
+          "added": "Groep toegevoegd.",
+          "updated": "Rol bijgewerkt.",
+          "removed": "Groep verwijderd.",
+          "add_error": "De groep kon niet worden toegevoegd. Controleer of deze niet al gekoppeld is."
         }
       },
       "exports": {

@@ -215,6 +215,13 @@ oidc_config_variables = [
         "category": "OIDC",
         "is_encrypted": False,
     },
+    {
+        # Claim with the user's groups; workspaces linked to a group let its people in. Empty turns it off.
+        "key": "OIDC_GROUPS_CLAIM",
+        "value": os.environ.get("OIDC_GROUPS_CLAIM", "groups"),
+        "category": "OIDC",
+        "is_encrypted": False,
+    },
 ]
 
 smtp_config_variables = [

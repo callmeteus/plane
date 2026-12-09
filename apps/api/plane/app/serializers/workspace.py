@@ -101,6 +101,7 @@ class WorkSpaceMemberSerializer(DynamicBaseSerializer):
             "id",
             "workspace",
             "is_active",
+            "is_identity_group_member",
             "created_by",
             "updated_by",
             "created_at",

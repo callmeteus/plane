@@ -78,6 +78,7 @@
         "remove_confirmation": "Voulez-vous vraiment retirer {name} ? Cette personne n'aura plus accès à cet espace de travail. Cette action est irréversible.",
         "role_required": "Le rôle est obligatoire.",
         "suspended": "Suspendu",
+        "via_identity_group": "Via le groupe {provider}",
         "toasts": {
           "invitation_removed": "Invitation supprimée avec succès.",
           "role_update_error": "Une erreur s'est produite lors de la mise à jour du rôle du membre. Veuillez réessayer."
@@ -153,6 +154,37 @@
             "title": "Inviter des membres",
             "description": "Inviter des personnes dans l’espace de travail, avec un rôle au plus égal au leur."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Groupes du fournisseur d’identité",
+        "heading": "Groupes {provider}",
+        "description": "Les membres de ces groupes {provider} rejoignent cet espace de travail avec le rôle choisi lorsqu’ils se connectent avec {provider}.",
+        "oidc_disabled": "La connexion via un fournisseur d’identité (OIDC) est désactivée sur cette instance Plane. Demandez à l’administrateur de l’instance de la configurer, puis associez les groupes ici.",
+        "sync_note": "Les modifications s’appliquent à la prochaine connexion de chaque personne avec {provider}. Toute personne qui ne fait plus partie d’aucun groupe associé quitte alors l’espace de travail. Les membres ajoutés sur invitation ne sont jamais retirés.",
+        "columns": {
+          "group": "Groupe",
+          "role": "Rôle"
+        },
+        "form": {
+          "group_name": "Nom du groupe",
+          "group_name_placeholder": "Nom exact du groupe, p. ex. Ingénierie",
+          "add": "Ajouter un groupe"
+        },
+        "empty": {
+          "title": "Aucun groupe associé",
+          "description": "Ajoutez un groupe {provider} pour que ses membres rejoignent cet espace de travail lors de leur connexion."
+        },
+        "remove": "Retirer le groupe",
+        "delete": {
+          "title": "Retirer le groupe",
+          "content": "Retirer {name} ? Les personnes arrivées par ce groupe quitteront l’espace de travail à leur prochaine connexion, sauf si un autre groupe associé les inclut encore."
+        },
+        "toasts": {
+          "added": "Groupe ajouté.",
+          "updated": "Rôle mis à jour.",
+          "removed": "Groupe retiré.",
+          "add_error": "Impossible d’ajouter le groupe. Vérifiez qu’il n’est pas déjà associé."
         }
       },
       "exports": {

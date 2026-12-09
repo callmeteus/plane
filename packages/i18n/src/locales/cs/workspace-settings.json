@@ -78,6 +78,7 @@
         "remove_confirmation": "Opravdu chcete odebrat {name}? Ztratí přístup k tomuto pracovnímu prostoru. Tuto akci nelze vrátit zpět.",
         "role_required": "Role je povinná.",
         "suspended": "Pozastaveno",
+        "via_identity_group": "Přes skupinu {provider}",
         "toasts": {
           "invitation_removed": "Pozvánka byla úspěšně odstraněna.",
           "role_update_error": "Při aktualizaci role člena došlo k chybě. Zkuste to prosím znovu."
@@ -153,6 +154,37 @@
             "title": "Zvaní členů",
             "description": "Zvaní lidí do pracovního prostoru s rolí nejvýše rovnou vlastní."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Skupiny poskytovatele identity",
+        "heading": "Skupiny {provider}",
+        "description": "Lidé v těchto skupinách {provider} se připojí k tomuto pracovnímu prostoru se zvolenou rolí, když se přihlásí přes {provider}.",
+        "oidc_disabled": "Přihlášení přes poskytovatele identity (OIDC) je v této instanci Plane vypnuté. Požádejte správce instance o jeho nastavení a pak zde propojte skupiny.",
+        "sync_note": "Změny se projeví při příštím přihlášení každé osoby přes {provider}. Kdo už není v žádné propojené skupině, tehdy pracovní prostor opustí. Členové přidaní pozvánkou nejsou nikdy odebráni.",
+        "columns": {
+          "group": "Skupina",
+          "role": "Role"
+        },
+        "form": {
+          "group_name": "Název skupiny",
+          "group_name_placeholder": "Přesný název skupiny, např. Engineering",
+          "add": "Přidat skupinu"
+        },
+        "empty": {
+          "title": "Zatím žádné propojené skupiny",
+          "description": "Přidejte skupinu {provider}, aby se její lidé při přihlášení připojili k tomuto pracovnímu prostoru."
+        },
+        "remove": "Odebrat skupinu",
+        "delete": {
+          "title": "Odebrat skupinu",
+          "content": "Odebrat {name}? Lidé, kteří se připojili přes tuto skupinu, opustí pracovní prostor při příštím přihlášení, pokud je stále nezahrnuje jiná propojená skupina."
+        },
+        "toasts": {
+          "added": "Skupina přidána.",
+          "updated": "Role aktualizována.",
+          "removed": "Skupina odebrána.",
+          "add_error": "Skupinu se nepodařilo přidat. Zkontrolujte, zda už není propojená."
         }
       },
       "exports": {

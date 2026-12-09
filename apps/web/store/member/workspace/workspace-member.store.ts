@@ -26,6 +26,7 @@ export interface IWorkspaceMembership {
   member: string;
   role: EUserPermissions;
   is_active?: boolean;
+  is_identity_group_member?: boolean;
 }
 
 export interface IWorkspaceMemberStore {
@@ -209,6 +210,7 @@ export class WorkspaceMemberStore implements IWorkspaceMemberStore {
       role: workspaceMember.role,
       member: this.memberRoot?.memberMap?.[workspaceMember.member],
       is_active: workspaceMember.is_active,
+      is_identity_group_member: workspaceMember.is_identity_group_member,
     };
     return memberDetails;
   });
@@ -242,6 +244,7 @@ export class WorkspaceMemberStore implements IWorkspaceMemberStore {
             member: member.member.id,
             role: member.role,
             is_active: member.is_active,
+            is_identity_group_member: member.is_identity_group_member,
           });
         });
       });

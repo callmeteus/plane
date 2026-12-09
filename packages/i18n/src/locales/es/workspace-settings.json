@@ -78,6 +78,7 @@
         "remove_confirmation": "¿Está seguro de que desea quitar a {name}? Ya no tendrá acceso a este espacio de trabajo. Esta acción no se puede deshacer.",
         "role_required": "El rol es obligatorio.",
         "suspended": "Suspendido",
+        "via_identity_group": "Vía grupo de {provider}",
         "toasts": {
           "invitation_removed": "Invitación eliminada correctamente.",
           "role_update_error": "Se produjo un error al actualizar el rol del miembro. Inténtelo de nuevo."
@@ -153,6 +154,37 @@
             "title": "Invitar miembros",
             "description": "Invitar personas al espacio de trabajo, con un rol hasta el propio."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Grupos del proveedor de identidad",
+        "heading": "Grupos de {provider}",
+        "description": "Las personas de estos grupos de {provider} se unen a este espacio de trabajo con el rol elegido cuando inician sesión con {provider}.",
+        "oidc_disabled": "El inicio de sesión con un proveedor de identidad (OIDC) está desactivado en esta instancia de Plane. Pida al administrador de la instancia que lo configure y luego vincule los grupos aquí.",
+        "sync_note": "Los cambios se aplican la próxima vez que cada persona inicie sesión con {provider}. Quien ya no esté en ningún grupo vinculado sale entonces del espacio de trabajo. Los miembros añadidos por invitación nunca se eliminan.",
+        "columns": {
+          "group": "Grupo",
+          "role": "Rol"
+        },
+        "form": {
+          "group_name": "Nombre del grupo",
+          "group_name_placeholder": "Nombre exacto del grupo, p. ej. Ingeniería",
+          "add": "Añadir grupo"
+        },
+        "empty": {
+          "title": "Aún no hay grupos vinculados",
+          "description": "Añada un grupo de {provider} para que sus personas entren en este espacio de trabajo al iniciar sesión."
+        },
+        "remove": "Quitar grupo",
+        "delete": {
+          "title": "Quitar grupo",
+          "content": "¿Quitar {name}? Quienes se unieron a través de este grupo saldrán del espacio de trabajo la próxima vez que inicien sesión, salvo que otro grupo vinculado los siga incluyendo."
+        },
+        "toasts": {
+          "added": "Grupo añadido.",
+          "updated": "Rol actualizado.",
+          "removed": "Grupo quitado.",
+          "add_error": "No se pudo añadir el grupo. Compruebe que no esté vinculado ya."
         }
       },
       "exports": {

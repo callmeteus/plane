@@ -42,6 +42,8 @@ export function InstanceOidcConfigForm(props: Props) {
     OIDC_CLIENT_ID: config["OIDC_CLIENT_ID"],
     OIDC_CLIENT_SECRET: config["OIDC_CLIENT_SECRET"],
     ENABLE_OIDC_SYNC: config["ENABLE_OIDC_SYNC"] || "0",
+    // an empty value is a choice (feature off), so only a missing key falls back to the default
+    OIDC_GROUPS_CLAIM: config["OIDC_GROUPS_CLAIM"] ?? "groups",
   });
 
   const originURL = !isEmpty(API_BASE_URL) ? API_BASE_URL : typeof window !== "undefined" ? window.location.origin : "";
@@ -91,6 +93,20 @@ export function InstanceOidcConfigForm(props: Props) {
       placeholder: "9b0050f94ec1b744e32ce79ea4ffacd40d4119cb",
       error: Boolean(errors.OIDC_CLIENT_SECRET),
       required: true,
+    },
+    {
+      key: "OIDC_GROUPS_CLAIM",
+      type: "text",
+      label: "Groups claim",
+      description: (
+        <>
+          Claim with the user&apos;s groups. Plane adds people to the workspaces linked to their groups at every sign
+          in. Leave empty to turn it off.
+        </>
+      ),
+      placeholder: "groups",
+      error: Boolean(errors.OIDC_GROUPS_CLAIM),
+      required: false,
     },
   ];
 

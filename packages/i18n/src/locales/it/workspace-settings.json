@@ -78,6 +78,7 @@
         "remove_confirmation": "È sicuro di voler rimuovere {name}? Non avrà più accesso a questo spazio di lavoro. Questa azione non può essere annullata.",
         "role_required": "Il ruolo è obbligatorio.",
         "suspended": "Sospeso",
+        "via_identity_group": "Tramite gruppo {provider}",
         "toasts": {
           "invitation_removed": "Invito rimosso con successo.",
           "role_update_error": "Si è verificato un errore durante l'aggiornamento del ruolo del membro. Riprovi."
@@ -153,6 +154,37 @@
             "title": "Invitare membri",
             "description": "Invitare persone nel workspace, con un ruolo fino al proprio."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Gruppi del provider di identità",
+        "heading": "Gruppi {provider}",
+        "description": "Le persone di questi gruppi {provider} entrano in questo workspace con il ruolo scelto quando accedono con {provider}.",
+        "oidc_disabled": "L’accesso tramite provider di identità (OIDC) è disattivato in questa istanza di Plane. Chieda all’amministratore dell’istanza di configurarlo, poi colleghi qui i gruppi.",
+        "sync_note": "Le modifiche si applicano al prossimo accesso di ciascuna persona con {provider}. Chi non fa più parte di alcun gruppo collegato lascia allora il workspace. I membri aggiunti tramite invito non vengono mai rimossi.",
+        "columns": {
+          "group": "Gruppo",
+          "role": "Ruolo"
+        },
+        "form": {
+          "group_name": "Nome del gruppo",
+          "group_name_placeholder": "Nome esatto del gruppo, ad es. Engineering",
+          "add": "Aggiungi gruppo"
+        },
+        "empty": {
+          "title": "Nessun gruppo collegato",
+          "description": "Aggiunga un gruppo {provider} per far entrare le sue persone in questo workspace al momento dell’accesso."
+        },
+        "remove": "Rimuovi gruppo",
+        "delete": {
+          "title": "Rimuovi gruppo",
+          "content": "Rimuovere {name}? Chi è entrato tramite questo gruppo lascerà il workspace al prossimo accesso, a meno che un altro gruppo collegato lo includa ancora."
+        },
+        "toasts": {
+          "added": "Gruppo aggiunto.",
+          "updated": "Ruolo aggiornato.",
+          "removed": "Gruppo rimosso.",
+          "add_error": "Impossibile aggiungere il gruppo. Verifichi che non sia già collegato."
         }
       },
       "exports": {

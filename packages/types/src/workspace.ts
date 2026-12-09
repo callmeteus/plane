@@ -92,6 +92,8 @@ export interface IWorkspaceMember {
   display_name?: string;
   last_login_medium?: TLoginMediums;
   is_active?: boolean;
+  /** The membership comes from an identity provider group linked to the workspace (admins only). */
+  is_identity_group_member?: boolean;
 }
 
 export interface IWorkspaceMemberMe {

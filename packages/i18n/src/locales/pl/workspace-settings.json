@@ -78,6 +78,7 @@
         "remove_confirmation": "Czy na pewno usunąć {name}? Ta osoba straci dostęp do tej przestrzeni roboczej. Tej operacji nie można cofnąć.",
         "role_required": "Rola jest wymagana.",
         "suspended": "Zawieszony",
+        "via_identity_group": "Przez grupę {provider}",
         "toasts": {
           "invitation_removed": "Zaproszenie zostało pomyślnie usunięte.",
           "role_update_error": "Podczas aktualizacji roli członka wystąpił błąd. Spróbuj ponownie."
@@ -153,6 +154,37 @@
             "title": "Zapraszanie członków",
             "description": "Zapraszanie osób do obszaru roboczego z rolą nie wyższą niż własna."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Grupy dostawcy tożsamości",
+        "heading": "Grupy {provider}",
+        "description": "Osoby z tych grup {provider} dołączają do tego obszaru roboczego z wybraną rolą, gdy logują się przez {provider}.",
+        "oidc_disabled": "Logowanie przez dostawcę tożsamości (OIDC) jest wyłączone w tej instancji Plane. Poproś administratora instancji o jego skonfigurowanie, a następnie połącz tutaj grupy.",
+        "sync_note": "Zmiany obowiązują od następnego logowania danej osoby przez {provider}. Kto nie należy już do żadnej połączonej grupy, opuszcza wtedy obszar roboczy. Członkowie dodani przez zaproszenie nigdy nie są usuwani.",
+        "columns": {
+          "group": "Grupa",
+          "role": "Rola"
+        },
+        "form": {
+          "group_name": "Nazwa grupy",
+          "group_name_placeholder": "Dokładna nazwa grupy, np. Engineering",
+          "add": "Dodaj grupę"
+        },
+        "empty": {
+          "title": "Brak połączonych grup",
+          "description": "Dodaj grupę {provider}, aby jej członkowie dołączali do tego obszaru roboczego przy logowaniu."
+        },
+        "remove": "Usuń grupę",
+        "delete": {
+          "title": "Usuń grupę",
+          "content": "Usunąć {name}? Osoby, które dołączyły przez tę grupę, opuszczą obszar roboczy przy następnym logowaniu, chyba że nadal należą do innej połączonej grupy."
+        },
+        "toasts": {
+          "added": "Dodano grupę.",
+          "updated": "Zaktualizowano rolę.",
+          "removed": "Usunięto grupę.",
+          "add_error": "Nie udało się dodać grupy. Sprawdź, czy nie jest już połączona."
         }
       },
       "exports": {

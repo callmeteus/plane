@@ -41,6 +41,8 @@ from plane.app.views import (
     TeamMemberDetailEndpoint,
     WorkspacePermissionEndpoint,
     WorkspacePermissionMeEndpoint,
+    WorkspaceIdentityGroupEndpoint,
+    WorkspaceIdentityGroupDetailEndpoint,
     WorkspaceStickyViewSet,
     WorkspaceUserPreferenceViewSet,
 )
@@ -263,6 +265,17 @@ urlpatterns = [
         "workspaces/<str:slug>/permissions/<str:key>/",
         WorkspacePermissionEndpoint.as_view(),
         name="workspace-permission",
+    ),
+    # Identity provider groups whose people join the workspace when they sign in
+    path(
+        "workspaces/<str:slug>/identity-groups/",
+        WorkspaceIdentityGroupEndpoint.as_view(),
+        name="workspace-identity-groups",
+    ),
+    path(
+        "workspaces/<str:slug>/identity-groups/<uuid:pk>/",
+        WorkspaceIdentityGroupDetailEndpoint.as_view(),
+        name="workspace-identity-group",
     ),
     # Teams
     path("workspaces/<str:slug>/teams/", TeamEndpoint.as_view(), name="workspace-teams"),

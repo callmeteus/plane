@@ -68,6 +68,8 @@ import type { ITeamStore } from "./team/team.store";
 import { TeamStore } from "./team/team.store";
 import type { IWorkspacePermissionStore } from "./team/workspace-permission.store";
 import { WorkspacePermissionStore } from "./team/workspace-permission.store";
+import type { IWorkspaceIdentityGroupStore } from "./team/workspace-identity-group.store";
+import { WorkspaceIdentityGroupStore } from "./team/workspace-identity-group.store";
 import type { IThemeStore } from "./theme.store";
 import { ThemeStore } from "./theme.store";
 import type { IUserStore } from "./user";
@@ -105,6 +107,7 @@ export class CoreRootStore {
   stickyStore: IStickyStore;
   team: ITeamStore;
   workspacePermission: IWorkspacePermissionStore;
+  workspaceIdentityGroup: IWorkspaceIdentityGroupStore;
   editorAssetStore: IEditorAssetStore;
   workItemFilters: IWorkItemFilterStore;
   powerK: IPowerKStore;
@@ -138,6 +141,7 @@ export class CoreRootStore {
     this.stickyStore = new StickyStore();
     this.team = new TeamStore(this);
     this.workspacePermission = new WorkspacePermissionStore(this);
+    this.workspaceIdentityGroup = new WorkspaceIdentityGroupStore(this);
     this.editorAssetStore = new EditorAssetStore();
     this.analytics = new AnalyticsStore();
     this.workItemFilters = new WorkItemFilterStore();
@@ -175,6 +179,7 @@ export class CoreRootStore {
     this.stickyStore = new StickyStore();
     this.team = new TeamStore(this);
     this.workspacePermission = new WorkspacePermissionStore(this);
+    this.workspaceIdentityGroup = new WorkspaceIdentityGroupStore(this);
     this.editorAssetStore = new EditorAssetStore();
     this.workItemFilters = new WorkItemFilterStore();
     this.powerK = new PowerKStore();

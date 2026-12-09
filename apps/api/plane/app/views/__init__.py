@@ -54,6 +54,7 @@ from .workspace.favorite import (
 from .workspace.recent_visit import UserRecentVisitViewSet
 from .workspace.my_work import UserMyWorkEndpoint
 from .workspace.permission import WorkspacePermissionEndpoint, WorkspacePermissionMeEndpoint
+from .workspace.identity_group import WorkspaceIdentityGroupEndpoint, WorkspaceIdentityGroupDetailEndpoint
 from .workspace.team import (
     TeamEndpoint,
     TeamDetailEndpoint,

@@ -69,6 +69,7 @@ from .workspace import (
     Team,
     Workspace,
     WorkspaceBaseModel,
+    WorkspaceIdentityGroup,
     WorkspaceMember,
     WorkspaceMemberInvite,
     WorkspaceTheme,
