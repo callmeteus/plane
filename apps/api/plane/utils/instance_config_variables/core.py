@@ -152,6 +152,12 @@ github_config_variables = [
         "is_encrypted": False,
     },
     {
+        "key": "GITHUB_APP_OWNER_TYPE",
+        "value": os.environ.get("GITHUB_APP_OWNER_TYPE", ""),
+        "category": "GITHUB",
+        "is_encrypted": False,
+    },
+    {
         "key": "GITHUB_APP_CLIENT_ID",
         "value": os.environ.get("GITHUB_APP_CLIENT_ID", ""),
         "category": "GITHUB",

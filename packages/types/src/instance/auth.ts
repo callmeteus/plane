@@ -102,6 +102,8 @@ export type TInstanceGithubApp = {
   slug: string;
   html_url: string;
   owner: string;
+  owner_type: string;
+  permissions_url: string;
   client_id: string;
   /** The login runs on the app's OAuth client id/secret. */
   login_uses_app: boolean;
