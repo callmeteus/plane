@@ -497,6 +497,27 @@
       "information": "Informacje",
       "reporter": "Zgłaszający"
     },
+    "development": {
+      "title": "Programowanie",
+      "branches": "{count, plural, one {# gałąź} few {# gałęzie} many {# gałęzi} other {# gałęzi}}",
+      "commits": "{count, plural, one {# commit} few {# commity} many {# commitów} other {# commita}}",
+      "pull_requests": "{count, plural, one {# pull request} few {# pull requesty} many {# pull requestów} other {# pull requesta}}",
+      "latest_commits": "Wyświetlane są najnowsze commity: {shown} z {total}",
+      "state": {
+        "open": "Otwarty",
+        "draft": "Wersja robocza",
+        "merged": "Scalony",
+        "closed": "Zamknięty",
+        "active": "Aktywna",
+        "deleted": "Usunięta"
+      },
+      "empty": "Wspomnij {key} w nazwie gałęzi, wiadomości commita lub pull requeście, aby połączyć go tutaj.",
+      "create_branch": "Utwórz gałąź",
+      "copy_branch_name": "Kopiuj nazwę gałęzi",
+      "copy_command": "Kopiuj polecenie",
+      "copied": "Skopiowano do schowka",
+      "open_on_github": "Otwórz w GitHub"
+    },
     "created_time_ago": "Utworzono {time}",
     "completed_time_ago": "Ukończono {time}"
   },

@@ -187,6 +187,58 @@
           "add_error": "Não foi possível adicionar o grupo. Verifique se ele já não está vinculado."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Vincule branches, commits e pull requests do GitHub aos itens de trabalho.",
+        "not_configured": "O GitHub App ainda não foi configurado nesta instância do Plane. Peça ao administrador da instância para criá-lo no God Mode, em Authentication → GitHub.",
+        "not_connected": {
+          "title": "Conecte uma conta ou organização do GitHub",
+          "description": "Instale o GitHub App e escolha os repositórios que o Plane pode ler."
+        },
+        "connect": "Conectar GitHub",
+        "account_type": {
+          "user": "Conta pessoal",
+          "organization": "Organização"
+        },
+        "suspended": "Suspenso no GitHub",
+        "manage": "Gerenciar no GitHub",
+        "sync": "Sincronizar repositórios",
+        "disconnect": "Desconectar",
+        "repositories": {
+          "title": "Repositórios",
+          "all": "Todos os repositórios",
+          "selected": "Repositórios selecionados",
+          "empty": "Nenhum repositório ainda. Escolha-os no GitHub e sincronize.",
+          "private": "Privado"
+        },
+        "how_it_works": {
+          "title": "Como funciona",
+          "description": "Mencione o ID de um item de trabalho, como {example}, no nome de uma branch, na mensagem de um commit ou no título ou na descrição de um pull request. A branch, o commit ou o pull request aparece no painel Desenvolvimento desse item de trabalho."
+        },
+        "disconnect_modal": {
+          "title": "Desconectar GitHub",
+          "content": "Desconectar {account}? O Plane deixa de receber as branches, os commits e os pull requests dessa conta, mas os vínculos que já estão nos itens de trabalho continuam. O app continua instalado no GitHub até você desinstalá-lo por lá."
+        },
+        "toasts": {
+          "connected": "GitHub conectado.",
+          "synced": "Repositórios sincronizados.",
+          "disconnected": "GitHub desconectado."
+        },
+        "errors": {
+          "invalid_state": "O link de conexão é inválido. Comece de novo por esta página.",
+          "expired_state": "O link de conexão expirou. Comece de novo por esta página.",
+          "wrong_user": "Conclua a conexão logado como o administrador que a iniciou.",
+          "not_admin": "Só administradores do workspace podem conectar o GitHub.",
+          "install_requested": "Seu pedido foi enviado aos proprietários da organização no GitHub. Conecte de novo depois que eles aprovarem.",
+          "invalid_request": "O GitHub enviou uma resposta inesperada. Tente novamente.",
+          "installation_linked_elsewhere": "Esta instalação do GitHub já está conectada a outro workspace.",
+          "installation_not_linked": "Esta instalação do GitHub não está conectada a este workspace. Desinstale o app no GitHub e use Conectar GitHub de novo.",
+          "github_unreachable": "Não foi possível falar com o GitHub. Tente novamente.",
+          "installation_not_found": "O GitHub não encontrou esta instalação.",
+          "installation_too_old": "Só uma instalação nova pode ser conectada. Desinstale o app no GitHub e use Conectar GitHub de novo.",
+          "sync_failed": "O GitHub está conectado, mas não foi possível carregar os repositórios. Use Sincronizar repositórios."
+        }
+      },
       "exports": {
         "heading": "Exportações",
         "description": "Exporte os dados do seu projeto em vários formatos e acesse seu histórico de exportações com links para download.",

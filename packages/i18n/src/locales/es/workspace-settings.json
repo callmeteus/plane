@@ -187,6 +187,58 @@
           "add_error": "No se pudo añadir el grupo. Compruebe que no esté vinculado ya."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Vincule ramas, commits y pull requests de GitHub a los elementos de trabajo.",
+        "not_configured": "La GitHub App aún no está configurada en esta instancia de Plane. Pida al administrador de la instancia que la cree en God Mode, en Authentication → GitHub.",
+        "not_connected": {
+          "title": "Conecte una cuenta u organización de GitHub",
+          "description": "Instale la GitHub App y elija los repositorios que Plane puede leer."
+        },
+        "connect": "Conectar GitHub",
+        "account_type": {
+          "user": "Cuenta personal",
+          "organization": "Organización"
+        },
+        "suspended": "Suspendida en GitHub",
+        "manage": "Administrar en GitHub",
+        "sync": "Sincronizar repositorios",
+        "disconnect": "Desconectar",
+        "repositories": {
+          "title": "Repositorios",
+          "all": "Todos los repositorios",
+          "selected": "Repositorios seleccionados",
+          "empty": "Aún no hay repositorios. Elíjalos en GitHub y luego sincronice.",
+          "private": "Privado"
+        },
+        "how_it_works": {
+          "title": "Cómo funciona",
+          "description": "Mencione el ID de un elemento de trabajo, como {example}, en el nombre de una rama, en el mensaje de un commit o en el título o la descripción de un pull request. La rama, el commit o el pull request aparecerá en el panel Desarrollo de ese elemento de trabajo."
+        },
+        "disconnect_modal": {
+          "title": "Desconectar GitHub",
+          "content": "¿Desconectar {account}? Plane dejará de recibir sus ramas, commits y pull requests, pero los vínculos que ya están en los elementos de trabajo se mantienen. La aplicación sigue instalada en GitHub hasta que la desinstale allí."
+        },
+        "toasts": {
+          "connected": "GitHub conectado.",
+          "synced": "Repositorios sincronizados.",
+          "disconnected": "GitHub desconectado."
+        },
+        "errors": {
+          "invalid_state": "El enlace de conexión no es válido. Empiece de nuevo desde esta página.",
+          "expired_state": "El enlace de conexión caducó. Empiece de nuevo desde esta página.",
+          "wrong_user": "Termine la conexión con la sesión del administrador que la inició.",
+          "not_admin": "Solo los administradores del espacio de trabajo pueden conectar GitHub.",
+          "install_requested": "Su solicitud se envió a los propietarios de la organización en GitHub. Vuelva a conectar cuando la aprueben.",
+          "invalid_request": "GitHub envió una respuesta inesperada. Inténtelo de nuevo.",
+          "installation_linked_elsewhere": "Esta instalación de GitHub ya está conectada a otro espacio de trabajo.",
+          "installation_not_linked": "Esta instalación de GitHub no está conectada a este espacio de trabajo. Desinstale la aplicación en GitHub y vuelva a usar Conectar GitHub.",
+          "github_unreachable": "No se pudo contactar con GitHub. Inténtelo de nuevo.",
+          "installation_not_found": "GitHub no encontró esta instalación.",
+          "installation_too_old": "Solo se puede conectar una instalación nueva. Desinstale la aplicación en GitHub y vuelva a usar Conectar GitHub.",
+          "sync_failed": "GitHub está conectado, pero no se pudieron cargar sus repositorios. Use Sincronizar repositorios."
+        }
+      },
       "exports": {
         "heading": "Exportaciones",
         "description": "Exporta los datos de tu proyecto en varios formatos y accede a tu historial de exportaciones con enlaces de descarga.",

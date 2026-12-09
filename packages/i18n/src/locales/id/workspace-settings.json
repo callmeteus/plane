@@ -187,6 +187,58 @@
           "add_error": "Grup tidak dapat ditambahkan. Pastikan grup belum ditautkan."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Tautkan branch, commit, dan pull request dari GitHub ke item kerja.",
+        "not_configured": "GitHub App belum disiapkan di instans Plane ini. Minta admin instans untuk membuatnya di God Mode, pada Authentication → GitHub.",
+        "not_connected": {
+          "title": "Hubungkan akun atau organisasi GitHub",
+          "description": "Pasang GitHub App dan pilih repositori yang boleh dibaca Plane."
+        },
+        "connect": "Hubungkan GitHub",
+        "account_type": {
+          "user": "Akun pribadi",
+          "organization": "Organisasi"
+        },
+        "suspended": "Ditangguhkan di GitHub",
+        "manage": "Kelola di GitHub",
+        "sync": "Sinkronkan repositori",
+        "disconnect": "Putuskan",
+        "repositories": {
+          "title": "Repositori",
+          "all": "Semua repositori",
+          "selected": "Repositori terpilih",
+          "empty": "Belum ada repositori. Pilih di GitHub, lalu sinkronkan.",
+          "private": "Privat"
+        },
+        "how_it_works": {
+          "title": "Cara kerjanya",
+          "description": "Sebutkan ID item kerja, misalnya {example}, di nama branch, pesan commit, atau judul maupun deskripsi pull request. Branch, commit, atau pull request tersebut lalu muncul di panel Pengembangan item kerja itu."
+        },
+        "disconnect_modal": {
+          "title": "Putuskan GitHub",
+          "content": "Putuskan {account}? Plane berhenti menerima branch, commit, dan pull request-nya, tetapi tautan yang sudah ada di item kerja tetap tersimpan. Aplikasi tetap terpasang di GitHub sampai Anda mencopotnya di sana."
+        },
+        "toasts": {
+          "connected": "GitHub terhubung.",
+          "synced": "Repositori disinkronkan.",
+          "disconnected": "GitHub diputuskan."
+        },
+        "errors": {
+          "invalid_state": "Tautan koneksi tidak valid. Mulai lagi dari halaman ini.",
+          "expired_state": "Tautan koneksi sudah kedaluwarsa. Mulai lagi dari halaman ini.",
+          "wrong_user": "Selesaikan koneksi saat masuk sebagai admin yang memulainya.",
+          "not_admin": "Hanya admin ruang kerja yang dapat menghubungkan GitHub.",
+          "install_requested": "Permintaan Anda telah dikirim ke pemilik organisasi di GitHub. Hubungkan lagi setelah mereka menyetujuinya.",
+          "invalid_request": "GitHub mengirim respons yang tidak terduga. Coba lagi.",
+          "installation_linked_elsewhere": "Instalasi GitHub ini sudah terhubung ke ruang kerja lain.",
+          "installation_not_linked": "Instalasi GitHub ini tidak terhubung ke ruang kerja ini. Copot aplikasi di GitHub, lalu gunakan Hubungkan GitHub lagi.",
+          "github_unreachable": "Tidak dapat menghubungi GitHub. Coba lagi.",
+          "installation_not_found": "GitHub tidak menemukan instalasi ini.",
+          "installation_too_old": "Hanya instalasi baru yang dapat dihubungkan. Copot aplikasi di GitHub, lalu gunakan Hubungkan GitHub lagi.",
+          "sync_failed": "GitHub terhubung, tetapi repositorinya tidak dapat dimuat. Gunakan Sinkronkan repositori."
+        }
+      },
       "exports": {
         "heading": "Ekspor",
         "description": "Ekspor data proyek Anda dalam berbagai format dan akses riwayat ekspor Anda dengan tautan unduhan.",

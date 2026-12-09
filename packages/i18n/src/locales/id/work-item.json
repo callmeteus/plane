@@ -497,6 +497,27 @@
       "information": "Informasi",
       "reporter": "Pelapor"
     },
+    "development": {
+      "title": "Pengembangan",
+      "branches": "{count, plural, one {# branch} other {# branch}}",
+      "commits": "{count, plural, one {# commit} other {# commit}}",
+      "pull_requests": "{count, plural, one {# pull request} other {# pull request}}",
+      "latest_commits": "Menampilkan {shown} commit terbaru dari {total}",
+      "state": {
+        "open": "Terbuka",
+        "draft": "Draf",
+        "merged": "Digabungkan",
+        "closed": "Ditutup",
+        "active": "Aktif",
+        "deleted": "Dihapus"
+      },
+      "empty": "Sebutkan {key} di nama branch, pesan commit, atau pull request untuk menautkannya di sini.",
+      "create_branch": "Buat branch",
+      "copy_branch_name": "Salin nama branch",
+      "copy_command": "Salin perintah",
+      "copied": "Disalin ke papan klip",
+      "open_on_github": "Buka di GitHub"
+    },
     "created_time_ago": "Dibuat {time}",
     "completed_time_ago": "Selesai {time}"
   },

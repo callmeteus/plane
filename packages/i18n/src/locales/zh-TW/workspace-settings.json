@@ -187,6 +187,58 @@
           "add_error": "無法新增此群組。請確認它是否已連結。"
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "將 GitHub 中的分支、提交和拉取請求連結到工作事項。",
+        "not_configured": "此 Plane 執行個體尚未設定 GitHub App。請執行個體管理員在 God Mode 的 Authentication → GitHub 中建立。",
+        "not_connected": {
+          "title": "連接 GitHub 帳戶或組織",
+          "description": "安裝 GitHub App，並選擇 Plane 可以讀取的存放庫。"
+        },
+        "connect": "連接 GitHub",
+        "account_type": {
+          "user": "個人帳戶",
+          "organization": "組織"
+        },
+        "suspended": "已在 GitHub 上暫停",
+        "manage": "在 GitHub 上管理",
+        "sync": "同步存放庫",
+        "disconnect": "中斷連線",
+        "repositories": {
+          "title": "存放庫",
+          "all": "所有存放庫",
+          "selected": "已選取的存放庫",
+          "empty": "尚無存放庫。請在 GitHub 上選取後再同步。",
+          "private": "私人"
+        },
+        "how_it_works": {
+          "title": "運作方式",
+          "description": "在分支名稱、提交訊息或拉取請求的標題或描述中提及工作事項 ID（例如 {example}），該分支、提交或拉取請求就會顯示在該工作事項的「開發」面板中。"
+        },
+        "disconnect_modal": {
+          "title": "中斷 GitHub 連線",
+          "content": "要中斷 {account} 的連線嗎？Plane 將不再接收其分支、提交和拉取請求，但工作事項上已有的連結會保留。在 GitHub 上解除安裝之前，該應用程式仍會保持安裝。"
+        },
+        "toasts": {
+          "connected": "已連接 GitHub。",
+          "synced": "存放庫已同步。",
+          "disconnected": "已中斷 GitHub 連線。"
+        },
+        "errors": {
+          "invalid_state": "連線連結無效。請從此頁面重新開始。",
+          "expired_state": "連線連結已過期。請從此頁面重新開始。",
+          "wrong_user": "請以發起連線的管理員身分登入後完成連線。",
+          "not_admin": "只有 工作區 管理員可以連接 GitHub。",
+          "install_requested": "您的請求已傳送給 GitHub 上的組織擁有者。核准後請重新連接。",
+          "invalid_request": "GitHub 傳回了非預期的回應。請再試一次。",
+          "installation_linked_elsewhere": "此 GitHub 安裝已連接到另一個 工作區。",
+          "installation_not_linked": "此 GitHub 安裝未連接到此 工作區。請在 GitHub 上解除安裝該應用程式，然後再次使用「連接 GitHub」。",
+          "github_unreachable": "無法連線到 GitHub。請再試一次。",
+          "installation_not_found": "GitHub 找不到此安裝。",
+          "installation_too_old": "只能連接新的安裝。請在 GitHub 上解除安裝該應用程式，然後再次使用「連接 GitHub」。",
+          "sync_failed": "GitHub 已連接，但無法載入其存放庫。請使用「同步存放庫」。"
+        }
+      },
       "exports": {
         "heading": "匯出",
         "description": "以各種格式匯出您的專案資料，並透過下載連結存取您的匯出歷史記錄。",

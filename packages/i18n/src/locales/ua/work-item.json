@@ -497,6 +497,27 @@
       "information": "Інформація",
       "reporter": "Автор"
     },
+    "development": {
+      "title": "Розробка",
+      "branches": "{count, plural, one {# гілка} few {# гілки} many {# гілок} other {# гілки}}",
+      "commits": "{count, plural, one {# коміт} few {# коміти} many {# комітів} other {# коміта}}",
+      "pull_requests": "{count, plural, one {# запит на злиття} few {# запити на злиття} many {# запитів на злиття} other {# запиту на злиття}}",
+      "latest_commits": "Показано останні коміти: {shown} з {total}",
+      "state": {
+        "open": "Відкритий",
+        "draft": "Чернетка",
+        "merged": "Злитий",
+        "closed": "Закритий",
+        "active": "Активна",
+        "deleted": "Видалена"
+      },
+      "empty": "Згадайте {key} у назві гілки, повідомленні коміту або запиті на злиття, щоб пов’язати його тут.",
+      "create_branch": "Створити гілку",
+      "copy_branch_name": "Копіювати назву гілки",
+      "copy_command": "Копіювати команду",
+      "copied": "Скопійовано до буфера обміну",
+      "open_on_github": "Відкрити в GitHub"
+    },
     "created_time_ago": "Створено {time}",
     "completed_time_ago": "Завершено {time}"
   },

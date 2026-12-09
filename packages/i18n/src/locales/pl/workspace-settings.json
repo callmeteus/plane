@@ -187,6 +187,58 @@
           "add_error": "Nie udało się dodać grupy. Sprawdź, czy nie jest już połączona."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Łącz gałęzie, commity i pull requesty z GitHub z elementami pracy.",
+        "not_configured": "GitHub App nie jest jeszcze skonfigurowana w tej instancji Plane. Poproś administratora instancji, aby utworzył ją w God Mode, w sekcji Authentication → GitHub.",
+        "not_connected": {
+          "title": "Połącz konto lub organizację GitHub",
+          "description": "Zainstaluj GitHub App i wybierz repozytoria, które Plane może odczytywać."
+        },
+        "connect": "Połącz z GitHub",
+        "account_type": {
+          "user": "Konto osobiste",
+          "organization": "Organizacja"
+        },
+        "suspended": "Zawieszona w GitHub",
+        "manage": "Zarządzaj w GitHub",
+        "sync": "Synchronizuj repozytoria",
+        "disconnect": "Rozłącz",
+        "repositories": {
+          "title": "Repozytoria",
+          "all": "Wszystkie repozytoria",
+          "selected": "Wybrane repozytoria",
+          "empty": "Brak repozytoriów. Wybierz je w GitHub, a potem zsynchronizuj.",
+          "private": "Prywatne"
+        },
+        "how_it_works": {
+          "title": "Jak to działa",
+          "description": "Wspomnij ID elementu pracy, np. {example}, w nazwie gałęzi, wiadomości commita albo tytule lub opisie pull requesta. Gałąź, commit lub pull request pojawi się w panelu Programowanie tego elementu pracy."
+        },
+        "disconnect_modal": {
+          "title": "Rozłącz GitHub",
+          "content": "Rozłączyć {account}? Plane przestanie otrzymywać jego gałęzie, commity i pull requesty, ale powiązania już dodane do elementów pracy zostaną. Aplikacja pozostanie zainstalowana w GitHub, dopóki jej tam nie odinstalujesz."
+        },
+        "toasts": {
+          "connected": "Połączono z GitHub.",
+          "synced": "Zsynchronizowano repozytoria.",
+          "disconnected": "Rozłączono GitHub."
+        },
+        "errors": {
+          "invalid_state": "Link połączenia jest nieprawidłowy. Zacznij od nowa na tej stronie.",
+          "expired_state": "Link połączenia wygasł. Zacznij od nowa na tej stronie.",
+          "wrong_user": "Dokończ łączenie, będąc zalogowanym jako administrator, który je rozpoczął.",
+          "not_admin": "Tylko administratorzy obszaru roboczego mogą połączyć GitHub.",
+          "install_requested": "Prośba została wysłana do właścicieli organizacji w GitHub. Połącz ponownie, gdy ją zatwierdzą.",
+          "invalid_request": "GitHub wysłał nieoczekiwaną odpowiedź. Spróbuj ponownie.",
+          "installation_linked_elsewhere": "Ta instalacja GitHub jest już połączona z innym obszarem roboczym.",
+          "installation_not_linked": "Ta instalacja GitHub nie jest połączona z tym obszarem roboczym. Odinstaluj aplikację w GitHub, a potem ponownie użyj opcji Połącz z GitHub.",
+          "github_unreachable": "Nie można połączyć się z GitHub. Spróbuj ponownie.",
+          "installation_not_found": "GitHub nie znalazł tej instalacji.",
+          "installation_too_old": "Można połączyć tylko nową instalację. Odinstaluj aplikację w GitHub, a potem ponownie użyj opcji Połącz z GitHub.",
+          "sync_failed": "GitHub jest połączony, ale nie udało się wczytać repozytoriów. Użyj opcji Synchronizuj repozytoria."
+        }
+      },
       "exports": {
         "heading": "Eksporty",
         "description": "Eksportuj dane projektu w różnych formatach i uzyskaj dostęp do historii eksportów z linkami do pobrania.",

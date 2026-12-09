@@ -497,6 +497,27 @@
       "information": "Informații",
       "reporter": "Raportor"
     },
+    "development": {
+      "title": "Dezvoltare",
+      "branches": "{count, plural, one {# ramură} few {# ramuri} other {# de ramuri}}",
+      "commits": "{count, plural, one {# commit} few {# commituri} other {# de commituri}}",
+      "pull_requests": "{count, plural, one {# pull request} few {# pull requesturi} other {# de pull requesturi}}",
+      "latest_commits": "Se afișează cele mai recente {shown} din {total} commituri",
+      "state": {
+        "open": "Deschis",
+        "draft": "Ciornă",
+        "merged": "Îmbinat",
+        "closed": "Închis",
+        "active": "Activă",
+        "deleted": "Ștearsă"
+      },
+      "empty": "Menționați {key} în numele unei ramuri, în mesajul unui commit sau într-un pull request pentru a-l lega aici.",
+      "create_branch": "Creați ramură",
+      "copy_branch_name": "Copiați numele ramurii",
+      "copy_command": "Copiați comanda",
+      "copied": "Copiat în clipboard",
+      "open_on_github": "Deschideți în GitHub"
+    },
     "created_time_ago": "Creat {time}",
     "completed_time_ago": "Finalizat {time}"
   },

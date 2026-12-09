@@ -187,6 +187,58 @@
           "add_error": "Grupul nu a putut fi adăugat. Verificați dacă nu este deja asociat."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Legați ramuri, commituri și pull requesturi din GitHub de activități.",
+        "not_configured": "GitHub App nu este încă configurată în această instanță Plane. Cereți administratorului instanței să o creeze în God Mode, la Authentication → GitHub.",
+        "not_connected": {
+          "title": "Conectați un cont sau o organizație GitHub",
+          "description": "Instalați GitHub App și alegeți depozitele pe care Plane le poate citi."
+        },
+        "connect": "Conectați GitHub",
+        "account_type": {
+          "user": "Cont personal",
+          "organization": "Organizație"
+        },
+        "suspended": "Suspendată pe GitHub",
+        "manage": "Gestionați pe GitHub",
+        "sync": "Sincronizați depozitele",
+        "disconnect": "Deconectați",
+        "repositories": {
+          "title": "Depozite",
+          "all": "Toate depozitele",
+          "selected": "Depozitele selectate",
+          "empty": "Încă nu există depozite. Alegeți-le pe GitHub, apoi sincronizați.",
+          "private": "Privat"
+        },
+        "how_it_works": {
+          "title": "Cum funcționează",
+          "description": "Menționați ID-ul unei activități, de exemplu {example}, în numele unei ramuri, în mesajul unui commit sau în titlul ori descrierea unui pull request. Ramura, commitul sau pull requestul apare apoi în panoul Dezvoltare al acelei activități."
+        },
+        "disconnect_modal": {
+          "title": "Deconectați GitHub",
+          "content": "Deconectați {account}? Plane nu va mai primi ramurile, commiturile și pull requesturile sale, dar legăturile deja existente pe activități rămân. Aplicația rămâne instalată pe GitHub până o dezinstalați de acolo."
+        },
+        "toasts": {
+          "connected": "GitHub conectat.",
+          "synced": "Depozite sincronizate.",
+          "disconnected": "GitHub deconectat."
+        },
+        "errors": {
+          "invalid_state": "Linkul de conectare nu este valid. Începeți din nou de pe această pagină.",
+          "expired_state": "Linkul de conectare a expirat. Începeți din nou de pe această pagină.",
+          "wrong_user": "Finalizați conectarea fiind autentificat ca administratorul care a început-o.",
+          "not_admin": "Doar administratorii spațiului de lucru pot conecta GitHub.",
+          "install_requested": "Cererea a fost trimisă proprietarilor organizației pe GitHub. Conectați-vă din nou după ce o aprobă.",
+          "invalid_request": "GitHub a trimis un răspuns neașteptat. Încercați din nou.",
+          "installation_linked_elsewhere": "Această instalare GitHub este deja conectată la alt spațiu de lucru.",
+          "installation_not_linked": "Această instalare GitHub nu este conectată la acest spațiu de lucru. Dezinstalați aplicația pe GitHub, apoi folosiți din nou Conectați GitHub.",
+          "github_unreachable": "GitHub nu poate fi contactat. Încercați din nou.",
+          "installation_not_found": "GitHub nu a găsit această instalare.",
+          "installation_too_old": "Doar o instalare nouă poate fi conectată. Dezinstalați aplicația pe GitHub, apoi folosiți din nou Conectați GitHub.",
+          "sync_failed": "GitHub este conectat, dar depozitele nu au putut fi încărcate. Folosiți Sincronizați depozitele."
+        }
+      },
       "exports": {
         "heading": "Exporturi",
         "description": "Exportă datele proiectelor tale în diverse formate și accesează istoricul exporturilor cu link-uri de descărcare.",

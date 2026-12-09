@@ -187,6 +187,58 @@
           "add_error": "Skupinu se nepodařilo přidat. Zkontrolujte, zda už není propojená."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Propojte větve, commity a pull requesty z GitHubu s pracovními položkami.",
+        "not_configured": "GitHub App zatím není v této instanci Plane nastavená. Požádejte správce instance, aby ji vytvořil v God Mode v části Authentication → GitHub.",
+        "not_connected": {
+          "title": "Připojte účet nebo organizaci GitHub",
+          "description": "Nainstalujte GitHub App a vyberte repozitáře, které může Plane číst."
+        },
+        "connect": "Připojit GitHub",
+        "account_type": {
+          "user": "Osobní účet",
+          "organization": "Organizace"
+        },
+        "suspended": "Pozastaveno na GitHubu",
+        "manage": "Spravovat na GitHubu",
+        "sync": "Synchronizovat repozitáře",
+        "disconnect": "Odpojit",
+        "repositories": {
+          "title": "Repozitáře",
+          "all": "Všechny repozitáře",
+          "selected": "Vybrané repozitáře",
+          "empty": "Zatím žádné repozitáře. Vyberte je na GitHubu a pak synchronizujte.",
+          "private": "Soukromý"
+        },
+        "how_it_works": {
+          "title": "Jak to funguje",
+          "description": "Zmiňte ID pracovní položky, např. {example}, v názvu větve, ve zprávě commitu nebo v názvu či popisu pull requestu. Větev, commit nebo pull request se pak zobrazí v panelu Vývoj dané pracovní položky."
+        },
+        "disconnect_modal": {
+          "title": "Odpojit GitHub",
+          "content": "Odpojit {account}? Plane přestane přijímat jeho větve, commity a pull requesty, ale odkazy, které už jsou u pracovních položek, zůstanou. Aplikace zůstane na GitHubu nainstalovaná, dokud ji tam neodinstalujete."
+        },
+        "toasts": {
+          "connected": "GitHub připojen.",
+          "synced": "Repozitáře synchronizovány.",
+          "disconnected": "GitHub odpojen."
+        },
+        "errors": {
+          "invalid_state": "Odkaz pro připojení je neplatný. Začněte znovu na této stránce.",
+          "expired_state": "Platnost odkazu pro připojení vypršela. Začněte znovu na této stránce.",
+          "wrong_user": "Dokončete připojení přihlášeni jako správce, který ho zahájil.",
+          "not_admin": "GitHub mohou připojit jen správci pracovního prostoru.",
+          "install_requested": "Žádost byla odeslána vlastníkům organizace na GitHubu. Připojte se znovu, až ji schválí.",
+          "invalid_request": "GitHub poslal neočekávanou odpověď. Zkuste to znovu.",
+          "installation_linked_elsewhere": "Tato instalace GitHubu je už připojena k jinému pracovnímu prostoru.",
+          "installation_not_linked": "Tato instalace GitHubu není připojena k tomuto pracovnímu prostoru. Odinstalujte aplikaci na GitHubu a pak znovu použijte Připojit GitHub.",
+          "github_unreachable": "GitHub není dostupný. Zkuste to znovu.",
+          "installation_not_found": "GitHub tuto instalaci nenašel.",
+          "installation_too_old": "Připojit lze jen novou instalaci. Odinstalujte aplikaci na GitHubu a pak znovu použijte Připojit GitHub.",
+          "sync_failed": "GitHub je připojen, ale repozitáře se nepodařilo načíst. Použijte Synchronizovat repozitáře."
+        }
+      },
       "exports": {
         "heading": "Exporty",
         "description": "Exportujte data projektu v různých formátech a přistupujte k historii exportů s odkazy ke stažení.",

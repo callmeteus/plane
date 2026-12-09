@@ -187,6 +187,58 @@
           "add_error": "Impossible d’ajouter le groupe. Vérifiez qu’il n’est pas déjà associé."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Associez les branches, commits et pull requests de GitHub aux éléments de travail.",
+        "not_configured": "La GitHub App n’est pas encore configurée sur cette instance Plane. Demandez à l’administrateur de l’instance de la créer dans God Mode, sous Authentication → GitHub.",
+        "not_connected": {
+          "title": "Connectez un compte ou une organisation GitHub",
+          "description": "Installez la GitHub App et choisissez les dépôts que Plane peut lire."
+        },
+        "connect": "Connecter GitHub",
+        "account_type": {
+          "user": "Compte personnel",
+          "organization": "Organisation"
+        },
+        "suspended": "Suspendue sur GitHub",
+        "manage": "Gérer sur GitHub",
+        "sync": "Synchroniser les dépôts",
+        "disconnect": "Déconnecter",
+        "repositories": {
+          "title": "Dépôts",
+          "all": "Tous les dépôts",
+          "selected": "Dépôts sélectionnés",
+          "empty": "Aucun dépôt pour l’instant. Choisissez-les sur GitHub, puis synchronisez.",
+          "private": "Privé"
+        },
+        "how_it_works": {
+          "title": "Fonctionnement",
+          "description": "Mentionnez l’ID d’un élément de travail, par exemple {example}, dans le nom d’une branche, le message d’un commit ou le titre ou la description d’une pull request. La branche, le commit ou la pull request apparaît alors dans le panneau Développement de cet élément de travail."
+        },
+        "disconnect_modal": {
+          "title": "Déconnecter GitHub",
+          "content": "Déconnecter {account} ? Plane ne recevra plus ses branches, commits et pull requests, mais les liens déjà présents sur les éléments de travail sont conservés. L’application reste installée sur GitHub jusqu’à ce que vous la désinstalliez là-bas."
+        },
+        "toasts": {
+          "connected": "GitHub connecté.",
+          "synced": "Dépôts synchronisés.",
+          "disconnected": "GitHub déconnecté."
+        },
+        "errors": {
+          "invalid_state": "Le lien de connexion n’est pas valide. Recommencez depuis cette page.",
+          "expired_state": "Le lien de connexion a expiré. Recommencez depuis cette page.",
+          "wrong_user": "Terminez la connexion en étant connecté avec le compte administrateur qui l’a lancée.",
+          "not_admin": "Seuls les administrateurs de l’espace de travail peuvent connecter GitHub.",
+          "install_requested": "Votre demande a été envoyée aux propriétaires de l’organisation sur GitHub. Reconnectez-vous une fois qu’ils l’auront approuvée.",
+          "invalid_request": "GitHub a envoyé une réponse inattendue. Réessayez.",
+          "installation_linked_elsewhere": "Cette installation GitHub est déjà connectée à un autre espace de travail.",
+          "installation_not_linked": "Cette installation GitHub n’est pas connectée à cet espace de travail. Désinstallez l’application sur GitHub, puis utilisez de nouveau Connecter GitHub.",
+          "github_unreachable": "Impossible de joindre GitHub. Réessayez.",
+          "installation_not_found": "GitHub n’a pas trouvé cette installation.",
+          "installation_too_old": "Seule une nouvelle installation peut être connectée. Désinstallez l’application sur GitHub, puis utilisez de nouveau Connecter GitHub.",
+          "sync_failed": "GitHub est connecté, mais ses dépôts n’ont pas pu être chargés. Utilisez Synchroniser les dépôts."
+        }
+      },
       "exports": {
         "heading": "Exportations",
         "description": "Exportez les données de votre projet dans différents formats et accédez à votre historique d’exportations avec les liens de téléchargement.",

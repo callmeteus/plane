@@ -13,6 +13,8 @@ OAuth client id/secret are written to GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET, s
 """
 
 # Python imports
+import hashlib
+import hmac
 import os
 import re
 import time
@@ -195,3 +197,100 @@ def get_installation_access_token(installation_id):
     if not data.get("token"):
         raise GitHubAppError("Unexpected response from GitHub")
     return {"token": data["token"], "expires_at": data.get("expires_at")}
+
+
+def get_app_slug():
+    (slug,) = get_configuration_value([
+        {"key": "GITHUB_APP_SLUG", "default": os.environ.get("GITHUB_APP_SLUG", "")},
+    ])
+    return slug or ""
+
+
+def is_app_configured():
+    """Whether God Mode created the instance GitHub App (slug, id and private key are stored)."""
+    app_id, private_key = get_app_credentials()
+    return bool(get_app_slug() and app_id and private_key)
+
+
+def get_webhook_secret():
+    (secret,) = get_configuration_value([
+        {"key": "GITHUB_APP_WEBHOOK_SECRET", "default": os.environ.get("GITHUB_APP_WEBHOOK_SECRET", "")},
+    ])
+    return secret or ""
+
+
+def verify_webhook_signature(body, signature_header, secret):
+    """Check GitHub's ``X-Hub-Signature-256`` (``sha256=<hex HMAC of the raw body>``) in constant time."""
+    if not secret or not signature_header or not isinstance(body, (bytes, bytearray)):
+        return False
+    if not signature_header.startswith("sha256="):
+        return False
+    expected = "sha256=" + hmac.new(secret.encode(), bytes(body), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected.encode(), signature_header.encode())
+
+
+def installation_url(app_slug, state):
+    """Where a workspace admin installs the app; GitHub then redirects to the setup URL with ``state``."""
+    return f"https://github.com/apps/{quote(app_slug, safe='')}/installations/new?state={quote(state, safe='')}"
+
+
+def get_installation(installation_id):
+    """``GET /app/installations/{id}`` as the app. Returns None when GitHub does not know the installation."""
+    if not str(installation_id).isdigit():
+        raise GitHubAppError("Invalid installation id")
+    app_id, private_key = get_app_credentials()
+    app_jwt = build_app_jwt(app_id, private_key)
+    try:
+        response = requests.get(
+            f"{GITHUB_API_URL}/app/installations/{installation_id}",
+            headers=_headers(app_jwt),
+            timeout=REQUEST_TIMEOUT,
+        )
+    except requests.RequestException:
+        raise GitHubAppError("Could not reach GitHub")
+    if response.status_code == 404:
+        return None
+    if response.status_code != 200:
+        raise GitHubAppError(f"GitHub refused the installation lookup (HTTP {response.status_code})")
+    try:
+        data = response.json()
+    except ValueError:
+        raise GitHubAppError("Unexpected response from GitHub")
+    if not isinstance(data, dict) or not isinstance(data.get("account"), dict):
+        raise GitHubAppError("Unexpected response from GitHub")
+    return data
+
+
+# GET /installation/repositories pages hold at most 100 repositories; stop after this many pages
+REPOSITORIES_PAGE_SIZE = 100
+REPOSITORIES_MAX_PAGES = 50
+
+
+def list_installation_repositories(installation_id):
+    """Every repository the installation can access (``GET /installation/repositories``, paginated)."""
+    token = get_installation_access_token(installation_id)["token"]
+    repositories = []
+    for page in range(1, REPOSITORIES_MAX_PAGES + 1):
+        try:
+            response = requests.get(
+                f"{GITHUB_API_URL}/installation/repositories",
+                headers=_headers(token),
+                params={"per_page": REPOSITORIES_PAGE_SIZE, "page": page},
+                timeout=REQUEST_TIMEOUT,
+            )
+        except requests.RequestException:
+            raise GitHubAppError("Could not reach GitHub")
+        if response.status_code != 200:
+            raise GitHubAppError(f"GitHub refused the repository list (HTTP {response.status_code})")
+        try:
+            data = response.json()
+        except ValueError:
+            raise GitHubAppError("Unexpected response from GitHub")
+        batch = data.get("repositories") if isinstance(data, dict) else None
+        if not isinstance(batch, list):
+            raise GitHubAppError("Unexpected response from GitHub")
+        repositories.extend(repo for repo in batch if isinstance(repo, dict))
+        total = data.get("total_count")
+        if len(batch) < REPOSITORIES_PAGE_SIZE or (isinstance(total, int) and len(repositories) >= total):
+            break
+    return repositories

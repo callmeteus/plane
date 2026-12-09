@@ -497,6 +497,27 @@
       "information": "Informazioni",
       "reporter": "Segnalatore"
     },
+    "development": {
+      "title": "Sviluppo",
+      "branches": "{count, plural, one {# branch} many {# branch} other {# branch}}",
+      "commits": "{count, plural, one {# commit} many {# commit} other {# commit}}",
+      "pull_requests": "{count, plural, one {# pull request} many {# pull request} other {# pull request}}",
+      "latest_commits": "Vengono mostrati gli ultimi {shown} commit su {total}",
+      "state": {
+        "open": "Aperta",
+        "draft": "Bozza",
+        "merged": "Unita",
+        "closed": "Chiusa",
+        "active": "Attivo",
+        "deleted": "Eliminato"
+      },
+      "empty": "Menzioni {key} nel nome di un branch, nel messaggio di un commit o in una pull request per collegarlo qui.",
+      "create_branch": "Crea branch",
+      "copy_branch_name": "Copia nome del branch",
+      "copy_command": "Copia comando",
+      "copied": "Copiato negli appunti",
+      "open_on_github": "Apri su GitHub"
+    },
     "created_time_ago": "Creato {time}",
     "completed_time_ago": "Completato {time}"
   },

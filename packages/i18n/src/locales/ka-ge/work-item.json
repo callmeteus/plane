@@ -497,6 +497,27 @@
       "information": "ინფორმაცია",
       "reporter": "ავტორი"
     },
+    "development": {
+      "title": "დეველოპმენტი",
+      "branches": "{count, plural, one {# განშტოება} other {# განშტოება}}",
+      "commits": "{count, plural, one {# კომიტი} other {# კომიტი}}",
+      "pull_requests": "{count, plural, one {# pull request} other {# pull request}}",
+      "latest_commits": "ნაჩვენებია {total}-დან ბოლო {shown} კომიტი",
+      "state": {
+        "open": "ღია",
+        "draft": "მონახაზი",
+        "merged": "შერწყმული",
+        "closed": "დახურული",
+        "active": "აქტიური",
+        "deleted": "წაშლილი"
+      },
+      "empty": "მოიხსენიეთ {key} განშტოების სახელში, კომიტის შეტყობინებაში ან pull request-ში, რომ აქ დაუკავშირდეს.",
+      "create_branch": "განშტოების შექმნა",
+      "copy_branch_name": "განშტოების სახელის კოპირება",
+      "copy_command": "ბრძანების კოპირება",
+      "copied": "დაკოპირდა ბუფერში",
+      "open_on_github": "GitHub-ზე გახსნა"
+    },
     "created_time_ago": "შეიქმნა {time}",
     "completed_time_ago": "დასრულდა {time}"
   },

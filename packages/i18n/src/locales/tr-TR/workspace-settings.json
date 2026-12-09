@@ -187,6 +187,58 @@
           "add_error": "Grup eklenemedi. Zaten bağlı olmadığını kontrol edin."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "GitHub'daki dalları, commit'leri ve pull request'leri iş öğelerine bağlayın.",
+        "not_configured": "GitHub App bu Plane örneğinde henüz kurulmadı. Örnek yöneticinizden God Mode'da, Authentication → GitHub altında oluşturmasını isteyin.",
+        "not_connected": {
+          "title": "Bir GitHub hesabı veya kuruluşu bağlayın",
+          "description": "GitHub App'i yükleyin ve Plane'in okuyabileceği depoları seçin."
+        },
+        "connect": "GitHub'ı bağla",
+        "account_type": {
+          "user": "Kişisel hesap",
+          "organization": "Kuruluş"
+        },
+        "suspended": "GitHub'da askıya alındı",
+        "manage": "GitHub'da yönet",
+        "sync": "Depoları eşitle",
+        "disconnect": "Bağlantıyı kes",
+        "repositories": {
+          "title": "Depolar",
+          "all": "Tüm depolar",
+          "selected": "Seçili depolar",
+          "empty": "Henüz depo yok. Depoları GitHub'da seçin, ardından eşitleyin.",
+          "private": "Özel"
+        },
+        "how_it_works": {
+          "title": "Nasıl çalışır",
+          "description": "{example} gibi bir iş öğesi kimliğini dal adında, commit mesajında veya pull request başlığında ya da açıklamasında belirtin. Dal, commit veya pull request o iş öğesinin Geliştirme panelinde görünür."
+        },
+        "disconnect_modal": {
+          "title": "GitHub bağlantısını kes",
+          "content": "{account} bağlantısı kesilsin mi? Plane artık dallarını, commit'lerini ve pull request'lerini almaz, ancak iş öğelerindeki mevcut bağlantılar kalır. Uygulama, siz kaldırana kadar GitHub'da yüklü kalır."
+        },
+        "toasts": {
+          "connected": "GitHub bağlandı.",
+          "synced": "Depolar eşitlendi.",
+          "disconnected": "GitHub bağlantısı kesildi."
+        },
+        "errors": {
+          "invalid_state": "Bağlantı linki geçersiz. Bu sayfadan yeniden başlayın.",
+          "expired_state": "Bağlantı linkinin süresi doldu. Bu sayfadan yeniden başlayın.",
+          "wrong_user": "Bağlantıyı, işlemi başlatan yönetici olarak oturum açmışken tamamlayın.",
+          "not_admin": "GitHub'ı yalnızca çalışma alanı yöneticileri bağlayabilir.",
+          "install_requested": "İsteğiniz GitHub'daki kuruluş sahiplerine gönderildi. Onayladıklarında yeniden bağlanın.",
+          "invalid_request": "GitHub beklenmeyen bir yanıt gönderdi. Tekrar deneyin.",
+          "installation_linked_elsewhere": "Bu GitHub kurulumu zaten başka bir çalışma alanına bağlı.",
+          "installation_not_linked": "Bu GitHub kurulumu bu çalışma alanına bağlı değil. Uygulamayı GitHub'da kaldırın, ardından GitHub'ı bağla'yı yeniden kullanın.",
+          "github_unreachable": "GitHub'a ulaşılamadı. Tekrar deneyin.",
+          "installation_not_found": "GitHub bu kurulumu bulamadı.",
+          "installation_too_old": "Yalnızca yeni bir kurulum bağlanabilir. Uygulamayı GitHub'da kaldırın, ardından GitHub'ı bağla'yı yeniden kullanın.",
+          "sync_failed": "GitHub bağlandı ancak depolar yüklenemedi. Depoları eşitle'yi kullanın."
+        }
+      },
       "exports": {
         "heading": "Dışa Aktarımlar",
         "description": "Proje verilerinizi çeşitli formatlarda dışa aktarın ve indirme bağlantılarıyla dışa aktarma geçmişinize erişin.",

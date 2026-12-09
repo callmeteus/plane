@@ -187,6 +187,58 @@
           "add_error": "De groep kon niet worden toegevoegd. Controleer of deze niet al gekoppeld is."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Koppel branches, commits en pull requests van GitHub aan werkitems.",
+        "not_configured": "De GitHub App is nog niet ingesteld op deze Plane-instantie. Vraag de beheerder van de instantie om hem aan te maken in God Mode, onder Authentication → GitHub.",
+        "not_connected": {
+          "title": "Koppel een GitHub-account of -organisatie",
+          "description": "Installeer de GitHub App en kies de repository's die Plane mag lezen."
+        },
+        "connect": "GitHub koppelen",
+        "account_type": {
+          "user": "Persoonlijk account",
+          "organization": "Organisatie"
+        },
+        "suspended": "Opgeschort op GitHub",
+        "manage": "Beheren op GitHub",
+        "sync": "Repository's synchroniseren",
+        "disconnect": "Ontkoppelen",
+        "repositories": {
+          "title": "Repository's",
+          "all": "Alle repository's",
+          "selected": "Geselecteerde repository's",
+          "empty": "Nog geen repository's. Kies ze op GitHub en synchroniseer daarna.",
+          "private": "Privé"
+        },
+        "how_it_works": {
+          "title": "Zo werkt het",
+          "description": "Vermeld een werkitem-ID zoals {example} in een branchnaam, een commitbericht of de titel of beschrijving van een pull request. De branch, commit of pull request verschijnt dan in het paneel Ontwikkeling van dat werkitem."
+        },
+        "disconnect_modal": {
+          "title": "GitHub ontkoppelen",
+          "content": "{account} ontkoppelen? Plane ontvangt dan geen branches, commits en pull requests meer, maar de koppelingen die al op werkitems staan blijven. De app blijft op GitHub geïnstalleerd totdat u hem daar verwijdert."
+        },
+        "toasts": {
+          "connected": "GitHub gekoppeld.",
+          "synced": "Repository's gesynchroniseerd.",
+          "disconnected": "GitHub ontkoppeld."
+        },
+        "errors": {
+          "invalid_state": "De koppelingslink is ongeldig. Begin opnieuw vanaf deze pagina.",
+          "expired_state": "De koppelingslink is verlopen. Begin opnieuw vanaf deze pagina.",
+          "wrong_user": "Rond de koppeling af terwijl u bent aangemeld als de beheerder die hem startte.",
+          "not_admin": "Alleen werkruimtebeheerders kunnen GitHub koppelen.",
+          "install_requested": "Uw verzoek is naar de eigenaren van de organisatie op GitHub gestuurd. Koppel opnieuw zodra zij het goedkeuren.",
+          "invalid_request": "GitHub stuurde een onverwacht antwoord. Probeer het opnieuw.",
+          "installation_linked_elsewhere": "Deze GitHub-installatie is al gekoppeld aan een andere werkruimte.",
+          "installation_not_linked": "Deze GitHub-installatie is niet gekoppeld aan deze werkruimte. Verwijder de app op GitHub en gebruik daarna opnieuw GitHub koppelen.",
+          "github_unreachable": "GitHub is niet bereikbaar. Probeer het opnieuw.",
+          "installation_not_found": "GitHub kon deze installatie niet vinden.",
+          "installation_too_old": "Alleen een nieuwe installatie kan worden gekoppeld. Verwijder de app op GitHub en gebruik daarna opnieuw GitHub koppelen.",
+          "sync_failed": "GitHub is gekoppeld, maar de repository's konden niet worden geladen. Gebruik Repository's synchroniseren."
+        }
+      },
       "exports": {
         "heading": "Exports",
         "description": "Exporteer je projectgegevens in verschillende formaten en raadpleeg je exportgeschiedenis met downloadkoppelingen.",

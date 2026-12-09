@@ -497,6 +497,27 @@
       "information": "Bilgiler",
       "reporter": "Bildiren"
     },
+    "development": {
+      "title": "Geliştirme",
+      "branches": "{count, plural, one {# dal} other {# dal}}",
+      "commits": "{count, plural, one {# commit} other {# commit}}",
+      "pull_requests": "{count, plural, one {# pull request} other {# pull request}}",
+      "latest_commits": "{total} commit içinden en yeni {shown} tanesi gösteriliyor",
+      "state": {
+        "open": "Açık",
+        "draft": "Taslak",
+        "merged": "Birleştirildi",
+        "closed": "Kapalı",
+        "active": "Etkin",
+        "deleted": "Silindi"
+      },
+      "empty": "Buraya bağlamak için {key} anahtarını bir dal adında, commit mesajında veya pull request'te belirtin.",
+      "create_branch": "Dal oluştur",
+      "copy_branch_name": "Dal adını kopyala",
+      "copy_command": "Komutu kopyala",
+      "copied": "Panoya kopyalandı",
+      "open_on_github": "GitHub'da aç"
+    },
     "created_time_ago": "Oluşturuldu: {time}",
     "completed_time_ago": "Tamamlandı: {time}"
   },

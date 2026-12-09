@@ -55,6 +55,13 @@ from .workspace.recent_visit import UserRecentVisitViewSet
 from .workspace.my_work import UserMyWorkEndpoint
 from .workspace.permission import WorkspacePermissionEndpoint, WorkspacePermissionMeEndpoint
 from .workspace.identity_group import WorkspaceIdentityGroupEndpoint, WorkspaceIdentityGroupDetailEndpoint
+from .workspace.github import (
+    GitHubInstallationCallbackEndpoint,
+    GitHubWebhookEndpoint,
+    WorkspaceGitHubConnectEndpoint,
+    WorkspaceGitHubInstallationEndpoint,
+    WorkspaceGitHubInstallationSyncEndpoint,
+)
 from .workspace.team import (
     TeamEndpoint,
     TeamDetailEndpoint,
@@ -154,6 +161,8 @@ from .issue.comment import IssueCommentViewSet, CommentReactionViewSet
 from .issue.label import LabelViewSet, BulkCreateIssueLabelsEndpoint
 
 from .issue.link import IssueLinkViewSet
+
+from .issue.development import IssueDevelopmentEndpoint
 
 from .issue.relation import IssueRelationViewSet
 

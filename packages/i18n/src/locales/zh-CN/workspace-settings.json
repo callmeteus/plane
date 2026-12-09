@@ -187,6 +187,58 @@
           "add_error": "无法添加该组。请检查它是否已关联。"
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "将 GitHub 中的分支、提交和拉取请求关联到工作项。",
+        "not_configured": "此 Plane 实例尚未设置 GitHub App。请让实例管理员在 God Mode 的 Authentication → GitHub 中创建。",
+        "not_connected": {
+          "title": "连接 GitHub 账户或组织",
+          "description": "安装 GitHub App，并选择 Plane 可以读取的仓库。"
+        },
+        "connect": "连接 GitHub",
+        "account_type": {
+          "user": "个人账户",
+          "organization": "组织"
+        },
+        "suspended": "已在 GitHub 上暂停",
+        "manage": "在 GitHub 上管理",
+        "sync": "同步仓库",
+        "disconnect": "断开连接",
+        "repositories": {
+          "title": "仓库",
+          "all": "所有仓库",
+          "selected": "已选仓库",
+          "empty": "暂无仓库。请在 GitHub 上选择后再同步。",
+          "private": "私有"
+        },
+        "how_it_works": {
+          "title": "工作原理",
+          "description": "在分支名称、提交信息或拉取请求的标题或描述中提及工作项 ID（例如 {example}），该分支、提交或拉取请求就会显示在该工作项的“开发”面板中。"
+        },
+        "disconnect_modal": {
+          "title": "断开 GitHub 连接",
+          "content": "要断开 {account} 的连接吗？Plane 将不再接收其分支、提交和拉取请求，但工作项上已有的关联会保留。在 GitHub 上卸载之前，该应用仍会保持安装。"
+        },
+        "toasts": {
+          "connected": "已连接 GitHub。",
+          "synced": "仓库已同步。",
+          "disconnected": "已断开 GitHub 连接。"
+        },
+        "errors": {
+          "invalid_state": "连接链接无效。请从此页面重新开始。",
+          "expired_state": "连接链接已过期。请从此页面重新开始。",
+          "wrong_user": "请以发起连接的管理员身份登录后完成连接。",
+          "not_admin": "只有 工作区 管理员可以连接 GitHub。",
+          "install_requested": "您的请求已发送给 GitHub 上的组织所有者。获批后请重新连接。",
+          "invalid_request": "GitHub 返回了意外的响应。请重试。",
+          "installation_linked_elsewhere": "此 GitHub 安装已连接到另一个 工作区。",
+          "installation_not_linked": "此 GitHub 安装未连接到此 工作区。请在 GitHub 上卸载该应用，然后再次使用“连接 GitHub”。",
+          "github_unreachable": "无法访问 GitHub。请重试。",
+          "installation_not_found": "GitHub 找不到此安装。",
+          "installation_too_old": "只能连接新的安装。请在 GitHub 上卸载该应用，然后再次使用“连接 GitHub”。",
+          "sync_failed": "GitHub 已连接，但无法加载其仓库。请使用“同步仓库”。"
+        }
+      },
       "exports": {
         "heading": "导出",
         "description": "以多种格式导出项目数据，并通过下载链接访问导出历史记录。",

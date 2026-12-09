@@ -497,6 +497,27 @@
       "information": "情報",
       "reporter": "報告者"
     },
+    "development": {
+      "title": "開発",
+      "branches": "{count, plural, one {# 件のブランチ} other {# 件のブランチ}}",
+      "commits": "{count, plural, one {# 件のコミット} other {# 件のコミット}}",
+      "pull_requests": "{count, plural, one {# 件のプルリクエスト} other {# 件のプルリクエスト}}",
+      "latest_commits": "{total} 件中、最新の {shown} 件のコミットを表示しています",
+      "state": {
+        "open": "オープン",
+        "draft": "下書き",
+        "merged": "マージ済み",
+        "closed": "クローズ",
+        "active": "有効",
+        "deleted": "削除済み"
+      },
+      "empty": "ブランチ名、コミットメッセージ、またはプルリクエストで {key} に言及すると、ここにリンクされます。",
+      "create_branch": "ブランチを作成",
+      "copy_branch_name": "ブランチ名をコピー",
+      "copy_command": "コマンドをコピー",
+      "copied": "クリップボードにコピーしました",
+      "open_on_github": "GitHub で開く"
+    },
     "created_time_ago": "作成: {time}",
     "completed_time_ago": "完了: {time}"
   },

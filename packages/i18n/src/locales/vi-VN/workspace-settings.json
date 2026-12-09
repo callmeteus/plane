@@ -187,6 +187,58 @@
           "add_error": "Không thể thêm nhóm. Hãy kiểm tra xem nhóm đã được liên kết chưa."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Liên kết nhánh, commit và pull request từ GitHub với mục công việc.",
+        "not_configured": "GitHub App chưa được thiết lập trên phiên bản Plane này. Hãy đề nghị quản trị viên phiên bản tạo nó trong God Mode, tại Authentication → GitHub.",
+        "not_connected": {
+          "title": "Kết nối tài khoản hoặc tổ chức GitHub",
+          "description": "Cài đặt GitHub App và chọn các kho lưu trữ mà Plane được phép đọc."
+        },
+        "connect": "Kết nối GitHub",
+        "account_type": {
+          "user": "Tài khoản cá nhân",
+          "organization": "Tổ chức"
+        },
+        "suspended": "Đã bị tạm ngưng trên GitHub",
+        "manage": "Quản lý trên GitHub",
+        "sync": "Đồng bộ kho lưu trữ",
+        "disconnect": "Ngắt kết nối",
+        "repositories": {
+          "title": "Kho lưu trữ",
+          "all": "Tất cả kho lưu trữ",
+          "selected": "Kho lưu trữ đã chọn",
+          "empty": "Chưa có kho lưu trữ nào. Hãy chọn trên GitHub rồi đồng bộ.",
+          "private": "Riêng tư"
+        },
+        "how_it_works": {
+          "title": "Cách hoạt động",
+          "description": "Nhắc đến ID của mục công việc, ví dụ {example}, trong tên nhánh, thông điệp commit hoặc tiêu đề hay mô tả của pull request. Nhánh, commit hoặc pull request đó sẽ xuất hiện trong bảng Phát triển của mục công việc."
+        },
+        "disconnect_modal": {
+          "title": "Ngắt kết nối GitHub",
+          "content": "Ngắt kết nối {account}? Plane sẽ không nhận nhánh, commit và pull request của tài khoản này nữa, nhưng các liên kết đã có trên mục công việc vẫn được giữ. Ứng dụng vẫn được cài trên GitHub cho đến khi bạn gỡ nó ở đó."
+        },
+        "toasts": {
+          "connected": "Đã kết nối GitHub.",
+          "synced": "Đã đồng bộ kho lưu trữ.",
+          "disconnected": "Đã ngắt kết nối GitHub."
+        },
+        "errors": {
+          "invalid_state": "Liên kết kết nối không hợp lệ. Hãy bắt đầu lại từ trang này.",
+          "expired_state": "Liên kết kết nối đã hết hạn. Hãy bắt đầu lại từ trang này.",
+          "wrong_user": "Hãy hoàn tất kết nối khi đăng nhập bằng quản trị viên đã bắt đầu nó.",
+          "not_admin": "Chỉ quản trị viên không gian làm việc mới có thể kết nối GitHub.",
+          "install_requested": "Yêu cầu của bạn đã được gửi đến chủ sở hữu tổ chức trên GitHub. Hãy kết nối lại khi họ phê duyệt.",
+          "invalid_request": "GitHub đã gửi phản hồi không mong đợi. Hãy thử lại.",
+          "installation_linked_elsewhere": "Bản cài đặt GitHub này đã được kết nối với một không gian làm việc khác.",
+          "installation_not_linked": "Bản cài đặt GitHub này chưa được kết nối với không gian làm việc này. Hãy gỡ ứng dụng trên GitHub, rồi dùng lại Kết nối GitHub.",
+          "github_unreachable": "Không thể kết nối tới GitHub. Hãy thử lại.",
+          "installation_not_found": "GitHub không tìm thấy bản cài đặt này.",
+          "installation_too_old": "Chỉ có thể kết nối bản cài đặt mới. Hãy gỡ ứng dụng trên GitHub, rồi dùng lại Kết nối GitHub.",
+          "sync_failed": "GitHub đã được kết nối nhưng không tải được kho lưu trữ. Hãy dùng Đồng bộ kho lưu trữ."
+        }
+      },
       "exports": {
         "heading": "Xuất",
         "description": "Xuất dữ liệu dự án của bạn dưới nhiều định dạng và truy cập lịch sử xuất với các liên kết tải xuống.",

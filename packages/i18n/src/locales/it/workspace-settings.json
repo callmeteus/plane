@@ -187,6 +187,58 @@
           "add_error": "Impossibile aggiungere il gruppo. Verifichi che non sia già collegato."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Colleghi branch, commit e pull request di GitHub agli elementi di lavoro.",
+        "not_configured": "La GitHub App non è ancora configurata in questa istanza di Plane. Chieda all'amministratore dell'istanza di crearla in God Mode, in Authentication → GitHub.",
+        "not_connected": {
+          "title": "Colleghi un account o un'organizzazione GitHub",
+          "description": "Installi la GitHub App e scelga i repository che Plane può leggere."
+        },
+        "connect": "Collega GitHub",
+        "account_type": {
+          "user": "Account personale",
+          "organization": "Organizzazione"
+        },
+        "suspended": "Sospesa su GitHub",
+        "manage": "Gestisci su GitHub",
+        "sync": "Sincronizza repository",
+        "disconnect": "Disconnetti",
+        "repositories": {
+          "title": "Repository",
+          "all": "Tutti i repository",
+          "selected": "Repository selezionati",
+          "empty": "Ancora nessun repository. Li scelga su GitHub, poi sincronizzi.",
+          "private": "Privato"
+        },
+        "how_it_works": {
+          "title": "Come funziona",
+          "description": "Menzioni l'ID di un elemento di lavoro, ad esempio {example}, nel nome di un branch, nel messaggio di un commit o nel titolo o nella descrizione di una pull request. Il branch, il commit o la pull request comparirà nel pannello Sviluppo di quell'elemento di lavoro."
+        },
+        "disconnect_modal": {
+          "title": "Disconnetti GitHub",
+          "content": "Disconnettere {account}? Plane smetterà di ricevere i suoi branch, commit e pull request, ma i collegamenti già presenti negli elementi di lavoro restano. L'app rimane installata su GitHub finché non la disinstalla da lì."
+        },
+        "toasts": {
+          "connected": "GitHub collegato.",
+          "synced": "Repository sincronizzati.",
+          "disconnected": "GitHub disconnesso."
+        },
+        "errors": {
+          "invalid_state": "Il link di connessione non è valido. Ricominci da questa pagina.",
+          "expired_state": "Il link di connessione è scaduto. Ricominci da questa pagina.",
+          "wrong_user": "Completi la connessione con l'account dell'amministratore che l'ha avviata.",
+          "not_admin": "Solo gli amministratori del workspace possono collegare GitHub.",
+          "install_requested": "La richiesta è stata inviata ai proprietari dell'organizzazione su GitHub. Ricolleghi dopo la loro approvazione.",
+          "invalid_request": "GitHub ha inviato una risposta inattesa. Riprovi.",
+          "installation_linked_elsewhere": "Questa installazione di GitHub è già collegata a un altro workspace.",
+          "installation_not_linked": "Questa installazione di GitHub non è collegata a questo workspace. Disinstalli l'app su GitHub, poi usi di nuovo Collega GitHub.",
+          "github_unreachable": "Impossibile raggiungere GitHub. Riprovi.",
+          "installation_not_found": "GitHub non ha trovato questa installazione.",
+          "installation_too_old": "Si può collegare solo una nuova installazione. Disinstalli l'app su GitHub, poi usi di nuovo Collega GitHub.",
+          "sync_failed": "GitHub è collegato, ma non è stato possibile caricare i repository. Usi Sincronizza repository."
+        }
+      },
       "exports": {
         "heading": "Esportazioni",
         "description": "Esporta i dati del tuo progetto in vari formati e accedi alla cronologia delle esportazioni con i link per il download.",

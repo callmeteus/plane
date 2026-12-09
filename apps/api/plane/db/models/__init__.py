@@ -17,6 +17,7 @@ from .draft import (
 )
 from .estimate import Estimate, EstimatePoint
 from .exporter import ExporterHistory
+from .github_development import IssueDevelopmentLink, WorkspaceGitHubInstallation, WorkspaceGitHubRepository
 from .importer import Importer
 from .intake import Intake, IntakeIssue
 from .integration import (

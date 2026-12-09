@@ -497,6 +497,27 @@
       "information": "資訊",
       "reporter": "回報人"
     },
+    "development": {
+      "title": "開發",
+      "branches": "{count, plural, one {# 個分支} other {# 個分支}}",
+      "commits": "{count, plural, one {# 個提交} other {# 個提交}}",
+      "pull_requests": "{count, plural, one {# 個拉取請求} other {# 個拉取請求}}",
+      "latest_commits": "顯示 {total} 個提交中最新的 {shown} 個",
+      "state": {
+        "open": "開啟",
+        "draft": "草稿",
+        "merged": "已合併",
+        "closed": "已關閉",
+        "active": "使用中",
+        "deleted": "已刪除"
+      },
+      "empty": "在分支名稱、提交訊息或拉取請求中提及 {key}，即可在此連結。",
+      "create_branch": "建立分支",
+      "copy_branch_name": "複製分支名稱",
+      "copy_command": "複製指令",
+      "copied": "已複製到剪貼簿",
+      "open_on_github": "在 GitHub 中開啟"
+    },
     "created_time_ago": "建立於 {time}",
     "completed_time_ago": "完成於 {time}"
   },
