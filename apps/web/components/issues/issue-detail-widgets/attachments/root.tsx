@@ -15,6 +15,7 @@ import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // local imports
 import { IssueAttachmentsCollapsibleContent } from "./content";
 import { IssueAttachmentActionButton } from "./quick-action-button";
+import { IssueGoogleDriveActionButton } from "../google-drive";
 
 type Props = {
   workspaceSlug: string;
@@ -46,13 +47,22 @@ export const AttachmentsCollapsible = observer(function AttachmentsCollapsible(p
       onToggle={() => toggleOpenWidget("attachments")}
       actions={
         !disabled ? (
-          <IssueAttachmentActionButton
-            workspaceSlug={workspaceSlug}
-            projectId={projectId}
-            issueId={issueId}
-            disabled={disabled}
-            issueServiceType={issueServiceType}
-          />
+          <div className="flex items-center gap-1">
+            <IssueGoogleDriveActionButton
+              workspaceSlug={workspaceSlug}
+              projectId={projectId}
+              issueId={issueId}
+              disabled={disabled}
+              issueServiceType={issueServiceType}
+            />
+            <IssueAttachmentActionButton
+              workspaceSlug={workspaceSlug}
+              projectId={projectId}
+              issueId={issueId}
+              disabled={disabled}
+              issueServiceType={issueServiceType}
+            />
+          </div>
         ) : undefined
       }
     >

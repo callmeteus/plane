@@ -426,9 +426,12 @@
       "url_required": "URL is verplicht",
       "attach_from_drive": "Bijvoegen vanuit Google Drive",
       "drive": {
-        "config_missing": "VITE_GOOGLE_DRIVE_API_KEY en VITE_GOOGLE_DRIVE_APP_ID instellen tijdens het bouwen.",
-        "sign_in_required": "Meld u aan met Google om bestanden vanuit Drive bij te voegen.",
-        "open_failed": "Fout bij het openen van Drive"
+        "add_from_drive": "Toevoegen vanuit Google Drive",
+        "added_title": "Toegevoegd vanuit Google Drive",
+        "added_message": "{count, plural, one {# bestand is als koppeling toegevoegd} other {# bestanden zijn als koppelingen toegevoegd}}",
+        "add_failed_message": "{count, plural, one {# bestand kon niet worden toegevoegd} other {# bestanden konden niet worden toegevoegd}}",
+        "open_failed_title": "Google Drive kan niet worden geopend",
+        "open_failed_message": "Probeer het opnieuw. Blijft het mislukken, vraag dan de beheerder van de instantie om de Google Drive-instellingen te controleren."
       },
       "show_preview": "Voorbeeld tonen",
       "hide_preview": "Voorbeeld verbergen"

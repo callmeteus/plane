@@ -58,6 +58,14 @@ export interface IInstanceConfig {
   is_email_password_enabled: boolean;
   /** Show the "Star us on GitHub" button and links to Plane's GitHub repository (off by default). */
   show_plane_github_links: boolean;
+  /** Members can attach Google Drive files: switched on and the API key, app id and OAuth client id are all set. */
+  is_google_drive_enabled: boolean;
+  /** Browser API key for the Google Picker (only sent while Drive is enabled). */
+  google_drive_api_key?: string;
+  /** Google Cloud project number the Picker runs as (only sent while Drive is enabled). */
+  google_drive_app_id?: string;
+  /** Public OAuth client id (the Google login client) used to get a Drive token (only sent while Drive is enabled). */
+  google_drive_client_id?: string;
   github_app_name: string | undefined;
   slack_client_id: string | undefined;
   has_unsplash_configured: boolean;

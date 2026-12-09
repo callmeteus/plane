@@ -70,6 +70,27 @@ google_config_variables = [
         "category": "GOOGLE",
         "is_encrypted": False,
     },
+    # Google Drive Picker: lets members attach Drive files to work items as links. It uses the OAuth client above
+    # (GOOGLE_CLIENT_ID) but is switched on independently from Google login. The API key and the app id (the Google
+    # Cloud project number) are sent to browsers, so they are not encrypted.
+    {
+        "key": "IS_GOOGLE_DRIVE_ENABLED",
+        "value": os.environ.get("IS_GOOGLE_DRIVE_ENABLED", "0"),
+        "category": "GOOGLE",
+        "is_encrypted": False,
+    },
+    {
+        "key": "GOOGLE_DRIVE_API_KEY",
+        "value": os.environ.get("GOOGLE_DRIVE_API_KEY"),
+        "category": "GOOGLE",
+        "is_encrypted": False,
+    },
+    {
+        "key": "GOOGLE_DRIVE_APP_ID",
+        "value": os.environ.get("GOOGLE_DRIVE_APP_ID"),
+        "category": "GOOGLE",
+        "is_encrypted": False,
+    },
 ]
 
 github_config_variables = [

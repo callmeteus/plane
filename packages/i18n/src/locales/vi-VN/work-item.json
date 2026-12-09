@@ -426,9 +426,12 @@
       "url_required": "Cần nhập URL",
       "attach_from_drive": "Đính kèm từ Google Drive",
       "drive": {
-        "config_missing": "Đặt VITE_GOOGLE_DRIVE_API_KEY và VITE_GOOGLE_DRIVE_APP_ID khi build.",
-        "sign_in_required": "Đăng nhập bằng Google để đính kèm tệp từ Drive.",
-        "open_failed": "Lỗi khi mở Drive"
+        "add_from_drive": "Thêm từ Google Drive",
+        "added_title": "Đã thêm từ Google Drive",
+        "added_message": "{count, plural, one {Đã thêm # tệp dưới dạng liên kết} other {Đã thêm # tệp dưới dạng liên kết}}",
+        "add_failed_message": "{count, plural, one {Không thể thêm # tệp} other {Không thể thêm # tệp}}",
+        "open_failed_title": "Không thể mở Google Drive",
+        "open_failed_message": "Hãy thử lại. Nếu vẫn lỗi, hãy nhờ quản trị viên phiên bản kiểm tra cài đặt Google Drive."
       },
       "show_preview": "Hiện bản xem trước",
       "hide_preview": "Ẩn bản xem trước"

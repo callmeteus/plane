@@ -426,9 +426,12 @@
       "url_required": "URL is required",
       "attach_from_drive": "Attach from Google Drive",
       "drive": {
-        "config_missing": "Set VITE_GOOGLE_DRIVE_API_KEY and VITE_GOOGLE_DRIVE_APP_ID at build time.",
-        "sign_in_required": "Sign in with Google to attach files from Drive.",
-        "open_failed": "Error opening Drive"
+        "add_from_drive": "Add from Google Drive",
+        "added_title": "Added from Google Drive",
+        "added_message": "{count, plural, one {# file was added as a link} other {# files were added as links}}",
+        "add_failed_message": "{count, plural, one {# file could not be added} other {# files could not be added}}",
+        "open_failed_title": "Could not open Google Drive",
+        "open_failed_message": "Try again. If it keeps failing, ask your instance admin to check the Google Drive settings."
       },
       "show_preview": "Show preview",
       "hide_preview": "Hide preview"

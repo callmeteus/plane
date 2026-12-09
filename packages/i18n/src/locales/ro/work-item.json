@@ -426,9 +426,12 @@
       "url_required": "Este necesar un URL",
       "attach_from_drive": "Atașează din Google Drive",
       "drive": {
-        "config_missing": "Setați VITE_GOOGLE_DRIVE_API_KEY și VITE_GOOGLE_DRIVE_APP_ID la momentul compilării.",
-        "sign_in_required": "Conectați-vă cu Google pentru a atașa fișiere din Drive.",
-        "open_failed": "Eroare la deschiderea Drive"
+        "add_from_drive": "Adaugă din Google Drive",
+        "added_title": "Adăugat din Google Drive",
+        "added_message": "{count, plural, one {A fost adăugat # fișier ca link} few {Au fost adăugate # fișiere ca linkuri} other {Au fost adăugate # de fișiere ca linkuri}}",
+        "add_failed_message": "{count, plural, one {# fișier nu a putut fi adăugat} few {# fișiere nu au putut fi adăugate} other {# de fișiere nu au putut fi adăugate}}",
+        "open_failed_title": "Google Drive nu a putut fi deschis",
+        "open_failed_message": "Încercați din nou. Dacă eroarea persistă, cereți administratorului instanței să verifice setările Google Drive."
       },
       "show_preview": "Afișează previzualizarea",
       "hide_preview": "Ascunde previzualizarea"

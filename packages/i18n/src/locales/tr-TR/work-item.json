@@ -426,9 +426,12 @@
       "url_required": "URL gerekli",
       "attach_from_drive": "Google Drive'dan ekle",
       "drive": {
-        "config_missing": "Derleme sırasında VITE_GOOGLE_DRIVE_API_KEY ve VITE_GOOGLE_DRIVE_APP_ID değerlerini ayarlayın.",
-        "sign_in_required": "Drive'dan dosya eklemek için Google ile oturum açın.",
-        "open_failed": "Drive açılırken hata oluştu"
+        "add_from_drive": "Google Drive'dan ekle",
+        "added_title": "Google Drive'dan eklendi",
+        "added_message": "{count, plural, one {# dosya bağlantı olarak eklendi} other {# dosya bağlantı olarak eklendi}}",
+        "add_failed_message": "{count, plural, one {# dosya eklenemedi} other {# dosya eklenemedi}}",
+        "open_failed_title": "Google Drive açılamadı",
+        "open_failed_message": "Tekrar deneyin. Sorun devam ederse örnek yöneticisinden Google Drive ayarlarını kontrol etmesini isteyin."
       },
       "show_preview": "Önizlemeyi göster",
       "hide_preview": "Önizlemeyi gizle"

@@ -426,9 +426,12 @@
       "url_required": "URL აუცილებელია",
       "attach_from_drive": "დანართის დამატება Google Drive-დან",
       "drive": {
-        "config_missing": "დააკონფიგურირეთ VITE_GOOGLE_DRIVE_API_KEY და VITE_GOOGLE_DRIVE_APP_ID build-ის დროს.",
-        "sign_in_required": "შედით Google-ით, რომ Drive-დან ფაილები დაურთოთ.",
-        "open_failed": "Drive-ის გახსნის შეცდომა"
+        "add_from_drive": "დამატება Google Drive-დან",
+        "added_title": "დაემატა Google Drive-დან",
+        "added_message": "{count, plural, one {# ფაილი დაემატა ბმულად} other {# ფაილი დაემატა ბმულებად}}",
+        "add_failed_message": "{count, plural, one {# ფაილის დამატება ვერ მოხერხდა} other {# ფაილის დამატება ვერ მოხერხდა}}",
+        "open_failed_title": "Google Drive-ის გახსნა ვერ მოხერხდა",
+        "open_failed_message": "სცადეთ ხელახლა. თუ შეცდომა განმეორდა, სთხოვეთ ინსტანციის ადმინისტრატორს Google Drive-ის პარამეტრების შემოწმება."
       },
       "show_preview": "გადახედვის ჩვენება",
       "hide_preview": "გადახედვის დამალვა"

@@ -64,6 +64,10 @@ class InstanceEndpoint(BaseAPIView):
             UNSPLASH_ACCESS_KEY,
             LLM_API_KEY,
             SHOW_PLANE_GITHUB_LINKS,
+            IS_GOOGLE_DRIVE_ENABLED,
+            GOOGLE_DRIVE_API_KEY,
+            GOOGLE_DRIVE_APP_ID,
+            GOOGLE_CLIENT_ID,
         ) = get_configuration_value(
             [
                 {
@@ -127,6 +131,22 @@ class InstanceEndpoint(BaseAPIView):
                     "key": "SHOW_PLANE_GITHUB_LINKS",
                     "default": os.environ.get("SHOW_PLANE_GITHUB_LINKS", "0"),
                 },
+                {
+                    "key": "IS_GOOGLE_DRIVE_ENABLED",
+                    "default": os.environ.get("IS_GOOGLE_DRIVE_ENABLED", "0"),
+                },
+                {
+                    "key": "GOOGLE_DRIVE_API_KEY",
+                    "default": os.environ.get("GOOGLE_DRIVE_API_KEY", ""),
+                },
+                {
+                    "key": "GOOGLE_DRIVE_APP_ID",
+                    "default": os.environ.get("GOOGLE_DRIVE_APP_ID", ""),
+                },
+                {
+                    "key": "GOOGLE_CLIENT_ID",
+                    "default": os.environ.get("GOOGLE_CLIENT_ID", ""),
+                },
             ]
         )
 
@@ -145,6 +165,20 @@ class InstanceEndpoint(BaseAPIView):
 
         # Links to Plane's GitHub repository ("Star us on GitHub", report a bug)
         data["show_plane_github_links"] = SHOW_PLANE_GITHUB_LINKS == "1"
+
+        # Google Drive Picker: on only when switched on and fully configured. The browser needs the API key, the app id
+        # (Google Cloud project number) and the public OAuth client id, so they are sent only while it is on.
+        drive_api_key = str(GOOGLE_DRIVE_API_KEY or "").strip()
+        drive_app_id = str(GOOGLE_DRIVE_APP_ID or "").strip()
+        drive_client_id = str(GOOGLE_CLIENT_ID or "").strip()
+        is_google_drive_enabled = (
+            IS_GOOGLE_DRIVE_ENABLED == "1" and bool(drive_api_key) and bool(drive_app_id) and bool(drive_client_id)
+        )
+        data["is_google_drive_enabled"] = is_google_drive_enabled
+        if is_google_drive_enabled:
+            data["google_drive_api_key"] = drive_api_key
+            data["google_drive_app_id"] = drive_app_id
+            data["google_drive_client_id"] = drive_client_id
 
         # Github app name
         data["github_app_name"] = str(GITHUB_APP_NAME)

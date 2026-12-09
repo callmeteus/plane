@@ -6,7 +6,7 @@
 
 import { isEmpty } from "lodash-es";
 // plane internal packages
-import { API_BASE_URL } from "@plane/constants";
+import { API_BASE_URL, WEB_BASE_URL } from "@plane/constants";
 import type { IFormattedInstanceConfiguration, TInstanceGoogleAuthenticationConfigurationKeys } from "@plane/types";
 // components
 import { CodeBlock } from "@/components/common/code-block";
@@ -16,12 +16,22 @@ import type { TCopyField } from "@/components/common/copy-field";
 import { OAuthProviderForm } from "@/components/authentication/oauth-provider-form";
 // hooks
 import { useOAuthProviderConfigForm } from "@/hooks/use-oauth-provider-config-form";
+// local
+import { GoogleDriveSection } from "./drive-section";
 
 type Props = {
   config: IFormattedInstanceConfiguration;
 };
 
 type GoogleConfigFormValues = Record<TInstanceGoogleAuthenticationConfigurationKeys, string>;
+
+const getOrigin = (url: string): string => {
+  try {
+    return new URL(url).origin;
+  } catch {
+    return "";
+  }
+};
 
 const GOOGLE_FORM_SWITCH_FIELD: TControllerSwitchFormField<GoogleConfigFormValues> = {
   name: "ENABLE_GOOGLE_SYNC",
@@ -39,9 +49,14 @@ export function InstanceGoogleConfigForm(props: Props) {
     GOOGLE_CLIENT_ID: config["GOOGLE_CLIENT_ID"],
     GOOGLE_CLIENT_SECRET: config["GOOGLE_CLIENT_SECRET"],
     ENABLE_GOOGLE_SYNC: config["ENABLE_GOOGLE_SYNC"] || "0",
+    IS_GOOGLE_DRIVE_ENABLED: config["IS_GOOGLE_DRIVE_ENABLED"] || "0",
+    GOOGLE_DRIVE_API_KEY: config["GOOGLE_DRIVE_API_KEY"] ?? "",
+    GOOGLE_DRIVE_APP_ID: config["GOOGLE_DRIVE_APP_ID"] ?? "",
   });
 
   const originURL = !isEmpty(API_BASE_URL) ? API_BASE_URL : typeof window !== "undefined" ? window.location.origin : "";
+  // The Google Drive Picker runs in the web app, so its origin is the one Google must allow
+  const webOriginURL = getOrigin(WEB_BASE_URL) || (typeof window !== "undefined" ? window.location.origin : "");
 
   const GOOGLE_FORM_FIELDS: TControllerInputFormField<GoogleConfigFormValues>[] = [
     {
@@ -134,6 +149,18 @@ export function InstanceGoogleConfigForm(props: Props) {
         </p>
       ),
     },
+    {
+      key: "Web_app_origin",
+      label: "Web app origin",
+      url: webOriginURL,
+      description: (
+        <p>
+          For Google Drive. Paste this into the same OAuth client&apos;s{" "}
+          <CodeBlock darkerShade>Authorized JavaScript origins</CodeBlock> and use it as the API key&apos;s HTTP
+          referrer (<CodeBlock darkerShade>{`${webOriginURL}/*`}</CodeBlock>).
+        </p>
+      ),
+    },
   ];
 
   return (
@@ -145,6 +172,7 @@ export function InstanceGoogleConfigForm(props: Props) {
       onSave={onSave}
       serviceDetails={GOOGLE_COMMON_SERVICE_DETAILS}
       webServiceDetails={GOOGLE_SERVICE_DETAILS}
+      extraSection={<GoogleDriveSection control={control} errors={errors} />}
     />
   );
 }

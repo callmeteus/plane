@@ -426,9 +426,12 @@
       "url_required": "La URL es obligatoria",
       "attach_from_drive": "Adjuntar desde Google Drive",
       "drive": {
-        "config_missing": "Defina VITE_GOOGLE_DRIVE_API_KEY y VITE_GOOGLE_DRIVE_APP_ID en el momento de la compilación.",
-        "sign_in_required": "Inicie sesión con Google para adjuntar archivos desde Drive.",
-        "open_failed": "Error al abrir Drive"
+        "add_from_drive": "Agregar desde Google Drive",
+        "added_title": "Agregado desde Google Drive",
+        "added_message": "{count, plural, one {Se agregó # archivo como enlace} other {Se agregaron # archivos como enlaces}}",
+        "add_failed_message": "{count, plural, one {No se pudo agregar # archivo} other {No se pudieron agregar # archivos}}",
+        "open_failed_title": "No se pudo abrir Google Drive",
+        "open_failed_message": "Inténtelo de nuevo. Si el error continúa, pida al administrador de la instancia que revise la configuración de Google Drive."
       },
       "show_preview": "Mostrar vista previa",
       "hide_preview": "Ocultar vista previa"

@@ -426,9 +426,12 @@
       "url_required": "URL 为必填项",
       "attach_from_drive": "从 Google Drive 附加",
       "drive": {
-        "config_missing": "构建时请设置 VITE_GOOGLE_DRIVE_API_KEY 和 VITE_GOOGLE_DRIVE_APP_ID。",
-        "sign_in_required": "请使用 Google 账号登录，以便从 Drive 附加文件。",
-        "open_failed": "打开 Drive 时出错"
+        "add_from_drive": "从 Google Drive 添加",
+        "added_title": "已从 Google Drive 添加",
+        "added_message": "{count, plural, one {已将 # 个文件添加为链接} other {已将 # 个文件添加为链接}}",
+        "add_failed_message": "{count, plural, one {无法添加 # 个文件} other {无法添加 # 个文件}}",
+        "open_failed_title": "无法打开 Google Drive",
+        "open_failed_message": "请重试。如果问题仍然存在，请联系实例管理员检查 Google Drive 设置。"
       },
       "show_preview": "显示预览",
       "hide_preview": "隐藏预览"

@@ -17,6 +17,7 @@ import { useTranslation } from "@plane/i18n";
 import type { TIssueServiceType, TWorkItemWidgets } from "@plane/types";
 // local imports
 import { IssueAttachmentActionButton } from "./attachments";
+import { GoogleDriveLogo, IssueGoogleDriveActionButton } from "./google-drive";
 import { IssueLinksActionButton } from "./links";
 
 type Props = {
@@ -64,6 +65,21 @@ export function IssueDetailWidgetActionButtons(props: Props) {
                   <EntityDetailWidgetToolbarIconButton
                     icon={<AttachOutline className="size-3.5 shrink-0" />}
                     aria-label={t("common.attach")}
+                  />
+                }
+                disabled={disabled}
+                issueServiceType={issueServiceType}
+              />
+            )}
+            {showLinks && (
+              <IssueGoogleDriveActionButton
+                workspaceSlug={workspaceSlug}
+                projectId={projectId}
+                issueId={issueId}
+                customButton={
+                  <EntityDetailWidgetToolbarIconButton
+                    icon={<GoogleDriveLogo className="size-3.5 shrink-0" />}
+                    aria-label={t("issue.links.drive.add_from_drive")}
                   />
                 }
                 disabled={disabled}
