@@ -57,6 +57,7 @@ from .workspace.permission import WorkspacePermissionEndpoint, WorkspacePermissi
 from .workspace.identity_group import WorkspaceIdentityGroupEndpoint, WorkspaceIdentityGroupDetailEndpoint
 from .workspace.github import (
     GitHubInstallationCallbackEndpoint,
+    GitHubPendingInstallationEndpoint,
     GitHubWebhookEndpoint,
     WorkspaceGitHubConnectEndpoint,
     WorkspaceGitHubInstallationEndpoint,

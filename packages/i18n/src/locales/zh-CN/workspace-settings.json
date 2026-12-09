@@ -225,18 +225,29 @@
           "disconnected": "已断开 GitHub 连接。"
         },
         "errors": {
-          "invalid_state": "连接链接无效。请从此页面重新开始。",
-          "expired_state": "连接链接已过期。请从此页面重新开始。",
+          "invalid_state": "Plane 无法确定此安装属于哪个工作区。请在 Plane 的 工作区设置 → GitHub →“连接 GitHub” 中安装该应用。",
+          "expired_state": "连接链接已过期。请从 工作区设置 → GitHub →“连接 GitHub” 重新开始。",
           "wrong_user": "请以发起连接的管理员身份登录后完成连接。",
           "not_admin": "只有 工作区 管理员可以连接 GitHub。",
           "install_requested": "您的请求已发送给 GitHub 上的组织所有者。获批后请重新连接。",
           "invalid_request": "GitHub 返回了意外的响应。请重试。",
           "installation_linked_elsewhere": "此 GitHub 安装已连接到另一个 工作区。",
-          "installation_not_linked": "此 GitHub 安装未连接到此 工作区。请在 GitHub 上卸载该应用，然后再次使用“连接 GitHub”。",
+          "installation_not_linked": "此 GitHub 安装未连接到任何工作区。请在 GitHub 上卸载该应用，然后在 Plane 的 工作区设置 → GitHub →“连接 GitHub” 中重新安装。",
           "github_unreachable": "无法访问 GitHub。请重试。",
           "installation_not_found": "GitHub 找不到此安装。",
-          "installation_too_old": "只能连接新的安装。请在 GitHub 上卸载该应用，然后再次使用“连接 GitHub”。",
-          "sync_failed": "GitHub 已连接，但无法加载其仓库。请使用“同步仓库”。"
+          "installation_too_old": "只能连接新的安装。请在 GitHub 上卸载该应用，然后在 Plane 的 工作区设置 → GitHub →“连接 GitHub” 中重新安装。",
+          "sync_failed": "GitHub 已连接，但无法加载其仓库。请使用“同步仓库”。",
+          "invalid_token": "此链接无效或属于其他用户。请在 Plane 的 工作区设置 → GitHub →“连接 GitHub” 中安装该应用。",
+          "expired_token": "此链接已过期。请在 GitHub 上卸载该应用，然后在 Plane 的 工作区设置 → GitHub →“连接 GitHub” 中重新安装。"
+        },
+        "pick_workspace": {
+          "title": "将 {account} 连接到工作区",
+          "description": "GitHub App 已安装在 {account} 上。请选择接收其分支、提交和拉取请求的工作区。",
+          "workspace_label": "工作区",
+          "confirm": "连接",
+          "no_workspaces": "GitHub App 已安装在 {account} 上，但只有工作区管理员可以连接它，而您不是任何工作区的管理员。请让管理员在 GitHub 上卸载该应用，然后在 Plane 的 工作区设置 → GitHub →“连接 GitHub” 中重新安装。",
+          "error_title": "无法连接 GitHub",
+          "checking": "正在检查 GitHub 上的安装…"
         }
       },
       "exports": {

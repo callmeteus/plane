@@ -225,18 +225,29 @@
           "disconnected": "GitHub odpojen."
         },
         "errors": {
-          "invalid_state": "Odkaz pro připojení je neplatný. Začněte znovu na této stránce.",
-          "expired_state": "Platnost odkazu pro připojení vypršela. Začněte znovu na této stránce.",
+          "invalid_state": "Plane nedokázal zjistit, ke kterému pracovnímu prostoru tato instalace patří. Nainstalujte aplikaci z Plane: Nastavení pracovního prostoru → GitHub → Připojit GitHub.",
+          "expired_state": "Platnost odkazu pro připojení vypršela. Začněte znovu: Nastavení pracovního prostoru → GitHub → Připojit GitHub.",
           "wrong_user": "Dokončete připojení přihlášeni jako správce, který ho zahájil.",
           "not_admin": "GitHub mohou připojit jen správci pracovního prostoru.",
           "install_requested": "Žádost byla odeslána vlastníkům organizace na GitHubu. Připojte se znovu, až ji schválí.",
           "invalid_request": "GitHub poslal neočekávanou odpověď. Zkuste to znovu.",
           "installation_linked_elsewhere": "Tato instalace GitHubu je už připojena k jinému pracovnímu prostoru.",
-          "installation_not_linked": "Tato instalace GitHubu není připojena k tomuto pracovnímu prostoru. Odinstalujte aplikaci na GitHubu a pak znovu použijte Připojit GitHub.",
+          "installation_not_linked": "Tato instalace GitHubu není připojená k žádnému pracovnímu prostoru. Odinstalujte aplikaci na GitHubu a pak ji znovu nainstalujte z Plane: Nastavení pracovního prostoru → GitHub → Připojit GitHub.",
           "github_unreachable": "GitHub není dostupný. Zkuste to znovu.",
           "installation_not_found": "GitHub tuto instalaci nenašel.",
-          "installation_too_old": "Připojit lze jen novou instalaci. Odinstalujte aplikaci na GitHubu a pak znovu použijte Připojit GitHub.",
-          "sync_failed": "GitHub je připojen, ale repozitáře se nepodařilo načíst. Použijte Synchronizovat repozitáře."
+          "installation_too_old": "Připojit lze jen novou instalaci. Odinstalujte aplikaci na GitHubu a pak ji znovu nainstalujte z Plane: Nastavení pracovního prostoru → GitHub → Připojit GitHub.",
+          "sync_failed": "GitHub je připojen, ale repozitáře se nepodařilo načíst. Použijte Synchronizovat repozitáře.",
+          "invalid_token": "Tento odkaz je neplatný nebo patří jinému uživateli. Nainstalujte aplikaci z Plane: Nastavení pracovního prostoru → GitHub → Připojit GitHub.",
+          "expired_token": "Platnost tohoto odkazu vypršela. Odinstalujte aplikaci na GitHubu a pak ji znovu nainstalujte z Plane: Nastavení pracovního prostoru → GitHub → Připojit GitHub."
+        },
+        "pick_workspace": {
+          "title": "Připojit {account} k pracovnímu prostoru",
+          "description": "GitHub App byla nainstalována na účet {account}. Vyberte pracovní prostor, který bude dostávat jeho větve, commity a pull requesty.",
+          "workspace_label": "Pracovní prostor",
+          "confirm": "Připojit",
+          "no_workspaces": "GitHub App byla nainstalována na účet {account}, ale připojit ji mohou jen správci pracovního prostoru a vy nejste správcem žádného pracovního prostoru. Požádejte správce, aby aplikaci na GitHubu odinstaloval a znovu ji nainstaloval z Plane: Nastavení pracovního prostoru → GitHub → Připojit GitHub.",
+          "error_title": "GitHub se nepodařilo připojit",
+          "checking": "Kontrola instalace na GitHubu…"
         }
       },
       "exports": {

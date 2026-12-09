@@ -225,18 +225,29 @@
           "disconnected": "GitHub の接続を解除しました。"
         },
         "errors": {
-          "invalid_state": "接続リンクが無効です。このページからやり直してください。",
-          "expired_state": "接続リンクの有効期限が切れました。このページからやり直してください。",
+          "invalid_state": "このインストールがどのワークスペース用か Plane で判断できませんでした。Plane の ワークスペース設定 → GitHub →「GitHub を接続」 からアプリをインストールしてください。",
+          "expired_state": "接続リンクの有効期限が切れました。ワークスペース設定 → GitHub →「GitHub を接続」 からやり直してください。",
           "wrong_user": "接続を開始した管理者としてログインしたまま完了してください。",
           "not_admin": "GitHub を接続できるのは ワークスペース の管理者だけです。",
           "install_requested": "リクエストは GitHub の組織オーナーに送信されました。承認後にもう一度接続してください。",
           "invalid_request": "GitHub から予期しない応答がありました。もう一度お試しください。",
           "installation_linked_elsewhere": "この GitHub インストールはすでに別の ワークスペース に接続されています。",
-          "installation_not_linked": "この GitHub インストールはこの ワークスペース に接続されていません。GitHub でアプリをアンインストールしてから、もう一度「GitHub を接続」を使ってください。",
+          "installation_not_linked": "この GitHub インストールはどのワークスペースにも接続されていません。GitHub でアプリをアンインストールしてから、Plane の ワークスペース設定 → GitHub →「GitHub を接続」 からもう一度インストールしてください。",
           "github_unreachable": "GitHub に接続できませんでした。もう一度お試しください。",
           "installation_not_found": "GitHub でこのインストールが見つかりませんでした。",
-          "installation_too_old": "接続できるのは新しいインストールだけです。GitHub でアプリをアンインストールしてから、もう一度「GitHub を接続」を使ってください。",
-          "sync_failed": "GitHub は接続されましたが、リポジトリを読み込めませんでした。「リポジトリを同期」を使ってください。"
+          "installation_too_old": "接続できるのは新しいインストールだけです。GitHub でアプリをアンインストールしてから、Plane の ワークスペース設定 → GitHub →「GitHub を接続」 からもう一度インストールしてください。",
+          "sync_failed": "GitHub は接続されましたが、リポジトリを読み込めませんでした。「リポジトリを同期」を使ってください。",
+          "invalid_token": "このリンクは無効か、別のユーザーのものです。Plane の ワークスペース設定 → GitHub →「GitHub を接続」 からアプリをインストールしてください。",
+          "expired_token": "このリンクの有効期限が切れました。GitHub でアプリをアンインストールしてから、Plane の ワークスペース設定 → GitHub →「GitHub を接続」 からもう一度インストールしてください。"
+        },
+        "pick_workspace": {
+          "title": "{account} をワークスペースに接続",
+          "description": "GitHub App が {account} にインストールされました。ブランチ、コミット、プルリクエストを受け取るワークスペースを選んでください。",
+          "workspace_label": "ワークスペース",
+          "confirm": "接続",
+          "no_workspaces": "GitHub App が {account} にインストールされましたが、接続できるのはワークスペースの管理者だけで、あなたはどのワークスペースの管理者でもありません。管理者に、GitHub でアプリをアンインストールし、Plane の ワークスペース設定 → GitHub →「GitHub を接続」 からもう一度インストールするよう依頼してください。",
+          "error_title": "GitHub を接続できませんでした",
+          "checking": "GitHub のインストールを確認しています…"
         }
       },
       "exports": {

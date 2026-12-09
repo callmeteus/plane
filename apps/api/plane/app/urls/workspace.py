@@ -44,6 +44,7 @@ from plane.app.views import (
     WorkspaceIdentityGroupEndpoint,
     WorkspaceIdentityGroupDetailEndpoint,
     GitHubInstallationCallbackEndpoint,
+    GitHubPendingInstallationEndpoint,
     GitHubWebhookEndpoint,
     WorkspaceGitHubConnectEndpoint,
     WorkspaceGitHubInstallationEndpoint,
@@ -303,6 +304,11 @@ urlpatterns = [
         "github/installations/callback/",
         GitHubInstallationCallbackEndpoint.as_view(),
         name="github-installation-callback",
+    ),
+    path(
+        "github/installations/pending/",
+        GitHubPendingInstallationEndpoint.as_view(),
+        name="github-installation-pending",
     ),
     path("github/webhook/", GitHubWebhookEndpoint.as_view(), name="github-webhook"),
     # Teams

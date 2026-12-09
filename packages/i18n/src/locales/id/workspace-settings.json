@@ -225,18 +225,29 @@
           "disconnected": "GitHub diputuskan."
         },
         "errors": {
-          "invalid_state": "Tautan koneksi tidak valid. Mulai lagi dari halaman ini.",
-          "expired_state": "Tautan koneksi sudah kedaluwarsa. Mulai lagi dari halaman ini.",
+          "invalid_state": "Plane tidak dapat menentukan ruang kerja untuk instalasi ini. Pasang aplikasi dari Plane, di Pengaturan ruang kerja → GitHub → Hubungkan GitHub.",
+          "expired_state": "Tautan koneksi sudah kedaluwarsa. Mulai lagi dari Pengaturan ruang kerja → GitHub → Hubungkan GitHub.",
           "wrong_user": "Selesaikan koneksi saat masuk sebagai admin yang memulainya.",
           "not_admin": "Hanya admin ruang kerja yang dapat menghubungkan GitHub.",
           "install_requested": "Permintaan Anda telah dikirim ke pemilik organisasi di GitHub. Hubungkan lagi setelah mereka menyetujuinya.",
           "invalid_request": "GitHub mengirim respons yang tidak terduga. Coba lagi.",
           "installation_linked_elsewhere": "Instalasi GitHub ini sudah terhubung ke ruang kerja lain.",
-          "installation_not_linked": "Instalasi GitHub ini tidak terhubung ke ruang kerja ini. Copot aplikasi di GitHub, lalu gunakan Hubungkan GitHub lagi.",
+          "installation_not_linked": "Instalasi GitHub ini tidak terhubung ke ruang kerja mana pun. Copot aplikasi di GitHub, lalu pasang lagi dari Plane, di Pengaturan ruang kerja → GitHub → Hubungkan GitHub.",
           "github_unreachable": "Tidak dapat menghubungi GitHub. Coba lagi.",
           "installation_not_found": "GitHub tidak menemukan instalasi ini.",
-          "installation_too_old": "Hanya instalasi baru yang dapat dihubungkan. Copot aplikasi di GitHub, lalu gunakan Hubungkan GitHub lagi.",
-          "sync_failed": "GitHub terhubung, tetapi repositorinya tidak dapat dimuat. Gunakan Sinkronkan repositori."
+          "installation_too_old": "Hanya instalasi baru yang dapat dihubungkan. Copot aplikasi di GitHub, lalu pasang lagi dari Plane, di Pengaturan ruang kerja → GitHub → Hubungkan GitHub.",
+          "sync_failed": "GitHub terhubung, tetapi repositorinya tidak dapat dimuat. Gunakan Sinkronkan repositori.",
+          "invalid_token": "Tautan ini tidak valid atau milik pengguna lain. Pasang aplikasi dari Plane, di Pengaturan ruang kerja → GitHub → Hubungkan GitHub.",
+          "expired_token": "Tautan ini sudah kedaluwarsa. Copot aplikasi di GitHub, lalu pasang lagi dari Plane, di Pengaturan ruang kerja → GitHub → Hubungkan GitHub."
+        },
+        "pick_workspace": {
+          "title": "Hubungkan {account} ke ruang kerja",
+          "description": "GitHub App telah dipasang di {account}. Pilih ruang kerja yang menerima branch, commit, dan pull request-nya.",
+          "workspace_label": "Ruang kerja",
+          "confirm": "Hubungkan",
+          "no_workspaces": "GitHub App telah dipasang di {account}, tetapi hanya admin ruang kerja yang dapat menghubungkannya dan Anda bukan admin ruang kerja mana pun. Minta admin untuk mencopot aplikasi di GitHub dan memasangnya lagi dari Plane, di Pengaturan ruang kerja → GitHub → Hubungkan GitHub.",
+          "error_title": "Tidak dapat menghubungkan GitHub",
+          "checking": "Memeriksa instalasi di GitHub…"
         }
       },
       "exports": {

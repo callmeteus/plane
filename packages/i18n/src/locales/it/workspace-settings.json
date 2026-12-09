@@ -225,18 +225,29 @@
           "disconnected": "GitHub disconnesso."
         },
         "errors": {
-          "invalid_state": "Il link di connessione non è valido. Ricominci da questa pagina.",
-          "expired_state": "Il link di connessione è scaduto. Ricominci da questa pagina.",
+          "invalid_state": "Plane non è riuscito a capire a quale workspace appartiene questa installazione. Installi l'app da Plane, in Impostazioni dello spazio di lavoro → GitHub → Collega GitHub.",
+          "expired_state": "Il link di connessione è scaduto. Ricominci da Impostazioni dello spazio di lavoro → GitHub → Collega GitHub.",
           "wrong_user": "Completi la connessione con l'account dell'amministratore che l'ha avviata.",
           "not_admin": "Solo gli amministratori del workspace possono collegare GitHub.",
           "install_requested": "La richiesta è stata inviata ai proprietari dell'organizzazione su GitHub. Ricolleghi dopo la loro approvazione.",
           "invalid_request": "GitHub ha inviato una risposta inattesa. Riprovi.",
           "installation_linked_elsewhere": "Questa installazione di GitHub è già collegata a un altro workspace.",
-          "installation_not_linked": "Questa installazione di GitHub non è collegata a questo workspace. Disinstalli l'app su GitHub, poi usi di nuovo Collega GitHub.",
+          "installation_not_linked": "Questa installazione di GitHub non è collegata a nessun workspace. Disinstalli l'app su GitHub, poi la reinstalli da Plane, in Impostazioni dello spazio di lavoro → GitHub → Collega GitHub.",
           "github_unreachable": "Impossibile raggiungere GitHub. Riprovi.",
           "installation_not_found": "GitHub non ha trovato questa installazione.",
-          "installation_too_old": "Si può collegare solo una nuova installazione. Disinstalli l'app su GitHub, poi usi di nuovo Collega GitHub.",
-          "sync_failed": "GitHub è collegato, ma non è stato possibile caricare i repository. Usi Sincronizza repository."
+          "installation_too_old": "Si può collegare solo una nuova installazione. Disinstalli l'app su GitHub, poi la reinstalli da Plane, in Impostazioni dello spazio di lavoro → GitHub → Collega GitHub.",
+          "sync_failed": "GitHub è collegato, ma non è stato possibile caricare i repository. Usi Sincronizza repository.",
+          "invalid_token": "Questo link non è valido o appartiene a un altro utente. Installi l'app da Plane, in Impostazioni dello spazio di lavoro → GitHub → Collega GitHub.",
+          "expired_token": "Questo link è scaduto. Disinstalli l'app su GitHub, poi la reinstalli da Plane, in Impostazioni dello spazio di lavoro → GitHub → Collega GitHub."
+        },
+        "pick_workspace": {
+          "title": "Collega {account} a un workspace",
+          "description": "La GitHub App è stata installata su {account}. Scelga il workspace che riceverà i suoi branch, commit e pull request.",
+          "workspace_label": "Workspace",
+          "confirm": "Collega",
+          "no_workspaces": "La GitHub App è stata installata su {account}, ma solo gli amministratori del workspace possono collegarla e Lei non è amministratore di nessun workspace. Chieda a un amministratore di disinstallare l'app su GitHub e reinstallarla da Plane, in Impostazioni dello spazio di lavoro → GitHub → Collega GitHub.",
+          "error_title": "Impossibile collegare GitHub",
+          "checking": "Verifica dell'installazione su GitHub…"
         }
       },
       "exports": {

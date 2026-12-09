@@ -225,18 +225,29 @@
           "disconnected": "Đã ngắt kết nối GitHub."
         },
         "errors": {
-          "invalid_state": "Liên kết kết nối không hợp lệ. Hãy bắt đầu lại từ trang này.",
-          "expired_state": "Liên kết kết nối đã hết hạn. Hãy bắt đầu lại từ trang này.",
+          "invalid_state": "Plane không xác định được bản cài đặt này dành cho không gian làm việc nào. Hãy cài ứng dụng từ Plane, tại Cài đặt không gian làm việc → GitHub → Kết nối GitHub.",
+          "expired_state": "Liên kết kết nối đã hết hạn. Hãy bắt đầu lại tại Cài đặt không gian làm việc → GitHub → Kết nối GitHub.",
           "wrong_user": "Hãy hoàn tất kết nối khi đăng nhập bằng quản trị viên đã bắt đầu nó.",
           "not_admin": "Chỉ quản trị viên không gian làm việc mới có thể kết nối GitHub.",
           "install_requested": "Yêu cầu của bạn đã được gửi đến chủ sở hữu tổ chức trên GitHub. Hãy kết nối lại khi họ phê duyệt.",
           "invalid_request": "GitHub đã gửi phản hồi không mong đợi. Hãy thử lại.",
           "installation_linked_elsewhere": "Bản cài đặt GitHub này đã được kết nối với một không gian làm việc khác.",
-          "installation_not_linked": "Bản cài đặt GitHub này chưa được kết nối với không gian làm việc này. Hãy gỡ ứng dụng trên GitHub, rồi dùng lại Kết nối GitHub.",
+          "installation_not_linked": "Bản cài đặt GitHub này chưa được kết nối với không gian làm việc nào. Hãy gỡ ứng dụng trên GitHub, rồi cài lại từ Plane, tại Cài đặt không gian làm việc → GitHub → Kết nối GitHub.",
           "github_unreachable": "Không thể kết nối tới GitHub. Hãy thử lại.",
           "installation_not_found": "GitHub không tìm thấy bản cài đặt này.",
-          "installation_too_old": "Chỉ có thể kết nối bản cài đặt mới. Hãy gỡ ứng dụng trên GitHub, rồi dùng lại Kết nối GitHub.",
-          "sync_failed": "GitHub đã được kết nối nhưng không tải được kho lưu trữ. Hãy dùng Đồng bộ kho lưu trữ."
+          "installation_too_old": "Chỉ có thể kết nối bản cài đặt mới. Hãy gỡ ứng dụng trên GitHub, rồi cài lại từ Plane, tại Cài đặt không gian làm việc → GitHub → Kết nối GitHub.",
+          "sync_failed": "GitHub đã được kết nối nhưng không tải được kho lưu trữ. Hãy dùng Đồng bộ kho lưu trữ.",
+          "invalid_token": "Liên kết này không hợp lệ hoặc thuộc về người dùng khác. Hãy cài ứng dụng từ Plane, tại Cài đặt không gian làm việc → GitHub → Kết nối GitHub.",
+          "expired_token": "Liên kết này đã hết hạn. Hãy gỡ ứng dụng trên GitHub, rồi cài lại từ Plane, tại Cài đặt không gian làm việc → GitHub → Kết nối GitHub."
+        },
+        "pick_workspace": {
+          "title": "Kết nối {account} với một không gian làm việc",
+          "description": "GitHub App đã được cài trên {account}. Hãy chọn không gian làm việc sẽ nhận các nhánh, commit và pull request của tài khoản này.",
+          "workspace_label": "Không gian làm việc",
+          "confirm": "Kết nối",
+          "no_workspaces": "GitHub App đã được cài trên {account}, nhưng chỉ quản trị viên không gian làm việc mới có thể kết nối và bạn không phải quản trị viên của không gian làm việc nào. Hãy nhờ một quản trị viên gỡ ứng dụng trên GitHub rồi cài lại từ Plane, tại Cài đặt không gian làm việc → GitHub → Kết nối GitHub.",
+          "error_title": "Không thể kết nối GitHub",
+          "checking": "Đang kiểm tra bản cài đặt trên GitHub…"
         }
       },
       "exports": {

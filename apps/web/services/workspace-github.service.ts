@@ -6,6 +6,8 @@
 
 import { API_BASE_URL } from "@plane/constants";
 import type {
+  TGitHubPendingInstallation,
+  TGitHubPendingInstallationResult,
   TIssueDevelopment,
   TWorkspaceGitHubInstallation,
   TWorkspaceGitHubInstallationResponse,
@@ -47,6 +49,23 @@ export class WorkspaceGitHubService extends APIService {
   async disconnect(workspaceSlug: string): Promise<void> {
     return this.delete(`/api/workspaces/${workspaceSlug}/github/installation/`)
       .then(() => undefined)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** Installation made straight from GitHub (signed token from the setup callback) and the workspaces to pick. */
+  async fetchPendingInstallation(token: string): Promise<TGitHubPendingInstallation> {
+    return this.get(`/api/github/installations/pending/`, { params: { token } })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async linkPendingInstallation(token: string, workspaceSlug: string): Promise<TGitHubPendingInstallationResult> {
+    return this.post(`/api/github/installations/pending/`, { token, workspace_slug: workspaceSlug })
+      .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;
       });

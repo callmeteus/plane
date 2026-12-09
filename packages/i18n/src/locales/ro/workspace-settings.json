@@ -225,18 +225,29 @@
           "disconnected": "GitHub deconectat."
         },
         "errors": {
-          "invalid_state": "Linkul de conectare nu este valid. Începeți din nou de pe această pagină.",
-          "expired_state": "Linkul de conectare a expirat. Începeți din nou de pe această pagină.",
+          "invalid_state": "Plane nu a putut stabili cărui spațiu de lucru îi aparține această instalare. Instalați aplicația din Plane, la Setări spațiu de lucru → GitHub → Conectați GitHub.",
+          "expired_state": "Linkul de conectare a expirat. Începeți din nou de la Setări spațiu de lucru → GitHub → Conectați GitHub.",
           "wrong_user": "Finalizați conectarea fiind autentificat ca administratorul care a început-o.",
           "not_admin": "Doar administratorii spațiului de lucru pot conecta GitHub.",
           "install_requested": "Cererea a fost trimisă proprietarilor organizației pe GitHub. Conectați-vă din nou după ce o aprobă.",
           "invalid_request": "GitHub a trimis un răspuns neașteptat. Încercați din nou.",
           "installation_linked_elsewhere": "Această instalare GitHub este deja conectată la alt spațiu de lucru.",
-          "installation_not_linked": "Această instalare GitHub nu este conectată la acest spațiu de lucru. Dezinstalați aplicația pe GitHub, apoi folosiți din nou Conectați GitHub.",
+          "installation_not_linked": "Această instalare GitHub nu este conectată la niciun spațiu de lucru. Dezinstalați aplicația pe GitHub, apoi instalați-o din nou din Plane, la Setări spațiu de lucru → GitHub → Conectați GitHub.",
           "github_unreachable": "GitHub nu poate fi contactat. Încercați din nou.",
           "installation_not_found": "GitHub nu a găsit această instalare.",
-          "installation_too_old": "Doar o instalare nouă poate fi conectată. Dezinstalați aplicația pe GitHub, apoi folosiți din nou Conectați GitHub.",
-          "sync_failed": "GitHub este conectat, dar depozitele nu au putut fi încărcate. Folosiți Sincronizați depozitele."
+          "installation_too_old": "Doar o instalare nouă poate fi conectată. Dezinstalați aplicația pe GitHub, apoi instalați-o din nou din Plane, la Setări spațiu de lucru → GitHub → Conectați GitHub.",
+          "sync_failed": "GitHub este conectat, dar depozitele nu au putut fi încărcate. Folosiți Sincronizați depozitele.",
+          "invalid_token": "Acest link nu este valid sau aparține altui utilizator. Instalați aplicația din Plane, la Setări spațiu de lucru → GitHub → Conectați GitHub.",
+          "expired_token": "Acest link a expirat. Dezinstalați aplicația pe GitHub, apoi instalați-o din nou din Plane, la Setări spațiu de lucru → GitHub → Conectați GitHub."
+        },
+        "pick_workspace": {
+          "title": "Conectați {account} la un spațiu de lucru",
+          "description": "GitHub App a fost instalată pe {account}. Alegeți spațiul de lucru care va primi ramurile, commiturile și pull requesturile.",
+          "workspace_label": "Spațiu de lucru",
+          "confirm": "Conectați",
+          "no_workspaces": "GitHub App a fost instalată pe {account}, dar doar administratorii spațiului de lucru o pot conecta, iar dumneavoastră nu sunteți administrator în niciun spațiu de lucru. Cereți unui administrator să dezinstaleze aplicația pe GitHub și să o instaleze din nou din Plane, la Setări spațiu de lucru → GitHub → Conectați GitHub.",
+          "error_title": "GitHub nu a putut fi conectat",
+          "checking": "Se verifică instalarea pe GitHub…"
         }
       },
       "exports": {

@@ -225,18 +225,29 @@
           "disconnected": "GitHub ontkoppeld."
         },
         "errors": {
-          "invalid_state": "De koppelingslink is ongeldig. Begin opnieuw vanaf deze pagina.",
-          "expired_state": "De koppelingslink is verlopen. Begin opnieuw vanaf deze pagina.",
+          "invalid_state": "Plane kon niet bepalen voor welke werkruimte deze installatie is. Installeer de app vanuit Plane, via Werkruimte-instellingen → GitHub → GitHub koppelen.",
+          "expired_state": "De koppelingslink is verlopen. Begin opnieuw via Werkruimte-instellingen → GitHub → GitHub koppelen.",
           "wrong_user": "Rond de koppeling af terwijl u bent aangemeld als de beheerder die hem startte.",
           "not_admin": "Alleen werkruimtebeheerders kunnen GitHub koppelen.",
           "install_requested": "Uw verzoek is naar de eigenaren van de organisatie op GitHub gestuurd. Koppel opnieuw zodra zij het goedkeuren.",
           "invalid_request": "GitHub stuurde een onverwacht antwoord. Probeer het opnieuw.",
           "installation_linked_elsewhere": "Deze GitHub-installatie is al gekoppeld aan een andere werkruimte.",
-          "installation_not_linked": "Deze GitHub-installatie is niet gekoppeld aan deze werkruimte. Verwijder de app op GitHub en gebruik daarna opnieuw GitHub koppelen.",
+          "installation_not_linked": "Deze GitHub-installatie is aan geen enkele werkruimte gekoppeld. Verwijder de app op GitHub en installeer hem opnieuw vanuit Plane, via Werkruimte-instellingen → GitHub → GitHub koppelen.",
           "github_unreachable": "GitHub is niet bereikbaar. Probeer het opnieuw.",
           "installation_not_found": "GitHub kon deze installatie niet vinden.",
-          "installation_too_old": "Alleen een nieuwe installatie kan worden gekoppeld. Verwijder de app op GitHub en gebruik daarna opnieuw GitHub koppelen.",
-          "sync_failed": "GitHub is gekoppeld, maar de repository's konden niet worden geladen. Gebruik Repository's synchroniseren."
+          "installation_too_old": "Alleen een nieuwe installatie kan worden gekoppeld. Verwijder de app op GitHub en installeer hem opnieuw vanuit Plane, via Werkruimte-instellingen → GitHub → GitHub koppelen.",
+          "sync_failed": "GitHub is gekoppeld, maar de repository's konden niet worden geladen. Gebruik Repository's synchroniseren.",
+          "invalid_token": "Deze link is ongeldig of hoort bij een andere gebruiker. Installeer de app vanuit Plane, via Werkruimte-instellingen → GitHub → GitHub koppelen.",
+          "expired_token": "Deze link is verlopen. Verwijder de app op GitHub en installeer hem opnieuw vanuit Plane, via Werkruimte-instellingen → GitHub → GitHub koppelen."
+        },
+        "pick_workspace": {
+          "title": "{account} aan een werkruimte koppelen",
+          "description": "De GitHub App is geïnstalleerd op {account}. Kies de werkruimte die de branches, commits en pull requests ontvangt.",
+          "workspace_label": "Werkruimte",
+          "confirm": "Koppelen",
+          "no_workspaces": "De GitHub App is geïnstalleerd op {account}, maar alleen werkruimtebeheerders kunnen hem koppelen en je bent van geen enkele werkruimte beheerder. Vraag een beheerder om de app op GitHub te verwijderen en opnieuw te installeren vanuit Plane, via Werkruimte-instellingen → GitHub → GitHub koppelen.",
+          "error_title": "GitHub kon niet worden gekoppeld",
+          "checking": "Installatie op GitHub controleren…"
         }
       },
       "exports": {

@@ -225,18 +225,29 @@
           "disconnected": "GitHub desconectado."
         },
         "errors": {
-          "invalid_state": "O link de conexão é inválido. Comece de novo por esta página.",
-          "expired_state": "O link de conexão expirou. Comece de novo por esta página.",
+          "invalid_state": "O Plane não conseguiu identificar o workspace desta instalação. Instale o app pelo Plane, em Configurações do workspace → GitHub → Conectar GitHub.",
+          "expired_state": "O link de conexão expirou. Comece de novo em Configurações do workspace → GitHub → Conectar GitHub.",
           "wrong_user": "Conclua a conexão logado como o administrador que a iniciou.",
           "not_admin": "Só administradores do workspace podem conectar o GitHub.",
           "install_requested": "Seu pedido foi enviado aos proprietários da organização no GitHub. Conecte de novo depois que eles aprovarem.",
           "invalid_request": "O GitHub enviou uma resposta inesperada. Tente novamente.",
           "installation_linked_elsewhere": "Esta instalação do GitHub já está conectada a outro workspace.",
-          "installation_not_linked": "Esta instalação do GitHub não está conectada a este workspace. Desinstale o app no GitHub e use Conectar GitHub de novo.",
+          "installation_not_linked": "Esta instalação do GitHub não está conectada a nenhum workspace. Desinstale o app no GitHub e instale de novo pelo Plane, em Configurações do workspace → GitHub → Conectar GitHub.",
           "github_unreachable": "Não foi possível falar com o GitHub. Tente novamente.",
           "installation_not_found": "O GitHub não encontrou esta instalação.",
-          "installation_too_old": "Só uma instalação nova pode ser conectada. Desinstale o app no GitHub e use Conectar GitHub de novo.",
-          "sync_failed": "O GitHub está conectado, mas não foi possível carregar os repositórios. Use Sincronizar repositórios."
+          "installation_too_old": "Só uma instalação nova pode ser conectada. Desinstale o app no GitHub e instale de novo pelo Plane, em Configurações do workspace → GitHub → Conectar GitHub.",
+          "sync_failed": "O GitHub está conectado, mas não foi possível carregar os repositórios. Use Sincronizar repositórios.",
+          "invalid_token": "Este link é inválido ou pertence a outro usuário. Instale o app pelo Plane, em Configurações do workspace → GitHub → Conectar GitHub.",
+          "expired_token": "Este link expirou. Desinstale o app no GitHub e instale de novo pelo Plane, em Configurações do workspace → GitHub → Conectar GitHub."
+        },
+        "pick_workspace": {
+          "title": "Conectar {account} a um workspace",
+          "description": "O GitHub App foi instalado em {account}. Escolha o workspace que vai receber as branches, os commits e os pull requests.",
+          "workspace_label": "Workspace",
+          "confirm": "Conectar",
+          "no_workspaces": "O GitHub App foi instalado em {account}, mas só administradores do workspace podem conectá-lo, e você não é administrador de nenhum workspace. Peça a um administrador para desinstalar o app no GitHub e instalar de novo pelo Plane, em Configurações do workspace → GitHub → Conectar GitHub.",
+          "error_title": "Não foi possível conectar o GitHub",
+          "checking": "Verificando a instalação no GitHub…"
         }
       },
       "exports": {
