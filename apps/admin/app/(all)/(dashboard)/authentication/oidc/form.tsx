@@ -21,21 +21,13 @@ type Props = {
   config: IFormattedInstanceConfiguration;
 };
 
-type OidcConfigFormValues = Record<TInstanceOidcAuthenticationConfigurationKeys, string>;
+// OIDC_ALLOW_SIGNUP is set by the sign-up policy on the authentication page
+type OidcConfigFormValues = Record<Exclude<TInstanceOidcAuthenticationConfigurationKeys, "OIDC_ALLOW_SIGNUP">, string>;
 
 const OIDC_FORM_SWITCH_FIELD: TControllerSwitchFormField<OidcConfigFormValues> = {
   name: "ENABLE_OIDC_SYNC",
   label: "the OIDC provider",
 };
-
-const OIDC_ADDITIONAL_SWITCH_FIELDS: TControllerSwitchFormField<OidcConfigFormValues>[] = [
-  {
-    name: "OIDC_ALLOW_SIGNUP",
-    label: "OIDC",
-    text: "Create accounts on first login",
-    description: "People who sign in through this provider get a Plane account even when public sign-up is turned off.",
-  },
-];
 
 export function InstanceOidcConfigForm(props: Props) {
   const { config } = props;
@@ -49,7 +41,6 @@ export function InstanceOidcConfigForm(props: Props) {
     OIDC_ISSUER_URL: config["OIDC_ISSUER_URL"],
     OIDC_CLIENT_ID: config["OIDC_CLIENT_ID"],
     OIDC_CLIENT_SECRET: config["OIDC_CLIENT_SECRET"],
-    OIDC_ALLOW_SIGNUP: config["OIDC_ALLOW_SIGNUP"] || "1",
     ENABLE_OIDC_SYNC: config["ENABLE_OIDC_SYNC"] || "0",
     // an empty value is a choice (feature off), so only a missing key falls back to the default
     OIDC_GROUPS_CLAIM: config["OIDC_GROUPS_CLAIM"] ?? "groups",
@@ -139,7 +130,6 @@ export function InstanceOidcConfigForm(props: Props) {
       control={control}
       formFields={OIDC_FORM_FIELDS}
       switchField={OIDC_FORM_SWITCH_FIELD}
-      additionalSwitchFields={OIDC_ADDITIONAL_SWITCH_FIELDS}
       onSave={onSave}
       serviceDetails={OIDC_SERVICE_FIELD}
     />
