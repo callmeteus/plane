@@ -12,6 +12,7 @@ import { setToast } from "@plane/blocks/toast";
 import type { IProject } from "@plane/types";
 import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view";
 import { AutoArchiveAutomation, AutoCloseAutomation } from "@/components/automation";
+import { AutomationRulesSection } from "@/components/automation/rules";
 import { PageHead } from "@/components/core/page-title";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
 import { SettingsHeading } from "@/components/settings/heading";
@@ -66,6 +67,13 @@ function AutomationSettingsPage({ params }: Route.ComponentProps) {
         <div className="mt-6 flex flex-col gap-4">
           <AutoArchiveAutomation handleChange={handleChange} />
           <AutoCloseAutomation handleChange={handleChange} />
+        </div>
+        <div className="mt-10">
+          <AutomationRulesSection
+            scopeRef={{ workspaceSlug, projectId }}
+            basePath={`/${workspaceSlug}/settings/projects/${projectId}/automations`}
+            canEdit={canPerformProjectAdminActions}
+          />
         </div>
       </section>
     </SettingsContentWrapper>

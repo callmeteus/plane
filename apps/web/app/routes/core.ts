@@ -283,6 +283,18 @@ export const coreRoutes: RouteConfigEntry[] = [
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/github/page.tsx"
           ),
           route(
+            ":workspaceSlug/settings/automations",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/automations/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/automations/new",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/automations/new/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/automations/:ruleId",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/automations/[ruleId]/page.tsx"
+          ),
+          route(
             ":workspaceSlug/settings/exports",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/exports/page.tsx"
           ),
@@ -355,6 +367,14 @@ export const coreRoutes: RouteConfigEntry[] = [
               route(
                 ":workspaceSlug/settings/projects/:projectId/automations",
                 "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/automations/page.tsx"
+              ),
+              route(
+                ":workspaceSlug/settings/projects/:projectId/automations/new",
+                "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/automations/new/page.tsx"
+              ),
+              route(
+                ":workspaceSlug/settings/projects/:projectId/automations/:ruleId",
+                "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/automations/[ruleId]/page.tsx"
               ),
             ]),
           ]),

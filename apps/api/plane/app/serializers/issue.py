@@ -356,6 +356,15 @@ class IssueActivitySerializer(BaseSerializer):
             }
         return None
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        # Changes made by an automation rule: the web app reads the marker as an
+        # {"automation": {rule_id, rule_name, url}} entry of attachments (the column itself only holds URLs).
+        automation = getattr(instance, "automation", None)
+        if isinstance(automation, dict) and automation.get("rule_id"):
+            data["attachments"] = [*(data.get("attachments") or []), {"automation": automation}]
+        return data
+
     class Meta:
         model = IssueActivity
         fields = "__all__"
