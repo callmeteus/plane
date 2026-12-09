@@ -70,6 +70,8 @@ import type { IWorkspacePermissionStore } from "./team/workspace-permission.stor
 import { WorkspacePermissionStore } from "./team/workspace-permission.store";
 import type { IWorkspaceIdentityGroupStore } from "./team/workspace-identity-group.store";
 import { WorkspaceIdentityGroupStore } from "./team/workspace-identity-group.store";
+import type { IAutomationStore } from "./automation.store";
+import { AutomationStore } from "./automation.store";
 import type { IWorkspaceGitHubStore } from "./workspace/workspace-github.store";
 import { WorkspaceGitHubStore } from "./workspace/workspace-github.store";
 import type { IThemeStore } from "./theme.store";
@@ -111,6 +113,7 @@ export class CoreRootStore {
   workspacePermission: IWorkspacePermissionStore;
   workspaceIdentityGroup: IWorkspaceIdentityGroupStore;
   workspaceGitHub: IWorkspaceGitHubStore;
+  automation: IAutomationStore;
   editorAssetStore: IEditorAssetStore;
   workItemFilters: IWorkItemFilterStore;
   powerK: IPowerKStore;
@@ -146,6 +149,7 @@ export class CoreRootStore {
     this.workspacePermission = new WorkspacePermissionStore(this);
     this.workspaceIdentityGroup = new WorkspaceIdentityGroupStore(this);
     this.workspaceGitHub = new WorkspaceGitHubStore(this);
+    this.automation = new AutomationStore(this);
     this.editorAssetStore = new EditorAssetStore();
     this.analytics = new AnalyticsStore();
     this.workItemFilters = new WorkItemFilterStore();
@@ -185,6 +189,7 @@ export class CoreRootStore {
     this.workspacePermission = new WorkspacePermissionStore(this);
     this.workspaceIdentityGroup = new WorkspaceIdentityGroupStore(this);
     this.workspaceGitHub = new WorkspaceGitHubStore(this);
+    this.automation = new AutomationStore(this);
     this.editorAssetStore = new EditorAssetStore();
     this.workItemFilters = new WorkItemFilterStore();
     this.powerK = new PowerKStore();

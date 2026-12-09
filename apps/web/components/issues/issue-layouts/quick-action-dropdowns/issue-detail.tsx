@@ -27,6 +27,8 @@ import {
 } from "@makeplane/propel/components/menu";
 import { toSideAndAlign } from "@plane/blocks/common";
 import { ContextMenu, getRenderableItems, resolveItemVariant } from "@plane/blocks/context-menu";
+// components
+import { RunAutomationMenu } from "@/components/automation/rules/run-automation-menu";
 // hooks
 import { useIssues } from "@/hooks/store/use-issues";
 import { useProject } from "@/hooks/store/use-project";
@@ -292,6 +294,14 @@ export const WorkItemDetailQuickActions = observer(function WorkItemDetailQuickA
               />
             );
           })}
+          {/* manual automation rules; the list loads when the menu opens */}
+          {isEditingAllowed && !issue.archived_at && workspaceSlug && issue.project_id && (
+            <RunAutomationMenu
+              workspaceSlug={workspaceSlug.toString()}
+              projectId={issue.project_id}
+              issueId={issue.id}
+            />
+          )}
         </MenuContent>
       </Menu>
     </>

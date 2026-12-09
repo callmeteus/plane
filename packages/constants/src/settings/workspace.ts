@@ -69,6 +69,14 @@ export const WORKSPACE_SETTINGS: Record<TWorkspaceSettingsTabs, TWorkspaceSettin
     access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER],
     highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/settings/exports/`,
   },
+  automations: {
+    key: "automations",
+    i18n_label: "automations.global_automations.settings.sidebar_label",
+    href: `/settings/automations`,
+    access: [EUserWorkspaceRoles.ADMIN],
+    // the list and the rule editor (`/automations/new`, `/automations/<ruleId>`)
+    highlight: (pathname: string, baseUrl: string) => pathname.startsWith(`${baseUrl}/settings/automations/`),
+  },
   github: {
     key: "github",
     i18n_label: "workspace_settings.settings.github.title",
@@ -96,6 +104,7 @@ export const GROUPED_WORKSPACE_SETTINGS: Record<WORKSPACE_SETTINGS_CATEGORY, TWo
     WORKSPACE_SETTINGS["teams"],
     WORKSPACE_SETTINGS["permissions"],
     WORKSPACE_SETTINGS["identity_groups"],
+    WORKSPACE_SETTINGS["automations"],
     WORKSPACE_SETTINGS["export"],
   ],
   [WORKSPACE_SETTINGS_CATEGORY.FEATURES]: [],

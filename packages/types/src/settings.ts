@@ -16,6 +16,7 @@ export type TWorkspaceSettingsTabs =
   | "teams"
   | "permissions"
   | "identity_groups"
+  | "automations"
   | "github"
   | "export"
   | "webhooks";
