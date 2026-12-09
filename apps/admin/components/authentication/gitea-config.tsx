@@ -9,7 +9,6 @@ import Link from "next/link";
 // icons
 import { PreferencesOutline } from "@makeplane/propel/icons";
 // plane internal packages
-import { AnchorButton } from "@makeplane/propel/components/anchor-button";
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
 import { Switch } from "@makeplane/propel/components/switch";
@@ -35,13 +34,19 @@ export const GiteaConfiguration = observer(function GiteaConfiguration(props: Pr
     <>
       {GiteaConfigured ? (
         <div className="flex items-center gap-4">
-          <AnchorButton variant="primary" size="sm" render={<Link href="/authentication/gitea" />} label="Edit" />
+          <Button
+            variant="secondary"
+            size="sm"
+            stretch="auto"
+            nativeButton={false}
+            render={<Link href="/authentication/gitea" />}
+            icon={<Icon icon={PreferencesOutline} tint="tertiary" />}
+            label="Configure"
+          />
           <Switch
             checked={Boolean(parseInt(GiteaConfig))}
             onCheckedChange={() => {
-              Boolean(parseInt(GiteaConfig)) === true
-                ? updateConfig("IS_GITEA_ENABLED", "0")
-                : updateConfig("IS_GITEA_ENABLED", "1");
+              updateConfig("IS_GITEA_ENABLED", parseInt(GiteaConfig) ? "0" : "1");
             }}
             size="sm"
             aria-label="Enable Gitea"
