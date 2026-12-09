@@ -4,107 +4,13 @@
  * See the LICENSE file for details.
  */
 
-import { useState } from "react";
-import { observer } from "mobx-react";
-import useSWR from "swr";
-import { Switch } from "@makeplane/propel/components/switch";
-// assets
-import GoogleLogo from "@/app/assets/logos/google-logo.svg?url";
-// components
-import { AuthenticationMethodCard } from "@/components/authentication/authentication-method-card";
-import { PageWrapper } from "@/components/common/page-wrapper";
-import { Skeleton } from "@plane/blocks/skeleton";
-import { setPromiseToast } from "@plane/blocks/toast";
-// hooks
-import { useInstance } from "@/hooks/store";
-// types
-import type { Route } from "./+types/page";
-// local
-import { InstanceGoogleConfigForm } from "./form";
+import { redirect } from "react-router";
 
-const InstanceGoogleAuthenticationPage = observer(function InstanceGoogleAuthenticationPage(
-  _props: Route.ComponentProps
-) {
-  // store
-  const { fetchInstanceConfigurations, formattedConfig, updateInstanceConfigurations } = useInstance();
-  // state
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-  // config
-  const enableGoogleConfig = formattedConfig?.IS_GOOGLE_ENABLED ?? "";
+// Google moved from Authentication to External applications
+export const clientLoader = () => {
+  throw redirect("/external-applications/google");
+};
 
-  useSWR("INSTANCE_CONFIGURATIONS", () => fetchInstanceConfigurations());
-
-  const updateConfig = async (key: "IS_GOOGLE_ENABLED", value: string) => {
-    setIsSubmitting(true);
-
-    const payload = {
-      [key]: value,
-    };
-
-    const updateConfigPromise = updateInstanceConfigurations(payload);
-
-    setPromiseToast(updateConfigPromise, {
-      loading: "Saving Configuration",
-      success: {
-        title: "Configuration saved",
-        message: () => `Google authentication is now ${value === "1" ? "active" : "disabled"}.`,
-      },
-      error: {
-        title: "Error",
-        message: () => "Failed to save configuration",
-      },
-    });
-
-    try {
-      await updateConfigPromise;
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-  return (
-    <PageWrapper
-      customHeader={
-        <AuthenticationMethodCard
-          name="Google"
-          description="Allow members to log in or sign up for Plane with their Google accounts. Google Drive attachments are set up below and switched on separately."
-          icon={<img src={GoogleLogo} height={24} width={24} alt="Google Logo" />}
-          config={
-            <Switch
-              aria-label="Enable Google authentication"
-              checked={Boolean(parseInt(enableGoogleConfig))}
-              onCheckedChange={() => {
-                if (Boolean(parseInt(enableGoogleConfig)) === true) {
-                  updateConfig("IS_GOOGLE_ENABLED", "0");
-                } else {
-                  updateConfig("IS_GOOGLE_ENABLED", "1");
-                }
-              }}
-              size="sm"
-              disabled={isSubmitting || !formattedConfig}
-            />
-          }
-          disabled={isSubmitting || !formattedConfig}
-          withBorder={false}
-        />
-      }
-    >
-      {formattedConfig ? (
-        <InstanceGoogleConfigForm config={formattedConfig} />
-      ) : (
-        <Skeleton className="space-y-8">
-          <Skeleton.Item height="50px" width="25%" />
-          <Skeleton.Item height="50px" />
-          <Skeleton.Item height="50px" />
-          <Skeleton.Item height="50px" />
-          <Skeleton.Item height="50px" width="50%" />
-        </Skeleton>
-      )}
-    </PageWrapper>
-  );
-});
-
-export const meta: Route.MetaFunction = () => [{ title: "Google Authentication - God Mode" }];
-
-export default InstanceGoogleAuthenticationPage;
+export default function GoogleAuthenticationRedirect() {
+  return null;
+}

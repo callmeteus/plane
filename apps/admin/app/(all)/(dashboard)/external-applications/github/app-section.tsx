@@ -80,7 +80,7 @@ export const GithubAppSection = observer(function GithubAppSection() {
       } finally {
         setIsCompleting(false);
         // drop the one-time code from the address bar
-        router.replace("/authentication/github");
+        router.replace("/external-applications/github");
       }
     };
     void complete();
@@ -211,9 +211,9 @@ export const GithubAppSection = observer(function GithubAppSection() {
         />
       )}
       <div className="text-body-sm-regular text-secondary">
-        Plane registers a GitHub App for this instance on your GitHub account or organization. A later step will use it
-        to link branches, commits and pull requests that mention a work item ID (for example PROJ-12) to that work item.
-        Its credentials can also power Log in with GitHub, which you turn on separately below.
+        Plane registers a GitHub App for this instance on your GitHub account or organization. It links branches,
+        commits and pull requests to work items, and its credentials can power Log in with GitHub. Turn each one on
+        under Features.
       </div>
       <div className="flex max-w-xl flex-col gap-5">
         <RadioGroupField

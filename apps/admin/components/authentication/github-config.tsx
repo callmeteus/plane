@@ -38,7 +38,7 @@ export const GithubConfiguration = observer(function GithubConfiguration(props: 
             size="sm"
             stretch="auto"
             nativeButton={false}
-            render={<Link href="/authentication/github" />}
+            render={<Link href="/external-applications/github" />}
             icon={<Icon icon={PreferencesOutline} tint="tertiary" />}
             label="Configure"
           />
@@ -59,7 +59,7 @@ export const GithubConfiguration = observer(function GithubConfiguration(props: 
           size="sm"
           stretch="auto"
           nativeButton={false}
-          render={<Link href="/authentication/github" />}
+          render={<Link href="/external-applications/github" />}
           icon={<Icon icon={PreferencesOutline} tint="tertiary" />}
           label="Configure"
         />
