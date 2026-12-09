@@ -497,6 +497,27 @@
       "information": "Informace",
       "reporter": "Nahlásil"
     },
+    "development": {
+      "title": "Vývoj",
+      "branches": "{count, plural, one {# větev} few {# větve} many {# větve} other {# větví}}",
+      "commits": "{count, plural, one {# commit} few {# commity} many {# commitu} other {# commitů}}",
+      "pull_requests": "{count, plural, one {# pull request} few {# pull requesty} many {# pull requestu} other {# pull requestů}}",
+      "latest_commits": "Zobrazeno nejnovějších {shown} z {total} commitů",
+      "state": {
+        "open": "Otevřený",
+        "draft": "Koncept",
+        "merged": "Sloučený",
+        "closed": "Zavřený",
+        "active": "Aktivní",
+        "deleted": "Smazaná"
+      },
+      "empty": "Zmiňte {key} v názvu větve, ve zprávě commitu nebo v pull requestu a propojí se sem.",
+      "create_branch": "Vytvořit větev",
+      "copy_branch_name": "Kopírovat název větve",
+      "copy_command": "Kopírovat příkaz",
+      "copied": "Zkopírováno do schránky",
+      "open_on_github": "Otevřít na GitHubu"
+    },
     "created_time_ago": "Vytvořeno {time}",
     "completed_time_ago": "Dokončeno {time}"
   },

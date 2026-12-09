@@ -187,6 +187,58 @@
           "add_error": "Die Gruppe konnte nicht hinzugefügt werden. Prüfen Sie, ob sie bereits verknüpft ist."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Branches, Commits und Pull Requests aus GitHub mit Arbeitselementen verknüpfen.",
+        "not_configured": "Die GitHub App ist auf dieser Plane-Instanz noch nicht eingerichtet. Bitten Sie den Instanzadministrator, sie im God Mode unter Authentication → GitHub zu erstellen.",
+        "not_connected": {
+          "title": "GitHub-Konto oder -Organisation verbinden",
+          "description": "Die GitHub App installieren und die Repositorys auswählen, die Plane lesen darf."
+        },
+        "connect": "GitHub verbinden",
+        "account_type": {
+          "user": "Persönliches Konto",
+          "organization": "Organisation"
+        },
+        "suspended": "Auf GitHub gesperrt",
+        "manage": "Auf GitHub verwalten",
+        "sync": "Repositorys synchronisieren",
+        "disconnect": "Trennen",
+        "repositories": {
+          "title": "Repositorys",
+          "all": "Alle Repositorys",
+          "selected": "Ausgewählte Repositorys",
+          "empty": "Noch keine Repositorys. Auf GitHub auswählen und dann synchronisieren.",
+          "private": "Privat"
+        },
+        "how_it_works": {
+          "title": "So funktioniert es",
+          "description": "Eine Arbeitselement-ID wie {example} in einem Branch-Namen, einer Commit-Nachricht oder im Titel bzw. in der Beschreibung eines Pull Requests erwähnen. Branch, Commit oder Pull Request erscheinen dann im Bereich „Entwicklung“ dieses Arbeitselements."
+        },
+        "disconnect_modal": {
+          "title": "GitHub trennen",
+          "content": "{account} trennen? Plane empfängt dann keine Branches, Commits und Pull Requests mehr, die bereits verknüpften Einträge an Arbeitselementen bleiben aber erhalten. Die App bleibt auf GitHub installiert, bis sie dort deinstalliert wird."
+        },
+        "toasts": {
+          "connected": "GitHub verbunden.",
+          "synced": "Repositorys synchronisiert.",
+          "disconnected": "GitHub getrennt."
+        },
+        "errors": {
+          "invalid_state": "Der Verbindungslink ist ungültig. Bitte auf dieser Seite neu beginnen.",
+          "expired_state": "Der Verbindungslink ist abgelaufen. Bitte auf dieser Seite neu beginnen.",
+          "wrong_user": "Die Verbindung muss mit dem Administratorkonto abgeschlossen werden, das sie gestartet hat.",
+          "not_admin": "Nur Workspace-Administratoren können GitHub verbinden.",
+          "install_requested": "Die Anfrage wurde an die Eigentümer der Organisation auf GitHub gesendet. Nach ihrer Genehmigung erneut verbinden.",
+          "invalid_request": "GitHub hat eine unerwartete Antwort gesendet. Bitte erneut versuchen.",
+          "installation_linked_elsewhere": "Diese GitHub-Installation ist bereits mit einem anderen Workspace verbunden.",
+          "installation_not_linked": "Diese GitHub-Installation ist nicht mit diesem Workspace verbunden. Die App auf GitHub deinstallieren und dann erneut „GitHub verbinden“ verwenden.",
+          "github_unreachable": "GitHub ist nicht erreichbar. Bitte erneut versuchen.",
+          "installation_not_found": "GitHub hat diese Installation nicht gefunden.",
+          "installation_too_old": "Nur eine neue Installation kann verbunden werden. Die App auf GitHub deinstallieren und dann erneut „GitHub verbinden“ verwenden.",
+          "sync_failed": "GitHub ist verbunden, aber die Repositorys konnten nicht geladen werden. „Repositorys synchronisieren“ verwenden."
+        }
+      },
       "exports": {
         "heading": "Exporte",
         "description": "Exportieren Sie Ihre Projektdaten in verschiedenen Formaten und greifen Sie auf Ihre Exporthistorie mit Download-Links zu.",

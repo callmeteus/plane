@@ -43,6 +43,11 @@ from plane.app.views import (
     WorkspacePermissionMeEndpoint,
     WorkspaceIdentityGroupEndpoint,
     WorkspaceIdentityGroupDetailEndpoint,
+    GitHubInstallationCallbackEndpoint,
+    GitHubWebhookEndpoint,
+    WorkspaceGitHubConnectEndpoint,
+    WorkspaceGitHubInstallationEndpoint,
+    WorkspaceGitHubInstallationSyncEndpoint,
     WorkspaceStickyViewSet,
     WorkspaceUserPreferenceViewSet,
 )
@@ -277,6 +282,29 @@ urlpatterns = [
         WorkspaceIdentityGroupDetailEndpoint.as_view(),
         name="workspace-identity-group",
     ),
+    # GitHub App installation of the workspace (development links on work items)
+    path(
+        "workspaces/<str:slug>/github/installation/",
+        WorkspaceGitHubInstallationEndpoint.as_view(),
+        name="workspace-github-installation",
+    ),
+    path(
+        "workspaces/<str:slug>/github/installation/connect/",
+        WorkspaceGitHubConnectEndpoint.as_view(),
+        name="workspace-github-installation-connect",
+    ),
+    path(
+        "workspaces/<str:slug>/github/installation/sync/",
+        WorkspaceGitHubInstallationSyncEndpoint.as_view(),
+        name="workspace-github-installation-sync",
+    ),
+    # Registered in the GitHub App manifest (setup URL and webhook URL)
+    path(
+        "github/installations/callback/",
+        GitHubInstallationCallbackEndpoint.as_view(),
+        name="github-installation-callback",
+    ),
+    path("github/webhook/", GitHubWebhookEndpoint.as_view(), name="github-webhook"),
     # Teams
     path("workspaces/<str:slug>/teams/", TeamEndpoint.as_view(), name="workspace-teams"),
     path("workspaces/<str:slug>/teams/<uuid:team_id>/", TeamDetailEndpoint.as_view(), name="workspace-team"),

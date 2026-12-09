@@ -497,6 +497,27 @@
       "information": "Информация",
       "reporter": "Докладващ"
     },
+    "development": {
+      "title": "Разработка",
+      "branches": "{count, plural, one {# клон} other {# клона}}",
+      "commits": "{count, plural, one {# къмит} other {# къмита}}",
+      "pull_requests": "{count, plural, one {# заявка за сливане} other {# заявки за сливане}}",
+      "latest_commits": "Показани са последните {shown} от {total} къмита",
+      "state": {
+        "open": "Отворена",
+        "draft": "Чернова",
+        "merged": "Слята",
+        "closed": "Затворена",
+        "active": "Активен",
+        "deleted": "Изтрит"
+      },
+      "empty": "Споменете {key} в името на клон, в съобщението на къмит или в заявка за сливане, за да го свържете тук.",
+      "create_branch": "Създаване на клон",
+      "copy_branch_name": "Копиране на името на клона",
+      "copy_command": "Копиране на командата",
+      "copied": "Копирано в клипборда",
+      "open_on_github": "Отваряне в GitHub"
+    },
     "created_time_ago": "Създадено {time}",
     "completed_time_ago": "Завършено {time}"
   },

@@ -187,6 +187,58 @@
           "add_error": "그룹을 추가할 수 없습니다. 이미 연결되어 있는지 확인하세요."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "GitHub의 브랜치, 커밋, 풀 리퀘스트를 작업 항목에 연결합니다.",
+        "not_configured": "이 Plane 인스턴스에는 아직 GitHub App이 설정되지 않았습니다. 인스턴스 관리자에게 God Mode의 Authentication → GitHub에서 만들어 달라고 요청하세요.",
+        "not_connected": {
+          "title": "GitHub 계정 또는 조직 연결",
+          "description": "GitHub App을 설치하고 Plane이 읽을 수 있는 저장소를 선택하세요."
+        },
+        "connect": "GitHub 연결",
+        "account_type": {
+          "user": "개인 계정",
+          "organization": "조직"
+        },
+        "suspended": "GitHub에서 일시 중지됨",
+        "manage": "GitHub에서 관리",
+        "sync": "저장소 동기화",
+        "disconnect": "연결 해제",
+        "repositories": {
+          "title": "저장소",
+          "all": "모든 저장소",
+          "selected": "선택한 저장소",
+          "empty": "아직 저장소가 없습니다. GitHub에서 선택한 후 동기화하세요.",
+          "private": "비공개"
+        },
+        "how_it_works": {
+          "title": "작동 방식",
+          "description": "{example} 같은 작업 항목 ID를 브랜치 이름, 커밋 메시지 또는 풀 리퀘스트 제목이나 설명에 언급하세요. 해당 브랜치, 커밋 또는 풀 리퀘스트가 작업 항목의 개발 패널에 표시됩니다."
+        },
+        "disconnect_modal": {
+          "title": "GitHub 연결 해제",
+          "content": "{account} 연결을 해제할까요? Plane은 더 이상 이 계정의 브랜치, 커밋, 풀 리퀘스트를 받지 않지만 작업 항목에 이미 있는 연결은 유지됩니다. 앱은 GitHub에서 제거할 때까지 설치된 상태로 남습니다."
+        },
+        "toasts": {
+          "connected": "GitHub가 연결되었습니다.",
+          "synced": "저장소가 동기화되었습니다.",
+          "disconnected": "GitHub 연결이 해제되었습니다."
+        },
+        "errors": {
+          "invalid_state": "연결 링크가 유효하지 않습니다. 이 페이지에서 다시 시작하세요.",
+          "expired_state": "연결 링크가 만료되었습니다. 이 페이지에서 다시 시작하세요.",
+          "wrong_user": "연결을 시작한 관리자로 로그인한 상태에서 완료하세요.",
+          "not_admin": "워크스페이스 관리자만 GitHub를 연결할 수 있습니다.",
+          "install_requested": "요청이 GitHub의 조직 소유자에게 전송되었습니다. 승인되면 다시 연결하세요.",
+          "invalid_request": "GitHub에서 예상치 못한 응답을 보냈습니다. 다시 시도하세요.",
+          "installation_linked_elsewhere": "이 GitHub 설치는 이미 다른 워크스페이스에 연결되어 있습니다.",
+          "installation_not_linked": "이 GitHub 설치는 이 워크스페이스에 연결되어 있지 않습니다. GitHub에서 앱을 제거한 후 GitHub 연결을 다시 사용하세요.",
+          "github_unreachable": "GitHub에 연결할 수 없습니다. 다시 시도하세요.",
+          "installation_not_found": "GitHub에서 이 설치를 찾을 수 없습니다.",
+          "installation_too_old": "새 설치만 연결할 수 있습니다. GitHub에서 앱을 제거한 후 GitHub 연결을 다시 사용하세요.",
+          "sync_failed": "GitHub는 연결되었지만 저장소를 불러오지 못했습니다. 저장소 동기화를 사용하세요."
+        }
+      },
       "exports": {
         "heading": "내보내기",
         "description": "프로젝트 데이터를 다양한 형식으로 내보내고 다운로드 링크가 포함된 내보내기 기록에 접근하세요.",

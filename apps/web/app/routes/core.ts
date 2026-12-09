@@ -279,6 +279,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/identity-groups/page.tsx"
           ),
           route(
+            ":workspaceSlug/settings/github",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/github/page.tsx"
+          ),
+          route(
             ":workspaceSlug/settings/exports",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/exports/page.tsx"
           ),

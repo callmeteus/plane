@@ -497,6 +497,27 @@
       "information": "Thông tin",
       "reporter": "Người báo cáo"
     },
+    "development": {
+      "title": "Phát triển",
+      "branches": "{count, plural, one {# nhánh} other {# nhánh}}",
+      "commits": "{count, plural, one {# commit} other {# commit}}",
+      "pull_requests": "{count, plural, one {# pull request} other {# pull request}}",
+      "latest_commits": "Đang hiển thị {shown} commit mới nhất trong tổng số {total}",
+      "state": {
+        "open": "Đang mở",
+        "draft": "Bản nháp",
+        "merged": "Đã hợp nhất",
+        "closed": "Đã đóng",
+        "active": "Đang hoạt động",
+        "deleted": "Đã xóa"
+      },
+      "empty": "Nhắc đến {key} trong tên nhánh, thông điệp commit hoặc pull request để liên kết tại đây.",
+      "create_branch": "Tạo nhánh",
+      "copy_branch_name": "Sao chép tên nhánh",
+      "copy_command": "Sao chép lệnh",
+      "copied": "Đã sao chép vào bộ nhớ tạm",
+      "open_on_github": "Mở trên GitHub"
+    },
     "created_time_ago": "Đã tạo {time}",
     "completed_time_ago": "Đã hoàn thành {time}"
   },

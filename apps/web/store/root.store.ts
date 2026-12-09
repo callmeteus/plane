@@ -70,6 +70,8 @@ import type { IWorkspacePermissionStore } from "./team/workspace-permission.stor
 import { WorkspacePermissionStore } from "./team/workspace-permission.store";
 import type { IWorkspaceIdentityGroupStore } from "./team/workspace-identity-group.store";
 import { WorkspaceIdentityGroupStore } from "./team/workspace-identity-group.store";
+import type { IWorkspaceGitHubStore } from "./workspace/workspace-github.store";
+import { WorkspaceGitHubStore } from "./workspace/workspace-github.store";
 import type { IThemeStore } from "./theme.store";
 import { ThemeStore } from "./theme.store";
 import type { IUserStore } from "./user";
@@ -108,6 +110,7 @@ export class CoreRootStore {
   team: ITeamStore;
   workspacePermission: IWorkspacePermissionStore;
   workspaceIdentityGroup: IWorkspaceIdentityGroupStore;
+  workspaceGitHub: IWorkspaceGitHubStore;
   editorAssetStore: IEditorAssetStore;
   workItemFilters: IWorkItemFilterStore;
   powerK: IPowerKStore;
@@ -142,6 +145,7 @@ export class CoreRootStore {
     this.team = new TeamStore(this);
     this.workspacePermission = new WorkspacePermissionStore(this);
     this.workspaceIdentityGroup = new WorkspaceIdentityGroupStore(this);
+    this.workspaceGitHub = new WorkspaceGitHubStore(this);
     this.editorAssetStore = new EditorAssetStore();
     this.analytics = new AnalyticsStore();
     this.workItemFilters = new WorkItemFilterStore();
@@ -180,6 +184,7 @@ export class CoreRootStore {
     this.team = new TeamStore(this);
     this.workspacePermission = new WorkspacePermissionStore(this);
     this.workspaceIdentityGroup = new WorkspaceIdentityGroupStore(this);
+    this.workspaceGitHub = new WorkspaceGitHubStore(this);
     this.editorAssetStore = new EditorAssetStore();
     this.workItemFilters = new WorkItemFilterStore();
     this.powerK = new PowerKStore();

@@ -187,6 +187,58 @@
           "add_error": "グループを追加できませんでした。すでにリンクされていないか確認してください。"
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "GitHub のブランチ、コミット、プルリクエストを作業項目にリンクします。",
+        "not_configured": "この Plane インスタンスでは GitHub App がまだ設定されていません。インスタンス管理者に、God Mode の Authentication → GitHub で作成するよう依頼してください。",
+        "not_connected": {
+          "title": "GitHub アカウントまたは組織を接続",
+          "description": "GitHub App をインストールし、Plane が読み取れるリポジトリを選択してください。"
+        },
+        "connect": "GitHub を接続",
+        "account_type": {
+          "user": "個人アカウント",
+          "organization": "組織"
+        },
+        "suspended": "GitHub で一時停止中",
+        "manage": "GitHub で管理",
+        "sync": "リポジトリを同期",
+        "disconnect": "接続を解除",
+        "repositories": {
+          "title": "リポジトリ",
+          "all": "すべてのリポジトリ",
+          "selected": "選択したリポジトリ",
+          "empty": "リポジトリはまだありません。GitHub で選択してから同期してください。",
+          "private": "非公開"
+        },
+        "how_it_works": {
+          "title": "仕組み",
+          "description": "{example} のような作業項目 ID を、ブランチ名、コミットメッセージ、またはプルリクエストのタイトルや説明に含めてください。そのブランチ、コミット、プルリクエストが作業項目の「開発」パネルに表示されます。"
+        },
+        "disconnect_modal": {
+          "title": "GitHub の接続を解除",
+          "content": "{account} の接続を解除しますか？Plane はそのブランチ、コミット、プルリクエストを受信しなくなりますが、作業項目にある既存のリンクは残ります。アプリは GitHub でアンインストールするまでインストールされたままです。"
+        },
+        "toasts": {
+          "connected": "GitHub を接続しました。",
+          "synced": "リポジトリを同期しました。",
+          "disconnected": "GitHub の接続を解除しました。"
+        },
+        "errors": {
+          "invalid_state": "接続リンクが無効です。このページからやり直してください。",
+          "expired_state": "接続リンクの有効期限が切れました。このページからやり直してください。",
+          "wrong_user": "接続を開始した管理者としてログインしたまま完了してください。",
+          "not_admin": "GitHub を接続できるのは ワークスペース の管理者だけです。",
+          "install_requested": "リクエストは GitHub の組織オーナーに送信されました。承認後にもう一度接続してください。",
+          "invalid_request": "GitHub から予期しない応答がありました。もう一度お試しください。",
+          "installation_linked_elsewhere": "この GitHub インストールはすでに別の ワークスペース に接続されています。",
+          "installation_not_linked": "この GitHub インストールはこの ワークスペース に接続されていません。GitHub でアプリをアンインストールしてから、もう一度「GitHub を接続」を使ってください。",
+          "github_unreachable": "GitHub に接続できませんでした。もう一度お試しください。",
+          "installation_not_found": "GitHub でこのインストールが見つかりませんでした。",
+          "installation_too_old": "接続できるのは新しいインストールだけです。GitHub でアプリをアンインストールしてから、もう一度「GitHub を接続」を使ってください。",
+          "sync_failed": "GitHub は接続されましたが、リポジトリを読み込めませんでした。「リポジトリを同期」を使ってください。"
+        }
+      },
       "exports": {
         "heading": "エクスポート",
         "description": "プロジェクトデータをさまざまな形式でエクスポートし、ダウンロードリンク付きのエクスポート履歴にアクセスできます。",

@@ -46,6 +46,7 @@ import { useProjectState } from "@/hooks/store/use-project-state";
 import { useUserProfile } from "@/hooks/store/user";
 // local imports
 import { IssueCycleSelect } from "./cycle-select";
+import { IssueDevelopmentSection } from "./development/root";
 import { IssueLabel } from "./label";
 import { IssueModuleSelect } from "./module-select";
 import type { TIssueOperations } from "./root";
@@ -66,8 +67,8 @@ const formatAuditDate = (date: string | null | undefined) =>
 
 /**
  * Work item properties shared by the detail page sidebar and the peek overview, laid out like Jira:
- * the status on top, a "Details" card with the fields people edit most, an "Information" card, and
- * the created/updated times at the bottom.
+ * the status on top, a "Details" card with the fields people edit most, an "Information" card, a
+ * "Development" card (GitHub branches, commits and pull requests) and the created/updated times at the bottom.
  */
 export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSections(props: Props) {
   const { workspaceSlug, projectId, issueId, issueOperations, disabled } = props;
@@ -245,6 +246,9 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
           )}
         </IssueDetailSidebarGroup>
       </div>
+
+      {/* GitHub branches, commits and pull requests that mention the work item */}
+      <IssueDevelopmentSection workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
 
       {timestamps.length > 0 && (
         <div className="flex flex-col gap-1 px-1 pb-4">

@@ -187,6 +187,58 @@
           "add_error": "Couldn't add the group. Check that it isn't linked already."
         }
       },
+      "github": {
+        "title": "GitHub",
+        "description": "Link branches, commits and pull requests from GitHub to work items.",
+        "not_configured": "The GitHub App isn't set up on this Plane instance yet. Ask your instance admin to create it in God Mode, under Authentication → GitHub.",
+        "not_connected": {
+          "title": "Connect a GitHub account or organization",
+          "description": "Install the GitHub App and choose the repositories Plane may read."
+        },
+        "connect": "Connect GitHub",
+        "account_type": {
+          "user": "Personal account",
+          "organization": "Organization"
+        },
+        "suspended": "Suspended on GitHub",
+        "manage": "Manage on GitHub",
+        "sync": "Sync repositories",
+        "disconnect": "Disconnect",
+        "repositories": {
+          "title": "Repositories",
+          "all": "All repositories",
+          "selected": "Selected repositories",
+          "empty": "No repositories yet. Choose them on GitHub, then sync.",
+          "private": "Private"
+        },
+        "how_it_works": {
+          "title": "How it works",
+          "description": "Mention a work item ID such as {example} in a branch name, a commit message or a pull request title or description. The branch, commit or pull request then shows up in that work item's Development panel."
+        },
+        "disconnect_modal": {
+          "title": "Disconnect GitHub",
+          "content": "Disconnect {account}? Plane stops receiving its branches, commits and pull requests, but the links already on work items stay. The app remains installed on GitHub until you uninstall it there."
+        },
+        "toasts": {
+          "connected": "GitHub connected.",
+          "synced": "Repositories synced.",
+          "disconnected": "GitHub disconnected."
+        },
+        "errors": {
+          "invalid_state": "The connection link is invalid. Start again from this page.",
+          "expired_state": "The connection link expired. Start again from this page.",
+          "wrong_user": "Finish connecting while signed in as the admin who started it.",
+          "not_admin": "Only workspace admins can connect GitHub.",
+          "install_requested": "Your request was sent to the organization owners on GitHub. Connect again once they approve it.",
+          "invalid_request": "GitHub sent an unexpected response. Try again.",
+          "installation_linked_elsewhere": "This GitHub installation is already connected to another workspace.",
+          "installation_not_linked": "This GitHub installation isn't connected to this workspace. Uninstall the app on GitHub, then use Connect GitHub again.",
+          "github_unreachable": "Couldn't reach GitHub. Try again.",
+          "installation_not_found": "GitHub couldn't find this installation.",
+          "installation_too_old": "Only a new installation can be connected. Uninstall the app on GitHub, then use Connect GitHub again.",
+          "sync_failed": "GitHub is connected, but its repositories couldn't be loaded. Use Sync repositories."
+        }
+      },
       "exports": {
         "heading": "Exports",
         "description": "Export your project data in various formats and access your export history with download links.",

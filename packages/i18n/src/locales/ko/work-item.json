@@ -497,6 +497,27 @@
       "information": "정보",
       "reporter": "보고자"
     },
+    "development": {
+      "title": "개발",
+      "branches": "{count, plural, one {브랜치 #개} other {브랜치 #개}}",
+      "commits": "{count, plural, one {커밋 #개} other {커밋 #개}}",
+      "pull_requests": "{count, plural, one {풀 리퀘스트 #개} other {풀 리퀘스트 #개}}",
+      "latest_commits": "커밋 {total}개 중 최근 {shown}개를 표시합니다",
+      "state": {
+        "open": "열림",
+        "draft": "초안",
+        "merged": "병합됨",
+        "closed": "닫힘",
+        "active": "활성",
+        "deleted": "삭제됨"
+      },
+      "empty": "브랜치 이름, 커밋 메시지 또는 풀 리퀘스트에 {key}를 언급하면 여기에 연결됩니다.",
+      "create_branch": "브랜치 만들기",
+      "copy_branch_name": "브랜치 이름 복사",
+      "copy_command": "명령어 복사",
+      "copied": "클립보드에 복사됨",
+      "open_on_github": "GitHub에서 열기"
+    },
     "created_time_ago": "생성: {time}",
     "completed_time_ago": "완료: {time}"
   },

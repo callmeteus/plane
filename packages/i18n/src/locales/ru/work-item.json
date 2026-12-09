@@ -497,6 +497,27 @@
       "information": "Информация",
       "reporter": "Автор"
     },
+    "development": {
+      "title": "Разработка",
+      "branches": "{count, plural, one {# ветка} few {# ветки} many {# веток} other {# ветки}}",
+      "commits": "{count, plural, one {# коммит} few {# коммита} many {# коммитов} other {# коммита}}",
+      "pull_requests": "{count, plural, one {# запрос на слияние} few {# запроса на слияние} many {# запросов на слияние} other {# запроса на слияние}}",
+      "latest_commits": "Показаны последние коммиты: {shown} из {total}",
+      "state": {
+        "open": "Открыт",
+        "draft": "Черновик",
+        "merged": "Слит",
+        "closed": "Закрыт",
+        "active": "Активна",
+        "deleted": "Удалена"
+      },
+      "empty": "Упомяните {key} в названии ветки, сообщении коммита или запросе на слияние, чтобы связать его здесь.",
+      "create_branch": "Создать ветку",
+      "copy_branch_name": "Копировать название ветки",
+      "copy_command": "Копировать команду",
+      "copied": "Скопировано в буфер обмена",
+      "open_on_github": "Открыть в GitHub"
+    },
     "created_time_ago": "Создано {time}",
     "completed_time_ago": "Завершено {time}"
   },
