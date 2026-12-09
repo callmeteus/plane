@@ -16,6 +16,7 @@ import { Icon } from "@makeplane/propel/components/icon";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { RadioGroupField, RadioGroupFieldOption } from "@makeplane/propel/components/radio-group-field";
 import { NewTabOutline } from "@makeplane/propel/icons";
+import { WEB_BASE_URL } from "@plane/constants";
 import { ConfirmDialog } from "@plane/blocks/dialog";
 import { Skeleton } from "@plane/blocks/skeleton";
 import { setToast } from "@plane/blocks/toast";
@@ -28,6 +29,17 @@ const APP_NAME_MAX_LENGTH = 34;
 const GITHUB_LOGIN_REGEX = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
 
 const errorMessage = (error: unknown, fallback: string) => (error as { error?: string } | undefined)?.error ?? fallback;
+
+// GitHub delivers events here. The manifest registers it with the app, so nothing is set up by hand on GitHub.
+const getWebhookURL = (): string => {
+  let origin = typeof window !== "undefined" ? window.location.origin : "";
+  try {
+    if (WEB_BASE_URL) origin = new URL(WEB_BASE_URL).origin;
+  } catch {
+    // keep the current origin
+  }
+  return `${origin}/api/github/webhook/`;
+};
 
 function GithubAppDetail(props: { label: string; children: React.ReactNode }) {
   return (
@@ -167,6 +179,15 @@ export const GithubAppSection = observer(function GithubAppSection() {
           </GithubAppDetail>
           <GithubAppDetail label="Owner">{githubApp.owner || "—"}</GithubAppDetail>
           <GithubAppDetail label="App ID">{githubApp.app_id}</GithubAppDetail>
+          <div className="sm:col-span-3">
+            <GithubAppDetail label="Webhook">
+              <code className="text-body-xs-regular">{getWebhookURL()}</code>
+              <span className="block text-body-xs-regular text-tertiary">
+                Registered with the app and signed with a secret GitHub generated, which Plane keeps. Nothing to set up
+                on GitHub.
+              </span>
+            </GithubAppDetail>
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Button
@@ -213,7 +234,8 @@ export const GithubAppSection = observer(function GithubAppSection() {
       <div className="text-body-sm-regular text-secondary">
         Plane registers a GitHub App for this instance on your GitHub account or organization. It links branches,
         commits and pull requests to work items, and its credentials can power Log in with GitHub. Turn each one on
-        under Features.
+        under Features. The app comes with its webhook ({getWebhookURL()}) and webhook secret already set up, so there
+        is nothing to configure on GitHub by hand.
       </div>
       <div className="flex max-w-xl flex-col gap-5">
         <RadioGroupField
