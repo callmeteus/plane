@@ -5,7 +5,7 @@
  */
 
 import { useState } from "react";
-import type { BaseSyntheticEvent } from "react";
+import type { BaseSyntheticEvent, ReactNode } from "react";
 import Link from "next/link";
 import { useFormState } from "react-hook-form";
 import type { Control, FieldValues } from "react-hook-form";
@@ -30,10 +30,13 @@ type Props<T extends FieldValues> = {
   serviceDetails: TCopyField[];
   // providers with web-only callback URLs list them separately under a "Web" heading
   webServiceDetails?: TCopyField[];
+  // extra settings saved with the same form (e.g. Google Drive on the Google page), shown above the save button
+  extraSection?: ReactNode;
 };
 
 export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
-  const { providerName, control, formFields, switchField, onSave, serviceDetails, webServiceDetails } = props;
+  const { providerName, control, formFields, switchField, onSave, serviceDetails, webServiceDetails, extraSection } =
+    props;
   // form state
   const { isDirty, isSubmitting } = useFormState({ control });
   // states
@@ -71,6 +74,7 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
               />
             ))}
             <ControllerSwitch control={control} field={switchField} />
+            {extraSection}
             <div className="flex flex-col gap-1 pt-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Button

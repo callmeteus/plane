@@ -426,9 +426,12 @@
       "url_required": "URLは必須です",
       "attach_from_drive": "Google Driveから添付",
       "drive": {
-        "config_missing": "ビルド時に VITE_GOOGLE_DRIVE_API_KEY と VITE_GOOGLE_DRIVE_APP_ID を設定してください。",
-        "sign_in_required": "ファイルをDriveから添付するには、Googleにサインインしてください。",
-        "open_failed": "Driveを開く際にエラーが発生しました"
+        "add_from_drive": "Google Driveから追加",
+        "added_title": "Google Driveから追加しました",
+        "added_message": "{count, plural, one {#件のファイルをリンクとして追加しました} other {#件のファイルをリンクとして追加しました}}",
+        "add_failed_message": "{count, plural, one {#件のファイルを追加できませんでした} other {#件のファイルを追加できませんでした}}",
+        "open_failed_title": "Google Driveを開けませんでした",
+        "open_failed_message": "もう一度お試しください。解決しない場合は、インスタンス管理者にGoogle Driveの設定を確認するよう依頼してください。"
       },
       "show_preview": "プレビューを表示",
       "hide_preview": "プレビューを非表示"

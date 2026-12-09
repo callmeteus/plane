@@ -24,8 +24,9 @@ import {
 import { InputField } from "@makeplane/propel/components/input-field";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
-// jira-clone: seletor de arquivos do Google Drive
-import { abrirDrivePicker, driveConfig } from "@/lib/drive-picker";
+import { useGoogleDrivePicker } from "@/hooks/use-google-drive-picker";
+// local imports
+import { GoogleDriveLogo } from "../../issue-detail-widgets/google-drive/google-drive-logo";
 // types
 import type { TLinkOperations } from "./root";
 
@@ -66,41 +67,38 @@ export const IssueLinkCreateUpdateModal = observer(function IssueLinkCreateUpdat
   // store hooks
   const { issueLinkData: preloadedData, setIssueLinkData } = useIssueDetail(issueServiceType);
 
-  // jira-clone: seletor de arquivos do Google Drive
-  const [driveLoading, setDriveLoading] = useState(false);
-  const [driveError, setDriveError] = useState("");
-  const driveCfg = driveConfig();
-
-  const handleDrivePick = async (onChangeUrl: (v: string) => void, onChangeTitle?: (v: string) => void) => {
-    if (!driveCfg) {
-      setDriveError(t("issue.links.drive.config_missing"));
-      return;
-    }
-    setDriveError("");
-    setDriveLoading(true);
-    try {
-      // O token OAuth e obtido via gapi ao carregar a API; o Picker usa-o.
-      const gapi = (window as any).gapi;
-      const token = gapi?.auth?.getAuthInstance()?.currentUser?.get()?.getAuthResponse()?.access_token;
-      if (!token) {
-        setDriveError(t("issue.links.drive.sign_in_required"));
-        return;
-      }
-      const file = await abrirDrivePicker(driveCfg, token);
-      if (file) {
-        onChangeUrl(file.url);
-        onChangeTitle?.(file.name);
-      }
-    } catch (e) {
-      setDriveError(e instanceof Error ? e.message : t("issue.links.drive.open_failed"));
-    } finally {
-      setDriveLoading(false);
-    }
-  };
+  // Google Drive (shown only when the instance admin turned it on)
+  const { isEnabled: isDriveEnabled, isPickerOpen, pickFiles: pickDriveFiles } = useGoogleDrivePicker();
+  const [isAddingDriveLinks, setIsAddingDriveLinks] = useState(false);
 
   const onClose = () => {
     setIssueLinkData(null);
     if (handleOnClose) handleOnClose();
+  };
+
+  const handleDrivePick = async () => {
+    const files = await pickDriveFiles();
+    const [first] = files;
+    if (!first) return;
+    // one file fills the form, so the title can still be edited before adding it
+    if (files.length === 1 || preloadedData?.id) {
+      setValue("url", first.url, { shouldDirty: true, shouldValidate: true });
+      setValue("title", first.name, { shouldDirty: true });
+      return;
+    }
+    // several files become one link each
+    setIsAddingDriveLinks(true);
+    try {
+      for (const file of files) {
+        // oxlint-disable-next-line no-await-in-loop -- links are created in the order they were picked
+        await linkOperations.create({ title: file.name, url: file.url });
+      }
+      onClose();
+    } catch (error) {
+      console.error("Failed to add Google Drive links", error);
+    } finally {
+      setIsAddingDriveLinks(false);
+    }
   };
 
   const handleFormSubmit = async (formData: TIssueLinkCreateFormFieldOptions) => {
@@ -120,7 +118,9 @@ export const IssueLinkCreateUpdateModal = observer(function IssueLinkCreateUpdat
 
   return (
     <Dialog
-      open={isModalOpen}
+      // hidden while the Google Drive picker is open, so the dialog's focus trap does not block the picker; the form
+      // keeps its values and the dialog comes back with the picked file
+      open={isModalOpen && !isPickerOpen}
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
@@ -134,23 +134,17 @@ export const IssueLinkCreateUpdateModal = observer(function IssueLinkCreateUpdat
               </DialogHeading>
             </DialogHeader>
             <DialogBody render={<div className="space-y-3" />}>
-              {/* jira-clone: anexar arquivo do Google Drive */}
-              <div className="flex flex-col gap-1">
+              {isDriveEnabled && (
                 <Button
                   variant="secondary"
                   size="md"
                   stretch="auto"
-                  loading={driveLoading}
-                  onClick={() =>
-                    handleDrivePick(
-                      (url) => setValue("url", url),
-                      (title) => setValue("title", title)
-                    )
-                  }
+                  loading={isAddingDriveLinks}
+                  icon={<GoogleDriveLogo className="size-4" />}
+                  onClick={() => void handleDrivePick()}
                   label={t("issue.links.attach_from_drive")}
                 />
-                {driveError && <p className="text-xs text-danger-primary">{driveError}</p>}
-              </div>
+              )}
               <Controller
                 control={control}
                 name="url"

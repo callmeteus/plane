@@ -426,9 +426,12 @@
       "url_required": "URL wajib diisi",
       "attach_from_drive": "Lampirkan dari Google Drive",
       "drive": {
-        "config_missing": "Atur VITE_GOOGLE_DRIVE_API_KEY dan VITE_GOOGLE_DRIVE_APP_ID saat build.",
-        "sign_in_required": "Masuk dengan Google untuk melampirkan file dari Drive.",
-        "open_failed": "Gagal membuka Drive"
+        "add_from_drive": "Tambahkan dari Google Drive",
+        "added_title": "Ditambahkan dari Google Drive",
+        "added_message": "{count, plural, one {# file ditambahkan sebagai tautan} other {# file ditambahkan sebagai tautan}}",
+        "add_failed_message": "{count, plural, one {# file tidak dapat ditambahkan} other {# file tidak dapat ditambahkan}}",
+        "open_failed_title": "Tidak dapat membuka Google Drive",
+        "open_failed_message": "Coba lagi. Jika masih gagal, minta admin instans untuk memeriksa pengaturan Google Drive."
       },
       "show_preview": "Tampilkan pratinjau",
       "hide_preview": "Sembunyikan pratinjau"

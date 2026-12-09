@@ -426,9 +426,12 @@
       "url_required": "Изисква се URL",
       "attach_from_drive": "Прикачи от Google Drive",
       "drive": {
-        "config_missing": "Задайте VITE_GOOGLE_DRIVE_API_KEY и VITE_GOOGLE_DRIVE_APP_ID по време на компилиране.",
-        "sign_in_required": "Влезте с Google, за да прикачвате файлове от Drive.",
-        "open_failed": "Грешка при отваряне на Drive"
+        "add_from_drive": "Добави от Google Drive",
+        "added_title": "Добавено от Google Drive",
+        "added_message": "{count, plural, one {# файл е добавен като връзка} other {# файла са добавени като връзки}}",
+        "add_failed_message": "{count, plural, one {# файл не можа да бъде добавен} other {# файла не можаха да бъдат добавени}}",
+        "open_failed_title": "Google Drive не може да се отвори",
+        "open_failed_message": "Опитайте отново. Ако грешката продължава, помолете администратора на инсталацията да провери настройките на Google Drive."
       },
       "show_preview": "Показване на преглед",
       "hide_preview": "Скриване на прегледа"

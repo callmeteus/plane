@@ -426,9 +426,12 @@
       "url_required": "Потрібно вказати URL",
       "attach_from_drive": "Прикріпити з Google Drive",
       "drive": {
-        "config_missing": "Задайте VITE_GOOGLE_DRIVE_API_KEY і VITE_GOOGLE_DRIVE_APP_ID під час збирання.",
-        "sign_in_required": "Увійдіть через Google, щоб прикріпити файли з Drive.",
-        "open_failed": "Помилка під час відкриття Drive"
+        "add_from_drive": "Додати з Google Drive",
+        "added_title": "Додано з Google Drive",
+        "added_message": "{count, plural, one {# файл додано як посилання} few {# файли додано як посилання} many {# файлів додано як посилання} other {# файлу додано як посилання}}",
+        "add_failed_message": "{count, plural, one {Не вдалося додати # файл} few {Не вдалося додати # файли} many {Не вдалося додати # файлів} other {Не вдалося додати # файлу}}",
+        "open_failed_title": "Не вдалося відкрити Google Drive",
+        "open_failed_message": "Спробуйте ще раз. Якщо помилка повториться, попросіть адміністратора екземпляра перевірити налаштування Google Drive."
       },
       "show_preview": "Показати попередній перегляд",
       "hide_preview": "Сховати попередній перегляд"

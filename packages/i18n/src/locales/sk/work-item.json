@@ -426,9 +426,12 @@
       "url_required": "Vyžaduje sa URL adresa",
       "attach_from_drive": "Pripojiť z Google Drive",
       "drive": {
-        "config_missing": "Pri zostavení nastavte VITE_GOOGLE_DRIVE_API_KEY a VITE_GOOGLE_DRIVE_APP_ID.",
-        "sign_in_required": "Na pripájanie súborov z Drive sa prihláste cez Google.",
-        "open_failed": "Chyba pri otváraní Drive"
+        "add_from_drive": "Pridať z Google Drive",
+        "added_title": "Pridané z Google Drive",
+        "added_message": "{count, plural, one {Pridal sa # súbor ako odkaz} few {Pridali sa # súbory ako odkazy} many {Pridalo sa # súboru ako odkazy} other {Pridalo sa # súborov ako odkazy}}",
+        "add_failed_message": "{count, plural, one {# súbor sa nepodarilo pridať} few {# súbory sa nepodarilo pridať} many {# súboru sa nepodarilo pridať} other {# súborov sa nepodarilo pridať}}",
+        "open_failed_title": "Google Drive sa nepodarilo otvoriť",
+        "open_failed_message": "Skúste to znova. Ak chyba pretrváva, požiadajte správcu inštancie o kontrolu nastavení Google Drive."
       },
       "show_preview": "Zobraziť náhľad",
       "hide_preview": "Skryť náhľad"

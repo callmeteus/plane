@@ -426,9 +426,12 @@
       "url_required": "Je vyžadována URL adresa",
       "attach_from_drive": "Připojit z Google Drive",
       "drive": {
-        "config_missing": "Při sestavení nastavte VITE_GOOGLE_DRIVE_API_KEY a VITE_GOOGLE_DRIVE_APP_ID.",
-        "sign_in_required": "Pro připojení souborů z Drive se přihlaste pomocí Google.",
-        "open_failed": "Chyba při otevírání Drive"
+        "add_from_drive": "Přidat z Google Drive",
+        "added_title": "Přidáno z Google Drive",
+        "added_message": "{count, plural, one {# soubor byl přidán jako odkaz} few {# soubory byly přidány jako odkazy} many {# souboru bylo přidáno jako odkazy} other {# souborů bylo přidáno jako odkazy}}",
+        "add_failed_message": "{count, plural, one {# soubor se nepodařilo přidat} few {# soubory se nepodařilo přidat} many {# souboru se nepodařilo přidat} other {# souborů se nepodařilo přidat}}",
+        "open_failed_title": "Google Drive se nepodařilo otevřít",
+        "open_failed_message": "Zkuste to znovu. Pokud chyba přetrvává, požádejte správce instance o kontrolu nastavení Google Drive."
       },
       "show_preview": "Zobrazit náhled",
       "hide_preview": "Skrýt náhled"

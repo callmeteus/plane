@@ -426,9 +426,12 @@
       "url_required": "URL ist erforderlich",
       "attach_from_drive": "Aus Google Drive anhängen",
       "drive": {
-        "config_missing": "VITE_GOOGLE_DRIVE_API_KEY und VITE_GOOGLE_DRIVE_APP_ID zur Build-Zeit festlegen.",
-        "sign_in_required": "Mit Google anmelden, um Dateien aus Drive anzuhängen.",
-        "open_failed": "Fehler beim Öffnen von Drive"
+        "add_from_drive": "Aus Google Drive hinzufügen",
+        "added_title": "Aus Google Drive hinzugefügt",
+        "added_message": "{count, plural, one {# Datei wurde als Link hinzugefügt} other {# Dateien wurden als Links hinzugefügt}}",
+        "add_failed_message": "{count, plural, one {# Datei konnte nicht hinzugefügt werden} other {# Dateien konnten nicht hinzugefügt werden}}",
+        "open_failed_title": "Google Drive konnte nicht geöffnet werden",
+        "open_failed_message": "Versuchen Sie es erneut. Wenn der Fehler weiterhin auftritt, bitten Sie den Instanz-Administrator, die Google Drive-Einstellungen zu prüfen."
       },
       "show_preview": "Vorschau anzeigen",
       "hide_preview": "Vorschau ausblenden"
