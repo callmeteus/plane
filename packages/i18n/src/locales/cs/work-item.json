@@ -382,6 +382,7 @@
       "start_date_set": "nastavil(a) datum zahájení na",
       "start_date_removed": "odebral(a) datum zahájení",
       "state_set": "nastavil(a) stav na",
+      "via_github_automation": "automatizací GitHubu",
       "due_date_set": "nastavil(a) termín na",
       "due_date_removed": "odebral(a) termín",
       "to": "na",

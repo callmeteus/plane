@@ -382,6 +382,7 @@
       "start_date_set": "hat das Startdatum gesetzt auf",
       "start_date_removed": "hat das Startdatum entfernt",
       "state_set": "hat den Status gesetzt auf",
+      "via_github_automation": "über die GitHub-Automatisierung",
       "due_date_set": "hat das Fälligkeitsdatum gesetzt auf",
       "due_date_removed": "hat das Fälligkeitsdatum entfernt",
       "to": "auf",

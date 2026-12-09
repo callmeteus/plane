@@ -382,6 +382,7 @@
       "start_date_set": "başlangıç tarihini şuna ayarladı",
       "start_date_removed": "başlangıç tarihini kaldırdı",
       "state_set": "durumu şuna ayarladı",
+      "via_github_automation": "GitHub otomasyonu ile",
       "due_date_set": "bitiş tarihini şuna ayarladı",
       "due_date_removed": "bitiş tarihini kaldırdı",
       "to": "şuna",

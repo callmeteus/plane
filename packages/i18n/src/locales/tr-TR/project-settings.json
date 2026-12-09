@@ -254,6 +254,53 @@
         "title": "Otomatik hatırlatmalar",
         "description": "Plane, e-posta ve uygulama bildirimleri aracılığıyla otomatik olarak takımınızı zamanlama yolunda tutacaktır.",
         "duration": "Hatırlatma gönderimi öncesi"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Bağlı bir branch, commit veya pull request üzerinde bir şey olduğunda iş öğelerini başka bir duruma taşıyın.",
+        "add_rule": "Kural ekle",
+        "first_match": "Kurallar yukarıdan aşağıya kontrol edilir. Her olayda yalnızca iş öğesiyle eşleşen ilk kural uygulanır.",
+        "not_connected": "Bu çalışma alanı henüz GitHub'a bağlı değil. Kuralları şimdiden ayarlayabilirsiniz; bir çalışma alanı yöneticisi GitHub'ı bağladığında çalışmaya başlar.",
+        "open_github_settings": "GitHub ayarlarını aç",
+        "empty": "Henüz kural yok. Bir öneriyle başlayın veya kendi kuralınızı ekleyin.",
+        "enabled": "Kuralı etkinleştir",
+        "move_up": "Yukarı taşı",
+        "move_down": "Aşağı taşı",
+        "delete": "Kuralı sil",
+        "target_placeholder": "Bir durum seçin",
+        "sentence": {
+          "when": "Şu olduğunda:",
+          "condition": "ve iş öğesi şu durumdaysa:",
+          "move_to": "şuraya taşı:"
+        },
+        "condition": {
+          "any": "herhangi bir durum",
+          "states": "belirli durumlar",
+          "groups": "durum grupları",
+          "pick_states": "Durumları seçin",
+          "pick_groups": "Durum gruplarını seçin"
+        },
+        "triggers": {
+          "branch_created": "bir branch oluşturulur",
+          "commit_pushed": "bir commit gönderilir",
+          "pull_request_opened": "bir pull request açılır",
+          "pull_request_draft": "bir pull request taslak olarak açılır veya taslağa dönüştürülür",
+          "pull_request_ready_for_review": "bir pull request incelemeye hazır olur",
+          "pull_request_merged": "bir pull request birleştirilir",
+          "pull_request_closed": "bir pull request birleştirilmeden kapatılır",
+          "pull_request_reopened": "bir pull request yeniden açılır"
+        },
+        "suggestions": {
+          "title": "Öneriler:",
+          "opened": "Pull request açıldı → {state}",
+          "merged": "Pull request birleştirildi → {state}"
+        },
+        "toasts": {
+          "error": "GitHub otomasyonu kaydedilemedi. Tekrar deneyin."
+        },
+        "errors": {
+          "target_required": "İş öğesinin taşınacağı durumu seçin."
+        }
       }
     },
     "empty_state": {

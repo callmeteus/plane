@@ -254,6 +254,53 @@
         "title": "Automatyczne przypomnienia",
         "description": "Plane automatycznie wysyła przypomnienia przez e-mail i powiadomienia w aplikacji, aby Twoja ekipa utrzymała się na ścieżce do terminów.",
         "duration": "Wyślij przypomnienie przed"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Przenoś elementy pracy do innego stanu, gdy coś dzieje się w powiązanej gałęzi, commicie lub pull requeście.",
+        "add_rule": "Dodaj regułę",
+        "first_match": "Reguły są sprawdzane od góry do dołu. Dla każdego zdarzenia stosowana jest tylko pierwsza reguła pasująca do elementu pracy.",
+        "not_connected": "Ten obszar roboczy nie jest jeszcze połączony z GitHubem. Możesz już teraz skonfigurować reguły; zaczną działać, gdy administrator obszaru roboczego połączy GitHub.",
+        "open_github_settings": "Otwórz ustawienia GitHub",
+        "empty": "Brak reguł. Zacznij od sugestii lub dodaj własną.",
+        "enabled": "Włącz regułę",
+        "move_up": "Przenieś wyżej",
+        "move_down": "Przenieś niżej",
+        "delete": "Usuń regułę",
+        "target_placeholder": "Wybierz stan",
+        "sentence": {
+          "when": "Gdy",
+          "condition": "i element pracy jest w",
+          "move_to": "przenieś go do"
+        },
+        "condition": {
+          "any": "dowolnym stanie",
+          "states": "wybranych stanach",
+          "groups": "grupach stanów",
+          "pick_states": "Wybierz stany",
+          "pick_groups": "Wybierz grupy stanów"
+        },
+        "triggers": {
+          "branch_created": "zostanie utworzona gałąź",
+          "commit_pushed": "zostanie wypchnięty commit",
+          "pull_request_opened": "zostanie otwarty pull request",
+          "pull_request_draft": "pull request zostanie otwarty jako wersja robocza lub zamieniony na wersję roboczą",
+          "pull_request_ready_for_review": "pull request będzie gotowy do przeglądu",
+          "pull_request_merged": "pull request zostanie scalony",
+          "pull_request_closed": "pull request zostanie zamknięty bez scalania",
+          "pull_request_reopened": "pull request zostanie ponownie otwarty"
+        },
+        "suggestions": {
+          "title": "Sugestie:",
+          "opened": "Otwarty pull request → {state}",
+          "merged": "Scalony pull request → {state}"
+        },
+        "toasts": {
+          "error": "Nie udało się zapisać automatyzacji GitHub. Spróbuj ponownie."
+        },
+        "errors": {
+          "target_required": "Wybierz stan, do którego ma zostać przeniesiony element pracy."
+        }
       }
     },
     "empty_state": {

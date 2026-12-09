@@ -254,6 +254,53 @@
         "title": "Pengingat otomatis",
         "description": "Plane akan mengirim pengingat otomatis via email dan notifikasi dalam aplikasi untuk memantau kemajuan proyek Anda.",
         "duration": "Kirim pengingat sebelum"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Pindahkan item kerja ke status lain saat terjadi sesuatu pada branch, commit, atau pull request yang tertaut.",
+        "add_rule": "Tambah aturan",
+        "first_match": "Aturan diperiksa dari atas ke bawah. Untuk setiap peristiwa, hanya aturan pertama yang cocok dengan item kerja yang diterapkan.",
+        "not_connected": "Ruang kerja ini belum terhubung ke GitHub. Anda sudah bisa mengatur aturan sekarang; aturan mulai berjalan setelah admin ruang kerja menghubungkan GitHub.",
+        "open_github_settings": "Buka pengaturan GitHub",
+        "empty": "Belum ada aturan. Mulai dari saran atau tambahkan aturan Anda sendiri.",
+        "enabled": "Aktifkan aturan",
+        "move_up": "Pindah ke atas",
+        "move_down": "Pindah ke bawah",
+        "delete": "Hapus aturan",
+        "target_placeholder": "Pilih status",
+        "sentence": {
+          "when": "Saat",
+          "condition": "dan item kerja berada di",
+          "move_to": "pindahkan ke"
+        },
+        "condition": {
+          "any": "status apa pun",
+          "states": "status tertentu",
+          "groups": "grup status",
+          "pick_states": "Pilih status",
+          "pick_groups": "Pilih grup status"
+        },
+        "triggers": {
+          "branch_created": "branch dibuat",
+          "commit_pushed": "commit di-push",
+          "pull_request_opened": "pull request dibuka",
+          "pull_request_draft": "pull request dibuka sebagai draf atau diubah menjadi draf",
+          "pull_request_ready_for_review": "pull request siap ditinjau",
+          "pull_request_merged": "pull request di-merge",
+          "pull_request_closed": "pull request ditutup tanpa merge",
+          "pull_request_reopened": "pull request dibuka kembali"
+        },
+        "suggestions": {
+          "title": "Saran:",
+          "opened": "Pull request dibuka → {state}",
+          "merged": "Pull request di-merge → {state}"
+        },
+        "toasts": {
+          "error": "Tidak dapat menyimpan otomatisasi GitHub. Coba lagi."
+        },
+        "errors": {
+          "target_required": "Pilih status tujuan untuk item kerja."
+        }
       }
     },
     "empty_state": {

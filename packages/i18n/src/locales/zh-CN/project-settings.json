@@ -254,6 +254,53 @@
         "title": "自动提醒",
         "description": "Plane 将自动通过电子邮件和应用程序通知来提醒您的团队保持进度。",
         "duration": "提前提醒"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "当关联的分支、提交或拉取请求发生变化时，将工作项移动到另一个状态。",
+        "add_rule": "添加规则",
+        "first_match": "规则按从上到下的顺序检查。每个事件只应用第一条与工作项匹配的规则。",
+        "not_connected": "此工作区尚未连接 GitHub。你现在就可以设置规则；工作区管理员连接 GitHub 后规则即开始生效。",
+        "open_github_settings": "打开 GitHub 设置",
+        "empty": "还没有规则。从建议开始，或添加你自己的规则。",
+        "enabled": "启用规则",
+        "move_up": "上移",
+        "move_down": "下移",
+        "delete": "删除规则",
+        "target_placeholder": "选择状态",
+        "sentence": {
+          "when": "当",
+          "condition": "且工作项处于",
+          "move_to": "时，移动到"
+        },
+        "condition": {
+          "any": "任意状态",
+          "states": "指定状态",
+          "groups": "状态组",
+          "pick_states": "选择状态",
+          "pick_groups": "选择状态组"
+        },
+        "triggers": {
+          "branch_created": "创建分支",
+          "commit_pushed": "推送提交",
+          "pull_request_opened": "打开拉取请求",
+          "pull_request_draft": "以草稿形式打开拉取请求或将其转为草稿",
+          "pull_request_ready_for_review": "拉取请求可供审查",
+          "pull_request_merged": "合并拉取请求",
+          "pull_request_closed": "未合并就关闭拉取请求",
+          "pull_request_reopened": "重新打开拉取请求"
+        },
+        "suggestions": {
+          "title": "建议：",
+          "opened": "打开拉取请求 → {state}",
+          "merged": "合并拉取请求 → {state}"
+        },
+        "toasts": {
+          "error": "无法保存 GitHub 自动化。请重试。"
+        },
+        "errors": {
+          "target_required": "请选择工作项要移动到的状态。"
+        }
       }
     },
     "empty_state": {

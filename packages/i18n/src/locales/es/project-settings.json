@@ -254,6 +254,53 @@
         "title": "Recordatorios automáticos",
         "description": "Plane enviará recordatorios automáticos via correo electrónico y notificaciones en la aplicación para mantener a tu equipo en el camino de los plazos.",
         "duration": "Enviar recordatorio antes"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Mueve elementos de trabajo a otro estado cuando ocurre algo en una rama, un commit o un pull request vinculado.",
+        "add_rule": "Agregar regla",
+        "first_match": "Las reglas se revisan de arriba abajo. En cada evento solo se aplica la primera regla que coincide con el elemento de trabajo.",
+        "not_connected": "Este espacio de trabajo aún no está conectado a GitHub. Puedes configurar las reglas ahora; empezarán a funcionar cuando un administrador del espacio de trabajo conecte GitHub.",
+        "open_github_settings": "Abrir ajustes de GitHub",
+        "empty": "Aún no hay reglas. Empieza con una sugerencia o crea la tuya.",
+        "enabled": "Activar regla",
+        "move_up": "Subir",
+        "move_down": "Bajar",
+        "delete": "Eliminar regla",
+        "target_placeholder": "Elige un estado",
+        "sentence": {
+          "when": "Cuando",
+          "condition": "y el elemento de trabajo está en",
+          "move_to": "moverlo a"
+        },
+        "condition": {
+          "any": "cualquier estado",
+          "states": "estados específicos",
+          "groups": "grupos de estado",
+          "pick_states": "Elige estados",
+          "pick_groups": "Elige grupos de estado"
+        },
+        "triggers": {
+          "branch_created": "se crea una rama",
+          "commit_pushed": "se envía un commit",
+          "pull_request_opened": "se abre un pull request",
+          "pull_request_draft": "se abre un pull request como borrador o se convierte en borrador",
+          "pull_request_ready_for_review": "un pull request está listo para revisión",
+          "pull_request_merged": "se fusiona un pull request",
+          "pull_request_closed": "se cierra un pull request sin fusionar",
+          "pull_request_reopened": "se reabre un pull request"
+        },
+        "suggestions": {
+          "title": "Sugerencias:",
+          "opened": "Pull request abierto → {state}",
+          "merged": "Pull request fusionado → {state}"
+        },
+        "toasts": {
+          "error": "No se pudo guardar la automatización de GitHub. Inténtalo de nuevo."
+        },
+        "errors": {
+          "target_required": "Elige el estado al que mover el elemento de trabajo."
+        }
       }
     },
     "empty_state": {
