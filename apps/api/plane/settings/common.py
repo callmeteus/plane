@@ -596,7 +596,18 @@ ATTACHMENT_MIME_TYPES = [
 
 # The only MIME types ever served inline (S3Storage.generate_presigned_url pins the
 # type on the response). Everything else, including SVG and HTML, downloads.
-INLINE_SAFE_MIME_TYPES: frozenset[str] = frozenset(["image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp"])
+# ICO is a bitmap format with no scripting, like the others; it is listed so branding favicons are served inline.
+INLINE_SAFE_MIME_TYPES: frozenset[str] = frozenset(
+    [
+        "image/jpeg",
+        "image/jpg",
+        "image/png",
+        "image/gif",
+        "image/webp",
+        "image/x-icon",
+        "image/vnd.microsoft.icon",
+    ]
+)
 
 # Seed directory path
 SEED_DIR = os.path.join(BASE_DIR, "seeds")

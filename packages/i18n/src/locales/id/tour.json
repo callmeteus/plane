@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "Undang anggota tim",
-      "description": "Bekerja di Plane lebih efektif bersama tim Anda. Undang mereka sekarang untuk memanfaatkan Plane secara maksimal."
+      "description": "Bekerja di {brand} lebih efektif bersama tim Anda. Undang mereka sekarang untuk memanfaatkan {brand} secara maksimal."
     },
     "invalid_email": "ID email tidak valid",
     "not_email_address": "Ini tidak terlihat seperti alamat email.",
@@ -215,7 +215,7 @@
     "select_one_or_more": "Pilih satu atau lebih",
     "profile": {
       "title": "Buat profil Anda.",
-      "description": "Begini tampilan Anda di Plane.",
+      "description": "Begini tampilan Anda di {brand}.",
       "change_image": "Ubah gambar",
       "upload_image": "Unggah gambar",
       "choose_image": "Pilih gambar",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "Apa peran Anda?",
-      "description": "Mari atur Plane sesuai cara kerja Anda.",
+      "description": "Mari atur {brand} sesuai cara kerja Anda.",
       "options": {
         "product_manager": "Product manager",
         "engineering_manager": "Engineering manager",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "Apa yang membawa Anda ke Plane?",
+      "title": "Apa yang membawa Anda ke {brand}?",
       "description": "Ceritakan tujuan dan ukuran tim Anda.",
       "options": {
         "roadmaps": "Merencanakan dan melacak roadmap produk",
@@ -302,19 +302,19 @@
       "description": "Jika Anda tidak sengaja mendaftar dengan <0>{email}</0>, Anda dapat beralih ke akun lain dari sini."
     },
     "tour": {
-      "welcome_title": "Selamat datang di Plane, {first_name} {last_name}!",
-      "welcome_description": "Kami senang Anda memutuskan untuk mencoba Plane. Sekarang Anda dapat mengelola proyek dengan mudah. Mulailah dengan membuat proyek.",
+      "welcome_title": "Selamat datang di {brand}, {first_name} {last_name}!",
+      "welcome_description": "Kami senang Anda memutuskan untuk mencoba {brand}. Sekarang Anda dapat mengelola proyek dengan mudah. Mulailah dengan membuat proyek.",
       "take_tour": "Mulai tur produk",
       "skip": "Tidak, terima kasih. Saya akan menjelajah sendiri",
       "create_first_project": "Buat proyek pertama Anda",
       "sidebar": {
         "title": "Mari mulai!",
-        "subtitle": "Manfaatkan Plane sepenuhnya."
+        "subtitle": "Manfaatkan {brand} sepenuhnya."
       },
       "steps": {
         "work_items": {
           "title": "Rencanakan dengan item kerja",
-          "description": "Item kerja adalah blok bangunan dasar Plane. Sebagian besar konsep di Plane terkait dengan item kerja dan propertinya."
+          "description": "Item kerja adalah blok bangunan dasar {brand}. Sebagian besar konsep di {brand} terkait dengan item kerja dan propertinya."
         },
         "cycles": {
           "title": "Maju dengan siklus",

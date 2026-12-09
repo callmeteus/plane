@@ -5,8 +5,11 @@
  */
 
 import React from "react";
+import { observer } from "mobx-react";
 import { useTranslation } from "@plane/i18n";
 import { AccentureLogo, DolbyLogo, SonyLogo, ZerodhaLogo } from "@plane/blocks/icons";
+// hooks
+import { useBranding } from "@/hooks/use-branding";
 
 const BRAND_LOGOS: {
   id: string;
@@ -30,8 +33,13 @@ const BRAND_LOGOS: {
   },
 ];
 
-export function AuthFooter() {
+export const AuthFooter = observer(function AuthFooter() {
   const { t } = useTranslation();
+  const { isCustomName } = useBranding();
+
+  // Plane's customer logos are not this instance's: an instance with its own name hides them
+  if (isCustomName) return null;
+
   return (
     <div className="flex flex-col items-center gap-6">
       <span className="text-body-xs-regular whitespace-nowrap text-tertiary">{t("auth.common.join_teams")}</span>
@@ -44,4 +52,4 @@ export function AuthFooter() {
       </div>
     </div>
   );
-}
+});

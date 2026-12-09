@@ -9,9 +9,11 @@ import { observer } from "mobx-react";
 import Link from "next/link";
 import { useTranslation } from "@plane/i18n";
 import { PlaneLockup } from "@plane/blocks/icons";
+import { BrandLogo } from "@/components/common/brand-logo";
 import { PageHead } from "@/components/core/page-title";
 import { EAuthModes } from "@/helpers/authentication.helper";
 import { useInstance } from "@/hooks/store/use-instance";
+import { useBranding } from "@/hooks/use-branding";
 
 const authContentMap = {
   [EAuthModes.SIGN_IN]: {
@@ -36,6 +38,7 @@ export const AuthHeader = observer(function AuthHeader({ type }: AuthHeaderProps
   const { t } = useTranslation();
   // store
   const { config } = useInstance();
+  const { name: brandName } = useBranding();
   // derived values
   const enableSignUpConfig = config?.enable_signup ?? false;
 
@@ -45,7 +48,9 @@ export const AuthHeader = observer(function AuthHeader({ type }: AuthHeaderProps
       additionalAction={
         enableSignUpConfig && (
           <div className="flex flex-col items-end text-center text-body-xs-medium text-tertiary sm:flex-row sm:items-center sm:gap-2">
-            <span className="text-body-sm-regular text-tertiary">{t(authContentMap[type].text)}</span>
+            <span className="text-body-sm-regular text-tertiary">
+              {t(authContentMap[type].text, { brand: brandName })}
+            </span>
             <Link
               href={authContentMap[type].linkHref}
               className="text-body-sm-semibold text-accent-primary hover:underline"
@@ -64,17 +69,21 @@ type TAuthHeaderBase = {
   additionalAction?: React.ReactNode;
 };
 
-export function AuthHeaderBase(props: TAuthHeaderBase) {
+export const AuthHeaderBase = observer(function AuthHeaderBase(props: TAuthHeaderBase) {
   const { pageTitle, additionalAction } = props;
+  const { name: brandName } = useBranding();
   return (
     <>
-      <PageHead title={pageTitle + " - Plane"} />
+      <PageHead title={`${pageTitle} - ${brandName}`} />
       <div className="sticky top-0 flex w-full flex-shrink-0 items-center justify-between gap-6">
         <Link href="/">
-          <PlaneLockup height={20} width={95} className="text-primary" />
+          <BrandLogo
+            className="h-5 max-w-40"
+            fallback={<PlaneLockup height={20} width={95} className="text-primary" />}
+          />
         </Link>
         {additionalAction}
       </div>
     </>
   );
-}
+});

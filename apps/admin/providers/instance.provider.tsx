@@ -6,6 +6,8 @@
 
 import { observer } from "mobx-react";
 import useSWR from "swr";
+// components
+import { InstanceBrandingHead } from "@/components/instance/branding-head";
 // hooks
 import { useInstance } from "@/hooks/store";
 
@@ -20,5 +22,10 @@ export const InstanceProvider = observer(function InstanceProvider(props: React.
     errorRetryCount: 0,
   });
 
-  return <>{children}</>;
+  return (
+    <>
+      <InstanceBrandingHead />
+      {children}
+    </>
+  );
 });

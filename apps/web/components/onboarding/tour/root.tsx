@@ -18,8 +18,10 @@ import ModulesTour from "@/app/assets/onboarding/modules.webp?url";
 import PagesTour from "@/app/assets/onboarding/pages.webp?url";
 import ViewsTour from "@/app/assets/onboarding/views.webp?url";
 // hooks
+import { BrandLogo } from "@/components/common/brand-logo";
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
 import { useUser } from "@/hooks/store/user";
+import { useBranding } from "@/hooks/use-branding";
 // local imports
 import { TourSidebar } from "./sidebar";
 
@@ -81,6 +83,7 @@ export const TourRoot = observer(function TourRoot(props: TOnboardingTourProps) 
   const { onComplete } = props;
   // plane hooks
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
   // states
   const [step, setStep] = useState<TTourSteps>("welcome");
   // store hooks
@@ -96,16 +99,23 @@ export const TourRoot = observer(function TourRoot(props: TOnboardingTourProps) 
         <div className="w-4/5 overflow-hidden rounded-[10px] bg-surface-1 md:w-1/2 lg:w-2/5">
           <div className="h-full overflow-hidden">
             <div className="grid h-64 place-items-center bg-accent-primary">
-              <PlaneLockup className="h-10 w-auto text-on-color" />
+              <BrandLogo
+                variant="dark"
+                className="h-10 max-w-60"
+                fallback={<PlaneLockup className="h-10 w-auto text-on-color" />}
+              />
             </div>
             <div className="flex flex-col overflow-y-auto p-6">
               <h3 className="font-semibold sm:text-h5-regular">
                 {t("onboarding.tour.welcome_title", {
                   first_name: currentUser?.first_name ?? "",
                   last_name: currentUser?.last_name ?? "",
+                  brand: brandName,
                 })}
               </h3>
-              <p className="mt-3 text-body-xs-regular text-secondary">{t("onboarding.tour.welcome_description")}</p>
+              <p className="mt-3 text-body-xs-regular text-secondary">
+                {t("onboarding.tour.welcome_description", { brand: brandName })}
+              </p>
               <div className="flex h-full items-end">
                 <div className="mt-12 flex items-center gap-6">
                   <Button
@@ -158,7 +168,7 @@ export const TourRoot = observer(function TourRoot(props: TOnboardingTourProps) 
                 {currentStep ? t(currentStep.i18n_title) : undefined}
               </h3>
               <p className="mt-3 text-body-xs-regular text-secondary">
-                {currentStep ? t(currentStep.i18n_description) : undefined}
+                {currentStep ? t(currentStep.i18n_description, { brand: brandName }) : undefined}
               </p>
               <div className="mt-3 flex h-full items-end justify-between gap-4">
                 <div className="flex items-center gap-4">

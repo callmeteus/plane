@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "ワークスペースを作成",
-    "subheading": "Planeを使用するには、ワークスペースを作成するか参加する必要があります。",
+    "subheading": "{brand}を使用するには、ワークスペースを作成するか参加する必要があります。",
     "form": {
       "name": {
         "label": "ワークスペース名を設定",
@@ -416,7 +416,7 @@
     "label": "タスク"
   },
   "workspace_invitation": {
-    "description": "ワークスペースは、プロジェクトの作成、作業項目での共同作業、Plane アカウント内でのさまざまな作業ストリームの整理を行う場所です。",
+    "description": "ワークスペースは、プロジェクトの作成、作業項目での共同作業、{brand} アカウント内でのさまざまな作業ストリームの整理を行う場所です。",
     "not_found_title": "招待が見つかりません",
     "invited_title": "{workspace} に招待されています",
     "already_member_title": "すでに {workspace} のメンバーです",

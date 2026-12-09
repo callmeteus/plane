@@ -17,6 +17,7 @@ import { EOnboardingSteps } from "@plane/types";
 import { cn } from "@plane/utils";
 // hooks
 import { useUserProfile } from "@/hooks/store/user";
+import { useBranding } from "@/hooks/use-branding";
 // local imports
 import { CommonOnboardingHeader } from "../common";
 import type { TProfileSetupFormValues } from "../profile/root";
@@ -40,6 +41,7 @@ const USE_CASE_LABEL_KEYS: Record<string, string> = {
 
 export const UseCaseSetupStep = observer(function UseCaseSetupStep({ handleStepChange }: Props) {
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
   // store hooks
   const { data: profile, updateUserProfile } = useUserProfile();
   // form info
@@ -94,7 +96,10 @@ export const UseCaseSetupStep = observer(function UseCaseSetupStep({ handleStepC
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title={t("onboarding.usecase.title")} description={t("onboarding.usecase.description")} />
+      <CommonOnboardingHeader
+        title={t("onboarding.usecase.title", { brand: brandName })}
+        description={t("onboarding.usecase.description")}
+      />
 
       {/* Use Case Selection */}
       <fieldset className="flex min-w-0 flex-col gap-3">

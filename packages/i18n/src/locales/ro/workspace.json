@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Creează spațiul tău de lucru",
-    "subheading": "Pentru a începe să folosești Plane, trebuie să creezi sau să te alături unui spațiu de lucru.",
+    "subheading": "Pentru a începe să folosești {brand}, trebuie să creezi sau să te alături unui spațiu de lucru.",
     "form": {
       "name": {
         "label": "Denumește-ți spațiul de lucru",
@@ -416,7 +416,7 @@
     "label": "Sarcini"
   },
   "workspace_invitation": {
-    "description": "Spațiul de lucru este locul în care se pot crea proiecte, colabora la activități și organiza diferite fluxuri de lucru în contul Plane.",
+    "description": "Spațiul de lucru este locul în care se pot crea proiecte, colabora la activități și organiza diferite fluxuri de lucru în contul {brand}.",
     "not_found_title": "INVITAȚIE NEGĂSITĂ",
     "invited_title": "Ați fost invitat în spațiul de lucru {workspace}",
     "already_member_title": "Sunteți deja membru al spațiului de lucru {workspace}",

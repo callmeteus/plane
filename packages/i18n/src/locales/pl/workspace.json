@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Utwórz przestrzeń roboczą",
-    "subheading": "Aby korzystać z Plane, musisz utworzyć lub dołączyć do przestrzeni roboczej.",
+    "subheading": "Aby korzystać z {brand}, musisz utworzyć lub dołączyć do przestrzeni roboczej.",
     "form": {
       "name": {
         "label": "Nazwij swoją przestrzeń roboczą",
@@ -416,7 +416,7 @@
     "label": "Zadania"
   },
   "workspace_invitation": {
-    "description": "Przestrzeń robocza to miejsce, w którym można tworzyć projekty, współpracować nad elementami pracy i organizować różne strumienie pracy na koncie Plane.",
+    "description": "Przestrzeń robocza to miejsce, w którym można tworzyć projekty, współpracować nad elementami pracy i organizować różne strumienie pracy na koncie {brand}.",
     "not_found_title": "ZAPROSZENIE NIE ZOSTAŁO ZNALEZIONE",
     "invited_title": "Zaproszenie do przestrzeni roboczej {workspace}",
     "already_member_title": "Członkostwo w przestrzeni roboczej {workspace} już istnieje",

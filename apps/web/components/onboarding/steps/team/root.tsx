@@ -30,6 +30,7 @@ import { EOnboardingSteps } from "@plane/types";
 import { cn } from "@plane/utils";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
+import { useBranding } from "@/hooks/use-branding";
 // services
 import { WorkspaceService } from "@/services/workspace.service";
 // components
@@ -225,6 +226,7 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
   const { handleStepChange } = props;
 
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
   const [isInvitationDisabled, setIsInvitationDisabled] = useState(true);
 
   const { workspaces } = useWorkspace();
@@ -309,7 +311,7 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
     >
       <CommonOnboardingHeader
         title={t("onboarding.invite_members.title")}
-        description={t("onboarding.invite_members.description")}
+        description={t("onboarding.invite_members.description", { brand: brandName })}
       />
       <div className="flex w-full flex-col gap-6">
         <div className="flex flex-col gap-3">

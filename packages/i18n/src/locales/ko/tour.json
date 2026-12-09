@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "팀원 초대하기",
-      "description": "Plane은 팀과 함께할 때 가장 효과적입니다. 지금 초대해서 Plane의 잠재력을 최대한 활용해 보세요."
+      "description": "{brand}은 팀과 함께할 때 가장 효과적입니다. 지금 초대해서 {brand}의 잠재력을 최대한 활용해 보세요."
     },
     "invalid_email": "잘못된 이메일 ID입니다",
     "not_email_address": "이메일 주소처럼 보이지 않습니다.",
@@ -215,7 +215,7 @@
     "select_one_or_more": "하나 이상 선택하세요",
     "profile": {
       "title": "프로필을 만들어 보세요.",
-      "description": "Plane에서 이렇게 표시돼요.",
+      "description": "{brand}에서 이렇게 표시돼요.",
       "change_image": "이미지 변경",
       "upload_image": "이미지 업로드",
       "choose_image": "이미지 선택",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "담당하고 계신 역할은 무엇인가요?",
-      "description": "업무 방식에 맞게 Plane을 설정해 볼까요?",
+      "description": "업무 방식에 맞게 {brand}을 설정해 볼까요?",
       "options": {
         "product_manager": "프로덕트 매니저",
         "engineering_manager": "엔지니어링 매니저",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "Plane을 사용하게 된 이유는 무엇인가요?",
+      "title": "{brand}을 사용하게 된 이유는 무엇인가요?",
       "description": "목표와 팀 규모를 알려 주세요.",
       "options": {
         "roadmaps": "프로덕트 로드맵 계획 및 추적",
@@ -302,19 +302,19 @@
       "description": "실수로 <0>{email}</0> 계정에 가입했다면 여기에서 다른 계정으로 전환할 수 있습니다."
     },
     "tour": {
-      "welcome_title": "Plane에 오신 것을 환영합니다, {first_name} {last_name}님",
-      "welcome_description": "Plane을 선택해 주셔서 감사합니다. 이제 쉽게 프로젝트를 관리할 수 있어요. 프로젝트를 만들어 시작해 보세요.",
+      "welcome_title": "{brand}에 오신 것을 환영합니다, {first_name} {last_name}님",
+      "welcome_description": "{brand}을 선택해 주셔서 감사합니다. 이제 쉽게 프로젝트를 관리할 수 있어요. 프로젝트를 만들어 시작해 보세요.",
       "take_tour": "제품 투어 시작하기",
       "skip": "괜찮아요. 직접 둘러볼게요",
       "create_first_project": "첫 프로젝트 만들기",
       "sidebar": {
         "title": "시작해 볼까요!",
-        "subtitle": "Plane을 최대한 활용해 보세요."
+        "subtitle": "{brand}을 최대한 활용해 보세요."
       },
       "steps": {
         "work_items": {
           "title": "작업 항목으로 계획 세우기",
-          "description": "작업 항목은 Plane의 기본 구성 요소예요. Plane의 대부분의 개념은 작업 항목과 그 속성에 연결되어 있어요."
+          "description": "작업 항목은 {brand}의 기본 구성 요소예요. {brand}의 대부분의 개념은 작업 항목과 그 속성에 연결되어 있어요."
         },
         "cycles": {
           "title": "사이클로 진행하기",

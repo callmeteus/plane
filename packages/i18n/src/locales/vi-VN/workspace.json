@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Tạo không gian làm việc của bạn",
-    "subheading": "Để bắt đầu với Plane, bạn cần tạo hoặc tham gia một không gian làm việc.",
+    "subheading": "Để bắt đầu với {brand}, bạn cần tạo hoặc tham gia một không gian làm việc.",
     "form": {
       "name": {
         "label": "Đặt tên cho không gian làm việc của bạn",
@@ -416,7 +416,7 @@
     "label": "Nhiệm vụ"
   },
   "workspace_invitation": {
-    "description": "Không gian làm việc của bạn là nơi bạn tạo dự án, cộng tác trên các mục công việc và sắp xếp nhiều luồng công việc khác nhau trong tài khoản Plane.",
+    "description": "Không gian làm việc của bạn là nơi bạn tạo dự án, cộng tác trên các mục công việc và sắp xếp nhiều luồng công việc khác nhau trong tài khoản {brand}.",
     "not_found_title": "KHÔNG TÌM THẤY LỜI MỜI",
     "invited_title": "Bạn đã được mời tham gia {workspace}",
     "already_member_title": "Bạn đã là thành viên của {workspace}",

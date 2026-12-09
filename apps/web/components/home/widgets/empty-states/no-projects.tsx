@@ -21,6 +21,7 @@ import { useProject } from "@/hooks/store/use-project";
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
 import { useCanPerformWorkspaceAction } from "@/hooks/store/use-workspace-permission";
+import { useBranding } from "@/hooks/use-branding";
 // plane web constants
 
 export const NoProjectsEmptyState = observer(function NoProjectsEmptyState() {
@@ -40,6 +41,7 @@ export const NoProjectsEmptyState = observer(function NoProjectsEmptyState() {
     visited_profile: false,
   });
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
   // derived values
   const canCreateProject = useCanPerformWorkspaceAction("create_projects");
   const isWorkspaceAdmin = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.WORKSPACE);
@@ -158,8 +160,8 @@ export const NoProjectsEmptyState = observer(function NoProjectsEmptyState() {
               >
                 <span className="my-auto text-h3-regular">{item.icon}</span>
               </div>
-              <h3 className="mb-2 text-body-xs-medium text-primary">{t(item.title)}</h3>
-              <p className="mb-2 text-caption-md-regular text-tertiary">{t(item.description)}</p>
+              <h3 className="mb-2 text-body-xs-medium text-primary">{t(item.title, { brand: brandName })}</h3>
+              <p className="mb-2 text-caption-md-regular text-tertiary">{t(item.description, { brand: brandName })}</p>
               {isStateComplete ? (
                 <div className="flex w-fit items-center gap-2 rounded-full bg-[#17a34a] p-1">
                   <TickOutline className="size-3 text-accent-primary text-on-color" />

@@ -23,6 +23,7 @@ import { validateWorkspaceName, validateSlug } from "@plane/utils";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUserProfile, useUserSettings } from "@/hooks/store/user";
+import { useBranding } from "@/hooks/use-branding";
 // services
 import { WorkspaceService } from "@/services/workspace.service";
 
@@ -43,6 +44,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
   const [invalidSlug, setInvalidSlug] = useState(false);
   // plane hooks
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
   // store hooks
   const { updateUserProfile } = useUserProfile();
   const { fetchCurrentUserSettings } = useUserSettings();
@@ -128,7 +130,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
       )}
       <div className="mx-auto space-y-1 py-4 text-center">
         <h3 className="text-h3-bold text-primary">{t("workspace_creation.heading")}</h3>
-        <p className="font-medium text-placeholder">{t("workspace_creation.subheading")}</p>
+        <p className="font-medium text-placeholder">{t("workspace_creation.subheading", { brand: brandName })}</p>
       </div>
       <form className="mx-auto mt-2 w-full space-y-4" onSubmit={handleSubmit(handleCreateWorkspace)}>
         <div className="space-y-1">

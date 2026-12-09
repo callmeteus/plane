@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "建立您的工作區",
-    "subheading": "若要開始使用 Plane，您需要建立或加入工作區。",
+    "subheading": "若要開始使用 {brand}，您需要建立或加入工作區。",
     "form": {
       "name": {
         "label": "為您的工作區命名",
@@ -416,7 +416,7 @@
     "label": "任務"
   },
   "workspace_invitation": {
-    "description": "工作區是您建立專案、與他人協作處理工作事項，並在 Plane 帳戶中整理各種工作流程的地方。",
+    "description": "工作區是您建立專案、與他人協作處理工作事項，並在 {brand} 帳戶中整理各種工作流程的地方。",
     "not_found_title": "找不到邀請",
     "invited_title": "您已受邀加入 {workspace}",
     "already_member_title": "您已是 {workspace} 的成員",

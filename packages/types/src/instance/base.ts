@@ -44,6 +44,24 @@ export interface IInstance {
   workspaces_exist: boolean;
 }
 
+/** Image slots of the instance branding (God Mode → Branding). */
+export type TInstanceBrandingSlot = "favicon" | "logo_light" | "logo_dark" | "app_icon";
+
+/** Product name, tagline and images set in God Mode → Branding; an image URL is null when the slot is unset. */
+export interface IInstanceBranding {
+  /** Product name shown in titles and copy; "Plane" by default. */
+  name: string;
+  /** Optional tagline appended to the default document title ("<name> | <tagline>"). */
+  tagline: string;
+  favicon_url: string | null;
+  /** Logo for light backgrounds. */
+  logo_light_url: string | null;
+  /** Logo for dark backgrounds. */
+  logo_dark_url: string | null;
+  /** Square PNG used as apple-touch-icon / home-screen icon. */
+  app_icon_url: string | null;
+}
+
 export interface IInstanceConfig {
   enable_signup: boolean;
   is_workspace_creation_disabled: boolean;
@@ -77,6 +95,8 @@ export interface IInstanceConfig {
   admin_base_url: string | undefined;
   is_self_managed: boolean;
   instance_changelog_url?: string;
+  /** Product name, tagline and images; missing on API versions without branding. */
+  branding?: IInstanceBranding;
 }
 
 export interface IInstanceAdmin {
@@ -93,8 +113,11 @@ export interface IInstanceAdmin {
 
 export type TInstanceGeneralConfigurationKeys = "SHOW_PLANE_GITHUB_LINKS";
 
+export type TInstanceBrandingConfigurationKeys = "BRAND_NAME" | "BRAND_TAGLINE";
+
 export type TInstanceConfigurationKeys =
   | TInstanceGeneralConfigurationKeys
+  | TInstanceBrandingConfigurationKeys
   | TInstanceAIConfigurationKeys
   | TInstanceEmailConfigurationKeys
   | TInstanceImageConfigurationKeys

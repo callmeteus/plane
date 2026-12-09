@@ -20,6 +20,8 @@ from plane.license.api.views import (
     InstanceWorkSpaceEndpoint,
     GitHubAppEndpoint,
     GitHubAppManifestEndpoint,
+    InstanceBrandingAssetEndpoint,
+    InstanceBrandingAssetUploadedEndpoint,
 )
 
 urlpatterns = [
@@ -78,5 +80,15 @@ urlpatterns = [
         "github-app/manifest/",
         GitHubAppManifestEndpoint.as_view(),
         name="instance-github-app-manifest",
+    ),
+    path(
+        "branding/<str:slot>/",
+        InstanceBrandingAssetEndpoint.as_view(),
+        name="instance-branding-asset",
+    ),
+    path(
+        "branding/<str:slot>/<uuid:asset_id>/",
+        InstanceBrandingAssetUploadedEndpoint.as_view(),
+        name="instance-branding-asset-uploaded",
     ),
 ]

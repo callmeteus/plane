@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Maak je werkruimte aan",
-    "subheading": "Om Plane te gebruiken moet je een werkruimte aanmaken of aan een werkruimte deelnemen.",
+    "subheading": "Om {brand} te gebruiken moet je een werkruimte aanmaken of aan een werkruimte deelnemen.",
     "form": {
       "name": {
         "label": "Geef je werkruimte een naam",
@@ -416,7 +416,7 @@
     "label": "Taken"
   },
   "workspace_invitation": {
-    "description": "Je werkruimte is de plek waar je projecten maakt, samenwerkt aan werkitems en verschillende werkstromen organiseert in je Plane-account.",
+    "description": "Je werkruimte is de plek waar je projecten maakt, samenwerkt aan werkitems en verschillende werkstromen organiseert in je {brand}-account.",
     "not_found_title": "UITNODIGING NIET GEVONDEN",
     "invited_title": "Je bent uitgenodigd voor {workspace}",
     "already_member_title": "Je bent al lid van {workspace}",

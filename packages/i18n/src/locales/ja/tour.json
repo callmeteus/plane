@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "チームメンバーを招待",
-      "description": "Planeはチームと一緒に使うとより効果的です。今すぐ招待して、Planeの可能性を最大限に活用しましょう。"
+      "description": "{brand}はチームと一緒に使うとより効果的です。今すぐ招待して、{brand}の可能性を最大限に活用しましょう。"
     },
     "invalid_email": "無効なメールアドレスです",
     "not_email_address": "メールアドレスではないようです。",
@@ -215,7 +215,7 @@
     "select_one_or_more": "1つ以上選択してください",
     "profile": {
       "title": "プロフィールを作成してください。",
-      "description": "Planeでのあなたの表示は次のようになります。",
+      "description": "{brand}でのあなたの表示は次のようになります。",
       "change_image": "画像を変更",
       "upload_image": "画像をアップロード",
       "choose_image": "画像を選択",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "あなたの役割は何ですか？",
-      "description": "業務のスタイルに合わせてPlaneを設定しましょう。",
+      "description": "業務のスタイルに合わせて{brand}を設定しましょう。",
       "options": {
         "product_manager": "プロダクトマネージャー",
         "engineering_manager": "エンジニアリングマネージャー",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "Planeを使おうと思ったきっかけは何ですか？",
+      "title": "{brand}を使おうと思ったきっかけは何ですか？",
       "description": "目標とチームの規模を教えてください。",
       "options": {
         "roadmaps": "プロダクトロードマップを計画・追跡する",
@@ -302,19 +302,19 @@
       "description": "誤って <0>{email}</0> で登録した場合は、ここから別のアカウントに切り替えられます。"
     },
     "tour": {
-      "welcome_title": "Planeへようこそ、{first_name} {last_name}さん",
-      "welcome_description": "Planeをお試しいただきありがとうございます。これで簡単にプロジェクトを管理できます。まずはプロジェクトを作成しましょう。",
+      "welcome_title": "{brand}へようこそ、{first_name} {last_name}さん",
+      "welcome_description": "{brand}をお試しいただきありがとうございます。これで簡単にプロジェクトを管理できます。まずはプロジェクトを作成しましょう。",
       "take_tour": "製品ツアーを開始",
       "skip": "いいえ、自分で確認します",
       "create_first_project": "最初のプロジェクトを作成",
       "sidebar": {
         "title": "始めましょう！",
-        "subtitle": "Planeをさらに活用しましょう。"
+        "subtitle": "{brand}をさらに活用しましょう。"
       },
       "steps": {
         "work_items": {
           "title": "作業項目で計画を立てる",
-          "description": "作業項目はPlaneの基本的な構成要素です。Planeの概念の多くは、作業項目とそのプロパティに関連しています。"
+          "description": "作業項目は{brand}の基本的な構成要素です。{brand}の概念の多くは、作業項目とそのプロパティに関連しています。"
         },
         "cycles": {
           "title": "サイクルで前進する",

@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "Invitați membrii echipei",
-      "description": "Lucrul în Plane este mai eficient cu echipa. Invitați-i acum ca să profitați la maximum de Plane."
+      "description": "Lucrul în {brand} este mai eficient cu echipa. Invitați-i acum ca să profitați la maximum de {brand}."
     },
     "invalid_email": "ID de e-mail nevalid",
     "not_email_address": "Acesta nu pare o adresă de e-mail.",
@@ -215,7 +215,7 @@
     "select_one_or_more": "Selectați una sau mai multe",
     "profile": {
       "title": "Creați profilul.",
-      "description": "Așa veți apărea în Plane.",
+      "description": "Așa veți apărea în {brand}.",
       "change_image": "Schimbați imaginea",
       "upload_image": "Încărcați imaginea",
       "choose_image": "Alegeți imaginea",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "Care este rolul?",
-      "description": "Să configurăm Plane după modul în care lucrați.",
+      "description": "Să configurăm {brand} după modul în care lucrați.",
       "options": {
         "product_manager": "Product manager",
         "engineering_manager": "Engineering manager",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "Ce vă aduce în Plane?",
+      "title": "Ce vă aduce în {brand}?",
       "description": "Spuneți-ne despre obiectivele dumneavoastră și mărimea echipei.",
       "options": {
         "roadmaps": "Planificați și urmăriți roadmap-urile de produs",
@@ -302,19 +302,19 @@
       "description": "Dacă v-ați înregistrat din greșeală cu <0>{email}</0>, puteți schimba contul de aici."
     },
     "tour": {
-      "welcome_title": "Bun venit în Plane, {first_name} {last_name}!",
-      "welcome_description": "Ne bucurăm că ați decis să încercați Plane. Acum puteți gestiona cu ușurință proiectele. Începeți prin a crea un proiect.",
+      "welcome_title": "Bun venit în {brand}, {first_name} {last_name}!",
+      "welcome_description": "Ne bucurăm că ați decis să încercați {brand}. Acum puteți gestiona cu ușurință proiectele. Începeți prin a crea un proiect.",
       "take_tour": "Porniți turul produsului",
       "skip": "Nu, mulțumesc. Voi explora singur",
       "create_first_project": "Creați primul proiect",
       "sidebar": {
         "title": "Să începem!",
-        "subtitle": "Profitați la maximum de Plane."
+        "subtitle": "Profitați la maximum de {brand}."
       },
       "steps": {
         "work_items": {
           "title": "Planificați cu elemente de lucru",
-          "description": "Elementul de lucru este blocul de bază al Plane. Majoritatea conceptelor din Plane sunt asociate cu elementele de lucru și proprietățile lor."
+          "description": "Elementul de lucru este blocul de bază al {brand}. Majoritatea conceptelor din {brand} sunt asociate cu elementele de lucru și proprietățile lor."
         },
         "cycles": {
           "title": "Avansați cu ciclurile",

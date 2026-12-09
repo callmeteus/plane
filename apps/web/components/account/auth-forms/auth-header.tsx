@@ -14,6 +14,8 @@ import { getFileURL } from "@plane/utils";
 import { LogoSpinner } from "@/components/common/logo-spinner";
 // helpers
 import { EAuthModes, EAuthSteps } from "@/helpers/authentication.helper";
+// hooks
+import { useBranding } from "@/hooks/use-branding";
 // services
 import { WorkspaceService } from "@/services/workspace.service";
 
@@ -63,6 +65,7 @@ export const AuthHeader = observer(function AuthHeader(props: TAuthHeader) {
   const { workspaceSlug, invitationId, invitationEmail, authMode, currentAuthStep } = props;
   // plane imports
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
 
   const { data: invitation, isLoading } = useSWR(
     workspaceSlug && invitationId ? `WORKSPACE_INVITATION_${workspaceSlug}_${invitationId}` : null,
@@ -94,8 +97,8 @@ export const AuthHeader = observer(function AuthHeader(props: TAuthHeader) {
     }
 
     return {
-      header: t(Titles[mode][step].header),
-      subHeader: t(Titles[mode][step].subHeader),
+      header: t(Titles[mode][step].header, { brand: brandName }),
+      subHeader: t(Titles[mode][step].subHeader, { brand: brandName }),
     };
   };
 

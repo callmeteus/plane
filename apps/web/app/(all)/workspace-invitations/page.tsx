@@ -23,6 +23,7 @@ import { EPageTypes } from "@/helpers/authentication.helper";
 import { useInstance } from "@/hooks/store/use-instance";
 import { useUser } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";
+import { useBranding } from "@/hooks/use-branding";
 // wrappers
 import { AuthenticationWrapper } from "@/lib/wrappers/authentication-wrapper";
 import { WorkspaceService } from "@/services/workspace.service";
@@ -44,6 +45,7 @@ function WorkspaceInvitationPage() {
   const { config } = useInstance();
   // plane hooks
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
 
   const { data: invitationDetail, error } = useSWR(
     invitation_id && slug && WORKSPACE_INVITATION(invitation_id.toString()),
@@ -100,7 +102,7 @@ function WorkspaceInvitationPage() {
               align="center"
               assetKey="inbox"
               title={t("workspace_invitation.invited_title", { workspace: invitationDetail.workspace.name })}
-              description={t("workspace_invitation.description")}
+              description={t("workspace_invitation.description", { brand: brandName })}
               actions={[
                 { label: t("workspace_invitation.accept"), variant: "primary", onClick: handleAccept },
                 { label: t("workspace_invitation.ignore"), variant: "secondary", onClick: handleReject },
@@ -113,7 +115,7 @@ function WorkspaceInvitationPage() {
               align="center"
               assetKey="project"
               title={t("workspace_invitation.already_member_title", { workspace: invitationDetail.workspace.name })}
-              description={t("workspace_invitation.description")}
+              description={t("workspace_invitation.description", { brand: brandName })}
               customButton={
                 <Button
                   variant="primary"
@@ -130,7 +132,7 @@ function WorkspaceInvitationPage() {
               align="center"
               assetKey="invalid-link"
               title={t("workspace_invitation.inactive_title")}
-              description={t("workspace_invitation.description")}
+              description={t("workspace_invitation.description", { brand: brandName })}
               customButton={
                 <div className="flex flex-col items-center gap-4">
                   <Button

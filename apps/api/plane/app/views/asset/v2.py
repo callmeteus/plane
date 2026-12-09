@@ -361,8 +361,8 @@ class WorkspaceFileAssetEndpoint(BaseAPIView):
         entity_type = request.data.get("entity_type")
         entity_identifier = request.data.get("entity_identifier", False)
 
-        # Check if the entity type is allowed
-        if entity_type not in FileAsset.EntityTypeContext.values:
+        # Check if the entity type is allowed (instance branding images are uploaded from God Mode only)
+        if entity_type not in FileAsset.EntityTypeContext.values or entity_type in FileAsset.INSTANCE_ENTITY_TYPES:
             return Response(
                 {"error": "Invalid entity type.", "status": False},
                 status=status.HTTP_400_BAD_REQUEST,
@@ -544,6 +544,7 @@ class StaticFileAssetEndpoint(BaseAPIView):
             FileAsset.EntityTypeContext.USER_COVER,
             FileAsset.EntityTypeContext.WORKSPACE_LOGO,
             FileAsset.EntityTypeContext.PROJECT_COVER,
+            *FileAsset.INSTANCE_ENTITY_TYPES,
         ]:
             return Response(
                 {"error": "Invalid entity type.", "status": False},
@@ -621,8 +622,8 @@ class ProjectAssetEndpoint(BaseAPIView):
         entity_type = request.data.get("entity_type", "")
         entity_identifier = request.data.get("entity_identifier")
 
-        # Check if the entity type is allowed
-        if entity_type not in FileAsset.EntityTypeContext.values:
+        # Check if the entity type is allowed (instance branding images are uploaded from God Mode only)
+        if entity_type not in FileAsset.EntityTypeContext.values or entity_type in FileAsset.INSTANCE_ENTITY_TYPES:
             return Response(
                 {"error": "Invalid entity type.", "status": False},
                 status=status.HTTP_400_BAD_REQUEST,
@@ -879,7 +880,11 @@ class DuplicateAssetEndpoint(BaseAPIView):
         entity_id = request.data.get("entity_id", None)
         entity_type = request.data.get("entity_type", None)
 
-        if not entity_type or entity_type not in FileAsset.EntityTypeContext.values:
+        if (
+            not entity_type
+            or entity_type not in FileAsset.EntityTypeContext.values
+            or entity_type in FileAsset.INSTANCE_ENTITY_TYPES
+        ):
             return Response(
                 {"error": "Invalid entity type or entity id"},
                 status=status.HTTP_400_BAD_REQUEST,

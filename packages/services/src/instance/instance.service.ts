@@ -9,16 +9,21 @@ import { API_BASE_URL } from "@plane/constants";
 import type {
   IFormattedInstanceConfiguration,
   IInstance,
+  IInstanceBranding,
   IInstanceAdmin,
   IInstanceConfiguration,
   IInstanceInfo,
   TInstanceGithubApp,
   TInstanceGithubAppManifestRequest,
+  TInstanceBrandingSlot,
   TInstanceGithubAppManifestResponse,
+  TFileSignedURLResponse,
   TPage,
 } from "@plane/types";
 // api service
 import { APIService } from "../api.service";
+import { FileUploadService } from "../file/file-upload.service";
+import { generateFileUploadPayload, getFileMetaDataForUpload } from "../file/helper";
 
 /**
  * Service class for managing instance-related operations
@@ -193,6 +198,52 @@ export class InstanceService extends APIService {
    */
   async disconnectGithubApp(): Promise<void> {
     return this.delete("/api/instances/github-app/")
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Uploads a branding image and makes it the slot's image: requests a presigned upload, sends the file straight
+   * to the storage and confirms it.
+   * @param {TInstanceBrandingSlot} slot - Image slot (favicon, logo_light, logo_dark, app_icon)
+   * @param {File} file - The image
+   * @returns {Promise<IInstanceBranding>} Promise resolving to the updated branding
+   * @throws {Error} If a request fails (the API explains invalid types and sizes in `error`)
+   */
+  async uploadBrandingImage(slot: TInstanceBrandingSlot, file: File): Promise<IInstanceBranding> {
+    // The type comes from the file's content; SVG is not detected that way, so fall back to the browser's guess
+    // and let the API explain why SVG is refused.
+    const { type } = await getFileMetaDataForUpload(file);
+    const signedURLResponse: TFileSignedURLResponse = await this.post(`/api/instances/branding/${slot}/`, {
+      name: file.name,
+      size: file.size,
+      type: type || file.type,
+    })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+    await new FileUploadService().uploadFile(
+      signedURLResponse.upload_data.url,
+      generateFileUploadPayload(signedURLResponse, file)
+    );
+    return this.patch(`/api/instances/branding/${slot}/${signedURLResponse.asset_id}/`, {})
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Removes a branding image; the apps fall back to the Plane default
+   * @param {TInstanceBrandingSlot} slot - Image slot
+   * @returns {Promise<IInstanceBranding>} Promise resolving to the updated branding
+   * @throws {Error} If the API request fails
+   */
+  async removeBrandingImage(slot: TInstanceBrandingSlot): Promise<IInstanceBranding> {
+    return this.delete(`/api/instances/branding/${slot}/`)
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;

@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "Zaproś członków zespołu",
-      "description": "Praca w Plane jest najskuteczniejsza z zespołem. Zaproś współpracowników teraz, aby w pełni wykorzystać możliwości Plane."
+      "description": "Praca w {brand} jest najskuteczniejsza z zespołem. Zaproś współpracowników teraz, aby w pełni wykorzystać możliwości {brand}."
     },
     "invalid_email": "Nieprawidłowy identyfikator e-mail",
     "not_email_address": "To nie wygląda na adres e-mail.",
@@ -215,7 +215,7 @@
     "select_one_or_more": "Wybierz jedną lub więcej opcji",
     "profile": {
       "title": "Utwórz profil.",
-      "description": "Tak będzie widoczny profil w Plane.",
+      "description": "Tak będzie widoczny profil w {brand}.",
       "change_image": "Zmień zdjęcie",
       "upload_image": "Prześlij zdjęcie",
       "choose_image": "Wybierz zdjęcie",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "Jaka jest rola zawodowa?",
-      "description": "Skonfigurujmy Plane pod kątem sposobu pracy.",
+      "description": "Skonfigurujmy {brand} pod kątem sposobu pracy.",
       "options": {
         "product_manager": "Product manager",
         "engineering_manager": "Engineering manager",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "Co przywiodło do Plane?",
+      "title": "Co przywiodło do {brand}?",
       "description": "Opisz cele i wielkość zespołu.",
       "options": {
         "roadmaps": "Planowanie i śledzenie map drogowych produktu",
@@ -302,19 +302,19 @@
       "description": "Jeśli przez pomyłkę zarejestrowano konto na adres <0>{email}</0>, można zmienić konto tutaj."
     },
     "tour": {
-      "welcome_title": "Witamy w Plane, {first_name} {last_name}!",
-      "welcome_description": "Cieszymy się, że zdecydowano się wypróbować Plane. Teraz można łatwo zarządzać projektami. Zacznij od utworzenia projektu.",
+      "welcome_title": "Witamy w {brand}, {first_name} {last_name}!",
+      "welcome_description": "Cieszymy się, że zdecydowano się wypróbować {brand}. Teraz można łatwo zarządzać projektami. Zacznij od utworzenia projektu.",
       "take_tour": "Przejdź wycieczkę po produkcie",
       "skip": "Nie, dziękuję. Sprawdzę sam",
       "create_first_project": "Utwórz pierwszy projekt",
       "sidebar": {
         "title": "Zaczynajmy!",
-        "subtitle": "Wykorzystaj Plane w pełni."
+        "subtitle": "Wykorzystaj {brand} w pełni."
       },
       "steps": {
         "work_items": {
           "title": "Planuj z elementami pracy",
-          "description": "Element pracy jest podstawowym elementem Plane. Większość pojęć w Plane wiąże się z elementami pracy i ich właściwościami."
+          "description": "Element pracy jest podstawowym elementem {brand}. Większość pojęć w {brand} wiąże się z elementami pracy i ich właściwościami."
         },
         "cycles": {
           "title": "Działaj z cyklami",

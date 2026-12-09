@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Çalışma Alanınızı Oluşturun",
-    "subheading": "Plane'i kullanmaya başlamak için bir çalışma alanı oluşturmalı veya katılmalısınız.",
+    "subheading": "{brand}'i kullanmaya başlamak için bir çalışma alanı oluşturmalı veya katılmalısınız.",
     "form": {
       "name": {
         "label": "Çalışma Alanınıza Ad Verin",
@@ -416,7 +416,7 @@
     "label": "Görevler"
   },
   "workspace_invitation": {
-    "description": "Çalışma Alanınız; proje oluşturduğunuz, iş öğeleri üzerinde birlikte çalıştığınız ve Plane hesabınızda farklı iş akışlarını düzenlediğiniz yerdir.",
+    "description": "Çalışma Alanınız; proje oluşturduğunuz, iş öğeleri üzerinde birlikte çalıştığınız ve {brand} hesabınızda farklı iş akışlarını düzenlediğiniz yerdir.",
     "not_found_title": "DAVETİYE BULUNAMADI",
     "invited_title": "{workspace} çalışma alanına davet edildiniz",
     "already_member_title": "Zaten {workspace} çalışma alanının üyesisiniz",

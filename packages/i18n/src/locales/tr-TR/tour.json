@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "Ekip arkadaşlarınızı davet edin",
-      "description": "Plane'de çalışmak ekibinizle daha verimlidir. Plane'in tüm potansiyelinden yararlanmak için hemen davet edin."
+      "description": "{brand}'de çalışmak ekibinizle daha verimlidir. {brand}'in tüm potansiyelinden yararlanmak için hemen davet edin."
     },
     "invalid_email": "Geçersiz e-posta kimliği",
     "not_email_address": "Bu bir e-posta adresine benzemiyor.",
@@ -215,7 +215,7 @@
     "select_one_or_more": "Bir veya daha fazlasını seçin",
     "profile": {
       "title": "Profilinizi oluşturun.",
-      "description": "Plane'de böyle görüneceksiniz.",
+      "description": "{brand}'de böyle görüneceksiniz.",
       "change_image": "Resmi değiştir",
       "upload_image": "Resim yükle",
       "choose_image": "Resim seçin",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "Rolünüz nedir?",
-      "description": "Plane'i çalışma biçiminize göre ayarlayalım.",
+      "description": "{brand}'i çalışma biçiminize göre ayarlayalım.",
       "options": {
         "product_manager": "Ürün yöneticisi",
         "engineering_manager": "Mühendislik yöneticisi",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "Sizi Plane'e getiren nedir?",
+      "title": "Sizi {brand}'e getiren nedir?",
       "description": "Hedeflerinizi ve ekibinizin büyüklüğünü bize anlatın.",
       "options": {
         "roadmaps": "Ürün yol haritalarını planlayın ve takip edin",
@@ -302,19 +302,19 @@
       "description": "Yanlışlıkla <0>{email}</0> ile kaydolduysanız buradan başka bir hesaba geçebilirsiniz."
     },
     "tour": {
-      "welcome_title": "Plane'e hoş geldiniz, {first_name} {last_name}!",
-      "welcome_description": "Plane'i denemeye karar verdiğiniz için mutluyuz. Artık projelerinizi kolayca yönetebilirsiniz. Başlamak için bir proje oluşturun.",
+      "welcome_title": "{brand}'e hoş geldiniz, {first_name} {last_name}!",
+      "welcome_description": "{brand}'i denemeye karar verdiğiniz için mutluyuz. Artık projelerinizi kolayca yönetebilirsiniz. Başlamak için bir proje oluşturun.",
       "take_tour": "Ürün turunu başlatın",
       "skip": "Hayır, teşekkürler. Kendim keşfedeceğim",
       "create_first_project": "İlk projenizi oluşturun",
       "sidebar": {
         "title": "Hadi başlayalım!",
-        "subtitle": "Plane'den en iyi şekilde yararlanın."
+        "subtitle": "{brand}'den en iyi şekilde yararlanın."
       },
       "steps": {
         "work_items": {
           "title": "İş öğeleriyle planlama yapın",
-          "description": "İş öğesi, Plane'in yapı taşıdır. Plane'deki kavramların çoğu iş öğeleri ve özellikleriyle ilgilidir."
+          "description": "İş öğesi, {brand}'in yapı taşıdır. {brand}'deki kavramların çoğu iş öğeleri ve özellikleriyle ilgilidir."
         },
         "cycles": {
           "title": "Döngülerle ilerleyin",

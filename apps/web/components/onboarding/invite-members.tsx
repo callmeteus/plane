@@ -36,6 +36,7 @@ import { cn } from "@plane/utils";
 import { WorkspaceService } from "@/services/workspace.service";
 // components
 import { SwitchAccountDropdown } from "./switch-account-dropdown";
+import { useBranding } from "@/hooks/use-branding";
 
 type Props = {
   finishOnboarding: () => Promise<void>;
@@ -229,6 +230,7 @@ export function InviteMembers(props: Props) {
   const { finishOnboarding, workspace } = props;
   // i18n
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
 
   const [isInvitationDisabled, setIsInvitationDisabled] = useState(true);
 
@@ -306,7 +308,9 @@ export function InviteMembers(props: Props) {
         <div className="mx-auto mt-6 flex w-full flex-col items-center justify-center p-8 md:w-4/5">
           <div className="mx-auto w-4/5 space-y-1 py-4 text-center">
             <h3 className="text-h3-bold text-primary">{t("onboarding.invite_members.title")}</h3>
-            <p className="font-medium text-placeholder">{t("onboarding.invite_members.description")}</p>
+            <p className="font-medium text-placeholder">
+              {t("onboarding.invite_members.description", { brand: brandName })}
+            </p>
           </div>
           <form
             className="mx-auto mt-2 w-full space-y-4"
