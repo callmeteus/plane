@@ -38,7 +38,7 @@ export const GoogleConfiguration = observer(function GoogleConfiguration(props: 
             size="sm"
             stretch="auto"
             nativeButton={false}
-            render={<Link href="/authentication/google" />}
+            render={<Link href="/external-applications/google" />}
             icon={<Icon icon={PreferencesOutline} tint="tertiary" />}
             label="Configure"
           />
@@ -59,7 +59,7 @@ export const GoogleConfiguration = observer(function GoogleConfiguration(props: 
           size="sm"
           stretch="auto"
           nativeButton={false}
-          render={<Link href="/authentication/google" />}
+          render={<Link href="/external-applications/google" />}
           icon={<Icon icon={PreferencesOutline} tint="tertiary" />}
           label="Configure"
         />

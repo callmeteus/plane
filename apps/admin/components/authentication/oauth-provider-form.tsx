@@ -5,11 +5,10 @@
  */
 
 import { useState } from "react";
-import type { BaseSyntheticEvent, ReactNode } from "react";
+import type { BaseSyntheticEvent } from "react";
 import Link from "next/link";
 import { useFormState } from "react-hook-form";
 import type { Control, FieldValues } from "react-hook-form";
-import { MonitorOutline } from "@makeplane/propel/icons";
 // plane internal packages
 import { Button } from "@makeplane/propel/components/button";
 // components
@@ -19,24 +18,34 @@ import { ControllerInput } from "@/components/common/controller-input";
 import type { TControllerSwitchFormField } from "@/components/common/controller-switch";
 import { ControllerSwitch } from "@/components/common/controller-switch";
 import type { TCopyField } from "@/components/common/copy-field";
-import { CopyField } from "@/components/common/copy-field";
+// local
+import { PlaneProvidedDetails } from "./plane-provided-details";
 
 type Props<T extends FieldValues> = {
   providerName: string;
   control: Control<T>;
   formFields: TControllerInputFormField<T>[];
-  switchField: TControllerSwitchFormField<T>;
+  // the "refresh user attributes during sign in" switch; left out where switches save on their own
+  switchField?: TControllerSwitchFormField<T>;
   onSave: (e?: BaseSyntheticEvent) => Promise<void>;
   serviceDetails: TCopyField[];
   // providers with web-only callback URLs list them separately under a "Web" heading
   webServiceDetails?: TCopyField[];
-  // extra settings saved with the same form (e.g. Google Drive on the Google page), shown above the save button
-  extraSection?: ReactNode;
+  // where "Go back" leads
+  backHref?: string;
 };
 
 export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
-  const { providerName, control, formFields, switchField, onSave, serviceDetails, webServiceDetails, extraSection } =
-    props;
+  const {
+    providerName,
+    control,
+    formFields,
+    switchField,
+    onSave,
+    serviceDetails,
+    webServiceDetails,
+    backHref = "/authentication",
+  } = props;
   // form state
   const { isDirty, isSubmitting } = useFormState({ control });
   // states
@@ -53,7 +62,7 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
     <>
       <ConfirmDiscardModal
         isOpen={isDiscardChangesModalOpen}
-        onDiscardHref="/authentication"
+        onDiscardHref={backHref}
         handleClose={() => setIsDiscardChangesModalOpen(false)}
       />
       <div className="flex flex-col gap-8">
@@ -73,8 +82,7 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
                 required={field.required}
               />
             ))}
-            <ControllerSwitch control={control} field={switchField} />
-            {extraSection}
+            {switchField && <ControllerSwitch control={control} field={switchField} />}
             <div className="flex flex-col gap-1 pt-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Button
@@ -91,34 +99,18 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
                   size="md"
                   stretch="auto"
                   nativeButton={false}
-                  render={<Link href="/authentication" onClick={handleGoBack} />}
+                  render={<Link href={backHref} onClick={handleGoBack} />}
                   label="Go back"
                 />
               </div>
             </div>
           </div>
-          <div className="col-span-2 flex flex-col gap-y-6 md:col-span-1">
-            <div className="text-h6-medium text-primary">Plane-provided details for {providerName}</div>
-            <div className="flex flex-col gap-y-4">
-              <div className="flex flex-col gap-y-4 rounded-lg bg-layer-1 px-6 py-4">
-                {serviceDetails.map((field) => (
-                  <CopyField key={field.key} label={field.label} url={field.url} description={field.description} />
-                ))}
-              </div>
-              {webServiceDetails && (
-                <div className="flex flex-col overflow-hidden rounded-lg">
-                  <div className="flex items-center gap-x-2 bg-layer-3 px-6 py-3 text-caption-sm-medium text-secondary uppercase">
-                    <MonitorOutline className="size-3.5" />
-                    Web
-                  </div>
-                  <div className="flex flex-col gap-y-4 bg-layer-1 px-6 py-4">
-                    {webServiceDetails.map((field) => (
-                      <CopyField key={field.key} label={field.label} url={field.url} description={field.description} />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+          <div className="col-span-2 md:col-span-1">
+            <PlaneProvidedDetails
+              providerName={providerName}
+              serviceDetails={serviceDetails}
+              webServiceDetails={webServiceDetails}
+            />
           </div>
         </div>
       </div>

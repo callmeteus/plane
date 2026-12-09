@@ -55,7 +55,7 @@ export const getCoreAuthenticationModesMap: (
     key: "google",
     name: "Google",
     description:
-      "Allow members to log in or sign up for Plane with their Google accounts. Google Drive attachments are configured on the same page.",
+      "Allow members to log in or sign up for Plane with their Google accounts. Set up in External applications.",
     icon: <img src={googleLogo} height={20} width={20} alt="Google Logo" />,
     config: <GoogleConfiguration disabled={disabled} updateConfig={updateConfig} />,
     enabledConfigKey: "IS_GOOGLE_ENABLED",
@@ -63,7 +63,8 @@ export const getCoreAuthenticationModesMap: (
   github: {
     key: "github",
     name: "GitHub",
-    description: "Allow members to log in or sign up for Plane with their GitHub accounts.",
+    description:
+      "Allow members to log in or sign up for Plane with their GitHub accounts. Set up in External applications.",
     icon: (
       <img
         src={resolvedTheme === "dark" ? githubDarkModeImage : githubLightModeImage}

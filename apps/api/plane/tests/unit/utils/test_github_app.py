@@ -110,14 +110,14 @@ class TestManifest:
         manifest = build_manifest(
             name="Plane plane.example.com",
             web_url="https://plane.example.com/",
-            admin_url="https://plane.example.com/god-mode/authentication/github",
+            admin_url="https://plane.example.com/god-mode/external-applications/github",
         )
 
         assert manifest == {
             "name": "Plane plane.example.com",
             "url": "https://plane.example.com",
             "hook_attributes": {"url": "https://plane.example.com/api/github/webhook/", "active": True},
-            "redirect_url": "https://plane.example.com/god-mode/authentication/github",
+            "redirect_url": "https://plane.example.com/god-mode/external-applications/github",
             "callback_urls": [
                 "https://plane.example.com/auth/github/callback/",
                 "https://plane.example.com/auth/spaces/github/callback/",

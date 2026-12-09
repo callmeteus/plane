@@ -9,6 +9,7 @@ export const CORE_HEADER_SEGMENT_LABELS: Record<string, string> = {
   ai: "Artificial Intelligence",
   email: "Email",
   authentication: "Authentication",
+  "external-applications": "External applications",
   image: "Image",
   google: "Google",
   github: "GitHub",

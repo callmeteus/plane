@@ -8,6 +8,7 @@
 import {
   AiStarFourOutline,
   ImageOutline,
+  IntegrationsOutline,
   LockOutline,
   MailOutline,
   SettingsOutline,
@@ -16,7 +17,14 @@ import {
 // types
 import type { TSidebarMenuItem } from "./types";
 
-export type TCoreSidebarMenuKey = "general" | "email" | "workspace" | "authentication" | "ai" | "image";
+export type TCoreSidebarMenuKey =
+  | "general"
+  | "email"
+  | "workspace"
+  | "authentication"
+  | "externalApplications"
+  | "ai"
+  | "image";
 
 export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem> = {
   general: {
@@ -42,6 +50,12 @@ export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem>
     name: "Authentication",
     description: "Configure authentication modes.",
     href: `/authentication/`,
+  },
+  externalApplications: {
+    Icon: IntegrationsOutline,
+    name: "External applications",
+    description: "Connect Google and GitHub.",
+    href: `/external-applications/`,
   },
   ai: {
     Icon: AiStarFourOutline,

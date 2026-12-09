@@ -19,7 +19,8 @@ import { useInstance } from "@/hooks/store";
  */
 export function useOAuthProviderConfigForm<T extends Partial<IFormattedInstanceConfiguration>>(
   providerName: string,
-  defaultValues: DefaultValues<T>
+  defaultValues: DefaultValues<T>,
+  successMessage = `Your ${providerName} authentication is configured. You should test it now.`
 ): UseFormReturn<T> & { onSave: (e?: BaseSyntheticEvent) => Promise<void> } {
   // store hooks
   const { updateInstanceConfigurations } = useInstance();
@@ -32,7 +33,7 @@ export function useOAuthProviderConfigForm<T extends Partial<IFormattedInstanceC
       setToast({
         type: "success",
         title: "Done!",
-        message: `Your ${providerName} authentication is configured. You should test it now.`,
+        message: successMessage,
       });
       const savedValues = Object.fromEntries(
         Object.keys(formData).map((key) => [key, response.find((item) => item.key === key)?.value])

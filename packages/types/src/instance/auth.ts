@@ -35,7 +35,7 @@ export type TInstanceAuthenticationMethodKeys =
   | "IS_GITEA_ENABLED"
   | "IS_OIDC_ENABLED";
 
-/** Google Drive Picker settings, on the Google page next to the login settings but switched on separately. */
+/** Google Drive Picker settings (External applications → Google), switched on separately from the login. */
 export type TInstanceGoogleDriveConfigurationKeys =
   | "IS_GOOGLE_DRIVE_ENABLED"
   | "GOOGLE_DRIVE_API_KEY"

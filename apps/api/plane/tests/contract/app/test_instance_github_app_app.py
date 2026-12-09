@@ -129,7 +129,7 @@ class TestGitHubAppManifest:
         assert manifest["name"] == "Plane plane.example.com"
         assert manifest["url"] == "https://plane.example.com"
         assert manifest["hook_attributes"] == {"url": "https://plane.example.com/api/github/webhook/", "active": True}
-        assert manifest["redirect_url"] == "https://plane.example.com/god-mode/authentication/github"
+        assert manifest["redirect_url"] == "https://plane.example.com/god-mode/external-applications/github"
         assert manifest["callback_urls"] == [
             "https://plane.example.com/auth/github/callback/",
             "https://plane.example.com/auth/spaces/github/callback/",

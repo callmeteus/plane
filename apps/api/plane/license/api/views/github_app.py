@@ -147,7 +147,7 @@ class GitHubAppManifestEndpoint(BaseAPIView):
         manifest = build_manifest(
             name=name,
             web_url=web_url,
-            admin_url=_admin_url(request, "authentication/github"),
+            admin_url=_admin_url(request, "external-applications/github"),
             public=request.data.get("public") is True,
         )
 
