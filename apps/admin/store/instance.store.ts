@@ -17,6 +17,9 @@ import type {
   IFormattedInstanceConfiguration,
   IInstanceInfo,
   IInstanceConfig,
+  TInstanceGithubApp,
+  TInstanceGithubAppManifestRequest,
+  TInstanceGithubAppManifestResponse,
 } from "@plane/types";
 // root store
 import type { RootStore } from "@/store/root.store";
@@ -40,6 +43,12 @@ export interface IInstanceStore {
   fetchInstanceConfigurations: () => Promise<IInstanceConfiguration[] | undefined>;
   updateInstanceConfigurations: (data: Partial<IFormattedInstanceConfiguration>) => Promise<IInstanceConfiguration[]>;
   disableEmail: () => Promise<void>;
+  // GitHub App
+  githubApp: TInstanceGithubApp | undefined;
+  fetchGithubApp: () => Promise<TInstanceGithubApp>;
+  createGithubAppManifest: (data: TInstanceGithubAppManifestRequest) => Promise<TInstanceGithubAppManifestResponse>;
+  completeGithubApp: (data: { code: string; state: string }) => Promise<TInstanceGithubApp>;
+  disconnectGithubApp: () => Promise<void>;
 }
 
 export class InstanceStore implements IInstanceStore {
@@ -50,6 +59,7 @@ export class InstanceStore implements IInstanceStore {
   config: IInstanceConfig | undefined = undefined;
   instanceAdmins: IInstanceAdmin[] | undefined = undefined;
   instanceConfigurations: IInstanceConfiguration[] | undefined = undefined;
+  githubApp: TInstanceGithubApp | undefined = undefined;
   // service
   instanceService;
 
@@ -62,6 +72,7 @@ export class InstanceStore implements IInstanceStore {
       instance: observable,
       instanceAdmins: observable,
       instanceConfigurations: observable,
+      githubApp: observable,
       // computed
       formattedConfig: computed,
       // actions
@@ -71,6 +82,9 @@ export class InstanceStore implements IInstanceStore {
       updateInstanceInfo: action,
       fetchInstanceConfigurations: action,
       updateInstanceConfigurations: action,
+      fetchGithubApp: action,
+      completeGithubApp: action,
+      disconnectGithubApp: action,
     });
 
     this.instanceService = new InstanceService();
@@ -184,7 +198,7 @@ export class InstanceStore implements IInstanceStore {
       const response = await this.instanceService.updateConfigurations(data);
       runInAction(() => {
         this.instanceConfigurations = this.instanceConfigurations?.map((config) => {
-          const item = response.find((item) => item.key === config.key);
+          const item = response.find((updated) => updated.key === config.key);
           if (item) return item;
           return config;
         });
@@ -220,5 +234,41 @@ export class InstanceStore implements IInstanceStore {
       console.error("Error disabling the email");
       this.instanceConfigurations = instanceConfigurations;
     }
+  };
+
+  /**
+   * @description fetching the public details of the instance's GitHub App
+   */
+  fetchGithubApp = async () => {
+    const githubApp = await this.instanceService.githubApp();
+    runInAction(() => (this.githubApp = githubApp));
+    return githubApp;
+  };
+
+  /**
+   * @description building the manifest + one-time state for the GitHub App registration form
+   * @param data owner account and app name
+   */
+  createGithubAppManifest = async (data: TInstanceGithubAppManifestRequest) =>
+    this.instanceService.createGithubAppManifest(data);
+
+  /**
+   * @description finishing the GitHub App registration; the app's OAuth credentials become the
+   * GitHub login credentials, so the configurations are refetched
+   * @param data code and state GitHub sent back
+   */
+  completeGithubApp = async (data: { code: string; state: string }) => {
+    const githubApp = await this.instanceService.completeGithubApp(data);
+    runInAction(() => (this.githubApp = githubApp));
+    await this.fetchInstanceConfigurations();
+    return githubApp;
+  };
+
+  /**
+   * @description disconnecting the GitHub App (and the login, when it used the app's credentials)
+   */
+  disconnectGithubApp = async () => {
+    await this.instanceService.disconnectGithubApp();
+    await Promise.all([this.fetchGithubApp(), this.fetchInstanceConfigurations()]);
   };
 }

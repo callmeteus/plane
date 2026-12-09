@@ -5,6 +5,7 @@
  */
 
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { observer } from "mobx-react";
 import { useTheme } from "next-themes";
 import useSWR from "swr";
@@ -24,7 +25,24 @@ import { useInstance } from "@/hooks/store";
 // types
 import type { Route } from "./+types/page";
 // local
+import { GithubAppSection } from "./app-section";
 import { InstanceGithubConfigForm } from "./form";
+
+function GithubPageSection(props: { title: string; description: string; actions?: ReactNode; children: ReactNode }) {
+  const { title, description, actions, children } = props;
+  return (
+    <section className="flex flex-col gap-5">
+      <div className="flex items-start justify-between gap-4 border-b border-subtle pb-3">
+        <div className="min-w-0 space-y-1">
+          <h3 className="text-h6-medium text-primary">{title}</h3>
+          <p className="text-body-xs-regular text-tertiary">{description}</p>
+        </div>
+        {actions && <div className="shrink-0">{actions}</div>}
+      </div>
+      {children}
+    </section>
+  );
+}
 
 const InstanceGithubAuthenticationPage = observer(function InstanceGithubAuthenticationPage(
   _props: Route.ComponentProps
@@ -37,6 +55,12 @@ const InstanceGithubAuthenticationPage = observer(function InstanceGithubAuthent
   const { resolvedTheme } = useTheme();
   // config
   const enableGithubConfig = formattedConfig?.IS_GITHUB_ENABLED ?? "";
+  const isGithubEnabled = enableGithubConfig === "1";
+  const isLoginConfigured = !!formattedConfig?.GITHUB_CLIENT_ID && !!formattedConfig?.GITHUB_CLIENT_SECRET;
+  // the GitHub App's OAuth credentials are written to GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET
+  const usesGithubApp =
+    !!formattedConfig?.GITHUB_APP_CLIENT_ID &&
+    formattedConfig.GITHUB_APP_CLIENT_ID === formattedConfig.GITHUB_CLIENT_ID;
 
   useSWR("INSTANCE_CONFIGURATIONS", () => fetchInstanceConfigurations());
 
@@ -53,7 +77,7 @@ const InstanceGithubAuthenticationPage = observer(function InstanceGithubAuthent
       loading: "Saving Configuration",
       success: {
         title: "Configuration saved",
-        message: () => `GitHub authentication is now ${value === "1" ? "active" : "disabled"}.`,
+        message: () => `Log in with GitHub is now ${value === "1" ? "active" : "disabled"}.`,
       },
       error: {
         title: "Error",
@@ -61,24 +85,21 @@ const InstanceGithubAuthenticationPage = observer(function InstanceGithubAuthent
       },
     });
 
-    await updateConfigPromise
-      .then(() => {
-        setIsSubmitting(false);
-      })
-      .catch((err) => {
-        console.error(err);
-        setIsSubmitting(false);
-      });
+    try {
+      await updateConfigPromise;
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
-
-  const isGithubEnabled = enableGithubConfig === "1";
 
   return (
     <PageWrapper
       customHeader={
         <AuthenticationMethodCard
           name="GitHub"
-          description="Allow members to login or sign up to plane with their GitHub accounts."
+          description="Connect a GitHub App to Plane and let members log in or sign up with their GitHub accounts."
           icon={
             <img
               src={resolveGeneralTheme(resolvedTheme) === "dark" ? githubDarkModeImage : githubLightModeImage}
@@ -87,37 +108,58 @@ const InstanceGithubAuthenticationPage = observer(function InstanceGithubAuthent
               alt="GitHub Logo"
             />
           }
-          config={
-            <Switch
-              aria-label="Enable GitHub authentication"
-              checked={isGithubEnabled}
-              onCheckedChange={() => {
-                updateConfig("IS_GITHUB_ENABLED", isGithubEnabled ? "0" : "1");
-              }}
-              size="sm"
-              disabled={isSubmitting || !formattedConfig}
-            />
-          }
-          disabled={isSubmitting || !formattedConfig}
+          config={null}
           withBorder={false}
         />
       }
     >
-      {formattedConfig ? (
-        <InstanceGithubConfigForm config={formattedConfig} />
-      ) : (
-        <Skeleton className="space-y-8">
-          <Skeleton.Item height="50px" width="25%" />
-          <Skeleton.Item height="50px" />
-          <Skeleton.Item height="50px" />
-          <Skeleton.Item height="50px" />
-          <Skeleton.Item height="50px" width="50%" />
-        </Skeleton>
-      )}
+      <div className="flex flex-col gap-10">
+        <GithubPageSection
+          title="GitHub App"
+          description="One GitHub App per instance, owned by your account or organization."
+        >
+          <GithubAppSection />
+        </GithubPageSection>
+        <GithubPageSection
+          title="Log in with GitHub"
+          description={
+            usesGithubApp
+              ? "Uses the GitHub App's credentials. Turn it on to show the GitHub button on the login screen."
+              : "Uses the GitHub App's credentials once you create one, or the OAuth application below."
+          }
+          actions={
+            <Switch
+              aria-label="Enable Log in with GitHub"
+              checked={isGithubEnabled}
+              onCheckedChange={() => {
+                void updateConfig("IS_GITHUB_ENABLED", isGithubEnabled ? "0" : "1");
+              }}
+              size="sm"
+              disabled={isSubmitting || !formattedConfig || (!isGithubEnabled && !isLoginConfigured)}
+            />
+          }
+        >
+          {formattedConfig ? (
+            <InstanceGithubConfigForm
+              key={usesGithubApp ? "github-app" : "oauth-app"}
+              config={formattedConfig}
+              usesGithubApp={usesGithubApp}
+            />
+          ) : (
+            <Skeleton className="space-y-8">
+              <Skeleton.Item height="50px" width="25%" />
+              <Skeleton.Item height="50px" />
+              <Skeleton.Item height="50px" />
+              <Skeleton.Item height="50px" />
+              <Skeleton.Item height="50px" width="50%" />
+            </Skeleton>
+          )}
+        </GithubPageSection>
+      </div>
     </PageWrapper>
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: "GitHub Authentication - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: "GitHub - God Mode" }];
 
 export default InstanceGithubAuthenticationPage;

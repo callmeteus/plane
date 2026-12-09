@@ -124,6 +124,51 @@ github_config_variables = [
         "category": "GITHUB",
         "is_encrypted": False,
     },
+    # GitHub App created from God Mode (manifest flow). Its OAuth credentials are
+    # written to GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET, so the login reuses them;
+    # GITHUB_APP_CLIENT_ID remembers which client id came from the app.
+    {
+        "key": "GITHUB_APP_ID",
+        "value": os.environ.get("GITHUB_APP_ID", ""),
+        "category": "GITHUB",
+        "is_encrypted": False,
+    },
+    {
+        "key": "GITHUB_APP_SLUG",
+        "value": os.environ.get("GITHUB_APP_SLUG", ""),
+        "category": "GITHUB",
+        "is_encrypted": False,
+    },
+    {
+        "key": "GITHUB_APP_HTML_URL",
+        "value": os.environ.get("GITHUB_APP_HTML_URL", ""),
+        "category": "GITHUB",
+        "is_encrypted": False,
+    },
+    {
+        "key": "GITHUB_APP_OWNER",
+        "value": os.environ.get("GITHUB_APP_OWNER", ""),
+        "category": "GITHUB",
+        "is_encrypted": False,
+    },
+    {
+        "key": "GITHUB_APP_CLIENT_ID",
+        "value": os.environ.get("GITHUB_APP_CLIENT_ID", ""),
+        "category": "GITHUB",
+        "is_encrypted": False,
+    },
+    {
+        "key": "GITHUB_APP_PRIVATE_KEY",
+        "value": os.environ.get("GITHUB_APP_PRIVATE_KEY", ""),
+        "category": "GITHUB",
+        "is_encrypted": True,
+    },
+    {
+        "key": "GITHUB_APP_WEBHOOK_SECRET",
+        "value": os.environ.get("GITHUB_APP_WEBHOOK_SECRET", ""),
+        "category": "GITHUB",
+        "is_encrypted": True,
+    },
 ]
 
 

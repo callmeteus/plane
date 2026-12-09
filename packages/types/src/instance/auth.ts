@@ -53,6 +53,60 @@ export type TInstanceGithubAuthenticationConfigurationKeys =
   | "GITHUB_ORGANIZATION_ID"
   | "ENABLE_GITHUB_SYNC";
 
+// Public details of the GitHub App created from God Mode (its private key and webhook
+// secret never leave the server)
+export type TInstanceGithubAppConfigurationKeys =
+  | "GITHUB_APP_ID"
+  | "GITHUB_APP_SLUG"
+  | "GITHUB_APP_HTML_URL"
+  | "GITHUB_APP_OWNER"
+  | "GITHUB_APP_CLIENT_ID";
+
+export type TInstanceGithubAppTarget = "user" | "organization";
+
+export type TInstanceGithubAppManifestRequest = {
+  target: TInstanceGithubAppTarget;
+  /** Organization login, required when `target` is "organization". */
+  organization?: string;
+  /** App name on GitHub (globally unique, at most 34 characters). Defaults to "Plane <host>". */
+  name?: string;
+  /** Public apps can be installed and authorized by anyone on GitHub. */
+  public?: boolean;
+};
+
+export type TInstanceGithubAppManifest = {
+  name: string;
+  url: string;
+  hook_attributes: { url: string; active: boolean };
+  redirect_url: string;
+  callback_urls: string[];
+  setup_url: string;
+  setup_on_update: boolean;
+  public: boolean;
+  request_oauth_on_install: boolean;
+  default_permissions: Record<string, "read" | "write">;
+  default_events: string[];
+};
+
+export type TInstanceGithubAppManifestResponse = {
+  manifest: TInstanceGithubAppManifest;
+  /** One-time state bound to the admin; GitHub sends it back with the code. */
+  state: string;
+  /** github.com URL the manifest form is POSTed to. */
+  url: string;
+};
+
+export type TInstanceGithubApp = {
+  is_configured: boolean;
+  app_id: string;
+  slug: string;
+  html_url: string;
+  owner: string;
+  client_id: string;
+  /** The login runs on the app's OAuth client id/secret. */
+  login_uses_app: boolean;
+};
+
 export type TInstanceGitlabAuthenticationConfigurationKeys =
   | "GITLAB_HOST"
   | "GITLAB_CLIENT_ID"
@@ -77,6 +131,7 @@ export type TInstanceOidcAuthenticationConfigurationKeys =
 export type TInstanceAuthenticationConfigurationKeys =
   | TInstanceGoogleAuthenticationConfigurationKeys
   | TInstanceGithubAuthenticationConfigurationKeys
+  | TInstanceGithubAppConfigurationKeys
   | TInstanceGitlabAuthenticationConfigurationKeys
   | TInstanceGiteaAuthenticationConfigurationKeys
   | TInstanceOidcAuthenticationConfigurationKeys;

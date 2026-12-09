@@ -19,6 +19,8 @@ import { useOAuthProviderConfigForm } from "@/hooks/use-oauth-provider-config-fo
 
 type Props = {
   config: IFormattedInstanceConfiguration;
+  // The login runs on the GitHub App's OAuth credentials: the client id/secret are not editable here
+  usesGithubApp: boolean;
 };
 
 type GithubConfigFormValues = Record<TInstanceGithubAuthenticationConfigurationKeys, string>;
@@ -29,22 +31,30 @@ const GITHUB_FORM_SWITCH_FIELD: TControllerSwitchFormField<GithubConfigFormValue
 };
 
 export function InstanceGithubConfigForm(props: Props) {
-  const { config } = props;
-  // form data
+  const { config, usesGithubApp } = props;
+  // form data: with the GitHub App the client id/secret stay out of the form, so saving never touches them
   const {
     control,
     formState: { errors },
     onSave,
-  } = useOAuthProviderConfigForm<GithubConfigFormValues>("GitHub", {
-    GITHUB_CLIENT_ID: config["GITHUB_CLIENT_ID"],
-    GITHUB_CLIENT_SECRET: config["GITHUB_CLIENT_SECRET"],
-    GITHUB_ORGANIZATION_ID: config["GITHUB_ORGANIZATION_ID"],
-    ENABLE_GITHUB_SYNC: config["ENABLE_GITHUB_SYNC"] || "0",
-  });
+  } = useOAuthProviderConfigForm<GithubConfigFormValues>(
+    "GitHub",
+    usesGithubApp
+      ? {
+          GITHUB_ORGANIZATION_ID: config["GITHUB_ORGANIZATION_ID"],
+          ENABLE_GITHUB_SYNC: config["ENABLE_GITHUB_SYNC"] || "0",
+        }
+      : {
+          GITHUB_CLIENT_ID: config["GITHUB_CLIENT_ID"],
+          GITHUB_CLIENT_SECRET: config["GITHUB_CLIENT_SECRET"],
+          GITHUB_ORGANIZATION_ID: config["GITHUB_ORGANIZATION_ID"],
+          ENABLE_GITHUB_SYNC: config["ENABLE_GITHUB_SYNC"] || "0",
+        }
+  );
 
   const originURL = !isEmpty(API_BASE_URL) ? API_BASE_URL : typeof window !== "undefined" ? window.location.origin : "";
 
-  const GITHUB_FORM_FIELDS: TControllerInputFormField<GithubConfigFormValues>[] = [
+  const GITHUB_CREDENTIAL_FIELDS: TControllerInputFormField<GithubConfigFormValues>[] = [
     {
       key: "GITHUB_CLIENT_ID",
       type: "text",
@@ -87,16 +97,26 @@ export function InstanceGithubConfigForm(props: Props) {
       error: Boolean(errors.GITHUB_CLIENT_SECRET),
       required: true,
     },
-    {
-      key: "GITHUB_ORGANIZATION_ID",
-      type: "text",
-      label: "Organization ID",
-      description: <>The organization github ID.</>,
-      placeholder: "123456789",
-      error: Boolean(errors.GITHUB_ORGANIZATION_ID),
-      required: false,
-    },
   ];
+
+  const GITHUB_ORGANIZATION_FIELD: TControllerInputFormField<GithubConfigFormValues> = {
+    key: "GITHUB_ORGANIZATION_ID",
+    type: "text",
+    label: "Organization",
+    description: (
+      <>
+        Optional. Only members of this GitHub organization (its login, as in github.com/&lt;login&gt;) can log in.
+        {usesGithubApp && " With the GitHub App, it must be the organization the app is installed on."}
+      </>
+    ),
+    placeholder: "acme",
+    error: Boolean(errors.GITHUB_ORGANIZATION_ID),
+    required: false,
+  };
+
+  const GITHUB_FORM_FIELDS = usesGithubApp
+    ? [GITHUB_ORGANIZATION_FIELD]
+    : [...GITHUB_CREDENTIAL_FIELDS, GITHUB_ORGANIZATION_FIELD];
 
   const GITHUB_COMMON_SERVICE_DETAILS: TCopyField[] = [
     {
@@ -125,7 +145,9 @@ export function InstanceGithubConfigForm(props: Props) {
       key: "Callback_URI",
       label: "Callback URI",
       url: `${originURL}/auth/github/callback/`,
-      description: (
+      description: usesGithubApp ? (
+        <>Already registered as a callback URL of the GitHub App.</>
+      ) : (
         <>
           We will auto-generate this. Paste this into your <CodeBlock darkerShade>Authorized Callback URI</CodeBlock>{" "}
           field{" "}

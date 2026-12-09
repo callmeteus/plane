@@ -52,6 +52,7 @@ class InstanceEndpoint(BaseAPIView):
             DISABLE_WORKSPACE_CREATION,
             IS_GOOGLE_ENABLED,
             IS_GITHUB_ENABLED,
+            GITHUB_APP_SLUG,
             GITHUB_APP_NAME,
             IS_GITLAB_ENABLED,
             IS_GITEA_ENABLED,
@@ -85,6 +86,10 @@ class InstanceEndpoint(BaseAPIView):
                 {
                     "key": "IS_GITHUB_ENABLED",
                     "default": os.environ.get("IS_GITHUB_ENABLED", "0"),
+                },
+                {
+                    "key": "GITHUB_APP_SLUG",
+                    "default": "",
                 },
                 {
                     "key": "GITHUB_APP_NAME",
@@ -180,8 +185,9 @@ class InstanceEndpoint(BaseAPIView):
             data["google_drive_app_id"] = drive_app_id
             data["google_drive_client_id"] = drive_client_id
 
-        # Github app name
-        data["github_app_name"] = str(GITHUB_APP_NAME)
+        # GitHub App slug (github.com/apps/<slug>): the app created from God Mode,
+        # falling back to the GITHUB_APP_NAME environment variable
+        data["github_app_name"] = str(GITHUB_APP_SLUG or GITHUB_APP_NAME or "")
 
         # Slack client
         data["slack_client_id"] = SLACK_CLIENT_ID
