@@ -254,53 +254,6 @@
         "title": "Automatické upozornění",
         "description": "Plane automaticky pošle upozornění přes e-mail a v aplikaci, aby vaše tým zůstal na cestě s termíny.",
         "duration": "Odeslat upozornění před"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "Přesouvejte pracovní položky do jiného stavu, když se něco stane v propojené větvi, commitu nebo pull requestu.",
-        "add_rule": "Přidat pravidlo",
-        "first_match": "Pravidla se kontrolují shora dolů. U každé události se použije jen první pravidlo, které odpovídá pracovní položce.",
-        "not_connected": "Tento pracovní prostor ještě není připojen ke GitHubu. Pravidla můžete nastavit už teď; začnou fungovat, jakmile správce pracovního prostoru GitHub připojí.",
-        "open_github_settings": "Otevřít nastavení GitHubu",
-        "empty": "Zatím žádná pravidla. Začněte návrhem nebo přidejte vlastní.",
-        "enabled": "Zapnout pravidlo",
-        "move_up": "Posunout nahoru",
-        "move_down": "Posunout dolů",
-        "delete": "Smazat pravidlo",
-        "target_placeholder": "Vyberte stav",
-        "sentence": {
-          "when": "Když",
-          "condition": "a pracovní položka je ve",
-          "move_to": "přesunout ji do"
-        },
-        "condition": {
-          "any": "libovolném stavu",
-          "states": "vybraných stavech",
-          "groups": "skupinách stavů",
-          "pick_states": "Vyberte stavy",
-          "pick_groups": "Vyberte skupiny stavů"
-        },
-        "triggers": {
-          "branch_created": "se vytvoří větev",
-          "commit_pushed": "se pushne commit",
-          "pull_request_opened": "se otevře pull request",
-          "pull_request_draft": "se pull request otevře jako koncept nebo převede na koncept",
-          "pull_request_ready_for_review": "je pull request připraven ke kontrole",
-          "pull_request_merged": "se pull request sloučí",
-          "pull_request_closed": "se pull request zavře bez sloučení",
-          "pull_request_reopened": "se pull request znovu otevře"
-        },
-        "suggestions": {
-          "title": "Návrhy:",
-          "opened": "Otevřený pull request → {state}",
-          "merged": "Sloučený pull request → {state}"
-        },
-        "toasts": {
-          "error": "Automatizaci GitHubu se nepodařilo uložit. Zkuste to znovu."
-        },
-        "errors": {
-          "target_required": "Vyberte stav, do kterého se má pracovní položka přesunout."
-        }
       }
     },
     "empty_state": {

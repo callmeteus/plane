@@ -1545,21 +1545,6 @@ def create_intake_activity(
         )
 
 
-# IssueActivity.comment of state changes made by a GitHub automation; the web app keys on it
-GITHUB_AUTOMATION_STATE_COMMENT = "GitHub automation updated the state to"
-
-
-def mark_github_automation_activities(issue_activities, github_automation):
-    """Mark the state activities as made by a GitHub automation; the branch / commit / pull request URL goes
-    into ``attachments``."""
-    url = github_automation.get("url")
-    attachments = [url] if isinstance(url, str) and url.startswith("https://") and len(url) <= 200 else []
-    for activity in issue_activities:
-        if activity.field == "state":
-            activity.comment = GITHUB_AUTOMATION_STATE_COMMENT
-            activity.attachments = attachments
-
-
 # Receive message from room group
 @shared_task
 def issue_activity(
@@ -1574,10 +1559,7 @@ def issue_activity(
     notification=False,
     origin=None,
     intake=None,
-    github_automation=None,
 ):
-    """``github_automation``: set only by ``plane.utils.github_automations`` (never from request data, so it
-    can't be spoofed) to mark its state change as made by a GitHub automation, with the link URL."""
     try:
         issue_activities = []
 
@@ -1643,9 +1625,6 @@ def issue_activity(
                 issue_activities=issue_activities,
                 epoch=epoch,
             )
-
-        if isinstance(github_automation, dict):
-            mark_github_automation_activities(issue_activities, github_automation)
 
         # Save all the values to database
         issue_activities_created = IssueActivity.objects.bulk_create(issue_activities)

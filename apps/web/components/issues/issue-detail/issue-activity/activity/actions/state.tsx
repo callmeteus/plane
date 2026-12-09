@@ -15,10 +15,6 @@ import { useTranslation } from "@plane/i18n";
 
 type TIssueStateActivity = { activityId: string; showIssue?: boolean; ends: "top" | "bottom" | undefined };
 
-// IssueActivity.comment of state changes made by a project GitHub automation (see plane.utils.github_automations);
-// their `attachments` hold the branch / commit / pull request URL
-const GITHUB_AUTOMATION_STATE_COMMENT = "GitHub automation updated the state to";
-
 export const IssueStateActivity = observer(function IssueStateActivity(props: TIssueStateActivity) {
   const { activityId, showIssue = true, ends } = props;
   // hooks
@@ -30,8 +26,6 @@ export const IssueStateActivity = observer(function IssueStateActivity(props: TI
 
   const { t } = useTranslation();
   if (!activity) return <></>;
-  const isGitHubAutomation = activity.comment === GITHUB_AUTOMATION_STATE_COMMENT;
-  const automationUrl: unknown = activity.attachments?.[0];
   return (
     <IssueActivityBlockComponent
       icon={<StateOutline className="h-4 w-4 flex-shrink-0 text-secondary" />}
@@ -44,23 +38,6 @@ export const IssueStateActivity = observer(function IssueStateActivity(props: TI
           <>
             {" "}
             {t("issue.activity.for")} <IssueLink activityId={activityId} />
-          </>
-        )}
-        {isGitHubAutomation && (
-          <>
-            {" "}
-            {typeof automationUrl === "string" && automationUrl.startsWith("https://") ? (
-              <a
-                href={automationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-primary hover:underline"
-              >
-                {t("issue.activity.via_github_automation")}
-              </a>
-            ) : (
-              t("issue.activity.via_github_automation")
-            )}
           </>
         )}
         .

@@ -254,53 +254,6 @@
         "title": "자동 알림",
         "description": "Plane은 이메일과 앱 알림을 통해 팀이 마감일에 따라 추진하도록 자동으로 알림을 보냅니다.",
         "duration": "알림 전"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "연결된 브랜치, 커밋 또는 풀 리퀘스트에서 이벤트가 발생하면 작업 항목을 다른 상태로 이동합니다.",
-        "add_rule": "규칙 추가",
-        "first_match": "규칙은 위에서 아래로 확인됩니다. 이벤트마다 작업 항목과 일치하는 첫 번째 규칙만 적용됩니다.",
-        "not_connected": "이 워크스페이스는 아직 GitHub에 연결되지 않았습니다. 지금 규칙을 설정할 수 있으며, 워크스페이스 관리자가 GitHub를 연결하면 작동합니다.",
-        "open_github_settings": "GitHub 설정 열기",
-        "empty": "아직 규칙이 없습니다. 제안으로 시작하거나 직접 규칙을 추가하세요.",
-        "enabled": "규칙 사용",
-        "move_up": "위로 이동",
-        "move_down": "아래로 이동",
-        "delete": "규칙 삭제",
-        "target_placeholder": "상태 선택",
-        "sentence": {
-          "when": "조건:",
-          "condition": "그리고 작업 항목 상태가",
-          "move_to": "이동할 상태:"
-        },
-        "condition": {
-          "any": "모든 상태",
-          "states": "특정 상태",
-          "groups": "상태 그룹",
-          "pick_states": "상태 선택",
-          "pick_groups": "상태 그룹 선택"
-        },
-        "triggers": {
-          "branch_created": "브랜치가 생성됨",
-          "commit_pushed": "커밋이 푸시됨",
-          "pull_request_opened": "풀 리퀘스트가 열림",
-          "pull_request_draft": "풀 리퀘스트가 초안으로 열리거나 초안으로 전환됨",
-          "pull_request_ready_for_review": "풀 리퀘스트가 리뷰 준비됨",
-          "pull_request_merged": "풀 리퀘스트가 병합됨",
-          "pull_request_closed": "풀 리퀘스트가 병합 없이 닫힘",
-          "pull_request_reopened": "풀 리퀘스트가 다시 열림"
-        },
-        "suggestions": {
-          "title": "제안:",
-          "opened": "풀 리퀘스트 열림 → {state}",
-          "merged": "풀 리퀘스트 병합됨 → {state}"
-        },
-        "toasts": {
-          "error": "GitHub 자동화를 저장하지 못했습니다. 다시 시도하세요."
-        },
-        "errors": {
-          "target_required": "작업 항목을 이동할 상태를 선택하세요."
-        }
       }
     },
     "empty_state": {

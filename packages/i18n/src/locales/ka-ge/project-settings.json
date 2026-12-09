@@ -254,53 +254,6 @@
         "title": "Auto-reminders",
         "description": "Plane will automatically send reminders via email and in-app notifications to keep your team on track with deadlines.",
         "duration": "Send reminder before"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "გადაიტანეთ სამუშაო ელემენტები სხვა მდგომარეობაში, როცა დაკავშირებულ branch-ში, commit-ში ან pull request-ში რამე ხდება.",
-        "add_rule": "წესის დამატება",
-        "first_match": "წესები მოწმდება ზემოდან ქვემოთ. თითოეულ მოვლენაზე გამოიყენება მხოლოდ პირველი წესი, რომელიც სამუშაო ელემენტს შეესაბამება.",
-        "not_connected": "ეს სამუშაო სივრცე ჯერ არ არის დაკავშირებული GitHub-თან. წესების დაყენება უკვე შეგიძლიათ; ისინი იმუშავებს, როცა სამუშაო სივრცის ადმინისტრატორი GitHub-ს დააკავშირებს.",
-        "open_github_settings": "GitHub-ის პარამეტრების გახსნა",
-        "empty": "წესები ჯერ არ არის. დაიწყეთ შეთავაზებით ან დაამატეთ საკუთარი.",
-        "enabled": "წესის ჩართვა",
-        "move_up": "ზემოთ გადატანა",
-        "move_down": "ქვემოთ გადატანა",
-        "delete": "წესის წაშლა",
-        "target_placeholder": "აირჩიეთ მდგომარეობა",
-        "sentence": {
-          "when": "როცა",
-          "condition": "და სამუშაო ელემენტი არის",
-          "move_to": "გადაიტანე"
-        },
-        "condition": {
-          "any": "ნებისმიერ მდგომარეობაში",
-          "states": "არჩეულ მდგომარეობებში",
-          "groups": "მდგომარეობის ჯგუფებში",
-          "pick_states": "აირჩიეთ მდგომარეობები",
-          "pick_groups": "აირჩიეთ მდგომარეობის ჯგუფები"
-        },
-        "triggers": {
-          "branch_created": "იქმნება branch",
-          "commit_pushed": "იგზავნება commit",
-          "pull_request_opened": "იხსნება pull request",
-          "pull_request_draft": "pull request იხსნება მონახაზად ან გადაიქცევა მონახაზად",
-          "pull_request_ready_for_review": "pull request მზადაა განსახილველად",
-          "pull_request_merged": "pull request შერწყმულია",
-          "pull_request_closed": "pull request იხურება შერწყმის გარეშე",
-          "pull_request_reopened": "pull request ხელახლა იხსნება"
-        },
-        "suggestions": {
-          "title": "შეთავაზებები:",
-          "opened": "pull request გაიხსნა → {state}",
-          "merged": "pull request შეირწყა → {state}"
-        },
-        "toasts": {
-          "error": "GitHub-ის ავტომატიზაციის შენახვა ვერ მოხერხდა. სცადეთ ხელახლა."
-        },
-        "errors": {
-          "target_required": "აირჩიეთ მდგომარეობა, რომელშიც სამუშაო ელემენტი გადავა."
-        }
       }
     },
     "empty_state": {
