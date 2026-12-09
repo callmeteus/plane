@@ -8,6 +8,7 @@
 import {
   AiStarFourOutline,
   ImageOutline,
+  PaletteOutline,
   IntegrationsOutline,
   LockOutline,
   MailOutline,
@@ -19,6 +20,7 @@ import type { TSidebarMenuItem } from "./types";
 
 export type TCoreSidebarMenuKey =
   | "general"
+  | "branding"
   | "email"
   | "workspace"
   | "authentication"
@@ -32,6 +34,12 @@ export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem>
     name: "General",
     description: "Identify your instances and get key details.",
     href: `/general/`,
+  },
+  branding: {
+    Icon: PaletteOutline,
+    name: "Branding",
+    description: "Name, logos and icons of this instance.",
+    href: `/branding/`,
   },
   email: {
     Icon: MailOutline,

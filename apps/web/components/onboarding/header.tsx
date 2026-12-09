@@ -13,6 +13,7 @@ import type { TOnboardingStep } from "@plane/types";
 import { EOnboardingSteps } from "@plane/types";
 import { cn } from "@plane/utils";
 // hooks
+import { BrandLogo } from "@/components/common/brand-logo";
 import { useInstance } from "@/hooks/store/use-instance";
 import { useUser } from "@/hooks/store/user";
 // local imports
@@ -84,7 +85,10 @@ export const OnboardingHeader = observer(function OnboardingHeader(props: Onboar
               <ChevronLeftOutline className="size-6 text-placeholder" />
             </button>
           )}
-          <PlaneLockup height={20} width={95} className="text-primary" />
+          <BrandLogo
+            className="h-5 max-w-40"
+            fallback={<PlaneLockup height={20} width={95} className="text-primary" />}
+          />
         </div>
         <SwitchAccountDropdown fullName={userName} />
       </div>

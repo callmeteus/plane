@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Vytvořte si pracovní prostor",
-    "subheading": "Pro používání Plane musíte vytvořit nebo se připojit k pracovnímu prostoru.",
+    "subheading": "Pro používání {brand} musíte vytvořit nebo se připojit k pracovnímu prostoru.",
     "form": {
       "name": {
         "label": "Pojmenujte svůj pracovní prostor",
@@ -416,7 +416,7 @@
     "label": "Úkoly"
   },
   "workspace_invitation": {
-    "description": "Váš pracovní prostor je místo, kde budete vytvářet projekty, spolupracovat na pracovních položkách a organizovat různé pracovní proudy ve svém účtu Plane.",
+    "description": "Váš pracovní prostor je místo, kde budete vytvářet projekty, spolupracovat na pracovních položkách a organizovat různé pracovní proudy ve svém účtu {brand}.",
     "not_found_title": "POZVÁNKA NENALEZENA",
     "invited_title": "Byli jste pozváni do {workspace}",
     "already_member_title": "Už jste členem {workspace}",

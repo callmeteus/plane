@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Buat ruang kerja Anda",
-    "subheading": "Untuk mulai menggunakan Plane, Anda perlu membuat atau bergabung dengan ruang kerja.",
+    "subheading": "Untuk mulai menggunakan {brand}, Anda perlu membuat atau bergabung dengan ruang kerja.",
     "form": {
       "name": {
         "label": "Nama ruang kerja Anda",
@@ -416,7 +416,7 @@
     "label": "Tugas"
   },
   "workspace_invitation": {
-    "description": "Ruang kerja Anda adalah tempat untuk membuat proyek, berkolaborasi pada item kerja, dan mengatur berbagai alur kerja di akun Plane Anda.",
+    "description": "Ruang kerja Anda adalah tempat untuk membuat proyek, berkolaborasi pada item kerja, dan mengatur berbagai alur kerja di akun {brand} Anda.",
     "not_found_title": "UNDANGAN TIDAK DITEMUKAN",
     "invited_title": "Anda telah diundang ke {workspace}",
     "already_member_title": "Anda sudah menjadi anggota {workspace}",

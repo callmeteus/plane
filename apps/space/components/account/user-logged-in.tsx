@@ -9,6 +9,7 @@ import { PlaneLockup } from "@plane/blocks/icons";
 // assets
 import UserLoggedInImage from "@/app/assets/user-logged-in.svg?url";
 // components
+import { BrandLogo } from "@/components/common/brand-logo";
 import { PoweredBy } from "@/components/common/powered-by";
 import { UserAvatar } from "@/components/issues/navbar/user-avatar";
 // hooks
@@ -23,7 +24,7 @@ export const UserLoggedIn = observer(function UserLoggedIn() {
   return (
     <div className="flex h-screen w-screen flex-col">
       <div className="relative flex w-full items-center justify-between gap-4 border-b border-subtle px-6 py-5">
-        <PlaneLockup className="h-6 w-auto text-primary" />
+        <BrandLogo className="h-6 max-w-48" fallback={<PlaneLockup className="h-6 w-auto text-primary" />} />
         <UserAvatar />
       </div>
 

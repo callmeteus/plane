@@ -24,6 +24,7 @@ import { cn } from "@plane/utils";
 import { EOnboardingSteps } from "@plane/types";
 // hooks
 import { useUserProfile } from "@/hooks/store/user";
+import { useBranding } from "@/hooks/use-branding";
 // local components
 import { CommonOnboardingHeader } from "../common";
 import type { TProfileSetupFormValues } from "../profile/root";
@@ -48,6 +49,7 @@ const defaultValues = {
 
 export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange }: Props) {
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
   // store hooks
   const { data: profile, updateUserProfile } = useUserProfile();
   // form info
@@ -99,7 +101,10 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title={t("onboarding.role.title")} description={t("onboarding.role.description")} />
+      <CommonOnboardingHeader
+        title={t("onboarding.role.title")}
+        description={t("onboarding.role.description", { brand: brandName })}
+      />
       {/* Role Selection */}
       <fieldset className="flex min-w-0 flex-col gap-3">
         <legend className="mb-3 text-body-sm-semibold text-placeholder">{t("onboarding.select_one")}</legend>

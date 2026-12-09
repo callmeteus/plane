@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Crie seu workspace",
-    "subheading": "Para começar a usar o Plane, você precisa criar ou entrar em um workspace.",
+    "subheading": "Para começar a usar o {brand}, você precisa criar ou entrar em um workspace.",
     "form": {
       "name": {
         "label": "Nomeie seu workspace",
@@ -416,7 +416,7 @@
     "label": "Tarefas"
   },
   "workspace_invitation": {
-    "description": "Seu workspace é onde você vai criar projetos, colaborar nos itens de trabalho e organizar diferentes fluxos de trabalho na sua conta do Plane.",
+    "description": "Seu workspace é onde você vai criar projetos, colaborar nos itens de trabalho e organizar diferentes fluxos de trabalho na sua conta do {brand}.",
     "not_found_title": "CONVITE NÃO ENCONTRADO",
     "invited_title": "Você foi convidado para {workspace}",
     "already_member_title": "Você já é membro de {workspace}",

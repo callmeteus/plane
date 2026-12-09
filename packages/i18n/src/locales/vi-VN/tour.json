@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "Mời thành viên trong nhóm",
-      "description": "Làm việc trên Plane hiệu quả hơn khi có nhóm của bạn. Hãy mời họ ngay để khai thác tối đa Plane."
+      "description": "Làm việc trên {brand} hiệu quả hơn khi có nhóm của bạn. Hãy mời họ ngay để khai thác tối đa {brand}."
     },
     "invalid_email": "ID email không hợp lệ",
     "not_email_address": "Đây không giống một địa chỉ email.",
@@ -215,7 +215,7 @@
     "select_one_or_more": "Chọn một hoặc nhiều",
     "profile": {
       "title": "Tạo hồ sơ của bạn.",
-      "description": "Đây là cách bạn sẽ hiển thị trên Plane.",
+      "description": "Đây là cách bạn sẽ hiển thị trên {brand}.",
       "change_image": "Đổi ảnh",
       "upload_image": "Tải ảnh lên",
       "choose_image": "Chọn ảnh",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "Vai trò của bạn là gì?",
-      "description": "Hãy thiết lập Plane phù hợp với cách bạn làm việc.",
+      "description": "Hãy thiết lập {brand} phù hợp với cách bạn làm việc.",
       "options": {
         "product_manager": "Quản lý sản phẩm",
         "engineering_manager": "Quản lý kỹ thuật",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "Điều gì đưa bạn đến với Plane?",
+      "title": "Điều gì đưa bạn đến với {brand}?",
       "description": "Hãy cho chúng tôi biết mục tiêu và quy mô nhóm của bạn.",
       "options": {
         "roadmaps": "Lập kế hoạch và theo dõi lộ trình sản phẩm",
@@ -302,19 +302,19 @@
       "description": "Nếu bạn đăng ký nhầm bằng <0>{email}</0>, bạn có thể đổi sang tài khoản khác tại đây."
     },
     "tour": {
-      "welcome_title": "Chào mừng bạn đến với Plane, {first_name} {last_name}!",
-      "welcome_description": "Chúng tôi rất vui vì bạn đã quyết định dùng thử Plane. Giờ đây bạn có thể dễ dàng quản lý các dự án của mình. Hãy bắt đầu bằng việc tạo một dự án.",
+      "welcome_title": "Chào mừng bạn đến với {brand}, {first_name} {last_name}!",
+      "welcome_description": "Chúng tôi rất vui vì bạn đã quyết định dùng thử {brand}. Giờ đây bạn có thể dễ dàng quản lý các dự án của mình. Hãy bắt đầu bằng việc tạo một dự án.",
       "take_tour": "Bắt đầu tour giới thiệu sản phẩm",
       "skip": "Không, cảm ơn. Tôi sẽ tự khám phá",
       "create_first_project": "Tạo dự án đầu tiên",
       "sidebar": {
         "title": "Bắt đầu thôi!",
-        "subtitle": "Tận dụng tối đa Plane."
+        "subtitle": "Tận dụng tối đa {brand}."
       },
       "steps": {
         "work_items": {
           "title": "Lập kế hoạch với các mục công việc",
-          "description": "Mục công việc là khối xây dựng cơ bản của Plane. Hầu hết các khái niệm trong Plane đều gắn với mục công việc và thuộc tính của chúng."
+          "description": "Mục công việc là khối xây dựng cơ bản của {brand}. Hầu hết các khái niệm trong {brand} đều gắn với mục công việc và thuộc tính của chúng."
         },
         "cycles": {
           "title": "Tiến xa hơn với chu kỳ",

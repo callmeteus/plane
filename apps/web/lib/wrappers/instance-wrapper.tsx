@@ -10,6 +10,7 @@ import useSWR from "swr";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
 import { InstanceNotReady, MaintenanceView } from "@/components/instance";
+import { InstanceBrandingHead } from "@/components/instance/branding-head";
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
 
@@ -28,23 +29,26 @@ const InstanceWrapper = observer(function InstanceWrapper(props: TInstanceWrappe
     { revalidateOnFocus: false }
   );
 
+  let content: ReactNode = children;
   // loading state
   if ((isLoading || isInstanceSWRLoading) && !instance)
-    return (
+    content = (
       <div className="relative flex h-screen w-full items-center justify-center">
         <LogoSpinner />
       </div>
     );
-
-  if (instanceSWRError) return <MaintenanceView />;
-
-  // something went wrong while in the request
-  if (error && error?.status === "error") return <>{children}</>;
-
+  else if (instanceSWRError) content = <MaintenanceView />;
+  // something went wrong while in the request: render the app anyway
+  else if (error && error?.status === "error") content = children;
   // instance is not ready and setup is not done
-  if (instance?.is_setup_done === false) return <InstanceNotReady />;
+  else if (instance?.is_setup_done === false) content = <InstanceNotReady />;
 
-  return <>{children}</>;
+  return (
+    <>
+      <InstanceBrandingHead />
+      {content}
+    </>
+  );
 });
 
 export default InstanceWrapper;

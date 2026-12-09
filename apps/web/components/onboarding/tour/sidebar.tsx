@@ -4,10 +4,13 @@
  * See the LICENSE file for details.
  */
 
+import { observer } from "mobx-react";
 // plane imports
 import { CyclesOutline, ModuleOutline, PagesOutline, ViewsOutline, WorkItemsOutline } from "@makeplane/propel/icons";
 import type { ISvgIcons } from "@plane/blocks/icons";
 import { useTranslation } from "@plane/i18n";
+// hooks
+import { useBranding } from "@/hooks/use-branding";
 // types
 import type { TTourSteps } from "./root";
 
@@ -48,14 +51,15 @@ type Props = {
   setStep: React.Dispatch<React.SetStateAction<TTourSteps>>;
 };
 
-export function TourSidebar({ step, setStep }: Props) {
+export const TourSidebar = observer(function TourSidebar({ step, setStep }: Props) {
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
   return (
     <div className="col-span-3 hidden bg-surface-2 p-8 lg:block">
       <h3 className="text-h6-medium">
         {t("onboarding.tour.sidebar.title")}
         <br />
-        {t("onboarding.tour.sidebar.subtitle")}
+        {t("onboarding.tour.sidebar.subtitle", { brand: brandName })}
       </h3>
       <div className="mt-8 space-y-5">
         {sidebarOptions.map((option) => (
@@ -76,4 +80,4 @@ export function TourSidebar({ step, setStep }: Props) {
       </div>
     </div>
   );
-}
+});

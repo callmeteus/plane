@@ -39,6 +39,7 @@ import { useWorkspacePermission } from "@/hooks/store/use-workspace-permission";
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
 import { usePlatformOS } from "@/hooks/use-platform-os";
+import { BrandLogo } from "@/components/common/brand-logo";
 
 interface IWorkspaceAuthWrapper {
   children: ReactNode;
@@ -162,7 +163,11 @@ export const WorkspaceAuthWrapper = observer(function WorkspaceAuthWrapper(props
         <div className="relative container mx-auto flex h-full w-full flex-col overflow-hidden overflow-y-auto px-5 py-14 md:px-0">
           <div className="relative flex flex-shrink-0 items-center justify-between gap-4">
             <div className="z-10 flex-shrink-0 bg-surface-2 py-4">
-              <PlaneLogo className="h-9 w-auto text-primary" />
+              <BrandLogo
+                variant="mark"
+                className="h-9 max-w-36"
+                fallback={<PlaneLogo className="h-9 w-auto text-primary" />}
+              />
             </div>
             <div className="relative flex items-center gap-2">
               <div className="text-body-xs-medium">{currentUser?.email}</div>

@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "Inviti i membri del suo team",
-      "description": "Lavorare in Plane è più efficace con il suo team. Li inviti ora per sfruttare appieno il potenziale di Plane."
+      "description": "Lavorare in {brand} è più efficace con il suo team. Li inviti ora per sfruttare appieno il potenziale di {brand}."
     },
     "invalid_email": "ID e-mail non valido",
     "not_email_address": "Non sembra un indirizzo e-mail.",
@@ -215,7 +215,7 @@
     "select_one_or_more": "Selezioni una o più opzioni",
     "profile": {
       "title": "Crei il suo profilo.",
-      "description": "Ecco come apparirà in Plane.",
+      "description": "Ecco come apparirà in {brand}.",
       "change_image": "Cambia immagine",
       "upload_image": "Carica immagine",
       "choose_image": "Scegli immagine",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "Qual è il suo ruolo?",
-      "description": "Configuriamo Plane in base al suo modo di lavorare.",
+      "description": "Configuriamo {brand} in base al suo modo di lavorare.",
       "options": {
         "product_manager": "Product manager",
         "engineering_manager": "Engineering manager",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "Cosa la porta su Plane?",
+      "title": "Cosa la porta su {brand}?",
       "description": "Ci racconti i suoi obiettivi e le dimensioni del suo team.",
       "options": {
         "roadmaps": "Pianificare e monitorare le roadmap di prodotto",
@@ -302,19 +302,19 @@
       "description": "Se si è registrato con <0>{email}</0> per errore, può passare a un altro account da qui."
     },
     "tour": {
-      "welcome_title": "Benvenuto in Plane, {first_name} {last_name}",
-      "welcome_description": "Siamo lieti che abbia deciso di provare Plane. Ora può gestire i suoi progetti con facilità. Inizi creando un progetto.",
+      "welcome_title": "Benvenuto in {brand}, {first_name} {last_name}",
+      "welcome_description": "Siamo lieti che abbia deciso di provare {brand}. Ora può gestire i suoi progetti con facilità. Inizi creando un progetto.",
       "take_tour": "Inizi il tour del prodotto",
       "skip": "No, grazie. Esplorerò da solo",
       "create_first_project": "Crei il suo primo progetto",
       "sidebar": {
         "title": "Iniziamo!",
-        "subtitle": "Ottenga il massimo da Plane."
+        "subtitle": "Ottenga il massimo da {brand}."
       },
       "steps": {
         "work_items": {
           "title": "Pianifichi con gli elementi di lavoro",
-          "description": "L'elemento di lavoro è il mattone di base di Plane. La maggior parte dei concetti di Plane è associata agli elementi di lavoro e alle loro proprietà."
+          "description": "L'elemento di lavoro è il mattone di base di {brand}. La maggior parte dei concetti di {brand} è associata agli elementi di lavoro e alle loro proprietà."
         },
         "cycles": {
           "title": "Avanzi con i cicli",

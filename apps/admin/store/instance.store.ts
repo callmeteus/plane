@@ -17,6 +17,8 @@ import type {
   IFormattedInstanceConfiguration,
   IInstanceInfo,
   IInstanceConfig,
+  IInstanceBranding,
+  TInstanceBrandingSlot,
   TInstanceGithubApp,
   TInstanceGithubAppManifestRequest,
   TInstanceGithubAppManifestResponse,
@@ -49,6 +51,10 @@ export interface IInstanceStore {
   createGithubAppManifest: (data: TInstanceGithubAppManifestRequest) => Promise<TInstanceGithubAppManifestResponse>;
   completeGithubApp: (data: { code: string; state: string }) => Promise<TInstanceGithubApp>;
   disconnectGithubApp: () => Promise<void>;
+  // branding
+  updateBranding: (data: { name: string; tagline: string }) => Promise<void>;
+  uploadBrandingImage: (slot: TInstanceBrandingSlot, file: File) => Promise<IInstanceBranding>;
+  removeBrandingImage: (slot: TInstanceBrandingSlot) => Promise<IInstanceBranding>;
 }
 
 export class InstanceStore implements IInstanceStore {
@@ -70,6 +76,7 @@ export class InstanceStore implements IInstanceStore {
       error: observable.ref,
       instanceStatus: observable,
       instance: observable,
+      config: observable,
       instanceAdmins: observable,
       instanceConfigurations: observable,
       githubApp: observable,
@@ -85,6 +92,9 @@ export class InstanceStore implements IInstanceStore {
       fetchGithubApp: action,
       completeGithubApp: action,
       disconnectGithubApp: action,
+      updateBranding: action,
+      uploadBrandingImage: action,
+      removeBrandingImage: action,
     });
 
     this.instanceService = new InstanceService();
@@ -270,5 +280,45 @@ export class InstanceStore implements IInstanceStore {
   disconnectGithubApp = async () => {
     await this.instanceService.disconnectGithubApp();
     await Promise.all([this.fetchGithubApp(), this.fetchInstanceConfigurations()]);
+  };
+
+  /**
+   * @description keeping the public branding in the instance config, so the admin app (and its preview) follows it
+   * @param branding branding returned by the API
+   */
+  private setBranding = (branding: IInstanceBranding) => {
+    runInAction(() => {
+      if (this.config) this.config = { ...this.config, branding };
+    });
+  };
+
+  /**
+   * @description saving the product name and tagline, then reloading the public branding
+   * @param data name and tagline
+   */
+  updateBranding = async (data: { name: string; tagline: string }) => {
+    await this.updateInstanceConfigurations({ BRAND_NAME: data.name, BRAND_TAGLINE: data.tagline });
+    await this.fetchInstanceInfo();
+  };
+
+  /**
+   * @description uploading a branding image and making it the slot's image
+   * @param slot image slot
+   * @param file the image
+   */
+  uploadBrandingImage = async (slot: TInstanceBrandingSlot, file: File) => {
+    const branding = await this.instanceService.uploadBrandingImage(slot, file);
+    this.setBranding(branding);
+    return branding;
+  };
+
+  /**
+   * @description removing a branding image (the Plane default is used again)
+   * @param slot image slot
+   */
+  removeBrandingImage = async (slot: TInstanceBrandingSlot) => {
+    const branding = await this.instanceService.removeBrandingImage(slot);
+    this.setBranding(branding);
+    return branding;
   };
 }

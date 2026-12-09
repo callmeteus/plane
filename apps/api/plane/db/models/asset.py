@@ -45,6 +45,19 @@ class FileAsset(BaseModel):
         PROJECT_COVER = "PROJECT_COVER"
         DRAFT_ISSUE_ATTACHMENT = "DRAFT_ISSUE_ATTACHMENT"
         DRAFT_ISSUE_DESCRIPTION = "DRAFT_ISSUE_DESCRIPTION"
+        # Instance branding images, uploaded by instance admins in God Mode
+        INSTANCE_FAVICON = "INSTANCE_FAVICON"
+        INSTANCE_LOGO_LIGHT = "INSTANCE_LOGO_LIGHT"
+        INSTANCE_LOGO_DARK = "INSTANCE_LOGO_DARK"
+        INSTANCE_APP_ICON = "INSTANCE_APP_ICON"
+
+    # Entity types only God Mode may create: the workspace and project upload endpoints reject them
+    INSTANCE_ENTITY_TYPES = (
+        EntityTypeContext.INSTANCE_FAVICON,
+        EntityTypeContext.INSTANCE_LOGO_LIGHT,
+        EntityTypeContext.INSTANCE_LOGO_DARK,
+        EntityTypeContext.INSTANCE_APP_ICON,
+    )
 
     attributes = models.JSONField(default=dict)
     asset = models.FileField(upload_to=get_upload_path, max_length=800)
@@ -87,6 +100,7 @@ class FileAsset(BaseModel):
             or self.entity_type == self.EntityTypeContext.USER_AVATAR
             or self.entity_type == self.EntityTypeContext.USER_COVER
             or self.entity_type == self.EntityTypeContext.PROJECT_COVER
+            or self.entity_type in self.INSTANCE_ENTITY_TYPES
         ):
             return f"/api/assets/v2/static/{self.id}/"
 

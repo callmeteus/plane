@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "Nodig je teamgenoten uit",
-      "description": "Werken in Plane gaat het beste met je team. Nodig ze nu uit om het volle potentieel van Plane te benutten."
+      "description": "Werken in {brand} gaat het beste met je team. Nodig ze nu uit om het volle potentieel van {brand} te benutten."
     },
     "invalid_email": "Ongeldig e-mailadres",
     "not_email_address": "Dit lijkt niet op een e-mailadres.",
@@ -215,7 +215,7 @@
     "select_one_or_more": "Kies er een of meer",
     "profile": {
       "title": "Maak je profiel aan.",
-      "description": "Zo word je getoond in Plane.",
+      "description": "Zo word je getoond in {brand}.",
       "change_image": "Afbeelding wijzigen",
       "upload_image": "Afbeelding uploaden",
       "choose_image": "Afbeelding kiezen",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "Wat is je rol?",
-      "description": "Laten we Plane instellen op basis van hoe jij werkt.",
+      "description": "Laten we {brand} instellen op basis van hoe jij werkt.",
       "options": {
         "product_manager": "Productmanager",
         "engineering_manager": "Engineering manager",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "Wat brengt je naar Plane?",
+      "title": "Wat brengt je naar {brand}?",
       "description": "Vertel ons over je doelen en de grootte van je team.",
       "options": {
         "roadmaps": "Productroadmaps plannen en bijhouden",
@@ -302,19 +302,19 @@
       "description": "Als je je per ongeluk hebt aangemeld met <0>{email}</0>, kun je hier naar een ander account wisselen."
     },
     "tour": {
-      "welcome_title": "Welkom bij Plane, {first_name} {last_name}",
-      "welcome_description": "Fijn dat je Plane wilt proberen. Je kunt nu moeiteloos je projecten beheren. Begin met het aanmaken van een project.",
+      "welcome_title": "Welkom bij {brand}, {first_name} {last_name}",
+      "welcome_description": "Fijn dat je {brand} wilt proberen. Je kunt nu moeiteloos je projecten beheren. Begin met het aanmaken van een project.",
       "take_tour": "Start de producttour",
       "skip": "Nee bedankt, ik kijk zelf wel rond",
       "create_first_project": "Maak je eerste project aan",
       "sidebar": {
         "title": "Aan de slag!",
-        "subtitle": "Haal meer uit Plane."
+        "subtitle": "Haal meer uit {brand}."
       },
       "steps": {
         "work_items": {
           "title": "Plannen met werkitems",
-          "description": "Het werkitem is de bouwsteen van Plane. De meeste concepten in Plane zijn gekoppeld aan werkitems en hun eigenschappen."
+          "description": "Het werkitem is de bouwsteen van {brand}. De meeste concepten in {brand} zijn gekoppeld aan werkitems en hun eigenschappen."
         },
         "cycles": {
           "title": "Vooruitgang boeken met cycli",

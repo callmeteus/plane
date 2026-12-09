@@ -24,6 +24,7 @@ export default [
     route("external-applications", "./(all)/(dashboard)/external-applications/page.tsx"),
     route("external-applications/google", "./(all)/(dashboard)/external-applications/google/page.tsx"),
     route("external-applications/github", "./(all)/(dashboard)/external-applications/github/page.tsx"),
+    route("branding", "./(all)/(dashboard)/branding/page.tsx"),
     route("ai", "./(all)/(dashboard)/ai/page.tsx"),
     route("image", "./(all)/(dashboard)/image/page.tsx"),
   ]),

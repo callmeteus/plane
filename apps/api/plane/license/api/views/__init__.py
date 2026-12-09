@@ -25,6 +25,9 @@ from .admin import (
 from .github_app import GitHubAppEndpoint, GitHubAppManifestEndpoint
 
 
+from .branding import InstanceBrandingAssetEndpoint, InstanceBrandingAssetUploadedEndpoint
+
+
 from .workspace import (
     InstanceWorkSpaceAvailabilityCheckEndpoint,
     InstanceWorkSpaceEndpoint,

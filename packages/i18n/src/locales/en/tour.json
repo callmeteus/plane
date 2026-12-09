@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "Invite your teammates",
-      "description": "Work in Plane happens best with your team. Invite them now to use Plane to its potential."
+      "description": "Work in {brand} happens best with your team. Invite them now to use {brand} to its potential."
     },
     "invalid_email": "Invalid Email ID",
     "not_email_address": "That doesn't look like an email address.",
@@ -215,7 +215,7 @@
     "select_one_or_more": "Select one or more",
     "profile": {
       "title": "Create your profile.",
-      "description": "This is how you will appear in Plane.",
+      "description": "This is how you will appear in {brand}.",
       "change_image": "Change image",
       "upload_image": "Upload image",
       "choose_image": "Choose image",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "What's your role?",
-      "description": "Let's set up Plane for how you work.",
+      "description": "Let's set up {brand} for how you work.",
       "options": {
         "product_manager": "Product Manager",
         "engineering_manager": "Engineering Manager",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "What brings you to Plane?",
+      "title": "What brings you to {brand}?",
       "description": "Tell us your goals and team size.",
       "options": {
         "roadmaps": "Plan and track product roadmaps",
@@ -302,19 +302,19 @@
       "description": "If you have signed up via <0>{email}</0> un-intentionally, you can switch your account to a different one from here."
     },
     "tour": {
-      "welcome_title": "Welcome to Plane, {first_name} {last_name}",
-      "welcome_description": "We're glad that you decided to try out Plane. You can now manage your projects with ease. Get started by creating a project.",
+      "welcome_title": "Welcome to {brand}, {first_name} {last_name}",
+      "welcome_description": "We're glad that you decided to try out {brand}. You can now manage your projects with ease. Get started by creating a project.",
       "take_tour": "Take a Product Tour",
       "skip": "No thanks, I will explore it myself",
       "create_first_project": "Create your first project",
       "sidebar": {
         "title": "Let's get started!",
-        "subtitle": "Get more out of Plane."
+        "subtitle": "Get more out of {brand}."
       },
       "steps": {
         "work_items": {
           "title": "Plan with work items",
-          "description": "The work item is the building block of Plane. Most concepts in Plane are either associated with work items and their properties."
+          "description": "The work item is the building block of {brand}. Most concepts in {brand} are either associated with work items and their properties."
         },
         "cycles": {
           "title": "Move with cycles",

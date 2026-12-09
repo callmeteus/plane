@@ -24,6 +24,7 @@ import { UserImageUploadModal } from "@/components/core/modals/user-image-upload
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
 import { useUser, useUserProfile } from "@/hooks/store/user";
+import { useBranding } from "@/hooks/use-branding";
 // services
 import { AuthService } from "@/services/auth.service";
 // local components
@@ -59,6 +60,7 @@ const defaultValues: Partial<TProfileSetupFormValues> = {
 
 export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepChange }: Props) {
   const { t } = useTranslation();
+  const { name: brandName } = useBranding();
   // states
   const [isImageUploadModalOpen, setIsImageUploadModalOpen] = useState(false);
   // store hooks
@@ -151,7 +153,10 @@ export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepC
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title={t("onboarding.profile.title")} description={t("onboarding.profile.description")} />
+      <CommonOnboardingHeader
+        title={t("onboarding.profile.title")}
+        description={t("onboarding.profile.description", { brand: brandName })}
+      />
 
       {/* Profile Picture Section */}
       <Controller

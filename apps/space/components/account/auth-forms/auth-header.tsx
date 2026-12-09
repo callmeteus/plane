@@ -4,6 +4,9 @@
  * See the LICENSE file for details.
  */
 
+import { observer } from "mobx-react";
+// hooks
+import { useBranding } from "@/hooks/use-branding";
 // helpers
 import { EAuthModes } from "@/types/auth";
 
@@ -20,28 +23,29 @@ type TAuthHeaderDetails = {
   [mode in EAuthModes]: TAuthHeaderContent;
 };
 
-const Titles: TAuthHeaderDetails = {
+const getTitles = (brandName: string): TAuthHeaderDetails => ({
   [EAuthModes.SIGN_IN]: {
     header: "Sign in to upvote or comment",
     subHeader: "Contribute in nudging the features you want to get built.",
   },
   [EAuthModes.SIGN_UP]: {
     header: "View, comment, and do more",
-    subHeader: "Sign up or log in to work with Plane work items and Pages.",
+    subHeader: `Sign up or log in to work with ${brandName} work items and Pages.`,
   },
-};
+});
 
-export function AuthHeader(props: TAuthHeader) {
+export const AuthHeader = observer(function AuthHeader(props: TAuthHeader) {
   const { authMode } = props;
+  const { name: brandName } = useBranding();
 
   const getHeaderSubHeader = (mode: EAuthModes | null): TAuthHeaderContent => {
     if (mode) {
-      return Titles[mode];
+      return getTitles(brandName)[mode];
     }
 
     return {
       header: "Comment or react to work items",
-      subHeader: "Use plane to add your valuable inputs to features.",
+      subHeader: `Use ${brandName} to add your valuable inputs to features.`,
     };
   };
 
@@ -55,4 +59,4 @@ export function AuthHeader(props: TAuthHeader) {
       </div>
     </>
   );
-}
+});

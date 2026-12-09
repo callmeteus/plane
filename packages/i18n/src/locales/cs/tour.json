@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "Pozvěte členy týmu",
-      "description": "Práce v Plane je nejefektivnější se společným týmem. Pozvěte kolegy ještě teď a naplno využijte možnosti Plane."
+      "description": "Práce v {brand} je nejefektivnější se společným týmem. Pozvěte kolegy ještě teď a naplno využijte možnosti {brand}."
     },
     "invalid_email": "Neplatné ID e-mailu",
     "not_email_address": "Toto nevypadá jako e-mailová adresa.",
@@ -215,7 +215,7 @@
     "select_one_or_more": "Vyberte jednu nebo více možností",
     "profile": {
       "title": "Vytvořte svůj profil.",
-      "description": "Takto se zobrazíte v Plane.",
+      "description": "Takto se zobrazíte v {brand}.",
       "change_image": "Změnit obrázek",
       "upload_image": "Nahrát obrázek",
       "choose_image": "Vybrat obrázek",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "Jaká je vaše role?",
-      "description": "Nastavíme Plane podle toho, jak pracujete.",
+      "description": "Nastavíme {brand} podle toho, jak pracujete.",
       "options": {
         "product_manager": "Product manager",
         "engineering_manager": "Engineering manager",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "Co vás přivedlo k Plane?",
+      "title": "Co vás přivedlo k {brand}?",
       "description": "Řekněte nám své cíle a velikost týmu.",
       "options": {
         "roadmaps": "Plánovat a sledovat produktové roadmapy",
@@ -302,19 +302,19 @@
       "description": "Pokud jste se omylem zaregistrovali s <0>{email}</0>, můžete zde přepnout na jiný účet."
     },
     "tour": {
-      "welcome_title": "Vítejte v Plane, {first_name} {last_name}!",
-      "welcome_description": "Jsme rádi, že jste se rozhodli Plane vyzkoušet. Nyní můžete snadno spravovat své projekty. Začněte vytvořením projektu.",
+      "welcome_title": "Vítejte v {brand}, {first_name} {last_name}!",
+      "welcome_description": "Jsme rádi, že jste se rozhodli {brand} vyzkoušet. Nyní můžete snadno spravovat své projekty. Začněte vytvořením projektu.",
       "take_tour": "Spustit prohlídku produktu",
       "skip": "Ne, děkuji. Prozkoumám to sám",
       "create_first_project": "Vytvořte první projekt",
       "sidebar": {
         "title": "Pojďme na to!",
-        "subtitle": "Využijte Plane naplno."
+        "subtitle": "Využijte {brand} naplno."
       },
       "steps": {
         "work_items": {
           "title": "Plánujte pomocí pracovních položek",
-          "description": "Pracovní položka je základním stavebním kamenem Plane. Většina pojmů v Plane souvisí s pracovními položkami a jejich vlastnostmi."
+          "description": "Pracovní položka je základním stavebním kamenem {brand}. Většina pojmů v {brand} souvisí s pracovními položkami a jejich vlastnostmi."
         },
         "cycles": {
           "title": "Postupujte vpřed s cykly",

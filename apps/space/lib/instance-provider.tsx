@@ -16,6 +16,7 @@ import PlaneBackgroundPatternDark from "@/app/assets/auth/background-pattern-dar
 import PlaneBackgroundPattern from "@/app/assets/auth/background-pattern.svg?url";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
+import { InstanceBrandingHead } from "@/components/instance/branding-head";
 import { InstanceFailureView } from "@/components/instance/instance-failure-view";
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
@@ -70,5 +71,10 @@ export const InstanceProvider = observer(function InstanceProvider({ children }:
     );
   }
 
-  return children;
+  return (
+    <>
+      <InstanceBrandingHead />
+      {children}
+    </>
+  );
 });

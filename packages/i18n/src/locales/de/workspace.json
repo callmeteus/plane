@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Erstellen Sie einen Arbeitsbereich",
-    "subheading": "Um Plane verwenden zu können, müssen Sie einen Arbeitsbereich erstellen oder beitreten.",
+    "subheading": "Um {brand} verwenden zu können, müssen Sie einen Arbeitsbereich erstellen oder beitreten.",
     "form": {
       "name": {
         "label": "Geben Sie Ihrem Arbeitsbereich einen Namen",
@@ -416,7 +416,7 @@
     "label": "Aufgaben"
   },
   "workspace_invitation": {
-    "description": "Ihr Arbeitsbereich ist der Ort, an dem Sie Projekte anlegen, an Ihren Arbeitselementen zusammenarbeiten und verschiedene Arbeitsstränge in Ihrem Plane-Konto organisieren.",
+    "description": "Ihr Arbeitsbereich ist der Ort, an dem Sie Projekte anlegen, an Ihren Arbeitselementen zusammenarbeiten und verschiedene Arbeitsstränge in Ihrem {brand}-Konto organisieren.",
     "not_found_title": "EINLADUNG NICHT GEFUNDEN",
     "invited_title": "Sie wurden zu {workspace} eingeladen",
     "already_member_title": "Sie sind bereits Mitglied von {workspace}",

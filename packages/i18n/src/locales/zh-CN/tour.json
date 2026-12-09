@@ -204,7 +204,7 @@
     },
     "invite_members": {
       "title": "邀请团队成员",
-      "description": "与团队一起在 Plane 中工作效果更佳。立即邀请他们，充分发挥 Plane 的潜力。"
+      "description": "与团队一起在 {brand} 中工作效果更佳。立即邀请他们，充分发挥 {brand} 的潜力。"
     },
     "invalid_email": "无效的电子邮件 ID",
     "not_email_address": "这看起来不像电子邮件地址。",
@@ -215,7 +215,7 @@
     "select_one_or_more": "请选择一项或多项",
     "profile": {
       "title": "创建您的个人资料。",
-      "description": "这就是您在 Plane 中的显示效果。",
+      "description": "这就是您在 {brand} 中的显示效果。",
       "change_image": "更改图片",
       "upload_image": "上传图片",
       "choose_image": "选择图片",
@@ -264,7 +264,7 @@
     },
     "role": {
       "title": "您的角色是什么？",
-      "description": "让我们根据您的工作方式设置 Plane。",
+      "description": "让我们根据您的工作方式设置 {brand}。",
       "options": {
         "product_manager": "产品经理",
         "engineering_manager": "工程经理",
@@ -276,7 +276,7 @@
       }
     },
     "usecase": {
-      "title": "是什么促使您使用 Plane？",
+      "title": "是什么促使您使用 {brand}？",
       "description": "请告诉我们您的目标和团队规模。",
       "options": {
         "roadmaps": "规划和跟踪产品路线图",
@@ -302,19 +302,19 @@
       "description": "如果您误用 <0>{email}</0> 注册，可以在此切换到其他账户。"
     },
     "tour": {
-      "welcome_title": "欢迎使用 Plane，{first_name} {last_name}！",
-      "welcome_description": "很高兴您决定试用 Plane。现在您可以轻松管理项目。请先创建一个项目。",
+      "welcome_title": "欢迎使用 {brand}，{first_name} {last_name}！",
+      "welcome_description": "很高兴您决定试用 {brand}。现在您可以轻松管理项目。请先创建一个项目。",
       "take_tour": "开始产品导览",
       "skip": "不了，谢谢。我自己看看",
       "create_first_project": "创建您的第一个项目",
       "sidebar": {
         "title": "开始吧！",
-        "subtitle": "充分利用 Plane。"
+        "subtitle": "充分利用 {brand}。"
       },
       "steps": {
         "work_items": {
           "title": "使用工作项进行规划",
-          "description": "工作项是 Plane 的基本构建块。Plane 中的大多数概念都与工作项及其属性相关。"
+          "description": "工作项是 {brand} 的基本构建块。{brand} 中的大多数概念都与工作项及其属性相关。"
         },
         "cycles": {
           "title": "借助周期推进工作",
