@@ -6,6 +6,7 @@
 
 import type { TLogoProps } from "./common";
 import type { EUserProjectRoles } from "./project";
+import type { EUserWorkspaceRoles } from "./workspace";
 
 export type TTeam = {
   id: string;
@@ -47,3 +48,16 @@ export type TWorkspacePermissionSetting = {
 };
 
 export type TWorkspacePermissions = Record<TWorkspacePermissionKey, boolean>;
+
+/** An identity provider group whose people join the workspace, with this role, when they sign in. */
+export type TWorkspaceIdentityGroup = {
+  id: string;
+  workspace: string;
+  /** Exact group name as the identity provider sends it in the groups claim. */
+  group_name: string;
+  role: EUserWorkspaceRoles;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TWorkspaceIdentityGroupFormData = Pick<TWorkspaceIdentityGroup, "group_name" | "role">;

@@ -25,11 +25,14 @@ import { getFileURL } from "@plane/utils";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
+import { useIdentityProvider } from "@/hooks/use-identity-provider";
 
 export interface RowData {
   member: IWorkspaceMember;
   role: EUserPermissions;
   is_active: boolean;
+  /** Joined through an identity provider group linked to the workspace. */
+  is_identity_group_member?: boolean;
 }
 
 type NameProps = {
@@ -52,10 +55,11 @@ type AccountTypeProps = {
   workspaceSlug: string;
 };
 
-export function NameColumn(props: NameProps) {
+export const NameColumn = observer(function NameColumn(props: NameProps) {
   const { rowData, workspaceSlug, isAdmin, currentUser, setRemoveMemberModal } = props;
   // plane hooks
   const { t } = useTranslation();
+  const { name: provider } = useIdentityProvider();
   // derived values
   const { avatar_url, display_name, email, first_name, id, last_name } = rowData.member;
   const isSuspended = rowData.is_active === false;
@@ -76,6 +80,15 @@ export function NameColumn(props: NameProps) {
           <span className="truncate">
             {first_name} {last_name}
           </span>
+          {!isSuspended && rowData.is_identity_group_member && (
+            <span className="flex shrink-0">
+              <Badge
+                variant="neutral"
+                size="sm"
+                label={t("workspace_settings.settings.members.via_identity_group", { provider })}
+              />
+            </span>
+          )}
         </div>
 
         {!isSuspended && (isAdmin || id === currentUser?.id) && (
@@ -104,7 +117,7 @@ export function NameColumn(props: NameProps) {
       </div>
     </div>
   );
-}
+});
 
 export const AccountTypeColumn = observer(function AccountTypeColumn(props: AccountTypeProps) {
   const { rowData, workspaceSlug } = props;

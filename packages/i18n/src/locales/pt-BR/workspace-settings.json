@@ -78,6 +78,7 @@
         "remove_confirmation": "Tem certeza de que deseja remover {name}? Essa pessoa não terá mais acesso a este workspace. Esta ação não pode ser desfeita.",
         "role_required": "O cargo é obrigatório.",
         "suspended": "Suspenso",
+        "via_identity_group": "Via grupo do {provider}",
         "toasts": {
           "invitation_removed": "Convite removido com sucesso.",
           "role_update_error": "Ocorreu um erro ao atualizar o cargo do membro. Tente novamente."
@@ -153,6 +154,37 @@
             "title": "Convidar membros",
             "description": "Convidar pessoas para o workspace, com papel até o seu próprio."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Grupos do provedor de login",
+        "heading": "Grupos do {provider}",
+        "description": "Quem está nestes grupos do {provider} entra neste workspace com o papel escolhido ao fazer login com o {provider}.",
+        "oidc_disabled": "O login por provedor de identidade (OIDC) está desligado nesta instância do Plane. Peça ao administrador da instância para configurá-lo e depois vincule os grupos aqui.",
+        "sync_note": "As mudanças valem a partir do próximo login de cada pessoa com o {provider}. Quem não estiver mais em nenhum grupo vinculado sai do workspace nesse momento. Membros adicionados por convite nunca são removidos.",
+        "columns": {
+          "group": "Grupo",
+          "role": "Papel"
+        },
+        "form": {
+          "group_name": "Nome do grupo",
+          "group_name_placeholder": "Nome exato do grupo, ex.: Engenharia",
+          "add": "Adicionar grupo"
+        },
+        "empty": {
+          "title": "Nenhum grupo vinculado",
+          "description": "Adicione um grupo do {provider} para que as pessoas dele entrem neste workspace ao fazer login."
+        },
+        "remove": "Remover grupo",
+        "delete": {
+          "title": "Remover grupo",
+          "content": "Remover {name}? Quem entrou por este grupo sai do workspace no próximo login, a menos que outro grupo vinculado ainda o inclua."
+        },
+        "toasts": {
+          "added": "Grupo adicionado.",
+          "updated": "Papel atualizado.",
+          "removed": "Grupo removido.",
+          "add_error": "Não foi possível adicionar o grupo. Verifique se ele já não está vinculado."
         }
       },
       "exports": {

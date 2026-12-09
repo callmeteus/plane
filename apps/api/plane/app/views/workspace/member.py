@@ -3,9 +3,7 @@
 # See the LICENSE file for details.
 
 # Django imports
-from django.db import transaction
-from django.db.models import Count, Q, OuterRef, Subquery, IntegerField
-from django.utils import timezone
+from django.db.models import Count, OuterRef, Subquery, IntegerField
 from django.db.models.functions import Coalesce
 
 # Third party modules
@@ -22,30 +20,20 @@ from plane.app.serializers import (
     WorkSpaceMemberSerializer,
 )
 from plane.app.views.base import BaseAPIView
-from plane.db.models import Project, ProjectMember, WorkspaceMember, DraftIssue
+from plane.db.models import ProjectMember, WorkspaceMember, DraftIssue
 from plane.utils.cache import invalidate_cache
-from plane.utils.team_access import remove_member_from_workspace_teams, sync_team_project_access
+from plane.utils.workspace_membership import (
+    deactivate_workspace_member,
+    is_sole_admin_of_any_project,
+    set_workspace_member_role,
+)
 
 from .. import BaseViewSet
 
 
-def is_sole_admin_of_any_project(slug, user_id):
-    """Whether the user is the only member, and an admin, of a project in the workspace."""
-    return (
-        Project.objects.annotate(
-            total_members=Count("project_projectmember"),
-            member_with_role=Count(
-                "project_projectmember",
-                filter=Q(project_projectmember__member_id=user_id, project_projectmember__role=20),
-            ),
-        )
-        .filter(total_members=1, member_with_role=1, workspace__slug=slug)
-        .exists()
-    )
-
-
 # Guests only get id/member/role; the web app also reads is_active (suspended state) and created_at (join date).
-NON_GUEST_FIELDS = ("id", "member", "role", "is_active", "created_at")
+# is_identity_group_member tells admins the membership comes from an identity provider group.
+NON_GUEST_FIELDS = ("id", "member", "role", "is_active", "created_at", "is_identity_group_member")
 
 
 class WorkSpaceMemberViewSet(BaseViewSet):
@@ -120,7 +108,7 @@ class WorkSpaceMemberViewSet(BaseViewSet):
 
         # A guest can't hold any other project role, so demoting downgrades every project membership.
         is_guest = role == ROLE.GUEST.value
-        if is_guest and is_sole_admin_of_any_project(slug, workspace_member.member_id):
+        if is_guest and is_sole_admin_of_any_project(workspace_member.workspace_id, workspace_member.member_id):
             return Response(
                 {
                     "error": "User is a part of some projects where they are the only admin, they should either leave that project or promote another user to admin."  # noqa: E501
@@ -128,16 +116,7 @@ class WorkSpaceMemberViewSet(BaseViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        with transaction.atomic():
-            if is_guest:
-                ProjectMember.objects.filter(
-                    workspace_id=workspace_member.workspace_id, member_id=workspace_member.member_id
-                ).update(role=ROLE.GUEST.value, direct_role=None, updated_at=timezone.now())
-            workspace_member.role = role
-            # Write only these columns so a concurrent removal or view_props save isn't reverted.
-            workspace_member.save(update_fields=["role", "updated_at", "updated_by"])
-            # team grants are capped by the workspace role: re-apply them with the new one
-            sync_team_project_access(workspace_member.workspace_id, user_ids=[workspace_member.member_id])
+        set_workspace_member_role(workspace_member, role)
 
         return Response(WorkSpaceMemberSerializer(workspace_member).data, status=status.HTTP_200_OK)
 
@@ -165,7 +144,7 @@ class WorkSpaceMemberViewSet(BaseViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        if is_sole_admin_of_any_project(slug, workspace_member.member_id):
+        if is_sole_admin_of_any_project(workspace_member.workspace_id, workspace_member.member_id):
             return Response(
                 {
                     "error": "User is a part of some projects where they are the only admin, they should either leave that project or promote another user to admin."  # noqa: E501
@@ -173,14 +152,8 @@ class WorkSpaceMemberViewSet(BaseViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        # Deactivate the users from the projects where the user is part of
-        _ = ProjectMember.objects.filter(
-            workspace__slug=slug, member_id=workspace_member.member_id, is_active=True
-        ).update(is_active=False, updated_at=timezone.now())
-        remove_member_from_workspace_teams(workspace_member.workspace_id, workspace_member.member_id)
-
-        workspace_member.is_active = False
-        workspace_member.save()
+        # Leave the member's projects and teams, then deactivate the membership
+        deactivate_workspace_member(workspace_member)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @invalidate_cache(
@@ -207,7 +180,7 @@ class WorkSpaceMemberViewSet(BaseViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        if is_sole_admin_of_any_project(slug, request.user.id):
+        if is_sole_admin_of_any_project(workspace_member.workspace_id, request.user.id):
             return Response(
                 {
                     "error": "You are a part of some projects where you are the only admin, you should either leave the project or promote another user to admin."  # noqa: E501
@@ -215,15 +188,8 @@ class WorkSpaceMemberViewSet(BaseViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        # # Deactivate the users from the projects where the user is part of
-        _ = ProjectMember.objects.filter(
-            workspace__slug=slug, member_id=workspace_member.member_id, is_active=True
-        ).update(is_active=False, updated_at=timezone.now())
-        remove_member_from_workspace_teams(workspace_member.workspace_id, workspace_member.member_id)
-
-        # # Deactivate the user
-        workspace_member.is_active = False
-        workspace_member.save()
+        # Leave the member's projects and teams, then deactivate the membership
+        deactivate_workspace_member(workspace_member)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

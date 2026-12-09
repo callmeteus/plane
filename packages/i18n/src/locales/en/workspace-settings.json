@@ -78,6 +78,7 @@
         "remove_confirmation": "Are you sure you want to remove {name}? They will no longer have access to this workspace. This action cannot be undone.",
         "role_required": "Role is required.",
         "suspended": "Suspended",
+        "via_identity_group": "Via {provider} group",
         "toasts": {
           "invitation_removed": "Invitation removed successfully.",
           "role_update_error": "An error occurred while updating member role. Please try again."
@@ -153,6 +154,37 @@
             "title": "Invite members",
             "description": "Invite people to the workspace, with a role up to their own."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Identity provider groups",
+        "heading": "{provider} groups",
+        "description": "People in these {provider} groups join this workspace with the chosen role when they sign in with {provider}.",
+        "oidc_disabled": "Sign in with an identity provider (OIDC) is off on this Plane instance. Ask your instance admin to set it up, then link groups here.",
+        "sync_note": "Changes apply the next time each person signs in with {provider}. Whoever is no longer in any linked group then leaves the workspace. Members added by invite are never removed.",
+        "columns": {
+          "group": "Group",
+          "role": "Role"
+        },
+        "form": {
+          "group_name": "Group name",
+          "group_name_placeholder": "Exact group name, e.g. Engineering",
+          "add": "Add group"
+        },
+        "empty": {
+          "title": "No groups linked yet",
+          "description": "Add a {provider} group to let its people into this workspace when they sign in."
+        },
+        "remove": "Remove group",
+        "delete": {
+          "title": "Remove group",
+          "content": "Remove {name}? People who joined through this group leave the workspace the next time they sign in, unless another linked group still includes them."
+        },
+        "toasts": {
+          "added": "Group added.",
+          "updated": "Role updated.",
+          "removed": "Group removed.",
+          "add_error": "Couldn't add the group. Check that it isn't linked already."
         }
       },
       "exports": {

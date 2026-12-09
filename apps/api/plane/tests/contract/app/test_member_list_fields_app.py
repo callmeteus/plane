@@ -15,7 +15,7 @@ from plane.db.models import Project, ProjectMember, WorkspaceMember
 from plane.tests.factories import UserFactory
 
 ALLOWED = {"id", "member", "role"}
-NON_GUEST_WORKSPACE_FIELDS = ALLOWED | {"is_active", "created_at"}
+NON_GUEST_WORKSPACE_FIELDS = ALLOWED | {"is_active", "created_at", "is_identity_group_member"}
 # is_direct: whether the member was added directly or only reached the project through a team
 PROJECT_LIST_FIELDS = ALLOWED | {"original_role", "is_direct", "created_at"}
 

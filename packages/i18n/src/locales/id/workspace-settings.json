@@ -78,6 +78,7 @@
         "remove_confirmation": "Apakah Anda yakin ingin menghapus {name}? Mereka tidak akan lagi memiliki akses ke ruang kerja ini. Tindakan ini tidak dapat dibatalkan.",
         "role_required": "Peran wajib diisi.",
         "suspended": "Ditangguhkan",
+        "via_identity_group": "Melalui grup {provider}",
         "toasts": {
           "invitation_removed": "Undangan berhasil dihapus.",
           "role_update_error": "Terjadi kesalahan saat memperbarui peran anggota. Silakan coba lagi."
@@ -153,6 +154,37 @@
             "title": "Mengundang anggota",
             "description": "Mengundang orang ke ruang kerja dengan peran paling tinggi setara perannya sendiri."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Grup penyedia identitas",
+        "heading": "Grup {provider}",
+        "description": "Orang dalam grup {provider} ini bergabung ke ruang kerja ini dengan peran yang dipilih saat mereka masuk dengan {provider}.",
+        "oidc_disabled": "Masuk dengan penyedia identitas (OIDC) dinonaktifkan di instans Plane ini. Minta admin instans untuk menyiapkannya, lalu tautkan grup di sini.",
+        "sync_note": "Perubahan berlaku saat setiap orang masuk berikutnya dengan {provider}. Siapa pun yang tidak lagi berada di grup tertaut mana pun akan keluar dari ruang kerja saat itu. Anggota yang ditambahkan lewat undangan tidak pernah dihapus.",
+        "columns": {
+          "group": "Grup",
+          "role": "Peran"
+        },
+        "form": {
+          "group_name": "Nama grup",
+          "group_name_placeholder": "Nama grup yang tepat, mis. Engineering",
+          "add": "Tambah grup"
+        },
+        "empty": {
+          "title": "Belum ada grup yang ditautkan",
+          "description": "Tambahkan grup {provider} agar anggotanya bergabung ke ruang kerja ini saat masuk."
+        },
+        "remove": "Hapus grup",
+        "delete": {
+          "title": "Hapus grup",
+          "content": "Hapus {name}? Orang yang bergabung melalui grup ini akan keluar dari ruang kerja saat mereka masuk berikutnya, kecuali grup tertaut lain masih mencakup mereka."
+        },
+        "toasts": {
+          "added": "Grup ditambahkan.",
+          "updated": "Peran diperbarui.",
+          "removed": "Grup dihapus.",
+          "add_error": "Grup tidak dapat ditambahkan. Pastikan grup belum ditautkan."
         }
       },
       "exports": {

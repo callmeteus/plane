@@ -217,6 +217,8 @@ class WorkspaceJoinEndpoint(BaseAPIView):
                     if workspace_member is not None:
                         workspace_member.is_active = True
                         workspace_member.role = workspace_invite.role
+                        # an accepted invite makes it a direct membership the identity group sync won't remove
+                        workspace_member.is_identity_group_member = False
                         workspace_member.save()
                     else:
                         # Create a Workspace
@@ -291,8 +293,9 @@ class UserWorkspaceInvitationsViewSet(BaseViewSet):
                 multiple=True,
             )
             # Update the WorkspaceMember for this specific invitation
+            # An accepted invite makes it a direct membership the identity group sync won't remove
             WorkspaceMember.objects.filter(workspace_id=invitation.workspace_id, member=request.user).update(
-                is_active=True, role=invitation.role
+                is_active=True, role=invitation.role, is_identity_group_member=False
             )
 
         # Bulk create the user for all the workspaces

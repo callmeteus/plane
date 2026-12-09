@@ -16,9 +16,12 @@ from plane.authentication.adapter.error import (
     AUTHENTICATION_ERROR_CODES,
     AuthenticationException,
 )
+from plane.utils.exception_logger import log_exception
+from plane.utils.identity_groups import parse_groups_claim, sync_identity_group_memberships
 
 DISCOVERY_PATH = "/.well-known/openid-configuration"
 DISCOVERY_TIMEOUT_SECONDS = 10
+GROUPS_SCOPE = "groups"
 
 logger = logging.getLogger("plane.authentication")
 
@@ -39,7 +42,7 @@ class OIDCOAuthProvider(OauthAdapter):
     scope = "openid email profile"
 
     def __init__(self, request, code=None, state=None, callback=None):
-        (OIDC_ISSUER_URL, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET) = get_configuration_value(
+        (OIDC_ISSUER_URL, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET, OIDC_GROUPS_CLAIM) = get_configuration_value(
             [
                 {
                     "key": "OIDC_ISSUER_URL",
@@ -53,6 +56,10 @@ class OIDCOAuthProvider(OauthAdapter):
                     "key": "OIDC_CLIENT_SECRET",
                     "default": os.environ.get("OIDC_CLIENT_SECRET"),
                 },
+                {
+                    "key": "OIDC_GROUPS_CLAIM",
+                    "default": os.environ.get("OIDC_GROUPS_CLAIM", "groups"),
+                },
             ]
         )
 
@@ -61,6 +68,13 @@ class OIDCOAuthProvider(OauthAdapter):
                 error_code=AUTHENTICATION_ERROR_CODES["OIDC_NOT_CONFIGURED"],
                 error_message="OIDC_NOT_CONFIGURED",
             )
+
+        # The claim with the user's groups; empty turns the workspace group sync off.
+        self.groups_claim = (OIDC_GROUPS_CLAIM or "").strip()
+        # None until the provider's user info is read: the sync only runs once the claim was read.
+        self.groups = None
+        if self.groups_claim:
+            self.scope = f"{self.scope} {GROUPS_SCOPE}"
 
         discovery = self.__discover(OIDC_ISSUER_URL)
         self.token_url = discovery["token_endpoint"]
@@ -180,6 +194,13 @@ class OIDCOAuthProvider(OauthAdapter):
                 error_message="OIDC_OAUTH_PROVIDER_ERROR",
             )
 
+        if self.groups_claim:
+            self.groups = parse_groups_claim(user_info_response.get(self.groups_claim))
+            if self.groups is None:
+                logger.warning(
+                    "The OIDC user info has no list in the %s claim: workspace groups not synced", self.groups_claim
+                )
+
         first_name = user_info_response.get("given_name") or user_info_response.get("name")
         last_name = user_info_response.get("family_name") or ""
         if not first_name:
@@ -198,3 +219,17 @@ class OIDCOAuthProvider(OauthAdapter):
                 },
             }
         )
+
+    def authenticate(self):
+        user = super().authenticate()
+        self.sync_workspace_groups(user)
+        return user
+
+    def sync_workspace_groups(self, user):
+        """Join/leave the workspaces linked to the user's groups. A failure here never fails the sign in."""
+        if not self.groups_claim or self.groups is None:
+            return
+        try:
+            sync_identity_group_memberships(user, self.groups)
+        except Exception as e:
+            log_exception(e)

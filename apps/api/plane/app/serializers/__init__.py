@@ -4,6 +4,7 @@
 
 from .base import BaseSerializer
 from .team import TeamSerializer, TeamProjectAccessSerializer
+from .identity_group import WorkspaceIdentityGroupSerializer
 from .user import (
     UserSerializer,
     UserLiteSerializer,

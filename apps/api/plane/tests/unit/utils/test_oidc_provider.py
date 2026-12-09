@@ -190,3 +190,95 @@ class TestOIDCSignup:
         ):
             self._check_signup(provider, {"ENABLE_SIGNUP": "0"})
         assert _error_code(exc_info) == AUTHENTICATION_ERROR_CODES["SIGNUP_DISABLED"]
+
+
+USERINFO = {"sub": "1", "email": "dev@example.com", "email_verified": True, "given_name": "Dev"}
+GROUPS_ON = {"OIDC_GROUPS_CLAIM": "groups"}
+
+
+def _scope(provider):
+    return parse_qs(urlparse(provider.get_auth_url()).query)["scope"][0]
+
+
+@pytest.mark.unit
+class TestOIDCGroups:
+    def _provider_with_user(self, userinfo, config=None):
+        provider, _ = _provider(config=config, code="code")
+        provider.token_data = {"access_token": "token"}
+        with patch.object(OIDCOAuthProvider, "get_user_response", return_value=userinfo):
+            provider.set_user_data()
+        return provider
+
+    def test_groups_scope_is_requested_when_a_claim_is_configured(self):
+        provider, _ = _provider(config=GROUPS_ON)
+        assert _scope(provider) == "openid email profile groups"
+        assert provider.scope == "openid email profile groups"
+
+    @pytest.mark.parametrize("claim", [None, "", "   "])
+    def test_scope_is_unchanged_without_a_claim(self, claim):
+        provider, _ = _provider(config={"OIDC_GROUPS_CLAIM": claim})
+        assert _scope(provider) == "openid email profile"
+        # the class default stays untouched for the next instances
+        assert OIDCOAuthProvider.scope == "openid email profile"
+
+    def test_keeps_the_groups_of_the_configured_claim(self):
+        provider = self._provider_with_user(
+            {**USERINFO, "roles": ["Even7 - Dev", 7, None, "Even7 - SRE"], "groups": ["ignored"]},
+            config={"OIDC_GROUPS_CLAIM": "roles"},
+        )
+        assert provider.groups == ["Even7 - Dev", "Even7 - SRE"]
+
+    @pytest.mark.parametrize("claim_value", ["Even7 - Dev", {"name": "Even7 - Dev"}, None])
+    def test_malformed_or_missing_claim_leaves_groups_unknown(self, claim_value):
+        userinfo = {**USERINFO}
+        if claim_value is not None:
+            userinfo["groups"] = claim_value
+        provider = self._provider_with_user(userinfo, config=GROUPS_ON)
+        assert provider.groups is None
+
+    def test_groups_are_not_read_without_a_claim(self):
+        provider = self._provider_with_user({**USERINFO, "groups": ["Even7 - Dev"]}, config={"OIDC_GROUPS_CLAIM": ""})
+        assert provider.groups is None
+
+    def _authenticate(self, provider, sync):
+        user = MagicMock()
+        with (
+            patch("plane.authentication.adapter.oauth.OauthAdapter.authenticate", return_value=user),
+            patch("plane.authentication.provider.oauth.oidc.sync_identity_group_memberships", sync),
+        ):
+            return user, provider.authenticate()
+
+    def test_authenticate_syncs_the_workspace_groups(self):
+        provider = self._provider_with_user({**USERINFO, "groups": ["Even7 - Dev"]}, config=GROUPS_ON)
+        sync = MagicMock()
+        user, result = self._authenticate(provider, sync)
+        assert result is user
+        sync.assert_called_once_with(user, ["Even7 - Dev"])
+
+    def test_an_empty_group_list_is_synced(self):
+        provider = self._provider_with_user({**USERINFO, "groups": []}, config=GROUPS_ON)
+        sync = MagicMock()
+        user, _ = self._authenticate(provider, sync)
+        sync.assert_called_once_with(user, [])
+
+    @pytest.mark.parametrize(
+        "config,userinfo",
+        [
+            ({"OIDC_GROUPS_CLAIM": ""}, {**USERINFO, "groups": ["Even7 - Dev"]}),
+            (GROUPS_ON, USERINFO),
+            (GROUPS_ON, {**USERINFO, "groups": "Even7 - Dev"}),
+        ],
+    )
+    def test_no_sync_when_off_or_when_the_claim_is_unusable(self, config, userinfo):
+        provider = self._provider_with_user(userinfo, config=config)
+        sync = MagicMock()
+        self._authenticate(provider, sync)
+        sync.assert_not_called()
+
+    def test_a_sync_error_does_not_fail_the_login(self):
+        provider = self._provider_with_user({**USERINFO, "groups": ["Even7 - Dev"]}, config=GROUPS_ON)
+        sync = MagicMock(side_effect=RuntimeError("boom"))
+        with patch("plane.authentication.provider.oauth.oidc.log_exception") as log:
+            user, result = self._authenticate(provider, sync)
+        assert result is user
+        log.assert_called_once()

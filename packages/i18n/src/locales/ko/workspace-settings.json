@@ -78,6 +78,7 @@
         "remove_confirmation": "{name}을(를) 제거하시겠습니까? 제거하면 이 작업 공간에 더 이상 액세스할 수 없습니다. 이 작업은 되돌릴 수 없습니다.",
         "role_required": "역할은 필수 항목입니다.",
         "suspended": "정지됨",
+        "via_identity_group": "{provider} 그룹을 통해 참여",
         "toasts": {
           "invitation_removed": "초대를 제거했습니다.",
           "role_update_error": "멤버 역할을 업데이트하는 중 오류가 발생했습니다. 다시 시도해 주세요."
@@ -153,6 +154,37 @@
             "title": "멤버 초대",
             "description": "자신의 역할 이하의 역할로 워크스페이스에 사람을 초대합니다."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "ID 공급자 그룹",
+        "heading": "{provider} 그룹",
+        "description": "이 {provider} 그룹의 사용자는 {provider}(으)로 로그인할 때 선택한 역할로 이 워크스페이스에 참여합니다.",
+        "oidc_disabled": "이 Plane 인스턴스에서는 ID 공급자(OIDC) 로그인이 꺼져 있습니다. 인스턴스 관리자에게 설정을 요청한 다음 여기에서 그룹을 연결하세요.",
+        "sync_note": "변경 사항은 각 사용자가 다음에 {provider}(으)로 로그인할 때 적용됩니다. 그때 연결된 어떤 그룹에도 속하지 않은 사용자는 워크스페이스에서 나가게 됩니다. 초대로 추가된 멤버는 제거되지 않습니다.",
+        "columns": {
+          "group": "그룹",
+          "role": "역할"
+        },
+        "form": {
+          "group_name": "그룹 이름",
+          "group_name_placeholder": "정확한 그룹 이름(예: Engineering)",
+          "add": "그룹 추가"
+        },
+        "empty": {
+          "title": "연결된 그룹이 없습니다",
+          "description": "{provider} 그룹을 추가하면 그룹의 사용자가 로그인할 때 이 워크스페이스에 참여합니다."
+        },
+        "remove": "그룹 제거",
+        "delete": {
+          "title": "그룹 제거",
+          "content": "{name}을(를) 제거하시겠습니까? 이 그룹을 통해 참여한 사용자는 연결된 다른 그룹에 여전히 포함되지 않는 한 다음 로그인 시 워크스페이스에서 나가게 됩니다."
+        },
+        "toasts": {
+          "added": "그룹이 추가되었습니다.",
+          "updated": "역할이 업데이트되었습니다.",
+          "removed": "그룹이 제거되었습니다.",
+          "add_error": "그룹을 추가할 수 없습니다. 이미 연결되어 있는지 확인하세요."
         }
       },
       "exports": {

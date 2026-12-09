@@ -78,6 +78,7 @@
         "remove_confirmation": "Bạn có chắc chắn muốn xóa {name} không? Người này sẽ không còn quyền truy cập vào không gian làm việc này. Hành động này không thể hoàn tác.",
         "role_required": "Vai trò là bắt buộc.",
         "suspended": "Đã tạm ngưng",
+        "via_identity_group": "Qua nhóm {provider}",
         "toasts": {
           "invitation_removed": "Đã xóa lời mời thành công.",
           "role_update_error": "Đã xảy ra lỗi khi cập nhật vai trò thành viên. Vui lòng thử lại."
@@ -153,6 +154,37 @@
             "title": "Mời thành viên",
             "description": "Mời người khác vào không gian làm việc với vai trò không cao hơn vai trò của mình."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Nhóm của nhà cung cấp danh tính",
+        "heading": "Nhóm {provider}",
+        "description": "Những người trong các nhóm {provider} này sẽ tham gia không gian làm việc này với vai trò đã chọn khi đăng nhập bằng {provider}.",
+        "oidc_disabled": "Đăng nhập bằng nhà cung cấp danh tính (OIDC) đang tắt trên phiên bản Plane này. Hãy nhờ quản trị viên phiên bản thiết lập, sau đó liên kết các nhóm tại đây.",
+        "sync_note": "Thay đổi có hiệu lực vào lần tiếp theo mỗi người đăng nhập bằng {provider}. Khi đó, ai không còn thuộc nhóm liên kết nào sẽ rời khỏi không gian làm việc. Thành viên được thêm qua lời mời sẽ không bao giờ bị xóa.",
+        "columns": {
+          "group": "Nhóm",
+          "role": "Vai trò"
+        },
+        "form": {
+          "group_name": "Tên nhóm",
+          "group_name_placeholder": "Tên nhóm chính xác, ví dụ: Engineering",
+          "add": "Thêm nhóm"
+        },
+        "empty": {
+          "title": "Chưa liên kết nhóm nào",
+          "description": "Thêm một nhóm {provider} để những người trong nhóm tham gia không gian làm việc này khi đăng nhập."
+        },
+        "remove": "Gỡ nhóm",
+        "delete": {
+          "title": "Gỡ nhóm",
+          "content": "Gỡ {name}? Những người tham gia qua nhóm này sẽ rời khỏi không gian làm việc vào lần đăng nhập tiếp theo, trừ khi một nhóm liên kết khác vẫn bao gồm họ."
+        },
+        "toasts": {
+          "added": "Đã thêm nhóm.",
+          "updated": "Đã cập nhật vai trò.",
+          "removed": "Đã gỡ nhóm.",
+          "add_error": "Không thể thêm nhóm. Hãy kiểm tra xem nhóm đã được liên kết chưa."
         }
       },
       "exports": {

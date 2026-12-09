@@ -211,6 +211,9 @@ class WorkspaceMember(BaseModel):
     getting_started_checklist = models.JSONField(default=dict)
     tips = models.JSONField(default=dict)
     explored_features = models.JSONField(default=dict)
+    # Granted by an identity provider group linked to the workspace (WorkspaceIdentityGroup): the sign-in sync may
+    # change its role or remove it. Memberships from invites keep this False and are never touched by the sync.
+    is_identity_group_member = models.BooleanField(default=False)
 
     class Meta:
         unique_together = ["workspace", "member", "deleted_at"]
@@ -229,6 +232,35 @@ class WorkspaceMember(BaseModel):
     def __str__(self):
         """Return members of the workspace"""
         return f"{self.member.email} <{self.workspace.name}>"
+
+
+class WorkspaceIdentityGroup(BaseModel):
+    """An identity provider group (e.g. an Authentik group) whose people join the workspace when they sign in.
+
+    ``group_name`` is matched exactly against the groups claim of the OIDC provider; see
+    ``plane.utils.identity_groups`` for how the memberships are kept in line.
+    """
+
+    workspace = models.ForeignKey("db.Workspace", on_delete=models.CASCADE, related_name="identity_groups")
+    group_name = models.CharField(max_length=255)
+    role = models.PositiveSmallIntegerField(choices=ROLE_CHOICES, default=15)
+
+    class Meta:
+        unique_together = ["workspace", "group_name", "deleted_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace", "group_name"],
+                condition=models.Q(deleted_at__isnull=True),
+                name="workspace_identity_group_unique_name_when_deleted_at_null",
+            )
+        ]
+        verbose_name = "Workspace Identity Group"
+        verbose_name_plural = "Workspace Identity Groups"
+        db_table = "workspace_identity_groups"
+        ordering = ("group_name",)
+
+    def __str__(self):
+        return f"{self.group_name} <{self.workspace_id}> {self.role}"
 
 
 class WorkspaceMemberInvite(BaseModel):

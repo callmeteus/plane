@@ -78,6 +78,7 @@
         "remove_confirmation": "{name} kişisini kaldırmak istediğinizden emin misiniz? Bu kişi artık bu çalışma alanına erişemeyecek. Bu işlem geri alınamaz.",
         "role_required": "Rol gereklidir.",
         "suspended": "Askıya alındı",
+        "via_identity_group": "{provider} grubu üzerinden",
         "toasts": {
           "invitation_removed": "Davet başarıyla kaldırıldı.",
           "role_update_error": "Üye rolü güncellenirken bir hata oluştu. Lütfen tekrar deneyin."
@@ -153,6 +154,37 @@
             "title": "Üye davet etme",
             "description": "Kişileri en fazla kendi rolleriyle çalışma alanına davet etme."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Kimlik sağlayıcı grupları",
+        "heading": "{provider} grupları",
+        "description": "Bu {provider} gruplarındaki kişiler, {provider} ile oturum açtıklarında seçilen rolle bu çalışma alanına katılır.",
+        "oidc_disabled": "Bu Plane örneğinde kimlik sağlayıcı (OIDC) ile oturum açma kapalı. Örnek yöneticisinden bunu ayarlamasını isteyin, ardından grupları burada bağlayın.",
+        "sync_note": "Değişiklikler, her kişinin {provider} ile bir sonraki oturum açışında geçerli olur. O sırada hiçbir bağlı grupta olmayan kişi çalışma alanından ayrılır. Davetle eklenen üyeler asla kaldırılmaz.",
+        "columns": {
+          "group": "Grup",
+          "role": "Rol"
+        },
+        "form": {
+          "group_name": "Grup adı",
+          "group_name_placeholder": "Tam grup adı, ör. Engineering",
+          "add": "Grup ekle"
+        },
+        "empty": {
+          "title": "Henüz bağlı grup yok",
+          "description": "Kişilerinin oturum açtığında bu çalışma alanına katılması için bir {provider} grubu ekleyin."
+        },
+        "remove": "Grubu kaldır",
+        "delete": {
+          "title": "Grubu kaldır",
+          "content": "{name} kaldırılsın mı? Bu grup üzerinden katılan kişiler, başka bir bağlı grupta hâlâ yer almıyorlarsa bir sonraki oturum açışlarında çalışma alanından ayrılır."
+        },
+        "toasts": {
+          "added": "Grup eklendi.",
+          "updated": "Rol güncellendi.",
+          "removed": "Grup kaldırıldı.",
+          "add_error": "Grup eklenemedi. Zaten bağlı olmadığını kontrol edin."
         }
       },
       "exports": {

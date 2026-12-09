@@ -78,6 +78,7 @@
         "remove_confirmation": "Sigur doriți să eliminați {name}? Această persoană nu va mai avea acces la acest spațiu de lucru. Acțiunea nu poate fi anulată.",
         "role_required": "Rolul este obligatoriu.",
         "suspended": "Suspendat",
+        "via_identity_group": "Prin grupul {provider}",
         "toasts": {
           "invitation_removed": "Invitația a fost eliminată cu succes.",
           "role_update_error": "A apărut o eroare la actualizarea rolului membrului. Încercați din nou."
@@ -153,6 +154,37 @@
             "title": "Invitarea membrilor",
             "description": "Invitarea persoanelor în spațiul de lucru, cu un rol cel mult egal cu al lor."
           }
+        }
+      },
+      "identity_groups": {
+        "title": "Grupuri ale furnizorului de identitate",
+        "heading": "Grupuri {provider}",
+        "description": "Persoanele din aceste grupuri {provider} intră în acest spațiu de lucru cu rolul ales atunci când se autentifică cu {provider}.",
+        "oidc_disabled": "Autentificarea printr-un furnizor de identitate (OIDC) este dezactivată în această instanță Plane. Cereți administratorului instanței să o configureze, apoi asociați grupurile aici.",
+        "sync_note": "Modificările se aplică la următoarea autentificare a fiecărei persoane cu {provider}. Cine nu mai face parte din niciun grup asociat părăsește atunci spațiul de lucru. Membrii adăugați prin invitație nu sunt eliminați niciodată.",
+        "columns": {
+          "group": "Grup",
+          "role": "Rol"
+        },
+        "form": {
+          "group_name": "Numele grupului",
+          "group_name_placeholder": "Numele exact al grupului, de ex. Engineering",
+          "add": "Adăugați grup"
+        },
+        "empty": {
+          "title": "Niciun grup asociat",
+          "description": "Adăugați un grup {provider} pentru ca persoanele din el să intre în acest spațiu de lucru la autentificare."
+        },
+        "remove": "Eliminați grupul",
+        "delete": {
+          "title": "Eliminați grupul",
+          "content": "Eliminați {name}? Persoanele care au intrat prin acest grup vor părăsi spațiul de lucru la următoarea autentificare, cu excepția cazului în care un alt grup asociat încă le include."
+        },
+        "toasts": {
+          "added": "Grup adăugat.",
+          "updated": "Rol actualizat.",
+          "removed": "Grup eliminat.",
+          "add_error": "Grupul nu a putut fi adăugat. Verificați dacă nu este deja asociat."
         }
       },
       "exports": {
