@@ -134,7 +134,13 @@ class GitHubOAuthProvider(OauthAdapter):
             emails_response = requests.get(emails_url, headers=headers).json()
             # Ensure the response is a list before iterating
             if not isinstance(emails_response, list):
-                self.logger.error("Unexpected response format from GitHub emails API")
+                # A GitHub App without the "Email addresses" account permission gets a 403
+                # ("Resource not accessible by integration") here
+                self.logger.error(
+                    "GitHub emails API did not return a list: %s. A GitHub App needs the "
+                    "'Email addresses: Read-only' account permission for the login",
+                    str(emails_response.get("message", ""))[:200] if isinstance(emails_response, dict) else "",
+                )
                 raise AuthenticationException(
                     error_code=AUTHENTICATION_ERROR_CODES["GITHUB_OAUTH_PROVIDER_ERROR"],
                     error_message="GITHUB_OAUTH_PROVIDER_ERROR",

@@ -31,7 +31,7 @@ CONVERSION = {
     "slug": "plane-plane-example-com",
     "name": "Plane plane.example.com",
     "html_url": "https://github.com/apps/plane-plane-example-com",
-    "owner": {"login": "acme", "id": 1},
+    "owner": {"login": "acme", "id": 1, "type": "Organization"},
     "client_id": "Iv23appclient",
     "client_secret": "app-client-secret",
     "webhook_secret": "app-webhook-secret",
@@ -143,7 +143,6 @@ class TestGitHubAppManifest:
             "pull_requests": "write",
             "metadata": "read",
             "members": "read",
-            "email_addresses": "read",
         }
         assert manifest["default_events"] == ["push", "pull_request", "create", "delete"]
         assert data["url"] == f"https://github.com/settings/apps/new?state={data['state']}"
@@ -200,6 +199,8 @@ class TestGitHubAppConversion:
             "slug": "plane-plane-example-com",
             "html_url": "https://github.com/apps/plane-plane-example-com",
             "owner": "acme",
+            "owner_type": "Organization",
+            "permissions_url": "https://github.com/organizations/acme/settings/apps/plane-plane-example-com/permissions",
             "client_id": "Iv23appclient",
             "login_uses_app": True,
         }
@@ -368,3 +369,15 @@ class TestGitHubAppDisconnect:
         assert _value("GITHUB_CLIENT_ID") == "classic-client"
         assert _value("GITHUB_CLIENT_SECRET") == "classic-secret"
         assert _value("IS_GITHUB_ENABLED") == "1"
+
+
+@pytest.mark.contract
+def test_permissions_url_points_to_the_owner_settings():
+    from plane.license.api.views.github_app import _permissions_url
+
+    assert (
+        _permissions_url("plane-x", "acme", "Organization")
+        == "https://github.com/organizations/acme/settings/apps/plane-x/permissions"
+    )
+    assert _permissions_url("plane-x", "someone", "User") == "https://github.com/settings/apps/plane-x/permissions"
+    assert _permissions_url("", "acme", "Organization") == ""

@@ -38,13 +38,15 @@ GITHUB_LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38
 
 # Permissions and events the app asks for. Step 3 (installations + webhooks) relies on
 # contents/pull_requests/metadata and the push/pull_request/create/delete events; the
-# login relies on email_addresses (GET /user/emails) and members (org restriction).
+# login relies on members (org restriction) and on the "Email addresses" account
+# permission (GET /user/emails). GitHub rejects account (user) permissions in a manifest
+# ("Default permission records resource is not included in the list"), so the admin turns
+# Email addresses on in the app's settings after creating it (God Mode links there).
 APP_PERMISSIONS = {
     "contents": "read",
     "pull_requests": "write",
     "metadata": "read",
     "members": "read",
-    "email_addresses": "read",
 }
 APP_EVENTS = ["push", "pull_request", "create", "delete"]
 
@@ -54,6 +56,7 @@ GITHUB_APP_KEYS = [
     "GITHUB_APP_SLUG",
     "GITHUB_APP_HTML_URL",
     "GITHUB_APP_OWNER",
+    "GITHUB_APP_OWNER_TYPE",
     "GITHUB_APP_CLIENT_ID",
     "GITHUB_APP_PRIVATE_KEY",
     "GITHUB_APP_WEBHOOK_SECRET",

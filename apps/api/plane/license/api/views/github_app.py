@@ -90,13 +90,22 @@ def _invalidate_instance_cache(request):
     invalidate_cache_directly(path="/api/instances/", user=False, request=request)
 
 
+def _permissions_url(slug, owner, owner_type):
+    if not slug:
+        return ""
+    if owner_type == "Organization" and owner:
+        return f"https://github.com/organizations/{owner}/settings/apps/{slug}/permissions"
+    return f"https://github.com/settings/apps/{slug}/permissions"
+
+
 def _public_app_data():
     """What God Mode may see about the app: never the key, secrets or webhook secret."""
-    app_id, slug, html_url, owner, app_client_id, client_id = get_configuration_value([
+    app_id, slug, html_url, owner, owner_type, app_client_id, client_id = get_configuration_value([
         {"key": "GITHUB_APP_ID", "default": ""},
         {"key": "GITHUB_APP_SLUG", "default": ""},
         {"key": "GITHUB_APP_HTML_URL", "default": ""},
         {"key": "GITHUB_APP_OWNER", "default": ""},
+        {"key": "GITHUB_APP_OWNER_TYPE", "default": ""},
         {"key": "GITHUB_APP_CLIENT_ID", "default": ""},
         {"key": "GITHUB_CLIENT_ID", "default": os.environ.get("GITHUB_CLIENT_ID", "")},
     ])
@@ -106,6 +115,9 @@ def _public_app_data():
         "slug": slug or "",
         "html_url": html_url or "",
         "owner": owner or "",
+        "owner_type": owner_type or "",
+        # The app's permission settings on GitHub: "Email addresses" is turned on there
+        "permissions_url": _permissions_url(slug, owner, owner_type),
         "client_id": app_client_id or "",
         "login_uses_app": bool(app_client_id) and app_client_id == client_id,
     }
@@ -203,6 +215,8 @@ class GitHubAppEndpoint(BaseAPIView):
             "GITHUB_APP_SLUG": app["slug"],
             "GITHUB_APP_HTML_URL": app.get("html_url") or f"https://github.com/apps/{app['slug']}",
             "GITHUB_APP_OWNER": owner.get("login") or stored.get("organization") or "",
+            "GITHUB_APP_OWNER_TYPE": owner.get("type")
+            or ("Organization" if stored.get("organization") else "User"),
             "GITHUB_APP_CLIENT_ID": app["client_id"],
             "GITHUB_APP_PRIVATE_KEY": app["pem"],
             "GITHUB_APP_WEBHOOK_SECRET": app.get("webhook_secret") or "",

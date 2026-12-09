@@ -100,6 +100,22 @@ export const GithubLoginFeature = observer(function GithubLoginFeature(props: Pr
     >
       {formattedConfig && (hasCredentials || isLoginEnabled) && (
         <div className="flex flex-col gap-4 border-l-2 border-subtle pl-4">
+          {usesGithubApp && githubApp?.permissions_url && (
+            <div className="rounded-md bg-layer-1 px-4 py-3 text-body-xs-regular text-secondary">
+              <span className="text-body-xs-medium text-primary">One step on GitHub: </span>
+              GitHub doesn&apos;t let Plane request this when it creates the app, so open the app&apos;s{" "}
+              <a
+                href={githubApp.permissions_url}
+                target="_blank"
+                rel="noreferrer"
+                className="text-accent-primary hover:underline"
+              >
+                Permissions &amp; events
+              </a>
+              , set Account permissions → <span className="text-body-xs-medium">Email addresses</span> to Read-only and
+              save. Without it the login can&apos;t read the member&apos;s verified email.
+            </div>
+          )}
           <GithubOrganizationForm config={formattedConfig} usesGithubApp={usesGithubApp} />
           {isLoginEnabled && (
             <ExternalApplicationFeatureRow
