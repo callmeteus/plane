@@ -32,6 +32,21 @@ export type TWorkspaceGitHubInstallationResponse = {
   installation: TWorkspaceGitHubInstallation | null;
 };
 
+/** A GitHub App installation made straight from GitHub, waiting for the user to pick its workspace. */
+export type TGitHubPendingInstallation = {
+  account_login: string;
+  account_type: string;
+  account_avatar_url: string;
+  /** Workspaces the user admins */
+  workspaces: { id: string; slug: string; name: string; logo_url: string | null }[];
+};
+
+export type TGitHubPendingInstallationResult = {
+  workspace_slug: string;
+  /** Linked, but the repositories couldn't be loaded */
+  sync_failed: boolean;
+};
+
 export type TIssueDevelopmentLinkKind = "branch" | "commit" | "pull_request";
 
 /** Pull requests: open | draft | merged | closed. Branches: active | deleted. Commits: empty. */

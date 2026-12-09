@@ -38,10 +38,13 @@ from plane.license.utils.encryption import encrypt_data
 ADMIN, MEMBER, GUEST = 20, 15, 5
 SECRET = "webhook-s3cret"
 STATE_SALT = "plane.github.workspace-installation"
+PENDING_SALT = "plane.github.pending-installation"
+PICKER_PATH = "/installations/github"
 VIEWS = "plane.app.views.workspace.github"
 
 WEBHOOK_URL = "/api/github/webhook/"
 CALLBACK_URL = "/api/github/installations/callback/"
+PENDING_URL = "/api/github/installations/pending/"
 
 
 def _set_config(key, value, is_encrypted=False):
@@ -334,7 +337,8 @@ class TestSetupCallback:
         assert installation.installed_by_id == create_user.id
         assert list(installation.repositories.values_list("full_name", flat=True)) == ["acme/api"]
 
-    @pytest.mark.parametrize("state", ["", "garbage", "abc:def"])
+    # an empty state is no state: see test_install_without_state_issues_a_picker_token
+    @pytest.mark.parametrize("state", ["garbage", "abc:def"])
     def test_bad_state(self, session_client, workspace, state):
         response = _callback(session_client, installation_id="555", setup_action="install", state=state)
         assert _query(response)["github_error"] == ["invalid_state"]
@@ -433,11 +437,58 @@ class TestSetupCallback:
         response = _callback(_client(member), installation_id="555", setup_action="update")
         assert _query(response)["github_error"] == ["not_admin"]
 
-    def test_install_without_state_is_refused(self, session_client, workspace):
+    def test_install_without_state_issues_a_picker_token(self, session_client, workspace, create_user):
         response = _callback(session_client, installation_id="555", setup_action="install")
-        assert _query(response)["github_error"] == ["invalid_state"]
+        assert response.status_code == status.HTTP_302_FOUND
+        assert urlparse(response["Location"]).path == PICKER_PATH
+        token = _query(response)["token"][0]
+        payload = signing.loads(token, salt=PENDING_SALT)
+        assert payload["i"] == 555
+        assert payload["u"] == str(create_user.id)
+        assert payload["a"]["login"] == "acme"
+        # nothing is linked until the user picks the workspace
         assert not WorkspaceGitHubInstallation.objects.exists()
+        self.lookup.assert_called_once_with(555)
+
+    def test_install_without_state_signed_out_goes_to_sign_in(self, api_client, workspace):
+        response = _callback(api_client, installation_id="555", setup_action="install")
+        location = urlparse(response["Location"])
+        assert location.path == "/"
+        assert parse_qs(location.query)["next_path"] == [f"{PICKER_PATH}?installation_id=555"]
         self.lookup.assert_not_called()
+
+    def test_install_without_state_of_an_old_installation(self, session_client, workspace):
+        self.github_data = _github_installation(created_minutes_ago=16)
+        response = _callback(session_client, installation_id="555", setup_action="install")
+        assert urlparse(response["Location"]).path == PICKER_PATH
+        assert _query(response) == {"github_error": ["installation_too_old"]}
+
+    def test_install_without_state_of_an_unknown_installation(self, session_client, workspace):
+        self.github_data = None
+        response = _callback(session_client, installation_id="555", setup_action="install")
+        assert _query(response) == {"github_error": ["installation_not_found"]}
+
+    def test_install_without_state_linked_elsewhere(self, session_client, workspace, create_user):
+        other_owner = User.objects.create(email="owner@example.com", username=uuid4().hex)
+        other = Workspace.objects.create(name="Other", slug="other-ws", owner=other_owner)
+        _installation(other)
+        response = _callback(session_client, installation_id="555", setup_action="install")
+        # the other workspace's slug isn't revealed
+        assert urlparse(response["Location"]).path == PICKER_PATH
+        assert _query(response) == {"github_error": ["installation_linked_elsewhere"]}
+        assert WorkspaceGitHubInstallation.objects.get(installation_id=555).workspace_id == other.id
+
+    def test_install_without_state_already_linked_here_refreshes(self, session_client, workspace):
+        _installation(workspace)
+        self.github_data = _github_installation(created_minutes_ago=60, login="acme-renamed")
+        response = _callback(session_client, installation_id="555", setup_action="install")
+        assert urlparse(response["Location"]).path == f"/{workspace.slug}/settings/github"
+        assert _query(response) == {"github": ["connected"]}
+        assert WorkspaceGitHubInstallation.objects.get(installation_id=555).account_login == "acme-renamed"
+
+    def test_request_without_state(self, session_client, workspace):
+        response = _callback(session_client, setup_action="request")
+        assert _query(response) == {"github_error": ["install_requested"]}
 
     def test_new_installation_replaces_the_previous_one(self, session_client, workspace, create_user):
         _installation(workspace, installation_id=111)
@@ -446,6 +497,144 @@ class TestSetupCallback:
         )
         assert _query(response) == {"github": ["connected"]}
         assert list(WorkspaceGitHubInstallation.objects.values_list("installation_id", flat=True)) == [555]
+
+
+# ---------------------------------------------------------------------------
+# Workspace picker of an installation made straight from GitHub
+# ---------------------------------------------------------------------------
+
+
+def _pending_token(user, installation_id=555, salt=PENDING_SALT):
+    return signing.dumps(
+        {"i": installation_id, "u": str(user.id), "a": {"login": "acme", "type": "Organization", "avatar_url": ""}},
+        salt=salt,
+    )
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+class TestPendingInstallation:
+    @pytest.fixture(autouse=True)
+    def _github(self):
+        self.github_data = _github_installation()
+        with (
+            patch(f"{VIEWS}.get_installation", side_effect=lambda _id: self.github_data) as lookup,
+            patch("plane.utils.github_app.get_installation", side_effect=lambda _id: self.github_data),
+            patch("plane.utils.github_app.list_installation_repositories", return_value=REPOS),
+        ):
+            self.lookup = lookup
+            yield
+
+    def test_callback_token_round_trip(self, session_client, workspace, create_user):
+        """No-state install → picker token → the admin confirms a workspace → linked and synced."""
+        response = _callback(session_client, installation_id="555", setup_action="install")
+        token = _query(response)["token"][0]
+
+        response = session_client.get(PENDING_URL, {"token": token})
+        assert response.status_code == status.HTTP_200_OK
+        assert response.data["account_login"] == "acme"
+        assert [w["slug"] for w in response.data["workspaces"]] == [workspace.slug]
+
+        response = session_client.post(PENDING_URL, {"token": token, "workspace_slug": workspace.slug}, format="json")
+        assert response.status_code == status.HTTP_200_OK
+        assert response.data == {"workspace_slug": workspace.slug, "sync_failed": False}
+        installation = WorkspaceGitHubInstallation.objects.get(installation_id=555)
+        assert installation.workspace_id == workspace.id
+        assert installation.installed_by_id == create_user.id
+        assert list(installation.repositories.values_list("full_name", flat=True)) == ["acme/api"]
+
+    def test_lists_only_workspaces_the_user_admins(self, session_client, workspace, create_user):
+        member_of = Workspace.objects.create(name="Member", slug="member-ws", owner=create_user)
+        WorkspaceMember.objects.create(workspace=member_of, member=create_user, role=MEMBER)
+        also_admin = Workspace.objects.create(name="Another", slug="another-ws", owner=create_user)
+        WorkspaceMember.objects.create(workspace=also_admin, member=create_user, role=ADMIN)
+        response = session_client.get(PENDING_URL, {"token": _pending_token(create_user)})
+        assert [w["slug"] for w in response.data["workspaces"]] == ["another-ws", workspace.slug]
+
+    def test_user_who_admins_no_workspace_gets_an_empty_list(self, workspace):
+        member = _user("member@example.com", workspace, MEMBER)
+        response = _client(member).get(PENDING_URL, {"token": _pending_token(member)})
+        assert response.status_code == status.HTTP_200_OK
+        assert response.data["workspaces"] == []
+
+    def test_confirm_requires_an_admin_of_that_workspace(self, workspace, create_user):
+        member = _user("member@example.com", workspace, MEMBER)
+        response = _client(member).post(
+            PENDING_URL, {"token": _pending_token(member), "workspace_slug": workspace.slug}, format="json"
+        )
+        assert response.status_code == status.HTTP_403_FORBIDDEN
+        assert response.data == {"error": "not_admin"}
+
+        # an admin elsewhere can't pick a workspace they don't belong to
+        other = Workspace.objects.create(name="Other", slug="other-ws", owner=create_user)
+        outsider = _user("outsider@example.com", other, ADMIN)
+        response = _client(outsider).post(
+            PENDING_URL, {"token": _pending_token(outsider), "workspace_slug": workspace.slug}, format="json"
+        )
+        assert response.status_code == status.HTTP_403_FORBIDDEN
+        assert not WorkspaceGitHubInstallation.objects.exists()
+        self.lookup.assert_not_called()
+
+    def test_token_of_another_user_is_rejected(self, session_client, workspace, create_user):
+        other = _user("other-admin@example.com", workspace, ADMIN)
+        token = _pending_token(other)
+        assert session_client.get(PENDING_URL, {"token": token}).data == {"error": "invalid_token"}
+        response = session_client.post(PENDING_URL, {"token": token, "workspace_slug": workspace.slug}, format="json")
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert response.data == {"error": "invalid_token"}
+        assert not WorkspaceGitHubInstallation.objects.exists()
+
+    @pytest.mark.parametrize("token", ["", "garbage", "abc:def"])
+    def test_bad_token(self, session_client, workspace, token):
+        response = session_client.post(PENDING_URL, {"token": token, "workspace_slug": workspace.slug}, format="json")
+        assert response.data == {"error": "invalid_token"}
+
+    def test_token_signed_for_another_flow(self, session_client, workspace, create_user):
+        # e.g. a connect state, whose salt differs
+        token = _pending_token(create_user, salt=STATE_SALT)
+        response = session_client.post(PENDING_URL, {"token": token, "workspace_slug": workspace.slug}, format="json")
+        assert response.data == {"error": "invalid_token"}
+
+    def test_expired_token(self, session_client, workspace, create_user):
+        token = _pending_token(create_user)
+        later = timezone.now() + timedelta(minutes=16)
+        with patch("django.core.signing.time.time", return_value=later.timestamp()):
+            response = session_client.post(
+                PENDING_URL, {"token": token, "workspace_slug": workspace.slug}, format="json"
+            )
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert response.data == {"error": "expired_token"}
+        assert not WorkspaceGitHubInstallation.objects.exists()
+
+    def test_installation_too_old(self, session_client, workspace, create_user):
+        # the callback refuses it already; the confirm step checks GitHub again
+        self.github_data = _github_installation(created_minutes_ago=31)
+        response = session_client.post(
+            PENDING_URL, {"token": _pending_token(create_user), "workspace_slug": workspace.slug}, format="json"
+        )
+        assert response.data == {"error": "installation_too_old"}
+        assert not WorkspaceGitHubInstallation.objects.exists()
+
+    def test_installation_linked_elsewhere(self, session_client, workspace, create_user):
+        other = Workspace.objects.create(name="Other", slug="other-ws", owner=create_user)
+        _installation(other)
+        token = _pending_token(create_user)
+        assert session_client.get(PENDING_URL, {"token": token}).status_code == status.HTTP_409_CONFLICT
+        response = session_client.post(PENDING_URL, {"token": token, "workspace_slug": workspace.slug}, format="json")
+        assert response.status_code == status.HTTP_409_CONFLICT
+        assert response.data == {"error": "installation_linked_elsewhere"}
+        assert WorkspaceGitHubInstallation.objects.get(installation_id=555).workspace_id == other.id
+
+    def test_unknown_installation_on_github(self, session_client, workspace, create_user):
+        self.github_data = None
+        response = session_client.post(
+            PENDING_URL, {"token": _pending_token(create_user), "workspace_slug": workspace.slug}, format="json"
+        )
+        assert response.data == {"error": "installation_not_found"}
+
+    def test_signed_out(self, api_client, workspace, create_user):
+        response = api_client.get(PENDING_URL, {"token": _pending_token(create_user)})
+        assert response.status_code in (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN)
 
 
 # ---------------------------------------------------------------------------

@@ -225,18 +225,29 @@
           "disconnected": "GitHub bağlantısı kesildi."
         },
         "errors": {
-          "invalid_state": "Bağlantı linki geçersiz. Bu sayfadan yeniden başlayın.",
-          "expired_state": "Bağlantı linkinin süresi doldu. Bu sayfadan yeniden başlayın.",
+          "invalid_state": "Plane bu kurulumun hangi çalışma alanı için olduğunu belirleyemedi. Uygulamayı Plane'den yükleyin: Çalışma Alanı Ayarları → GitHub → GitHub'ı bağla.",
+          "expired_state": "Bağlantı linkinin süresi doldu. Yeniden başlayın: Çalışma Alanı Ayarları → GitHub → GitHub'ı bağla.",
           "wrong_user": "Bağlantıyı, işlemi başlatan yönetici olarak oturum açmışken tamamlayın.",
           "not_admin": "GitHub'ı yalnızca çalışma alanı yöneticileri bağlayabilir.",
           "install_requested": "İsteğiniz GitHub'daki kuruluş sahiplerine gönderildi. Onayladıklarında yeniden bağlanın.",
           "invalid_request": "GitHub beklenmeyen bir yanıt gönderdi. Tekrar deneyin.",
           "installation_linked_elsewhere": "Bu GitHub kurulumu zaten başka bir çalışma alanına bağlı.",
-          "installation_not_linked": "Bu GitHub kurulumu bu çalışma alanına bağlı değil. Uygulamayı GitHub'da kaldırın, ardından GitHub'ı bağla'yı yeniden kullanın.",
+          "installation_not_linked": "Bu GitHub kurulumu hiçbir çalışma alanına bağlı değil. Uygulamayı GitHub'da kaldırın, ardından Plane'den yeniden yükleyin: Çalışma Alanı Ayarları → GitHub → GitHub'ı bağla.",
           "github_unreachable": "GitHub'a ulaşılamadı. Tekrar deneyin.",
           "installation_not_found": "GitHub bu kurulumu bulamadı.",
-          "installation_too_old": "Yalnızca yeni bir kurulum bağlanabilir. Uygulamayı GitHub'da kaldırın, ardından GitHub'ı bağla'yı yeniden kullanın.",
-          "sync_failed": "GitHub bağlandı ancak depolar yüklenemedi. Depoları eşitle'yi kullanın."
+          "installation_too_old": "Yalnızca yeni bir kurulum bağlanabilir. Uygulamayı GitHub'da kaldırın, ardından Plane'den yeniden yükleyin: Çalışma Alanı Ayarları → GitHub → GitHub'ı bağla.",
+          "sync_failed": "GitHub bağlandı ancak depolar yüklenemedi. Depoları eşitle'yi kullanın.",
+          "invalid_token": "Bu link geçersiz veya başka bir kullanıcıya ait. Uygulamayı Plane'den yükleyin: Çalışma Alanı Ayarları → GitHub → GitHub'ı bağla.",
+          "expired_token": "Bu linkin süresi doldu. Uygulamayı GitHub'da kaldırın, ardından Plane'den yeniden yükleyin: Çalışma Alanı Ayarları → GitHub → GitHub'ı bağla."
+        },
+        "pick_workspace": {
+          "title": "{account} hesabını bir çalışma alanına bağlayın",
+          "description": "GitHub App, {account} hesabına yüklendi. Dalları, commit'leri ve pull request'leri alacak çalışma alanını seçin.",
+          "workspace_label": "Çalışma alanı",
+          "confirm": "Bağla",
+          "no_workspaces": "GitHub App, {account} hesabına yüklendi; ancak onu yalnızca çalışma alanı yöneticileri bağlayabilir ve siz hiçbir çalışma alanında yönetici değilsiniz. Bir yöneticiden uygulamayı GitHub'da kaldırıp Plane'den yeniden yüklemesini isteyin: Çalışma Alanı Ayarları → GitHub → GitHub'ı bağla.",
+          "error_title": "GitHub bağlanamadı",
+          "checking": "GitHub'daki kurulum kontrol ediliyor…"
         }
       },
       "exports": {

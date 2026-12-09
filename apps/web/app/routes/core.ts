@@ -38,6 +38,11 @@ export const coreRoutes: RouteConfigEntry[] = [
   // Invitations
   layout("./(all)/invitations/layout.tsx", [route("invitations", "./(all)/invitations/page.tsx")]),
 
+  // GitHub App installed straight from GitHub: pick the workspace
+  layout("./(all)/installations/github/layout.tsx", [
+    route("installations/github", "./(all)/installations/github/page.tsx"),
+  ]),
+
   // Workspace Invitations
   layout("./(all)/workspace-invitations/layout.tsx", [
     route("workspace-invitations", "./(all)/workspace-invitations/page.tsx"),

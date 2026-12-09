@@ -7,6 +7,9 @@
 Flow: a workspace admin asks for the connect URL (signed ``state`` with the workspace and the user),
 installs the instance GitHub App on GitHub, and GitHub redirects the browser to the setup callback.
 The callback only links an installation it can verify (see ``GitHubInstallationCallbackEndpoint``).
+An installation made straight from GitHub (no ``state``, e.g. the "Install" button GitHub shows right
+after the app is created from God Mode) is verified the same way and handed, in a signed token, to a
+web page where the user picks which of their workspaces gets it (``GitHubPendingInstallationEndpoint``).
 GitHub then sends webhooks for that installation to ``/api/github/webhook/``; they are verified with
 the app's webhook secret, deduplicated and processed in Celery (``plane.utils.github_development``).
 """
@@ -61,6 +64,12 @@ INSTALL_STATE_SALT = "plane.github.workspace-installation"
 INSTALL_STATE_MAX_AGE = 30 * 60
 # A fresh installation (setup_action=install) must have been created this recently on GitHub
 INSTALL_MAX_AGE = timedelta(minutes=15)
+# Token carrying an installation made without ``state`` to the workspace picker, bound to the user
+PENDING_INSTALL_SALT = "plane.github.pending-installation"
+PENDING_INSTALL_MAX_AGE = 15 * 60
+# Web page where the user picks the workspace of such an installation (and sees callback errors that
+# have no workspace to go back to)
+INSTALL_PAGE_PATH = "/installations/github"
 DELIVERY_CACHE_PREFIX = "github_webhook_delivery"
 DELIVERY_CACHE_TTL = 24 * 60 * 60
 
@@ -93,6 +102,38 @@ def _is_workspace_admin(user, workspace_id):
     return WorkspaceMember.objects.filter(
         workspace_id=workspace_id, member=user, role=ROLE.ADMIN.value, is_active=True
     ).exists()
+
+
+def _is_fresh_installation(data, max_age=INSTALL_MAX_AGE):
+    created_at = parse_github_datetime(data.get("created_at"))
+    return created_at is not None and timezone.now() - created_at <= max_age
+
+
+def _account_summary(data):
+    account = data.get("account") if isinstance(data.get("account"), dict) else {}
+    return {
+        "login": account.get("login") if isinstance(account.get("login"), str) else "",
+        "type": account.get("type") if isinstance(account.get("type"), str) else "",
+        "avatar_url": account.get("avatar_url") if isinstance(account.get("avatar_url"), str) else "",
+    }
+
+
+def _load_pending_installation(raw, user):
+    """``(payload, None)`` for a valid picker token of ``user``, else ``(None, error code)``."""
+    if not isinstance(raw, str) or not raw:
+        return None, "invalid_token"
+    try:
+        payload = signing.loads(raw, salt=PENDING_INSTALL_SALT, max_age=PENDING_INSTALL_MAX_AGE)
+    except signing.SignatureExpired:
+        return None, "expired_token"
+    except signing.BadSignature:
+        return None, "invalid_token"
+    if not isinstance(payload, dict) or str(payload.get("u")) != str(user.id):
+        return None, "invalid_token"
+    installation_id = payload.get("i")
+    if isinstance(installation_id, bool) or not isinstance(installation_id, int):
+        return None, "invalid_token"
+    return payload, None
 
 
 class WorkspaceGitHubConnectEndpoint(BaseAPIView):
@@ -158,6 +199,10 @@ class GitHubInstallationCallbackEndpoint(BaseAPIView):
     - ``setup_action=update`` only refreshes an installation already linked to the workspace. GitHub sends
       updates made from its settings pages without our ``state``: then the installation's own workspace
       is used, and the user must be an admin of it.
+    - ``setup_action=install`` without ``state`` (installed straight from GitHub) never links anything by
+      itself: once the installation is verified as above, the signed-in user gets a signed, short-lived
+      token bound to them and picks one of the workspaces they admin on the web page. Signed-out users
+      sign in first and come back here.
     """
 
     authentication_classes = [BaseSessionAuthentication]
@@ -166,7 +211,8 @@ class GitHubInstallationCallbackEndpoint(BaseAPIView):
     def _redirect(self, request, workspace_slug=None, error=None):
         base = base_host(request=request, is_app=True).rstrip("/")
         if not workspace_slug:
-            return HttpResponseRedirect(f"{base}/?{urlencode({'github_error': error or 'invalid_request'})}")
+            query = urlencode({"github_error": error or "invalid_request"})
+            return HttpResponseRedirect(f"{base}{INSTALL_PAGE_PATH}?{query}")
         query = urlencode({"github_error": error}) if error else urlencode({"github": "connected"})
         return HttpResponseRedirect(f"{base}/{workspace_slug}/settings/github?{query}")
 
@@ -187,6 +233,23 @@ class GitHubInstallationCallbackEndpoint(BaseAPIView):
                 return self._redirect(request, error="invalid_state")
             if not request.user.is_authenticated or str(request.user.id) != str(state.get("u")):
                 return self._redirect(request, workspace.slug, "wrong_user")
+        elif setup_action == "install" and installation_id.isdigit():
+            if not request.user.is_authenticated:
+                # sign in first: the page sends the browser back here with the same installation id
+                base = base_host(request=request, is_app=True).rstrip("/")
+                next_path = f"{INSTALL_PAGE_PATH}?{urlencode({'installation_id': installation_id})}"
+                return HttpResponseRedirect(f"{base}/?{urlencode({'next_path': next_path})}")
+            linked = (
+                WorkspaceGitHubInstallation.objects.filter(installation_id=int(installation_id))
+                .select_related("workspace")
+                .first()
+            )
+            if linked is None:
+                return self._pick_workspace(request, int(installation_id))
+            # already linked (e.g. the callback opened twice): refreshed below like an update, by its admins only
+            if not _is_workspace_admin(request.user, linked.workspace_id):
+                return self._redirect(request, error="installation_linked_elsewhere")
+            workspace = linked.workspace
         elif setup_action == "update" and installation_id.isdigit() and request.user.is_authenticated:
             linked = (
                 WorkspaceGitHubInstallation.objects.filter(installation_id=int(installation_id))
@@ -196,6 +259,8 @@ class GitHubInstallationCallbackEndpoint(BaseAPIView):
             if linked is None:
                 return self._redirect(request, error="installation_not_linked")
             workspace = linked.workspace
+        elif setup_action == "request":
+            return self._redirect(request, error="install_requested")
         else:
             return self._redirect(request, error="invalid_state")
 
@@ -222,10 +287,8 @@ class GitHubInstallationCallbackEndpoint(BaseAPIView):
         if data is None or data.get("id") != installation_id:
             return self._redirect(request, workspace.slug, "installation_not_found")
 
-        if setup_action == "install" and existing is None:
-            created_at = parse_github_datetime(data.get("created_at"))
-            if created_at is None or timezone.now() - created_at > INSTALL_MAX_AGE:
-                return self._redirect(request, workspace.slug, "installation_too_old")
+        if setup_action == "install" and existing is None and not _is_fresh_installation(data):
+            return self._redirect(request, workspace.slug, "installation_too_old")
 
         try:
             installation = link_installation(workspace, data, user=request.user)
@@ -238,6 +301,101 @@ class GitHubInstallationCallbackEndpoint(BaseAPIView):
             logger.warning("GitHub repository sync failed: %s", error)
             return self._redirect(request, workspace.slug, "sync_failed")
         return self._redirect(request, workspace.slug)
+
+    def _pick_workspace(self, request, installation_id):
+        """Verify an installation made without ``state`` and send the user to the workspace picker."""
+        try:
+            data = get_installation(installation_id)
+        except GitHubAppError as error:
+            logger.warning("GitHub installation lookup failed: %s", error)
+            return self._redirect(request, error="github_unreachable")
+        if data is None or data.get("id") != installation_id:
+            return self._redirect(request, error="installation_not_found")
+        if not _is_fresh_installation(data):
+            return self._redirect(request, error="installation_too_old")
+        token = signing.dumps(
+            {"i": installation_id, "u": str(request.user.id), "a": _account_summary(data)}, salt=PENDING_INSTALL_SALT
+        )
+        base = base_host(request=request, is_app=True).rstrip("/")
+        return HttpResponseRedirect(f"{base}{INSTALL_PAGE_PATH}?{urlencode({'token': token})}")
+
+
+class GitHubPendingInstallationEndpoint(BaseAPIView):
+    """An installation made straight from GitHub, waiting for the user to pick its workspace.
+
+    ``GET ?token=``: the GitHub account and the workspaces the user admins. ``POST {token, workspace_slug}``:
+    links the installation to that workspace (the user must admin it) and syncs its repositories. The token
+    comes from the setup callback; the installation is read from GitHub again before linking, and one linked
+    to another workspace is never moved.
+    """
+
+    def get(self, request):
+        pending, error = _load_pending_installation(request.GET.get("token"), request.user)
+        if error:
+            return Response({"error": error}, status=status.HTTP_400_BAD_REQUEST)
+        if WorkspaceGitHubInstallation.objects.filter(installation_id=pending["i"]).exists():
+            return Response({"error": "installation_linked_elsewhere"}, status=status.HTTP_409_CONFLICT)
+        workspaces = Workspace.objects.filter(
+            workspace_member__member=request.user,
+            workspace_member__role=ROLE.ADMIN.value,
+            workspace_member__is_active=True,
+        ).order_by("name")
+        account = pending.get("a") if isinstance(pending.get("a"), dict) else {}
+        return Response(
+            {
+                "account_login": account.get("login", ""),
+                "account_type": account.get("type", ""),
+                "account_avatar_url": account.get("avatar_url", ""),
+                "workspaces": [
+                    {
+                        "id": str(workspace.id),
+                        "slug": workspace.slug,
+                        "name": workspace.name,
+                        "logo_url": workspace.logo_url,
+                    }
+                    for workspace in workspaces
+                ],
+            },
+            status=status.HTTP_200_OK,
+        )
+
+    def post(self, request):
+        pending, error = _load_pending_installation(request.data.get("token"), request.user)
+        if error:
+            return Response({"error": error}, status=status.HTTP_400_BAD_REQUEST)
+        installation_id = pending["i"]
+        slug = request.data.get("workspace_slug")
+        workspace = Workspace.objects.filter(slug=slug).first() if isinstance(slug, str) and slug else None
+        if workspace is None or not _is_workspace_admin(request.user, workspace.id):
+            return Response({"error": "not_admin"}, status=status.HTTP_403_FORBIDDEN)
+
+        existing = WorkspaceGitHubInstallation.objects.filter(installation_id=installation_id).first()
+        if existing is not None and existing.workspace_id != workspace.id:
+            return Response({"error": "installation_linked_elsewhere"}, status=status.HTTP_409_CONFLICT)
+
+        try:
+            data = get_installation(installation_id)
+        except GitHubAppError as error:
+            logger.warning("GitHub installation lookup failed: %s", error)
+            return Response({"error": "github_unreachable"}, status=status.HTTP_502_BAD_GATEWAY)
+        if data is None or data.get("id") != installation_id:
+            return Response({"error": "installation_not_found"}, status=status.HTTP_400_BAD_REQUEST)
+        # the callback only signs fresh installations; the token's own lifetime is the extra time allowed here
+        max_age = INSTALL_MAX_AGE + timedelta(seconds=PENDING_INSTALL_MAX_AGE)
+        if existing is None and not _is_fresh_installation(data, max_age):
+            return Response({"error": "installation_too_old"}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            installation = link_installation(workspace, data, user=request.user)
+        except InstallationLinkError:
+            return Response({"error": "installation_linked_elsewhere"}, status=status.HTTP_409_CONFLICT)
+        try:
+            sync_installation(installation)
+        except GitHubAppError as error:
+            # linked; the repository list can be synced again from the settings page
+            logger.warning("GitHub repository sync failed: %s", error)
+            return Response({"workspace_slug": workspace.slug, "sync_failed": True}, status=status.HTTP_200_OK)
+        return Response({"workspace_slug": workspace.slug, "sync_failed": False}, status=status.HTTP_200_OK)
 
 
 class GitHubWebhookEndpoint(BaseAPIView):

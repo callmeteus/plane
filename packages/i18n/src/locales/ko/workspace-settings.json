@@ -225,18 +225,29 @@
           "disconnected": "GitHub 연결이 해제되었습니다."
         },
         "errors": {
-          "invalid_state": "연결 링크가 유효하지 않습니다. 이 페이지에서 다시 시작하세요.",
-          "expired_state": "연결 링크가 만료되었습니다. 이 페이지에서 다시 시작하세요.",
+          "invalid_state": "Plane에서 이 설치가 어느 작업 공간용인지 확인할 수 없습니다. Plane의 작업 공간 설정 → GitHub → GitHub 연결에서 앱을 설치하세요.",
+          "expired_state": "연결 링크가 만료되었습니다. 작업 공간 설정 → GitHub → GitHub 연결에서 다시 시작하세요.",
           "wrong_user": "연결을 시작한 관리자로 로그인한 상태에서 완료하세요.",
           "not_admin": "워크스페이스 관리자만 GitHub를 연결할 수 있습니다.",
           "install_requested": "요청이 GitHub의 조직 소유자에게 전송되었습니다. 승인되면 다시 연결하세요.",
           "invalid_request": "GitHub에서 예상치 못한 응답을 보냈습니다. 다시 시도하세요.",
           "installation_linked_elsewhere": "이 GitHub 설치는 이미 다른 워크스페이스에 연결되어 있습니다.",
-          "installation_not_linked": "이 GitHub 설치는 이 워크스페이스에 연결되어 있지 않습니다. GitHub에서 앱을 제거한 후 GitHub 연결을 다시 사용하세요.",
+          "installation_not_linked": "이 GitHub 설치는 어떤 작업 공간에도 연결되어 있지 않습니다. GitHub에서 앱을 제거한 후 Plane의 작업 공간 설정 → GitHub → GitHub 연결에서 다시 설치하세요.",
           "github_unreachable": "GitHub에 연결할 수 없습니다. 다시 시도하세요.",
           "installation_not_found": "GitHub에서 이 설치를 찾을 수 없습니다.",
-          "installation_too_old": "새 설치만 연결할 수 있습니다. GitHub에서 앱을 제거한 후 GitHub 연결을 다시 사용하세요.",
-          "sync_failed": "GitHub는 연결되었지만 저장소를 불러오지 못했습니다. 저장소 동기화를 사용하세요."
+          "installation_too_old": "새 설치만 연결할 수 있습니다. GitHub에서 앱을 제거한 후 Plane의 작업 공간 설정 → GitHub → GitHub 연결에서 다시 설치하세요.",
+          "sync_failed": "GitHub는 연결되었지만 저장소를 불러오지 못했습니다. 저장소 동기화를 사용하세요.",
+          "invalid_token": "이 링크는 유효하지 않거나 다른 사용자의 링크입니다. Plane의 작업 공간 설정 → GitHub → GitHub 연결에서 앱을 설치하세요.",
+          "expired_token": "이 링크가 만료되었습니다. GitHub에서 앱을 제거한 후 Plane의 작업 공간 설정 → GitHub → GitHub 연결에서 다시 설치하세요."
+        },
+        "pick_workspace": {
+          "title": "{account}을(를) 작업 공간에 연결",
+          "description": "GitHub App이 {account}에 설치되었습니다. 브랜치, 커밋, 풀 리퀘스트를 받을 작업 공간을 선택하세요.",
+          "workspace_label": "작업 공간",
+          "confirm": "연결",
+          "no_workspaces": "GitHub App이 {account}에 설치되었지만, 작업 공간 관리자만 연결할 수 있으며 회원님은 어떤 작업 공간의 관리자도 아닙니다. 관리자에게 GitHub에서 앱을 제거하고 Plane의 작업 공간 설정 → GitHub → GitHub 연결에서 다시 설치해 달라고 요청하세요.",
+          "error_title": "GitHub를 연결할 수 없습니다",
+          "checking": "GitHub에서 설치를 확인하는 중…"
         }
       },
       "exports": {

@@ -225,18 +225,29 @@
           "disconnected": "GitHub getrennt."
         },
         "errors": {
-          "invalid_state": "Der Verbindungslink ist ungültig. Bitte auf dieser Seite neu beginnen.",
-          "expired_state": "Der Verbindungslink ist abgelaufen. Bitte auf dieser Seite neu beginnen.",
+          "invalid_state": "Plane konnte nicht erkennen, zu welchem Arbeitsbereich diese Installation gehört. Bitte die App aus Plane heraus installieren, unter Arbeitsbereich-Einstellungen → GitHub → „GitHub verbinden“.",
+          "expired_state": "Der Verbindungslink ist abgelaufen. Bitte unter Arbeitsbereich-Einstellungen → GitHub → „GitHub verbinden“ neu beginnen.",
           "wrong_user": "Die Verbindung muss mit dem Administratorkonto abgeschlossen werden, das sie gestartet hat.",
           "not_admin": "Nur Workspace-Administratoren können GitHub verbinden.",
           "install_requested": "Die Anfrage wurde an die Eigentümer der Organisation auf GitHub gesendet. Nach ihrer Genehmigung erneut verbinden.",
           "invalid_request": "GitHub hat eine unerwartete Antwort gesendet. Bitte erneut versuchen.",
           "installation_linked_elsewhere": "Diese GitHub-Installation ist bereits mit einem anderen Workspace verbunden.",
-          "installation_not_linked": "Diese GitHub-Installation ist nicht mit diesem Workspace verbunden. Die App auf GitHub deinstallieren und dann erneut „GitHub verbinden“ verwenden.",
+          "installation_not_linked": "Diese GitHub-Installation ist mit keinem Arbeitsbereich verbunden. Die App auf GitHub deinstallieren und dann aus Plane heraus erneut installieren, unter Arbeitsbereich-Einstellungen → GitHub → „GitHub verbinden“.",
           "github_unreachable": "GitHub ist nicht erreichbar. Bitte erneut versuchen.",
           "installation_not_found": "GitHub hat diese Installation nicht gefunden.",
-          "installation_too_old": "Nur eine neue Installation kann verbunden werden. Die App auf GitHub deinstallieren und dann erneut „GitHub verbinden“ verwenden.",
-          "sync_failed": "GitHub ist verbunden, aber die Repositorys konnten nicht geladen werden. „Repositorys synchronisieren“ verwenden."
+          "installation_too_old": "Nur eine neue Installation kann verbunden werden. Die App auf GitHub deinstallieren und dann aus Plane heraus erneut installieren, unter Arbeitsbereich-Einstellungen → GitHub → „GitHub verbinden“.",
+          "sync_failed": "GitHub ist verbunden, aber die Repositorys konnten nicht geladen werden. „Repositorys synchronisieren“ verwenden.",
+          "invalid_token": "Dieser Link ist ungültig oder gehört einem anderen Benutzer. Bitte die App aus Plane heraus installieren, unter Arbeitsbereich-Einstellungen → GitHub → „GitHub verbinden“.",
+          "expired_token": "Dieser Link ist abgelaufen. Die App auf GitHub deinstallieren und dann aus Plane heraus erneut installieren, unter Arbeitsbereich-Einstellungen → GitHub → „GitHub verbinden“."
+        },
+        "pick_workspace": {
+          "title": "{account} mit einem Arbeitsbereich verbinden",
+          "description": "Die GitHub App wurde auf {account} installiert. Wählen Sie den Arbeitsbereich, der die Branches, Commits und Pull Requests erhält.",
+          "workspace_label": "Arbeitsbereich",
+          "confirm": "Verbinden",
+          "no_workspaces": "Die GitHub App wurde auf {account} installiert, aber nur Workspace-Administratoren können sie verbinden, und Sie sind in keinem Arbeitsbereich Administrator. Bitten Sie einen Administrator, die App auf GitHub zu deinstallieren und aus Plane heraus erneut zu installieren, unter Arbeitsbereich-Einstellungen → GitHub → „GitHub verbinden“.",
+          "error_title": "GitHub konnte nicht verbunden werden",
+          "checking": "Installation auf GitHub wird geprüft…"
         }
       },
       "exports": {

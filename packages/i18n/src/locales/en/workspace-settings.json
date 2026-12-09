@@ -225,18 +225,29 @@
           "disconnected": "GitHub disconnected."
         },
         "errors": {
-          "invalid_state": "The connection link is invalid. Start again from this page.",
-          "expired_state": "The connection link expired. Start again from this page.",
+          "invalid_state": "Plane couldn't tell which workspace this installation is for. Install the app from Plane, in Workspace settings → GitHub → Connect GitHub.",
+          "expired_state": "The connection link expired. Start again from Workspace settings → GitHub → Connect GitHub.",
           "wrong_user": "Finish connecting while signed in as the admin who started it.",
           "not_admin": "Only workspace admins can connect GitHub.",
           "install_requested": "Your request was sent to the organization owners on GitHub. Connect again once they approve it.",
           "invalid_request": "GitHub sent an unexpected response. Try again.",
           "installation_linked_elsewhere": "This GitHub installation is already connected to another workspace.",
-          "installation_not_linked": "This GitHub installation isn't connected to this workspace. Uninstall the app on GitHub, then use Connect GitHub again.",
+          "installation_not_linked": "This GitHub installation isn't connected to a workspace. Uninstall the app on GitHub, then install it again from Plane, in Workspace settings → GitHub → Connect GitHub.",
           "github_unreachable": "Couldn't reach GitHub. Try again.",
           "installation_not_found": "GitHub couldn't find this installation.",
-          "installation_too_old": "Only a new installation can be connected. Uninstall the app on GitHub, then use Connect GitHub again.",
-          "sync_failed": "GitHub is connected, but its repositories couldn't be loaded. Use Sync repositories."
+          "installation_too_old": "Only a new installation can be connected. Uninstall the app on GitHub, then install it again from Plane, in Workspace settings → GitHub → Connect GitHub.",
+          "sync_failed": "GitHub is connected, but its repositories couldn't be loaded. Use Sync repositories.",
+          "invalid_token": "This link is invalid or belongs to another user. Install the app from Plane, in Workspace settings → GitHub → Connect GitHub.",
+          "expired_token": "This link expired. Uninstall the app on GitHub, then install it again from Plane, in Workspace settings → GitHub → Connect GitHub."
+        },
+        "pick_workspace": {
+          "title": "Connect {account} to a workspace",
+          "description": "The GitHub App was installed on {account}. Choose the workspace that receives its branches, commits and pull requests.",
+          "workspace_label": "Workspace",
+          "confirm": "Connect",
+          "no_workspaces": "The GitHub App was installed on {account}, but only workspace admins can connect it and you aren't an admin of any workspace. Ask an admin to uninstall the app on GitHub and install it again from Plane, in Workspace settings → GitHub → Connect GitHub.",
+          "error_title": "Couldn't connect GitHub",
+          "checking": "Checking the installation on GitHub…"
         }
       },
       "exports": {

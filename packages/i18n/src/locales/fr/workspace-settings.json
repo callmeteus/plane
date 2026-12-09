@@ -225,18 +225,29 @@
           "disconnected": "GitHub déconnecté."
         },
         "errors": {
-          "invalid_state": "Le lien de connexion n’est pas valide. Recommencez depuis cette page.",
-          "expired_state": "Le lien de connexion a expiré. Recommencez depuis cette page.",
+          "invalid_state": "Plane n’a pas pu déterminer à quel espace de travail cette installation est destinée. Installez l’application depuis Plane, dans Paramètres de l’espace de travail → GitHub → Connecter GitHub.",
+          "expired_state": "Le lien de connexion a expiré. Recommencez depuis Paramètres de l’espace de travail → GitHub → Connecter GitHub.",
           "wrong_user": "Terminez la connexion en étant connecté avec le compte administrateur qui l’a lancée.",
           "not_admin": "Seuls les administrateurs de l’espace de travail peuvent connecter GitHub.",
           "install_requested": "Votre demande a été envoyée aux propriétaires de l’organisation sur GitHub. Reconnectez-vous une fois qu’ils l’auront approuvée.",
           "invalid_request": "GitHub a envoyé une réponse inattendue. Réessayez.",
           "installation_linked_elsewhere": "Cette installation GitHub est déjà connectée à un autre espace de travail.",
-          "installation_not_linked": "Cette installation GitHub n’est pas connectée à cet espace de travail. Désinstallez l’application sur GitHub, puis utilisez de nouveau Connecter GitHub.",
+          "installation_not_linked": "Cette installation GitHub n’est connectée à aucun espace de travail. Désinstallez l’application sur GitHub, puis réinstallez-la depuis Plane, dans Paramètres de l’espace de travail → GitHub → Connecter GitHub.",
           "github_unreachable": "Impossible de joindre GitHub. Réessayez.",
           "installation_not_found": "GitHub n’a pas trouvé cette installation.",
-          "installation_too_old": "Seule une nouvelle installation peut être connectée. Désinstallez l’application sur GitHub, puis utilisez de nouveau Connecter GitHub.",
-          "sync_failed": "GitHub est connecté, mais ses dépôts n’ont pas pu être chargés. Utilisez Synchroniser les dépôts."
+          "installation_too_old": "Seule une nouvelle installation peut être connectée. Désinstallez l’application sur GitHub, puis réinstallez-la depuis Plane, dans Paramètres de l’espace de travail → GitHub → Connecter GitHub.",
+          "sync_failed": "GitHub est connecté, mais ses dépôts n’ont pas pu être chargés. Utilisez Synchroniser les dépôts.",
+          "invalid_token": "Ce lien n’est pas valide ou appartient à un autre utilisateur. Installez l’application depuis Plane, dans Paramètres de l’espace de travail → GitHub → Connecter GitHub.",
+          "expired_token": "Ce lien a expiré. Désinstallez l’application sur GitHub, puis réinstallez-la depuis Plane, dans Paramètres de l’espace de travail → GitHub → Connecter GitHub."
+        },
+        "pick_workspace": {
+          "title": "Connecter {account} à un espace de travail",
+          "description": "La GitHub App a été installée sur {account}. Choisissez l’espace de travail qui recevra ses branches, commits et pull requests.",
+          "workspace_label": "Espace de travail",
+          "confirm": "Connecter",
+          "no_workspaces": "La GitHub App a été installée sur {account}, mais seuls les administrateurs d’un espace de travail peuvent la connecter et vous n’êtes administrateur d’aucun espace de travail. Demandez à un administrateur de désinstaller l’application sur GitHub, puis de la réinstaller depuis Plane, dans Paramètres de l’espace de travail → GitHub → Connecter GitHub.",
+          "error_title": "Impossible de connecter GitHub",
+          "checking": "Vérification de l’installation sur GitHub…"
         }
       },
       "exports": {

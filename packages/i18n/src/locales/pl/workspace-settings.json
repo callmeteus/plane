@@ -225,18 +225,29 @@
           "disconnected": "Rozłączono GitHub."
         },
         "errors": {
-          "invalid_state": "Link połączenia jest nieprawidłowy. Zacznij od nowa na tej stronie.",
-          "expired_state": "Link połączenia wygasł. Zacznij od nowa na tej stronie.",
+          "invalid_state": "Plane nie może ustalić, do którego obszaru roboczego należy ta instalacja. Zainstaluj aplikację z poziomu Plane: Ustawienia przestrzeni roboczej → GitHub → Połącz z GitHub.",
+          "expired_state": "Link połączenia wygasł. Zacznij od nowa: Ustawienia przestrzeni roboczej → GitHub → Połącz z GitHub.",
           "wrong_user": "Dokończ łączenie, będąc zalogowanym jako administrator, który je rozpoczął.",
           "not_admin": "Tylko administratorzy obszaru roboczego mogą połączyć GitHub.",
           "install_requested": "Prośba została wysłana do właścicieli organizacji w GitHub. Połącz ponownie, gdy ją zatwierdzą.",
           "invalid_request": "GitHub wysłał nieoczekiwaną odpowiedź. Spróbuj ponownie.",
           "installation_linked_elsewhere": "Ta instalacja GitHub jest już połączona z innym obszarem roboczym.",
-          "installation_not_linked": "Ta instalacja GitHub nie jest połączona z tym obszarem roboczym. Odinstaluj aplikację w GitHub, a potem ponownie użyj opcji Połącz z GitHub.",
+          "installation_not_linked": "Ta instalacja GitHub nie jest połączona z żadnym obszarem roboczym. Odinstaluj aplikację w GitHub, a potem zainstaluj ją ponownie z poziomu Plane: Ustawienia przestrzeni roboczej → GitHub → Połącz z GitHub.",
           "github_unreachable": "Nie można połączyć się z GitHub. Spróbuj ponownie.",
           "installation_not_found": "GitHub nie znalazł tej instalacji.",
-          "installation_too_old": "Można połączyć tylko nową instalację. Odinstaluj aplikację w GitHub, a potem ponownie użyj opcji Połącz z GitHub.",
-          "sync_failed": "GitHub jest połączony, ale nie udało się wczytać repozytoriów. Użyj opcji Synchronizuj repozytoria."
+          "installation_too_old": "Można połączyć tylko nową instalację. Odinstaluj aplikację w GitHub, a potem zainstaluj ją ponownie z poziomu Plane: Ustawienia przestrzeni roboczej → GitHub → Połącz z GitHub.",
+          "sync_failed": "GitHub jest połączony, ale nie udało się wczytać repozytoriów. Użyj opcji Synchronizuj repozytoria.",
+          "invalid_token": "Ten link jest nieprawidłowy lub należy do innego użytkownika. Zainstaluj aplikację z poziomu Plane: Ustawienia przestrzeni roboczej → GitHub → Połącz z GitHub.",
+          "expired_token": "Ten link wygasł. Odinstaluj aplikację w GitHub, a potem zainstaluj ją ponownie z poziomu Plane: Ustawienia przestrzeni roboczej → GitHub → Połącz z GitHub."
+        },
+        "pick_workspace": {
+          "title": "Połącz {account} z obszarem roboczym",
+          "description": "GitHub App została zainstalowana na koncie {account}. Wybierz obszar roboczy, który będzie otrzymywać jego gałęzie, commity i pull requesty.",
+          "workspace_label": "Obszar roboczy",
+          "confirm": "Połącz",
+          "no_workspaces": "GitHub App została zainstalowana na koncie {account}, ale połączyć ją mogą tylko administratorzy obszaru roboczego, a Ty nie jesteś administratorem żadnego obszaru roboczego. Poproś administratora, aby odinstalował aplikację w GitHub i zainstalował ją ponownie z poziomu Plane: Ustawienia przestrzeni roboczej → GitHub → Połącz z GitHub.",
+          "error_title": "Nie udało się połączyć z GitHub",
+          "checking": "Sprawdzanie instalacji w GitHub…"
         }
       },
       "exports": {

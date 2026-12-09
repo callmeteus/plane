@@ -225,18 +225,29 @@
           "disconnected": "已中斷 GitHub 連線。"
         },
         "errors": {
-          "invalid_state": "連線連結無效。請從此頁面重新開始。",
-          "expired_state": "連線連結已過期。請從此頁面重新開始。",
+          "invalid_state": "Plane 無法判斷此安裝屬於哪個工作區。請在 Plane 的 工作區設定 → GitHub →「連接 GitHub」 中安裝該應用程式。",
+          "expired_state": "連線連結已過期。請從 工作區設定 → GitHub →「連接 GitHub」 重新開始。",
           "wrong_user": "請以發起連線的管理員身分登入後完成連線。",
           "not_admin": "只有 工作區 管理員可以連接 GitHub。",
           "install_requested": "您的請求已傳送給 GitHub 上的組織擁有者。核准後請重新連接。",
           "invalid_request": "GitHub 傳回了非預期的回應。請再試一次。",
           "installation_linked_elsewhere": "此 GitHub 安裝已連接到另一個 工作區。",
-          "installation_not_linked": "此 GitHub 安裝未連接到此 工作區。請在 GitHub 上解除安裝該應用程式，然後再次使用「連接 GitHub」。",
+          "installation_not_linked": "此 GitHub 安裝未連接到任何工作區。請在 GitHub 上解除安裝該應用程式，然後在 Plane 的 工作區設定 → GitHub →「連接 GitHub」 中重新安裝。",
           "github_unreachable": "無法連線到 GitHub。請再試一次。",
           "installation_not_found": "GitHub 找不到此安裝。",
-          "installation_too_old": "只能連接新的安裝。請在 GitHub 上解除安裝該應用程式，然後再次使用「連接 GitHub」。",
-          "sync_failed": "GitHub 已連接，但無法載入其存放庫。請使用「同步存放庫」。"
+          "installation_too_old": "只能連接新的安裝。請在 GitHub 上解除安裝該應用程式，然後在 Plane 的 工作區設定 → GitHub →「連接 GitHub」 中重新安裝。",
+          "sync_failed": "GitHub 已連接，但無法載入其存放庫。請使用「同步存放庫」。",
+          "invalid_token": "此連結無效或屬於其他使用者。請在 Plane 的 工作區設定 → GitHub →「連接 GitHub」 中安裝該應用程式。",
+          "expired_token": "此連結已過期。請在 GitHub 上解除安裝該應用程式，然後在 Plane 的 工作區設定 → GitHub →「連接 GitHub」 中重新安裝。"
+        },
+        "pick_workspace": {
+          "title": "將 {account} 連接到工作區",
+          "description": "GitHub App 已安裝在 {account} 上。請選擇接收其分支、提交和拉取請求的工作區。",
+          "workspace_label": "工作區",
+          "confirm": "連接",
+          "no_workspaces": "GitHub App 已安裝在 {account} 上，但只有工作區管理員可以連接它，而您不是任何工作區的管理員。請管理員在 GitHub 上解除安裝該應用程式，然後在 Plane 的 工作區設定 → GitHub →「連接 GitHub」 中重新安裝。",
+          "error_title": "無法連接 GitHub",
+          "checking": "正在檢查 GitHub 上的安裝…"
         }
       },
       "exports": {
