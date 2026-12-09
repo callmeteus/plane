@@ -254,53 +254,6 @@
         "title": "自動リマインダー",
         "description": "Planeはメールとアプリ内通知を通じて、チームが期限に沿って進めるように自動的にリマインダーを送信します。",
         "duration": "リマインダーを送信する前"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "リンクされたブランチ、コミット、プルリクエストで何かが起きたときに、作業項目を別の状態に移動します。",
-        "add_rule": "ルールを追加",
-        "first_match": "ルールは上から順にチェックされます。各イベントでは、作業項目に一致する最初のルールだけが適用されます。",
-        "not_connected": "このワークスペースはまだ GitHub に接続されていません。ルールは今すぐ設定できます。ワークスペースの管理者が GitHub を接続すると動作し始めます。",
-        "open_github_settings": "GitHub の設定を開く",
-        "empty": "ルールはまだありません。提案から始めるか、独自のルールを追加してください。",
-        "enabled": "ルールを有効にする",
-        "move_up": "上へ移動",
-        "move_down": "下へ移動",
-        "delete": "ルールを削除",
-        "target_placeholder": "状態を選択",
-        "sentence": {
-          "when": "次の場合:",
-          "condition": "かつ作業項目の状態が",
-          "move_to": "移動先:"
-        },
-        "condition": {
-          "any": "任意の状態",
-          "states": "特定の状態",
-          "groups": "状態グループ",
-          "pick_states": "状態を選択",
-          "pick_groups": "状態グループを選択"
-        },
-        "triggers": {
-          "branch_created": "ブランチが作成された",
-          "commit_pushed": "コミットがプッシュされた",
-          "pull_request_opened": "プルリクエストがオープンされた",
-          "pull_request_draft": "プルリクエストがドラフトでオープンされた、またはドラフトに変換された",
-          "pull_request_ready_for_review": "プルリクエストがレビュー可能になった",
-          "pull_request_merged": "プルリクエストがマージされた",
-          "pull_request_closed": "プルリクエストがマージされずにクローズされた",
-          "pull_request_reopened": "プルリクエストが再オープンされた"
-        },
-        "suggestions": {
-          "title": "提案:",
-          "opened": "プルリクエストのオープン → {state}",
-          "merged": "プルリクエストのマージ → {state}"
-        },
-        "toasts": {
-          "error": "GitHub の自動化を保存できませんでした。もう一度お試しください。"
-        },
-        "errors": {
-          "target_required": "作業項目の移動先の状態を選択してください。"
-        }
       }
     },
     "empty_state": {

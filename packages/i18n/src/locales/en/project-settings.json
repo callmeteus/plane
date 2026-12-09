@@ -254,53 +254,6 @@
         "title": "Auto-reminders",
         "description": "Plane will automatically send reminders via email and in-app notifications to keep your team on track with deadlines.",
         "duration": "Send reminder before"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "Move work items to another state when something happens on a linked branch, commit or pull request.",
-        "add_rule": "Add rule",
-        "first_match": "Rules are checked from top to bottom. For each event, only the first rule that matches the work item is applied.",
-        "not_connected": "This workspace isn't connected to GitHub yet. You can set up rules now; they start working once a workspace admin connects GitHub.",
-        "open_github_settings": "Open GitHub settings",
-        "empty": "No rules yet. Start from a suggestion or add your own.",
-        "enabled": "Enable rule",
-        "move_up": "Move up",
-        "move_down": "Move down",
-        "delete": "Delete rule",
-        "target_placeholder": "Choose a state",
-        "sentence": {
-          "when": "When",
-          "condition": "and the work item is in",
-          "move_to": "move it to"
-        },
-        "condition": {
-          "any": "any state",
-          "states": "specific states",
-          "groups": "state groups",
-          "pick_states": "Choose states",
-          "pick_groups": "Choose state groups"
-        },
-        "triggers": {
-          "branch_created": "a branch is created",
-          "commit_pushed": "a commit is pushed",
-          "pull_request_opened": "a pull request is opened",
-          "pull_request_draft": "a pull request is opened as a draft or converted to draft",
-          "pull_request_ready_for_review": "a pull request is ready for review",
-          "pull_request_merged": "a pull request is merged",
-          "pull_request_closed": "a pull request is closed without merging",
-          "pull_request_reopened": "a pull request is reopened"
-        },
-        "suggestions": {
-          "title": "Suggestions:",
-          "opened": "Pull request opened → {state}",
-          "merged": "Pull request merged → {state}"
-        },
-        "toasts": {
-          "error": "Couldn't save the GitHub automation. Try again."
-        },
-        "errors": {
-          "target_required": "Choose the state to move the work item to."
-        }
       }
     },
     "empty_state": {

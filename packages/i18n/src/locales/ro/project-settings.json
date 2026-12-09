@@ -254,53 +254,6 @@
         "title": "Avertismente automate",
         "description": "Plane va trimite avertizări automate prin e-mail și notificări în aplicație pentru a menține echipa pe calea termenelor.",
         "duration": "Trimite avertizare înainte"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "Mută elementele de lucru în altă stare când se întâmplă ceva într-un branch, commit sau pull request legat.",
-        "add_rule": "Adaugă regulă",
-        "first_match": "Regulile sunt verificate de sus în jos. Pentru fiecare eveniment se aplică doar prima regulă care se potrivește elementului de lucru.",
-        "not_connected": "Acest spațiu de lucru nu este încă conectat la GitHub. Poți configura regulile de acum; vor funcționa după ce un administrator al spațiului de lucru conectează GitHub.",
-        "open_github_settings": "Deschide setările GitHub",
-        "empty": "Nicio regulă încă. Pornește de la o sugestie sau adaugă una proprie.",
-        "enabled": "Activează regula",
-        "move_up": "Mută în sus",
-        "move_down": "Mută în jos",
-        "delete": "Șterge regula",
-        "target_placeholder": "Alege o stare",
-        "sentence": {
-          "when": "Când",
-          "condition": "și elementul de lucru este în",
-          "move_to": "mută-l în"
-        },
-        "condition": {
-          "any": "orice stare",
-          "states": "anumite stări",
-          "groups": "grupuri de stări",
-          "pick_states": "Alege stările",
-          "pick_groups": "Alege grupurile de stări"
-        },
-        "triggers": {
-          "branch_created": "se creează un branch",
-          "commit_pushed": "se trimite un commit",
-          "pull_request_opened": "se deschide un pull request",
-          "pull_request_draft": "un pull request este deschis ca ciornă sau convertit în ciornă",
-          "pull_request_ready_for_review": "un pull request este gata de revizuire",
-          "pull_request_merged": "un pull request este îmbinat",
-          "pull_request_closed": "un pull request este închis fără îmbinare",
-          "pull_request_reopened": "un pull request este redeschis"
-        },
-        "suggestions": {
-          "title": "Sugestii:",
-          "opened": "Pull request deschis → {state}",
-          "merged": "Pull request îmbinat → {state}"
-        },
-        "toasts": {
-          "error": "Automatizarea GitHub nu a putut fi salvată. Încearcă din nou."
-        },
-        "errors": {
-          "target_required": "Alege starea în care să fie mutat elementul de lucru."
-        }
       }
     },
     "empty_state": {

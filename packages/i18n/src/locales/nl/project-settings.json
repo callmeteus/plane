@@ -254,53 +254,6 @@
         "title": "Automatische herinneringen",
         "description": "Plane stuurt automatisch herinneringen via e-mail en in-app meldingen om je team op koers te houden met deadlines.",
         "duration": "Stuur herinnering voor"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "Verplaats werkitems naar een andere status wanneer er iets gebeurt in een gekoppelde branch, commit of pull request.",
-        "add_rule": "Regel toevoegen",
-        "first_match": "Regels worden van boven naar beneden gecontroleerd. Per gebeurtenis wordt alleen de eerste regel toegepast die bij het werkitem past.",
-        "not_connected": "Deze werkruimte is nog niet met GitHub verbonden. Je kunt de regels nu al instellen; ze werken zodra een beheerder van de werkruimte GitHub verbindt.",
-        "open_github_settings": "GitHub-instellingen openen",
-        "empty": "Nog geen regels. Begin met een suggestie of maak er zelf een.",
-        "enabled": "Regel inschakelen",
-        "move_up": "Omhoog",
-        "move_down": "Omlaag",
-        "delete": "Regel verwijderen",
-        "target_placeholder": "Kies een status",
-        "sentence": {
-          "when": "Wanneer",
-          "condition": "en het werkitem staat in",
-          "move_to": "verplaats het naar"
-        },
-        "condition": {
-          "any": "elke status",
-          "states": "specifieke statussen",
-          "groups": "statusgroepen",
-          "pick_states": "Kies statussen",
-          "pick_groups": "Kies statusgroepen"
-        },
-        "triggers": {
-          "branch_created": "een branch wordt aangemaakt",
-          "commit_pushed": "een commit wordt gepusht",
-          "pull_request_opened": "een pull request wordt geopend",
-          "pull_request_draft": "een pull request als concept wordt geopend of naar concept wordt omgezet",
-          "pull_request_ready_for_review": "een pull request klaar is voor review",
-          "pull_request_merged": "een pull request wordt gemerged",
-          "pull_request_closed": "een pull request zonder merge wordt gesloten",
-          "pull_request_reopened": "een pull request opnieuw wordt geopend"
-        },
-        "suggestions": {
-          "title": "Suggesties:",
-          "opened": "Pull request geopend → {state}",
-          "merged": "Pull request gemerged → {state}"
-        },
-        "toasts": {
-          "error": "Kan de GitHub-automatisering niet opslaan. Probeer het opnieuw."
-        },
-        "errors": {
-          "target_required": "Kies de status waarnaar het werkitem moet worden verplaatst."
-        }
       }
     },
     "empty_state": {

@@ -254,53 +254,6 @@
         "title": "Automatické upozornenia",
         "description": "Plane automaticky bude poslať upozornenia cez email a notifikácie v aplikácii, aby vaša ekipa zostala na ceste s termínmi.",
         "duration": "Poslať upozornenie pred"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "Presúvajte pracovné položky do iného stavu, keď sa niečo stane v prepojenej vetve, commite alebo pull requeste.",
-        "add_rule": "Pridať pravidlo",
-        "first_match": "Pravidlá sa kontrolujú zhora nadol. Pri každej udalosti sa použije len prvé pravidlo, ktoré zodpovedá pracovnej položke.",
-        "not_connected": "Tento pracovný priestor ešte nie je pripojený ku GitHubu. Pravidlá môžete nastaviť už teraz; začnú fungovať, keď správca pracovného priestoru pripojí GitHub.",
-        "open_github_settings": "Otvoriť nastavenia GitHubu",
-        "empty": "Zatiaľ žiadne pravidlá. Začnite návrhom alebo pridajte vlastné.",
-        "enabled": "Zapnúť pravidlo",
-        "move_up": "Posunúť nahor",
-        "move_down": "Posunúť nadol",
-        "delete": "Odstrániť pravidlo",
-        "target_placeholder": "Vyberte stav",
-        "sentence": {
-          "when": "Keď",
-          "condition": "a pracovná položka je v",
-          "move_to": "presunúť ju do"
-        },
-        "condition": {
-          "any": "ľubovoľnom stave",
-          "states": "vybraných stavoch",
-          "groups": "skupinách stavov",
-          "pick_states": "Vyberte stavy",
-          "pick_groups": "Vyberte skupiny stavov"
-        },
-        "triggers": {
-          "branch_created": "sa vytvorí vetva",
-          "commit_pushed": "sa pushne commit",
-          "pull_request_opened": "sa otvorí pull request",
-          "pull_request_draft": "sa pull request otvorí ako koncept alebo prevedie na koncept",
-          "pull_request_ready_for_review": "je pull request pripravený na kontrolu",
-          "pull_request_merged": "sa pull request zlúči",
-          "pull_request_closed": "sa pull request zatvorí bez zlúčenia",
-          "pull_request_reopened": "sa pull request znova otvorí"
-        },
-        "suggestions": {
-          "title": "Návrhy:",
-          "opened": "Otvorený pull request → {state}",
-          "merged": "Zlúčený pull request → {state}"
-        },
-        "toasts": {
-          "error": "Automatizáciu GitHubu sa nepodarilo uložiť. Skúste to znova."
-        },
-        "errors": {
-          "target_required": "Vyberte stav, do ktorého sa má pracovná položka presunúť."
-        }
       }
     },
     "empty_state": {

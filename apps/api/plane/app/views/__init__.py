@@ -24,12 +24,6 @@ from .project.member import (
     ProjectMemberPreferenceEndpoint,
 )
 
-from .project.github_automation import (
-    ProjectGitHubAutomationEndpoint,
-    ProjectGitHubAutomationDetailEndpoint,
-    ProjectGitHubAutomationReorderEndpoint,
-)
-
 from .user.base import (
     UserEndpoint,
     UpdateUserOnBoardedEndpoint,

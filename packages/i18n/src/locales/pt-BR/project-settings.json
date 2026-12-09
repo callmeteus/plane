@@ -254,53 +254,6 @@
         "title": "Avisos automáticos",
         "description": "O Plane enviará avisos automáticos via e-mail e notificações no aplicativo para manter sua equipe no caminho dos prazos.",
         "duration": "Enviar aviso antes"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "Mova itens de trabalho para outro estado quando algo acontecer em uma branch, commit ou pull request vinculado.",
-        "add_rule": "Adicionar regra",
-        "first_match": "As regras são verificadas de cima para baixo. Para cada evento, só a primeira regra que corresponde ao item de trabalho é aplicada.",
-        "not_connected": "Este workspace ainda não está conectado ao GitHub. Você já pode configurar as regras; elas passam a funcionar quando um admin do workspace conectar o GitHub.",
-        "open_github_settings": "Abrir configurações do GitHub",
-        "empty": "Nenhuma regra ainda. Comece por uma sugestão ou crie a sua.",
-        "enabled": "Ativar regra",
-        "move_up": "Mover para cima",
-        "move_down": "Mover para baixo",
-        "delete": "Excluir regra",
-        "target_placeholder": "Escolha um estado",
-        "sentence": {
-          "when": "Quando",
-          "condition": "e o item de trabalho estiver em",
-          "move_to": "mover para"
-        },
-        "condition": {
-          "any": "qualquer estado",
-          "states": "estados específicos",
-          "groups": "grupos de estado",
-          "pick_states": "Escolha os estados",
-          "pick_groups": "Escolha os grupos de estado"
-        },
-        "triggers": {
-          "branch_created": "uma branch for criada",
-          "commit_pushed": "um commit for enviado",
-          "pull_request_opened": "um pull request for aberto",
-          "pull_request_draft": "um pull request for aberto como rascunho ou convertido em rascunho",
-          "pull_request_ready_for_review": "um pull request estiver pronto para revisão",
-          "pull_request_merged": "um pull request for mesclado",
-          "pull_request_closed": "um pull request for fechado sem mesclar",
-          "pull_request_reopened": "um pull request for reaberto"
-        },
-        "suggestions": {
-          "title": "Sugestões:",
-          "opened": "Pull request aberto → {state}",
-          "merged": "Pull request mesclado → {state}"
-        },
-        "toasts": {
-          "error": "Não foi possível salvar a automação do GitHub. Tente novamente."
-        },
-        "errors": {
-          "target_required": "Escolha o estado para onde mover o item de trabalho."
-        }
       }
     },
     "empty_state": {

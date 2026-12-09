@@ -7,9 +7,6 @@
 import { API_BASE_URL } from "@plane/constants";
 import type {
   TIssueDevelopment,
-  TProjectGitHubAutomation,
-  TProjectGitHubAutomationPayload,
-  TProjectGitHubAutomationsResponse,
   TWorkspaceGitHubInstallation,
   TWorkspaceGitHubInstallationResponse,
 } from "@plane/types";
@@ -57,64 +54,6 @@ export class WorkspaceGitHubService extends APIService {
 
   async fetchIssueDevelopment(workspaceSlug: string, projectId: string, issueId: string): Promise<TIssueDevelopment> {
     return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/development/`)
-      .then((response) => response?.data)
-      .catch((error) => {
-        throw error?.response?.data;
-      });
-  }
-
-  /** The project's GitHub automation rules, in evaluation order. */
-  async fetchProjectAutomations(workspaceSlug: string, projectId: string): Promise<TProjectGitHubAutomationsResponse> {
-    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/github-automations/`)
-      .then((response) => response?.data)
-      .catch((error) => {
-        throw error?.response?.data;
-      });
-  }
-
-  async createProjectAutomation(
-    workspaceSlug: string,
-    projectId: string,
-    data: TProjectGitHubAutomationPayload
-  ): Promise<TProjectGitHubAutomation> {
-    return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/github-automations/`, data)
-      .then((response) => response?.data)
-      .catch((error) => {
-        throw error?.response?.data;
-      });
-  }
-
-  async updateProjectAutomation(
-    workspaceSlug: string,
-    projectId: string,
-    automationId: string,
-    data: Partial<TProjectGitHubAutomationPayload>
-  ): Promise<TProjectGitHubAutomation> {
-    return this.patch(
-      `/api/workspaces/${workspaceSlug}/projects/${projectId}/github-automations/${automationId}/`,
-      data
-    )
-      .then((response) => response?.data)
-      .catch((error) => {
-        throw error?.response?.data;
-      });
-  }
-
-  async deleteProjectAutomation(workspaceSlug: string, projectId: string, automationId: string): Promise<void> {
-    return this.delete(`/api/workspaces/${workspaceSlug}/projects/${projectId}/github-automations/${automationId}/`)
-      .then(() => undefined)
-      .catch((error) => {
-        throw error?.response?.data;
-      });
-  }
-
-  /** `ids`: every rule of the project, in the new order. */
-  async reorderProjectAutomations(
-    workspaceSlug: string,
-    projectId: string,
-    ids: string[]
-  ): Promise<TProjectGitHubAutomation[]> {
-    return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/github-automations/reorder/`, { ids })
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;
