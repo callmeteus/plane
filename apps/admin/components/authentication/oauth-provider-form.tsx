@@ -26,8 +26,6 @@ type Props<T extends FieldValues> = {
   control: Control<T>;
   formFields: TControllerInputFormField<T>[];
   switchField: TControllerSwitchFormField<T>;
-  // extra provider-specific toggles rendered above the sync switch
-  additionalSwitchFields?: TControllerSwitchFormField<T>[];
   onSave: (e?: BaseSyntheticEvent) => Promise<void>;
   serviceDetails: TCopyField[];
   // providers with web-only callback URLs list them separately under a "Web" heading
@@ -35,16 +33,7 @@ type Props<T extends FieldValues> = {
 };
 
 export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
-  const {
-    providerName,
-    control,
-    formFields,
-    switchField,
-    additionalSwitchFields,
-    onSave,
-    serviceDetails,
-    webServiceDetails,
-  } = props;
+  const { providerName, control, formFields, switchField, onSave, serviceDetails, webServiceDetails } = props;
   // form state
   const { isDirty, isSubmitting } = useFormState({ control });
   // states
@@ -80,9 +69,6 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
                 error={field.error}
                 required={field.required}
               />
-            ))}
-            {additionalSwitchFields?.map((field) => (
-              <ControllerSwitch key={field.name} control={control} field={field} />
             ))}
             <ControllerSwitch control={control} field={switchField} />
             <div className="flex flex-col gap-1 pt-4">
