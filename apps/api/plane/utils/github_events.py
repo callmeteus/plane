@@ -5,9 +5,9 @@
 """Extension point for GitHub development events (branch / commit / pull request) on work items.
 
 ``plane.utils.github_development`` calls :func:`on_development_event` once per work item every time a
-webhook creates or updates one of its development links. It does nothing today: configurable
-automations (e.g. "pull request merged -> move the work item to Done") will hook in here, so nothing
-in this module may assume a particular workflow or state transition.
+webhook creates or updates one of its development links. It feeds the automation engine
+(``plane.utils.automation``): the event becomes one of the ``github_*`` triggers and every enabled rule
+with that trigger runs. No workflow or state transition is hardcoded here.
 
 Arguments:
 
@@ -30,8 +30,11 @@ logger = logging.getLogger("plane.worker")
 
 
 def on_development_event(workspace, issue, kind, action, link):
-    """Called after a development link of ``issue`` was created or updated. No-op for now."""
-    return None
+    """Called after a development link of ``issue`` was created or updated: queues the automation event (if the
+    event maps to a trigger and the workspace has rules for it)."""
+    from plane.utils.automation.events import emit_github_event
+
+    return emit_github_event(workspace, issue, kind, action, link)
 
 
 def emit_development_event(workspace, issue, kind, action, link):

@@ -436,6 +436,9 @@ class IssueActivity(ProjectBaseModel):
     old_identifier = models.UUIDField(null=True)
     new_identifier = models.UUIDField(null=True)
     epoch = models.FloatField(null=True)
+    # Set when an automation rule made the change: {"rule_id", "rule_name", "url"} (url: the event's link, e.g.
+    # the pull request, or null). Written only by plane.bgtasks.issue_activities_task, never from request data.
+    automation = models.JSONField(null=True, blank=True)
 
     class Meta:
         verbose_name = "Issue Activity"

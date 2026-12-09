@@ -33,6 +33,7 @@ from plane.db.models import (
     EstimatePoint,
 )
 from plane.settings.redis import redis_instance
+from plane.utils.automation.events import emit_activity_events
 from plane.utils.exception_logger import log_exception
 from plane.utils.issue_relation_mapper import get_inverse_relation
 from plane.utils.uuid import is_valid_uuid
@@ -1545,6 +1546,18 @@ def create_intake_activity(
         )
 
 
+def automation_activity_marker(automation):
+    """What an activity made by an automation stores: ``{"rule_id", "rule_name", "url"}`` (url: https only)."""
+    if not isinstance(automation, dict) or not automation.get("rule_id"):
+        return None
+    url = automation.get("url")
+    return {
+        "rule_id": str(automation.get("rule_id")),
+        "rule_name": str(automation.get("rule_name") or "")[:255],
+        "url": url if isinstance(url, str) and url.startswith("https://") and len(url) <= 1000 else None,
+    }
+
+
 # Receive message from room group
 @shared_task
 def issue_activity(
@@ -1559,7 +1572,11 @@ def issue_activity(
     notification=False,
     origin=None,
     intake=None,
+    automation=None,
 ):
+    """``automation``: set only by ``plane.utils.automation.actions`` (never from request data, so it can't be
+    spoofed) when a rule made the change: ``{"rule_id", "rule_name", "url", "depth"}``. The activities are marked
+    with it and the automation events they emit carry ``origin="automation"`` and that depth."""
     try:
         issue_activities = []
 
@@ -1626,8 +1643,29 @@ def issue_activity(
                 epoch=epoch,
             )
 
+        marker = automation_activity_marker(automation)
+        if marker is not None:
+            for activity in issue_activities:
+                activity.automation = marker
+            if type == "issue.activity.created" and issue_id is not None:
+                # create_issue_activity saves its "created the issue" activity itself
+                IssueActivity.objects.filter(issue_id=issue_id, verb="created", field__isnull=True, epoch=epoch).update(
+                    automation=marker
+                )
+
         # Save all the values to database
         issue_activities_created = IssueActivity.objects.bulk_create(issue_activities)
+
+        # Automation rules listening to these changes (no-op when the workspace has none)
+        emit_activity_events(
+            type,
+            issue_id,
+            project_id,
+            workspace_id,
+            actor_id,
+            issue_activities_created,
+            automation=automation if marker is not None else None,
+        )
 
         if notification:
             notifications.delay(
