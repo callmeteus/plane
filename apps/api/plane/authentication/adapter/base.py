@@ -105,7 +105,11 @@ class Adapter:
         ])
 
         # Check if sign up is disabled and invite is present or not
-        if ENABLE_SIGNUP == "0" and not WorkspaceMemberInvite.objects.filter(email=email).exists():
+        if (
+            ENABLE_SIGNUP == "0"
+            and not self.allows_signup_without_invite()
+            and not WorkspaceMemberInvite.objects.filter(email=email).exists()
+        ):
             self.logger.warning("Sign up is disabled and invite is not present")
             # Raise exception
             raise AuthenticationException(
@@ -115,6 +119,10 @@ class Adapter:
             )
 
         return True
+
+    def allows_signup_without_invite(self):
+        """Whether this provider may create accounts while public sign-up is disabled"""
+        return False
 
     def get_avatar_download_headers(self):
         return {}
@@ -126,6 +134,7 @@ class Adapter:
             "github": "ENABLE_GITHUB_SYNC",
             "gitlab": "ENABLE_GITLAB_SYNC",
             "gitea": "ENABLE_GITEA_SYNC",
+            "oidc": "ENABLE_OIDC_SYNC",
         }
         config_key = provider_config_map.get(self.provider)
         if config_key:

@@ -51,6 +51,9 @@ export interface IInstanceConfig {
   is_github_enabled: boolean;
   is_gitlab_enabled: boolean;
   is_gitea_enabled: boolean;
+  is_oidc_enabled: boolean;
+  /** Label for the generic OIDC login button ("Continue with <name>"); falls back to "OIDC". */
+  oidc_provider_name: string;
   is_magic_login_enabled: boolean;
   is_email_password_enabled: boolean;
   /** Show the "Star us on GitHub" button and links to Plane's GitHub repository (off by default). */
