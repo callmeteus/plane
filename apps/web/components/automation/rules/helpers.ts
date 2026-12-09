@@ -111,6 +111,8 @@ const MULTI_OPTION_KEYS = new Set(["include", "recipients", "fields", "weekdays"
 
 /** Whether a config field holds a list: `from_states`, `user_ids`, `label_ids`… but not `state_id` or `priority`. */
 export const isMultiConfigField = (field: TAutomationConfigField): boolean => {
+  // `fields` with options is a choice among them: `set_date.field` picks one, the update trigger's `fields` several
+  if (field.kind === "fields" && field.options?.length) return MULTI_OPTION_KEYS.has(field.key);
   if (field.kind === "fields" || field.kind === "projects" || field.kind === "github_repositories") return true;
   if (field.key.endsWith("_ids")) return true;
   if (field.key.endsWith("_id")) return false;

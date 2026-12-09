@@ -35,7 +35,13 @@ export const AutomationConfigFields = observer(function AutomationConfigFields(p
   const { t } = useTranslation();
   const keys = new Set(fields.map((field) => field.key));
   // `state_id` and `state_group` are alternatives of one target; the state picker handles both
-  const visibleFields = fields.filter((field) => !(field.key === "state_group" && keys.has("state_id")));
+  // a `date_mode` input already edits `date` and `days` (set_date), so they aren't shown twice
+  const hasDateMode = fields.some((field) => field.kind === "date_mode");
+  const visibleFields = fields.filter(
+    (field) =>
+      !(field.key === "state_group" && keys.has("state_id")) &&
+      !(hasDateMode && (field.key === "date" || field.key === "days"))
+  );
   if (visibleFields.length === 0) return null;
 
   const update = (changes: TAutomationConfig) => onChange({ ...config, ...changes });
@@ -60,7 +66,8 @@ export const AutomationConfigFields = observer(function AutomationConfigFields(p
               </span>
             )}
             <AutomationValueInput
-              kind={field.kind}
+              // a single choice among catalog options (e.g. set_date.field) renders as an option select
+              kind={field.kind === "fields" && !multiple && field.options?.length ? "text" : field.kind}
               fieldKey={field.key}
               multiple={multiple}
               options={field.options}
