@@ -9,7 +9,6 @@ import Link from "next/link";
 // icons
 import { PreferencesOutline } from "@makeplane/propel/icons";
 // plane internal packages
-import { AnchorButton } from "@makeplane/propel/components/anchor-button";
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
 import { Switch } from "@makeplane/propel/components/switch";
@@ -34,7 +33,15 @@ export const GithubConfiguration = observer(function GithubConfiguration(props: 
     <>
       {isGithubConfigured ? (
         <div className="flex items-center gap-4">
-          <AnchorButton variant="primary" size="sm" render={<Link href="/authentication/github" />} label="Edit" />
+          <Button
+            variant="secondary"
+            size="sm"
+            stretch="auto"
+            nativeButton={false}
+            render={<Link href="/authentication/github" />}
+            icon={<Icon icon={PreferencesOutline} tint="tertiary" />}
+            label="Configure"
+          />
           <Switch
             checked={Boolean(parseInt(enableGithubConfig))}
             onCheckedChange={() => {
