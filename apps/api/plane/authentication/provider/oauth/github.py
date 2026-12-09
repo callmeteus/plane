@@ -4,11 +4,11 @@
 
 # Python imports
 import os
-from datetime import datetime
+from datetime import timedelta
 from urllib.parse import urlencode
 
-import pytz
 import requests
+from django.utils import timezone
 
 from plane.authentication.adapter.error import (
     AUTHENTICATION_ERROR_CODES,
@@ -31,7 +31,16 @@ class GitHubOAuthProvider(OauthAdapter):
     organization_scope = "read:org"
 
     def __init__(self, request, code=None, state=None, callback=None):
-        GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, GITHUB_ORGANIZATION_ID = get_configuration_value([
+        (
+            IS_GITHUB_ENABLED,
+            GITHUB_CLIENT_ID,
+            GITHUB_CLIENT_SECRET,
+            GITHUB_ORGANIZATION_ID,
+        ) = get_configuration_value([
+            {
+                "key": "IS_GITHUB_ENABLED",
+                "default": os.environ.get("IS_GITHUB_ENABLED", "0"),
+            },
             {
                 "key": "GITHUB_CLIENT_ID",
                 "default": os.environ.get("GITHUB_CLIENT_ID"),
@@ -46,7 +55,9 @@ class GitHubOAuthProvider(OauthAdapter):
             },
         ])
 
-        if not (GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET):
+        # The credentials may exist only because of the GitHub App (repository
+        # integration): the login works only once an admin turns it on.
+        if IS_GITHUB_ENABLED != "1" or not (GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET):
             raise AuthenticationException(
                 error_code=AUTHENTICATION_ERROR_CODES["GITHUB_NOT_CONFIGURED"],
                 error_message="GITHUB_NOT_CONFIGURED",
@@ -89,21 +100,32 @@ class GitHubOAuthProvider(OauthAdapter):
             "redirect_uri": self.redirect_uri,
         }
         token_response = self.get_user_token(data=data, headers={"Accept": "application/json"})
+        # GitHub answers 200 with {"error": ...} when the code is bad or expired
+        if not token_response.get("access_token"):
+            self.logger.warning("GitHub did not return an access token")
+            raise AuthenticationException(
+                error_code=AUTHENTICATION_ERROR_CODES["GITHUB_OAUTH_PROVIDER_ERROR"],
+                error_message="GITHUB_OAUTH_PROVIDER_ERROR",
+            )
+        # OAuth App tokens do not expire; GitHub App user tokens do, and come with
+        # expires_in / refresh_token_expires_in in seconds from now.
         super().set_token_data({
             "access_token": token_response.get("access_token"),
-            "refresh_token": token_response.get("refresh_token", None),
-            "access_token_expired_at": (
-                datetime.fromtimestamp(token_response.get("expires_in"), tz=pytz.utc)
-                if token_response.get("expires_in")
-                else None
-            ),
-            "refresh_token_expired_at": (
-                datetime.fromtimestamp(token_response.get("refresh_token_expired_at"), tz=pytz.utc)
-                if token_response.get("refresh_token_expired_at")
-                else None
-            ),
+            "refresh_token": token_response.get("refresh_token") or None,
+            "access_token_expired_at": self._expires_at(token_response.get("expires_in")),
+            "refresh_token_expired_at": self._expires_at(token_response.get("refresh_token_expires_in")),
             "id_token": token_response.get("id_token", ""),
         })
+
+    @staticmethod
+    def _expires_at(seconds):
+        try:
+            seconds = int(seconds)
+        except (TypeError, ValueError):
+            return None
+        if seconds <= 0:
+            return None
+        return timezone.now() + timedelta(seconds=seconds)
 
     def __get_email(self, headers):
         try:

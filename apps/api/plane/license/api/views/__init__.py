@@ -22,6 +22,9 @@ from .admin import (
 )
 
 
+from .github_app import GitHubAppEndpoint, GitHubAppManifestEndpoint
+
+
 from .workspace import (
     InstanceWorkSpaceAvailabilityCheckEndpoint,
     InstanceWorkSpaceEndpoint,

@@ -18,6 +18,8 @@ from plane.license.api.views import (
     InstanceAdminUserSessionEndpoint,
     InstanceWorkSpaceAvailabilityCheckEndpoint,
     InstanceWorkSpaceEndpoint,
+    GitHubAppEndpoint,
+    GitHubAppManifestEndpoint,
 )
 
 urlpatterns = [
@@ -71,4 +73,10 @@ urlpatterns = [
         name="instance-workspace-availability",
     ),
     path("workspaces/", InstanceWorkSpaceEndpoint.as_view(), name="instance-workspace"),
+    path("github-app/", GitHubAppEndpoint.as_view(), name="instance-github-app"),
+    path(
+        "github-app/manifest/",
+        GitHubAppManifestEndpoint.as_view(),
+        name="instance-github-app-manifest",
+    ),
 ]

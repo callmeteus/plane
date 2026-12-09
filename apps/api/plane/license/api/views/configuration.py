@@ -27,6 +27,7 @@ from plane.license.api.serializers import InstanceConfigurationSerializer
 from plane.license.utils.encryption import encrypt_data
 from plane.utils.cache import cache_response, invalidate_cache
 from plane.license.utils.instance_value import get_email_configuration
+from plane.utils.github_app import GITHUB_APP_SECRET_KEYS
 
 
 class InstanceConfigurationEndpoint(BaseAPIView):
@@ -34,14 +35,17 @@ class InstanceConfigurationEndpoint(BaseAPIView):
 
     @cache_response(60 * 60 * 2, user=False)
     def get(self, request):
-        instance_configurations = InstanceConfiguration.objects.all()
+        # The GitHub App private key and webhook secret never leave the server
+        instance_configurations = InstanceConfiguration.objects.exclude(key__in=GITHUB_APP_SECRET_KEYS)
         serializer = InstanceConfigurationSerializer(instance_configurations, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     @invalidate_cache(path="/api/instances/configurations/", user=False)
     @invalidate_cache(path="/api/instances/", user=False)
     def patch(self, request):
-        configurations = InstanceConfiguration.objects.filter(key__in=request.data.keys())
+        configurations = InstanceConfiguration.objects.filter(key__in=request.data.keys()).exclude(
+            key__in=GITHUB_APP_SECRET_KEYS
+        )
 
         bulk_configurations = []
         for configuration in configurations:

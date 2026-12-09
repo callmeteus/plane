@@ -12,6 +12,9 @@ import type {
   IInstanceAdmin,
   IInstanceConfiguration,
   IInstanceInfo,
+  TInstanceGithubApp,
+  TInstanceGithubAppManifestRequest,
+  TInstanceGithubAppManifestResponse,
   TPage,
 } from "@plane/types";
 // api service
@@ -136,6 +139,60 @@ export class InstanceService extends APIService {
    */
   async disableEmail(): Promise<void> {
     return this.delete("/api/instances/configurations/disable-email-feature/")
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Retrieves the public details of the instance's GitHub App
+   * @returns {Promise<TInstanceGithubApp>} Promise resolving to the app details
+   * @throws {Error} If the API request fails
+   */
+  async githubApp(): Promise<TInstanceGithubApp> {
+    return this.get("/api/instances/github-app/")
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Builds the GitHub App manifest and a one-time state for the registration form on github.com
+   * @param {TInstanceGithubAppManifestRequest} data - Owner account and app name
+   * @returns {Promise<TInstanceGithubAppManifestResponse>} Promise resolving to the manifest, state and form URL
+   * @throws {Error} If the API request fails
+   */
+  async createGithubAppManifest(data: TInstanceGithubAppManifestRequest): Promise<TInstanceGithubAppManifestResponse> {
+    return this.post("/api/instances/github-app/manifest/", data)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Finishes the GitHub App registration with the code GitHub sent back
+   * @param {{ code: string; state: string }} data - Temporary code and the state of the manifest request
+   * @returns {Promise<TInstanceGithubApp>} Promise resolving to the app details
+   * @throws {Error} If the API request fails
+   */
+  async completeGithubApp(data: { code: string; state: string }): Promise<TInstanceGithubApp> {
+    return this.post("/api/instances/github-app/", data)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Disconnects the GitHub App from the instance (the app itself must be deleted on GitHub)
+   * @returns {Promise<void>} Promise resolving to void
+   * @throws {Error} If the API request fails
+   */
+  async disconnectGithubApp(): Promise<void> {
+    return this.delete("/api/instances/github-app/")
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;
