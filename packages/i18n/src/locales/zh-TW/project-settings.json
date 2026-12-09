@@ -254,6 +254,53 @@
         "title": "自動提醒",
         "description": "Plane 將自動通過電子郵件和應用程式通知來提醒您的團隊保持進度。",
         "duration": "提前提醒"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "當連結的分支、提交或拉取請求發生變化時，將工作項目移至另一個狀態。",
+        "add_rule": "新增規則",
+        "first_match": "規則會由上而下檢查。每個事件只會套用第一條與工作項目相符的規則。",
+        "not_connected": "此工作區尚未連接 GitHub。你現在就可以設定規則；工作區管理員連接 GitHub 後規則即開始生效。",
+        "open_github_settings": "開啟 GitHub 設定",
+        "empty": "尚無規則。從建議開始，或新增你自己的規則。",
+        "enabled": "啟用規則",
+        "move_up": "上移",
+        "move_down": "下移",
+        "delete": "刪除規則",
+        "target_placeholder": "選擇狀態",
+        "sentence": {
+          "when": "當",
+          "condition": "且工作項目處於",
+          "move_to": "時，移至"
+        },
+        "condition": {
+          "any": "任意狀態",
+          "states": "指定狀態",
+          "groups": "狀態群組",
+          "pick_states": "選擇狀態",
+          "pick_groups": "選擇狀態群組"
+        },
+        "triggers": {
+          "branch_created": "建立分支",
+          "commit_pushed": "推送提交",
+          "pull_request_opened": "開啟拉取請求",
+          "pull_request_draft": "以草稿形式開啟拉取請求或將其轉為草稿",
+          "pull_request_ready_for_review": "拉取請求可供審查",
+          "pull_request_merged": "合併拉取請求",
+          "pull_request_closed": "未合併就關閉拉取請求",
+          "pull_request_reopened": "重新開啟拉取請求"
+        },
+        "suggestions": {
+          "title": "建議：",
+          "opened": "開啟拉取請求 → {state}",
+          "merged": "合併拉取請求 → {state}"
+        },
+        "toasts": {
+          "error": "無法儲存 GitHub 自動化。請再試一次。"
+        },
+        "errors": {
+          "target_required": "請選擇工作項目要移至的狀態。"
+        }
       }
     },
     "empty_state": {

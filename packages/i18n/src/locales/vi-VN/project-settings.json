@@ -254,6 +254,53 @@
         "title": "Nhắc nhở tự động",
         "description": "Plane sẽ tự động gửi nhắc nhở qua email và thông báo trong ứng dụng để giữ cho nhóm của bạn trên đường đến các hạn chót.",
         "duration": "Gửi nhắc nhở trước"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Chuyển mục công việc sang trạng thái khác khi có sự kiện trên branch, commit hoặc pull request được liên kết.",
+        "add_rule": "Thêm quy tắc",
+        "first_match": "Các quy tắc được kiểm tra từ trên xuống dưới. Với mỗi sự kiện, chỉ quy tắc đầu tiên khớp với mục công việc được áp dụng.",
+        "not_connected": "Không gian làm việc này chưa được kết nối với GitHub. Bạn có thể thiết lập quy tắc ngay bây giờ; chúng sẽ hoạt động khi quản trị viên không gian làm việc kết nối GitHub.",
+        "open_github_settings": "Mở cài đặt GitHub",
+        "empty": "Chưa có quy tắc nào. Hãy bắt đầu từ một gợi ý hoặc tự thêm quy tắc.",
+        "enabled": "Bật quy tắc",
+        "move_up": "Chuyển lên",
+        "move_down": "Chuyển xuống",
+        "delete": "Xóa quy tắc",
+        "target_placeholder": "Chọn trạng thái",
+        "sentence": {
+          "when": "Khi",
+          "condition": "và mục công việc đang ở",
+          "move_to": "chuyển nó sang"
+        },
+        "condition": {
+          "any": "bất kỳ trạng thái nào",
+          "states": "trạng thái cụ thể",
+          "groups": "nhóm trạng thái",
+          "pick_states": "Chọn trạng thái",
+          "pick_groups": "Chọn nhóm trạng thái"
+        },
+        "triggers": {
+          "branch_created": "một branch được tạo",
+          "commit_pushed": "một commit được đẩy lên",
+          "pull_request_opened": "một pull request được mở",
+          "pull_request_draft": "một pull request được mở dưới dạng bản nháp hoặc chuyển thành bản nháp",
+          "pull_request_ready_for_review": "một pull request sẵn sàng để xem xét",
+          "pull_request_merged": "một pull request được hợp nhất",
+          "pull_request_closed": "một pull request bị đóng mà không hợp nhất",
+          "pull_request_reopened": "một pull request được mở lại"
+        },
+        "suggestions": {
+          "title": "Gợi ý:",
+          "opened": "Pull request được mở → {state}",
+          "merged": "Pull request được hợp nhất → {state}"
+        },
+        "toasts": {
+          "error": "Không thể lưu tự động hóa GitHub. Vui lòng thử lại."
+        },
+        "errors": {
+          "target_required": "Chọn trạng thái để chuyển mục công việc đến."
+        }
       }
     },
     "empty_state": {

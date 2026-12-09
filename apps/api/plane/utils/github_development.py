@@ -11,7 +11,7 @@ so ``UTF-8`` or ``ISO-9001`` never link unless such a project and work item exis
 
 Webhooks are verified and queued by ``plane.app.views.workspace.github`` and processed here by
 :func:`process_event` (from the ``plane.bgtasks.github_webhook_task`` Celery task). Every created or
-updated link is reported to ``plane.utils.github_events`` (the hook for future automations).
+updated link is reported to ``plane.utils.github_events``, which runs the project's GitHub automations.
 """
 
 # Python imports
@@ -181,6 +181,13 @@ def _avatar_for(login, sender):
     if login == _str(sender.get("login")):
         return _str(sender.get("avatar_url"))
     return f"https://github.com/{quote(login, safe='')}.png"
+
+
+def _author_metadata(github_user):
+    """``{"author_id": <GitHub user id>}`` when known: automations map it to the Plane user who signed in
+    with that GitHub account (``Account.provider_account_id``)."""
+    author_id = _int(_dict(github_user).get("id"))
+    return {"author_id": author_id} if author_id is not None else {}
 
 
 def _branch_url(repository_html_url, branch):
@@ -373,6 +380,7 @@ def _upsert_branch(installation, resolver, repository, full_name, html_url, bran
                 "author_login": _str(sender.get("login"))[:255],
                 "author_avatar_url": _str(sender.get("avatar_url")),
                 "occurred_at": occurred_at,
+                "metadata": _author_metadata(sender),
             },
             repository=repository,
         )
@@ -460,7 +468,12 @@ def handle_push(installation, payload):
                     "author_login": login[:255],
                     "author_avatar_url": _avatar_for(login, sender),
                     "occurred_at": parse_github_datetime(commit.get("timestamp")) or pushed_at,
-                    "metadata": {"branch": branch, "author_name": _str(author.get("name"))[:255]},
+                    "metadata": {
+                        "branch": branch,
+                        "author_name": _str(author.get("name"))[:255],
+                        # commits only carry a login; the id is known when the pusher is the author
+                        **(_author_metadata(sender) if login and login == _str(sender.get("login")) else {}),
+                    },
                 },
                 repository=repository,
             )
@@ -511,6 +524,7 @@ def handle_pull_request(installation, payload):
             "created_at": _str(pull_request.get("created_at")),
             "merged_at": _str(pull_request.get("merged_at")),
             "closed_at": _str(pull_request.get("closed_at")),
+            **_author_metadata(user),
             **{
                 field: pull_request[field]
                 for field in ("additions", "deletions", "changed_files", "commits")

@@ -254,6 +254,53 @@
         "title": "Автоматичні сповіщення",
         "description": "Plane автоматично буде надсилати сповіщення через email та в додатку, щоб ваша команда залишалася на шляху до термінів.",
         "duration": "Надіслати сповіщення заздалегідь"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Переміщуйте одиниці роботи в інший стан, коли щось відбувається в пов’язаній гілці, коміті чи pull request.",
+        "add_rule": "Додати правило",
+        "first_match": "Правила перевіряються згори донизу. Для кожної події застосовується лише перше правило, що відповідає одиниці роботи.",
+        "not_connected": "Цей робочий простір ще не підключено до GitHub. Правила можна налаштувати вже зараз; вони запрацюють, щойно адміністратор робочого простору підключить GitHub.",
+        "open_github_settings": "Відкрити налаштування GitHub",
+        "empty": "Правил поки немає. Почніть із підказки або додайте власне.",
+        "enabled": "Увімкнути правило",
+        "move_up": "Перемістити вище",
+        "move_down": "Перемістити нижче",
+        "delete": "Видалити правило",
+        "target_placeholder": "Виберіть стан",
+        "sentence": {
+          "when": "Коли",
+          "condition": "і одиниця роботи перебуває в",
+          "move_to": "перемістити в"
+        },
+        "condition": {
+          "any": "будь-якому стані",
+          "states": "вибраних станах",
+          "groups": "групах станів",
+          "pick_states": "Виберіть стани",
+          "pick_groups": "Виберіть групи станів"
+        },
+        "triggers": {
+          "branch_created": "створено гілку",
+          "commit_pushed": "надіслано коміт",
+          "pull_request_opened": "відкрито pull request",
+          "pull_request_draft": "pull request відкрито як чернетку або перетворено на чернетку",
+          "pull_request_ready_for_review": "pull request готовий до рев’ю",
+          "pull_request_merged": "pull request злито",
+          "pull_request_closed": "pull request закрито без злиття",
+          "pull_request_reopened": "pull request відкрито повторно"
+        },
+        "suggestions": {
+          "title": "Підказки:",
+          "opened": "Pull request відкрито → {state}",
+          "merged": "Pull request злито → {state}"
+        },
+        "toasts": {
+          "error": "Не вдалося зберегти автоматизацію GitHub. Спробуйте ще раз."
+        },
+        "errors": {
+          "target_required": "Виберіть стан, до якого слід перемістити одиницю роботи."
+        }
       }
     },
     "empty_state": {

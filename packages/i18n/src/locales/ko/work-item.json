@@ -382,6 +382,7 @@
       "start_date_set": "시작일을 다음으로 설정",
       "start_date_removed": "시작일을 제거했습니다",
       "state_set": "상태를 다음으로 설정",
+      "via_github_automation": "(GitHub 자동화로)",
       "due_date_set": "마감일을 다음으로 설정",
       "due_date_removed": "마감일을 제거했습니다",
       "to": "으로",

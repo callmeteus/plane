@@ -20,6 +20,9 @@ from plane.app.views import (
     ProjectMemberPreferenceEndpoint,
     ProjectTeamAccessEndpoint,
     ProjectTeamAccessDetailEndpoint,
+    ProjectGitHubAutomationEndpoint,
+    ProjectGitHubAutomationDetailEndpoint,
+    ProjectGitHubAutomationReorderEndpoint,
 )
 
 
@@ -140,5 +143,20 @@ urlpatterns = [
         "workspaces/<str:slug>/projects/<uuid:project_id>/preferences/member/<uuid:member_id>/",
         ProjectMemberPreferenceEndpoint.as_view(),
         name="project-member-preference",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/github-automations/",
+        ProjectGitHubAutomationEndpoint.as_view(),
+        name="project-github-automations",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/github-automations/reorder/",
+        ProjectGitHubAutomationReorderEndpoint.as_view(),
+        name="project-github-automations-reorder",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/github-automations/<uuid:pk>/",
+        ProjectGitHubAutomationDetailEndpoint.as_view(),
+        name="project-github-automation",
     ),
 ]

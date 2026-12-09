@@ -382,6 +382,7 @@
       "start_date_set": "đã đặt ngày bắt đầu thành",
       "start_date_removed": "đã xóa ngày bắt đầu",
       "state_set": "đã đặt trạng thái thành",
+      "via_github_automation": "qua tự động hóa GitHub",
       "due_date_set": "đã đặt ngày hết hạn thành",
       "due_date_removed": "đã xóa ngày hết hạn",
       "to": "đến",

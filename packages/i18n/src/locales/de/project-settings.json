@@ -254,6 +254,53 @@
         "title": "Automatische Erinnerungen",
         "description": "Plane wird automatische Erinnerungen via E-Mail und in-App-Benachrichtigungen senden, um Ihr Team auf den Lauf der Dinge zu halten.",
         "duration": "Erinnerung vor"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Arbeitselemente in einen anderen Status verschieben, wenn in einem verknüpften Branch, Commit oder Pull Request etwas passiert.",
+        "add_rule": "Regel hinzufügen",
+        "first_match": "Regeln werden von oben nach unten geprüft. Pro Ereignis wird nur die erste Regel angewendet, die auf das Arbeitselement zutrifft.",
+        "not_connected": "Dieser Arbeitsbereich ist noch nicht mit GitHub verbunden. Sie können die Regeln schon jetzt einrichten; sie greifen, sobald ein Admin des Arbeitsbereichs GitHub verbindet.",
+        "open_github_settings": "GitHub-Einstellungen öffnen",
+        "empty": "Noch keine Regeln. Starten Sie mit einem Vorschlag oder legen Sie eine eigene an.",
+        "enabled": "Regel aktivieren",
+        "move_up": "Nach oben",
+        "move_down": "Nach unten",
+        "delete": "Regel löschen",
+        "target_placeholder": "Status wählen",
+        "sentence": {
+          "when": "Wenn",
+          "condition": "und das Arbeitselement ist in",
+          "move_to": "verschieben nach"
+        },
+        "condition": {
+          "any": "beliebigem Status",
+          "states": "bestimmten Status",
+          "groups": "Statusgruppen",
+          "pick_states": "Status wählen",
+          "pick_groups": "Statusgruppen wählen"
+        },
+        "triggers": {
+          "branch_created": "ein Branch erstellt wird",
+          "commit_pushed": "ein Commit gepusht wird",
+          "pull_request_opened": "ein Pull Request geöffnet wird",
+          "pull_request_draft": "ein Pull Request als Entwurf geöffnet oder in einen Entwurf umgewandelt wird",
+          "pull_request_ready_for_review": "ein Pull Request bereit für Review ist",
+          "pull_request_merged": "ein Pull Request gemergt wird",
+          "pull_request_closed": "ein Pull Request ohne Merge geschlossen wird",
+          "pull_request_reopened": "ein Pull Request wieder geöffnet wird"
+        },
+        "suggestions": {
+          "title": "Vorschläge:",
+          "opened": "Pull Request geöffnet → {state}",
+          "merged": "Pull Request gemergt → {state}"
+        },
+        "toasts": {
+          "error": "Die GitHub-Automatisierung konnte nicht gespeichert werden. Bitte erneut versuchen."
+        },
+        "errors": {
+          "target_required": "Wählen Sie den Status, in den das Arbeitselement verschoben werden soll."
+        }
       }
     },
     "empty_state": {

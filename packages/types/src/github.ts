@@ -67,3 +67,48 @@ export type TIssueDevelopment = {
   commits_count: number;
   pull_requests: TIssueDevelopmentLink[];
 };
+
+/** What happens on GitHub that a project GitHub automation reacts to. */
+export type TProjectGitHubAutomationTrigger =
+  | "branch_created"
+  | "commit_pushed"
+  | "pull_request_opened"
+  | "pull_request_draft"
+  | "pull_request_ready_for_review"
+  | "pull_request_merged"
+  | "pull_request_closed"
+  | "pull_request_reopened";
+
+/** State groups a rule can be limited to (empty = any). */
+export type TProjectGitHubAutomationStateGroup = "backlog" | "unstarted" | "started" | "completed" | "cancelled";
+
+/**
+ * A project rule: when `trigger` happens on a branch / commit / pull request linked to a work item that is in
+ * one of `from_state_ids` and in one of `from_state_groups` (each ignored when empty), move it to `to_state_id`.
+ * Rules are evaluated in `sort_order`; only the first matching rule of a trigger is applied.
+ */
+export type TProjectGitHubAutomation = {
+  id: string;
+  name: string;
+  is_enabled: boolean;
+  trigger: TProjectGitHubAutomationTrigger;
+  from_state_ids: string[];
+  from_state_groups: TProjectGitHubAutomationStateGroup[];
+  to_state_id: string;
+  sort_order: number;
+  project_id: string;
+  created_at: string;
+  updated_at: string;
+};
+
+/** Writable fields of a rule. */
+export type TProjectGitHubAutomationPayload = Pick<
+  TProjectGitHubAutomation,
+  "name" | "is_enabled" | "trigger" | "from_state_ids" | "from_state_groups" | "to_state_id"
+>;
+
+export type TProjectGitHubAutomationsResponse = {
+  /** whether the workspace has a GitHub installation */
+  is_connected: boolean;
+  automations: TProjectGitHubAutomation[];
+};

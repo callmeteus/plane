@@ -382,6 +382,7 @@
       "start_date_set": "a setat data de început la",
       "start_date_removed": "a eliminat data de început",
       "state_set": "a setat starea la",
+      "via_github_automation": "prin automatizarea GitHub",
       "due_date_set": "a setat data scadentă la",
       "due_date_removed": "a eliminat data scadentă",
       "to": "la",
