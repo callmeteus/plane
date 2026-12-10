@@ -21,6 +21,7 @@ from corsheaders.defaults import default_headers
 
 
 # Module imports
+from plane.plugins.discovery import enabled_plugin_ids, plugin_app, plugin_task_modules
 from plane.utils.url import is_valid_url
 
 
@@ -117,6 +118,15 @@ INSTALLED_APPS = [
     "corsheaders",
     "django_celery_beat",
 ]
+
+# Plugins (plane/plugins/<id>/, see plane/plugins/README.md): PLANE_PLUGINS is a comma separated list of plugin
+# ids, or unset / "*" for every bundled plugin. Installed plugins still have to be enabled by an instance admin.
+PLANE_PLUGINS = enabled_plugin_ids(os.environ.get("PLANE_PLUGINS"))
+INSTALLED_APPS += [plugin_app(plugin_id) for plugin_id in PLANE_PLUGINS]
+# Show plugins marked hidden (the built-in "example" plugin) outside DEBUG
+PLANE_PLUGINS_SHOW_HIDDEN = os.environ.get("PLANE_PLUGINS_SHOW_HIDDEN", "0") == "1"
+# Imported attachments larger than this are skipped (bytes)
+PLUGIN_ATTACHMENT_MAX_SIZE = int(os.environ.get("PLUGIN_ATTACHMENT_MAX_SIZE", 25 * 1024 * 1024))
 
 # Middlewares
 MIDDLEWARE = [
@@ -388,6 +398,9 @@ CELERY_IMPORTS = (
     "plane.bgtasks.github_webhook_task",
     "plane.bgtasks.automation_task",
     "plane.bgtasks.deletion_task",
+    # plugins: the sync scheduler, then each installed plugin's own tasks.py
+    "plane.plugins.tasks",
+    *plugin_task_modules(PLANE_PLUGINS),
 )
 
 FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))

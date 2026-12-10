@@ -77,6 +77,14 @@ export const WORKSPACE_SETTINGS: Record<TWorkspaceSettingsTabs, TWorkspaceSettin
     // the list and the rule editor (`/automations/new`, `/automations/<ruleId>`)
     highlight: (pathname: string, baseUrl: string) => pathname.startsWith(`${baseUrl}/settings/automations/`),
   },
+  integrations: {
+    key: "integrations",
+    i18n_label: "workspace_settings.settings.integrations.title",
+    href: `/settings/integrations`,
+    access: [EUserWorkspaceRoles.ADMIN],
+    // the list and each plugin's settings (`/integrations/<pluginId>`)
+    highlight: (pathname: string, baseUrl: string) => pathname.startsWith(`${baseUrl}/settings/integrations/`),
+  },
   github: {
     key: "github",
     i18n_label: "workspace_settings.settings.github.title",
@@ -105,6 +113,7 @@ export const GROUPED_WORKSPACE_SETTINGS: Record<WORKSPACE_SETTINGS_CATEGORY, TWo
     WORKSPACE_SETTINGS["permissions"],
     WORKSPACE_SETTINGS["identity_groups"],
     WORKSPACE_SETTINGS["automations"],
+    WORKSPACE_SETTINGS["integrations"],
     WORKSPACE_SETTINGS["export"],
   ],
   [WORKSPACE_SETTINGS_CATEGORY.FEATURES]: [],

@@ -256,6 +256,11 @@
         "duration": "Wyślij przypomnienie przed"
       }
     },
+    "integrations": {
+      "label": "Integracje",
+      "heading": "Integracje",
+      "description": "Powiąż ten projekt z tablicą lub listą w innym narzędziu, aby importować z niej elementy pracy i na bieżąco pobierać zmiany."
+    },
     "empty_state": {
       "labels": {
         "title": "Brak etykiet",

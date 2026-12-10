@@ -256,6 +256,11 @@
         "duration": "알림 전"
       }
     },
+    "integrations": {
+      "label": "인테그레이션",
+      "heading": "인테그레이션",
+      "description": "이 프로젝트를 다른 도구의 보드나 목록에 링크하여 해당 작업 항목을 가져오고, 이후 변경 사항도 계속 가져옵니다."
+    },
     "empty_state": {
       "labels": {
         "title": "레이블 없음",

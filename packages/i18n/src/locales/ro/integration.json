@@ -346,5 +346,124 @@
     "finished": "Finalizat",
     "error": "Eroare",
     "cancelled": "Anulat"
+  },
+  "plugins": {
+    "source": "Sursă",
+    "imported_from": "Importat din {name}",
+    "activity_via": "prin {name}",
+    "secret_set": "Salvat. Lăsați-l așa pentru a-l păstra sau introduceți o valoare nouă.",
+    "options": {
+      "loading": "Se încarcă…",
+      "select": "Selectează",
+      "search": "Caută",
+      "empty": "Nicio opțiune",
+      "load_failed": "Opțiunile nu au putut fi încărcate."
+    },
+    "status_map": {
+      "automatic": "Automat",
+      "description": "Starea din acest proiect care corespunde fiecărui status. Automat folosește starea cu același nume, altfel una din același grup, altfel starea implicită.",
+      "external": "Status în {name}",
+      "state": "Stare în acest proiect",
+      "load_failed": "Statusurile nu au putut fi încărcate.",
+      "empty": "Încă nu există statusuri de asociat. Completați mai întâi setările de mai sus."
+    },
+    "runs": {
+      "title": "Istoricul sincronizărilor",
+      "empty": "Nicio sincronizare încă.",
+      "started": "Început",
+      "status_label": "Status",
+      "created": "Create",
+      "updated": "Actualizate",
+      "skipped": "Neschimbate",
+      "failed": "Eșuate",
+      "previous": "Înapoi",
+      "next": "Înainte",
+      "more": "Mai sunt modificări de importat: următoarea sincronizare continuă de aici.",
+      "trigger": {
+        "scheduled": "Programată",
+        "manual": "Manuală"
+      },
+      "status": {
+        "running": "În desfășurare",
+        "success": "Reușită",
+        "partial": "Parțială",
+        "error": "Eroare",
+        "skipped": "Omisă"
+      }
+    },
+    "workspace": {
+      "enabled": "Activat",
+      "disabled": "Dezactivat",
+      "not_configured": "Neconfigurat",
+      "enable_label": "Activează pentru acest spațiu de lucru",
+      "settings_title": "Conexiune",
+      "save": "Salvează",
+      "saved": "Setări salvate",
+      "save_failed": "Setările nu au putut fi salvate",
+      "test_connection": "Testează conexiunea",
+      "test_success": "Conexiunea funcționează",
+      "test_failed": "Conexiunea a eșuat",
+      "read_only": "Doar administratorii spațiului de lucru pot modifica aceste setări.",
+      "version": "Versiunea {version}",
+      "empty_title": "Nicio integrare disponibilă",
+      "empty_description": "Un administrator al instanței activează integrările din God Mode.",
+      "not_found": "Această integrare nu este disponibilă."
+    },
+    "project": {
+      "settings_title": "Setările legăturii",
+      "save": "Salvează",
+      "saved": "Legătură salvată",
+      "link": "Leagă proiectul",
+      "linked": "Proiect legat. Primul import a început.",
+      "save_failed": "Legătura nu a putut fi salvată",
+      "unlink": "Elimină legătura",
+      "unlink_title": "Eliminați legătura cu {name}?",
+      "unlink_description": "Sincronizarea se oprește. Activitățile deja importate rămân în acest proiect, iar o nouă legare ulterioară nu le va duplica.",
+      "sync_now": "Sincronizează acum",
+      "sync_queued": "Sincronizare pornită",
+      "sync_failed": "Sincronizarea nu a putut fi pornită",
+      "sync_enabled": "Sincronizare activată",
+      "paused": "Sincronizare pusă pe pauză",
+      "resumed": "Sincronizare reluată",
+      "last_sync": "Ultima sincronizare",
+      "next_sync": "Următoarea sincronizare",
+      "never": "Niciodată",
+      "imported_label": "Importate",
+      "imported": "{count, plural, one {# activitate} few {# activități} other {# de activități}}",
+      "one_way_note": "Doar import: modificările făcute aici nu sunt trimise către {name}, iar un câmp importat modificat aici este suprascris data viitoare când elementul se modifică în {name}.",
+      "not_enabled": "{name} nu este încă configurat pentru acest spațiu de lucru.",
+      "go_to_workspace": "Deschide integrările spațiului de lucru",
+      "ask_admin": "Solicitați unui administrator al spațiului de lucru să îl configureze.",
+      "workspace_disabled": "Neconfigurat",
+      "linked_badge": "Legat",
+      "not_linked": "Nelegat",
+      "status": {
+        "idle": "În așteptare",
+        "syncing": "Se sincronizează",
+        "success": "La zi",
+        "partial": "Sincronizat cu erori",
+        "error": "Eroare",
+        "paused": "Pauzat"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Asocierea statusurilor"
+      },
+      "epic_mode": {
+        "label": "Epicele devin",
+        "hint": "Epicele sunt importate ca activități părinte sau ca module.",
+        "options": {
+          "parent": "Activități părinte",
+          "module": "Module"
+        }
+      },
+      "archive_deleted": {
+        "label": "Arhivează activitățile șterse în sursă"
+      },
+      "sync_interval_minutes": {
+        "label": "Sincronizează la fiecare (minute)"
+      }
+    }
   }
 }

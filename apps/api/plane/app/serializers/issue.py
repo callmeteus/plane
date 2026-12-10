@@ -363,6 +363,9 @@ class IssueActivitySerializer(BaseSerializer):
         automation = getattr(instance, "automation", None)
         if isinstance(automation, dict) and automation.get("rule_id"):
             data["attachments"] = [*(data.get("attachments") or []), {"automation": automation}]
+        elif isinstance(automation, dict) and automation.get("plugin_id"):
+            # imported by a plugin: {"integration": {plugin_id, plugin_name, url}}
+            data["attachments"] = [*(data.get("attachments") or []), {"integration": automation}]
         return data
 
     class Meta:
@@ -954,14 +957,47 @@ class IssueDetailSerializer(IssueSerializer):
     description_html = serializers.CharField()
     is_subscribed = serializers.BooleanField(read_only=True)
     is_intake = serializers.BooleanField(read_only=True)
+    # Imported by a plugin: {"plugin", "plugin_name", "key", "url"} (one query, only for imported work items)
+    external_source = serializers.SerializerMethodField()
 
     class Meta(IssueSerializer.Meta):
         fields = IssueSerializer.Meta.fields + [
             "description_html",
             "is_subscribed",
             "is_intake",
+            "external_source",
         ]
         read_only_fields = fields
+
+    def get_external_source(self, obj):
+        from plane.db.models import ExternalObjectMap
+        from plane.plugins.registry import get_plugin
+
+        plugin_id = getattr(obj, "external_source", None)
+        if not plugin_id or not isinstance(plugin_id, str):
+            return None
+        plugin = get_plugin(plugin_id, include_hidden=True)
+        if plugin is None:
+            return None
+        mapping = (
+            ExternalObjectMap.objects.filter(
+                project_id=obj.project_id,
+                plugin_id=plugin_id,
+                kind=ExternalObjectMap.KIND_WORK_ITEM,
+                object_id=obj.id,
+            )
+            .values("external_key", "external_url")
+            .first()
+        )
+        if mapping is None:
+            return None
+        url = mapping["external_url"]
+        return {
+            "plugin": plugin_id,
+            "plugin_name": plugin.name,
+            "key": mapping["external_key"],
+            "url": url if url.startswith(("https://", "http://")) else None,
+        }
 
 
 class IssuePublicSerializer(BaseSerializer):

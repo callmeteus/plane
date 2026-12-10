@@ -346,5 +346,124 @@
     "finished": "Voltooid",
     "error": "Fout",
     "cancelled": "Geannuleerd"
+  },
+  "plugins": {
+    "source": "Bron",
+    "imported_from": "Geïmporteerd uit {name}",
+    "activity_via": "via {name}",
+    "secret_set": "Opgeslagen. Laat het ongewijzigd om het te behouden, of typ een nieuwe waarde.",
+    "options": {
+      "loading": "Laden…",
+      "select": "Selecteren",
+      "search": "Zoeken",
+      "empty": "Geen opties",
+      "load_failed": "Kan de opties niet laden."
+    },
+    "status_map": {
+      "automatic": "Automatisch",
+      "description": "Welke status in dit project bij elke externe status hoort. Automatisch gebruikt de status met dezelfde naam, anders een uit dezelfde groep, anders de standaardstatus.",
+      "external": "Status in {name}",
+      "state": "Status in dit project",
+      "load_failed": "Kan de statussen niet laden.",
+      "empty": "Nog geen statussen om te koppelen. Vul eerst de instellingen hierboven in."
+    },
+    "runs": {
+      "title": "Synchronisatiegeschiedenis",
+      "empty": "Nog geen synchronisaties.",
+      "started": "Gestart",
+      "status_label": "Status",
+      "created": "Aangemaakt",
+      "updated": "Bijgewerkt",
+      "skipped": "Ongewijzigd",
+      "failed": "Mislukt",
+      "previous": "Vorige",
+      "next": "Volgende",
+      "more": "Er zijn nog meer wijzigingen om te importeren: de volgende synchronisatie gaat hier verder.",
+      "trigger": {
+        "scheduled": "Gepland",
+        "manual": "Handmatig"
+      },
+      "status": {
+        "running": "Bezig",
+        "success": "Gelukt",
+        "partial": "Gedeeltelijk",
+        "error": "Fout",
+        "skipped": "Overgeslagen"
+      }
+    },
+    "workspace": {
+      "enabled": "Ingeschakeld",
+      "disabled": "Uitgeschakeld",
+      "not_configured": "Niet geconfigureerd",
+      "enable_label": "Inschakelen voor deze werkruimte",
+      "settings_title": "Verbinding",
+      "save": "Opslaan",
+      "saved": "Instellingen opgeslagen",
+      "save_failed": "Kan de instellingen niet opslaan",
+      "test_connection": "Verbinding testen",
+      "test_success": "De verbinding werkt",
+      "test_failed": "De verbinding is mislukt",
+      "read_only": "Alleen werkruimtebeheerders kunnen deze instellingen wijzigen.",
+      "version": "Versie {version}",
+      "empty_title": "Geen integraties beschikbaar",
+      "empty_description": "Een beheerder van de instance schakelt integraties in via God Mode.",
+      "not_found": "Deze integratie is niet beschikbaar."
+    },
+    "project": {
+      "settings_title": "Koppelingsinstellingen",
+      "save": "Opslaan",
+      "saved": "Koppeling opgeslagen",
+      "link": "Project koppelen",
+      "linked": "Project gekoppeld. De eerste import is gestart.",
+      "save_failed": "Kan de koppeling niet opslaan",
+      "unlink": "Ontkoppelen",
+      "unlink_title": "{name} ontkoppelen?",
+      "unlink_description": "De synchronisatie stopt. Al geïmporteerde werkitems blijven in dit project, en later opnieuw koppelen maakt geen duplicaten.",
+      "sync_now": "Nu synchroniseren",
+      "sync_queued": "Synchronisatie gestart",
+      "sync_failed": "Kan de synchronisatie niet starten",
+      "sync_enabled": "Synchronisatie ingeschakeld",
+      "paused": "Synchronisatie gepauzeerd",
+      "resumed": "Synchronisatie hervat",
+      "last_sync": "Laatste synchronisatie",
+      "next_sync": "Volgende synchronisatie",
+      "never": "Nooit",
+      "imported_label": "Geïmporteerd",
+      "imported": "{count, plural, one {# werkitem} other {# werkitems}}",
+      "one_way_note": "Alleen importeren: wijzigingen die je hier maakt, worden niet naar {name} verzonden, en een geïmporteerd veld dat je hier wijzigt, wordt overschreven zodra het item de volgende keer in {name} verandert.",
+      "not_enabled": "{name} is nog niet ingesteld voor deze werkruimte.",
+      "go_to_workspace": "Integraties van de werkruimte openen",
+      "ask_admin": "Vraag een werkruimtebeheerder om het in te stellen.",
+      "workspace_disabled": "Niet ingesteld",
+      "linked_badge": "Gekoppeld",
+      "not_linked": "Niet gekoppeld",
+      "status": {
+        "idle": "Wachten",
+        "syncing": "Synchroniseren",
+        "success": "Up-to-date",
+        "partial": "Gesynchroniseerd met fouten",
+        "error": "Fout",
+        "paused": "Gepauzeerd"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Statustoewijzing"
+      },
+      "epic_mode": {
+        "label": "Epics worden",
+        "hint": "Epics worden geïmporteerd als bovenliggende werkitems of als modules.",
+        "options": {
+          "parent": "Bovenliggende werkitems",
+          "module": "Modules"
+        }
+      },
+      "archive_deleted": {
+        "label": "Werkitems archiveren die in de bron zijn verwijderd"
+      },
+      "sync_interval_minutes": {
+        "label": "Synchroniseren elke (minuten)"
+      }
+    }
   }
 }

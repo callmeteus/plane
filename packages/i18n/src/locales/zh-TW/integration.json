@@ -346,5 +346,124 @@
     "finished": "已完成",
     "error": "錯誤",
     "cancelled": "已取消"
+  },
+  "plugins": {
+    "source": "來源",
+    "imported_from": "從 {name} 匯入",
+    "activity_via": "透過 {name}",
+    "secret_set": "已儲存。保持不變即可保留目前的值，或輸入新值。",
+    "options": {
+      "loading": "載入中…",
+      "select": "選擇",
+      "search": "搜尋",
+      "empty": "沒有選項",
+      "load_failed": "無法載入選項。"
+    },
+    "status_map": {
+      "automatic": "自動",
+      "description": "設定外部工具中的每個狀態在此專案中對應的狀態。「自動」會使用同名狀態；若無，則使用同群組中的狀態；再無，則使用預設狀態。",
+      "external": "{name} 中的狀態",
+      "state": "此專案中的狀態",
+      "load_failed": "無法載入狀態。",
+      "empty": "尚無可對應的狀態。請先填寫上方的設定。"
+    },
+    "runs": {
+      "title": "同步記錄",
+      "empty": "尚無同步記錄。",
+      "started": "開始時間",
+      "status_label": "狀態",
+      "created": "已建立",
+      "updated": "已更新",
+      "skipped": "未變更",
+      "failed": "失敗",
+      "previous": "上一頁",
+      "next": "下一頁",
+      "more": "還有更多變更待匯入：下次同步將從此處繼續。",
+      "trigger": {
+        "scheduled": "排程",
+        "manual": "手動"
+      },
+      "status": {
+        "running": "執行中",
+        "success": "成功",
+        "partial": "部分成功",
+        "error": "錯誤",
+        "skipped": "已略過"
+      }
+    },
+    "workspace": {
+      "enabled": "已啟用",
+      "disabled": "已停用",
+      "not_configured": "未設定",
+      "enable_label": "為此工作區啟用",
+      "settings_title": "連線",
+      "save": "儲存",
+      "saved": "設定已儲存",
+      "save_failed": "無法儲存設定",
+      "test_connection": "測試連線",
+      "test_success": "連線正常",
+      "test_failed": "連線失敗",
+      "read_only": "只有工作區管理員可以變更這些設定。",
+      "version": "版本 {version}",
+      "empty_title": "沒有可用的整合",
+      "empty_description": "實例管理員可在 God Mode 中啟用整合。",
+      "not_found": "此整合無法使用。"
+    },
+    "project": {
+      "settings_title": "連結設定",
+      "save": "儲存",
+      "saved": "連結已儲存",
+      "link": "連結專案",
+      "linked": "專案已連結。首次匯入已開始。",
+      "save_failed": "無法儲存連結",
+      "unlink": "取消連結",
+      "unlink_title": "要取消連結 {name} 嗎？",
+      "unlink_description": "同步將停止。已匯入的工作事項會保留在此專案中，之後重新連結也不會產生重複。",
+      "sync_now": "立即同步",
+      "sync_queued": "同步已開始",
+      "sync_failed": "無法開始同步",
+      "sync_enabled": "已啟用同步",
+      "paused": "同步已暫停",
+      "resumed": "同步已恢復",
+      "last_sync": "上次同步",
+      "next_sync": "下次同步",
+      "never": "從未",
+      "imported_label": "已匯入",
+      "imported": "{count, plural, one {# 個工作事項} other {# 個工作事項}}",
+      "one_way_note": "僅匯入：在此處所做的變更不會傳送到 {name}；在此處變更的匯入欄位，會在該項目下次於 {name} 中變更時被覆寫。",
+      "not_enabled": "此工作區尚未設定 {name}。",
+      "go_to_workspace": "開啟工作區整合",
+      "ask_admin": "請工作區管理員進行設定。",
+      "workspace_disabled": "未設定",
+      "linked_badge": "已連結",
+      "not_linked": "未連結",
+      "status": {
+        "idle": "等待中",
+        "syncing": "同步中",
+        "success": "已是最新",
+        "partial": "同步完成但有錯誤",
+        "error": "錯誤",
+        "paused": "已暫停"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "狀態對應"
+      },
+      "epic_mode": {
+        "label": "史詩匯入為",
+        "hint": "史詩會以上層工作事項或模組的形式匯入。",
+        "options": {
+          "parent": "上層工作事項",
+          "module": "模組"
+        }
+      },
+      "archive_deleted": {
+        "label": "封存在來源中已刪除的工作事項"
+      },
+      "sync_interval_minutes": {
+        "label": "同步間隔（分鐘）"
+      }
+    }
   }
 }

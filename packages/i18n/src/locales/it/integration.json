@@ -346,5 +346,124 @@
     "finished": "Completato",
     "error": "Errore",
     "cancelled": "Annullato"
+  },
+  "plugins": {
+    "source": "Origine",
+    "imported_from": "Importato da {name}",
+    "activity_via": "tramite {name}",
+    "secret_set": "Salvato. Lo lasci così per mantenerlo oppure digiti un nuovo valore.",
+    "options": {
+      "loading": "Caricamento…",
+      "select": "Seleziona",
+      "search": "Cerca",
+      "empty": "Nessuna opzione",
+      "load_failed": "Impossibile caricare le opzioni."
+    },
+    "status_map": {
+      "automatic": "Automatico",
+      "description": "Lo stato di questo progetto a cui corrisponde ogni stato di origine. Automatico usa lo stato con lo stesso nome, altrimenti uno dello stesso gruppo, altrimenti lo stato predefinito.",
+      "external": "Stato in {name}",
+      "state": "Stato in questo progetto",
+      "load_failed": "Impossibile caricare gli stati.",
+      "empty": "Nessuno stato da associare per ora. Compili prima le impostazioni qui sopra."
+    },
+    "runs": {
+      "title": "Cronologia sincronizzazioni",
+      "empty": "Nessuna sincronizzazione ancora.",
+      "started": "Avvio",
+      "status_label": "Stato",
+      "created": "Creati",
+      "updated": "Aggiornati",
+      "skipped": "Invariati",
+      "failed": "Non riusciti",
+      "previous": "Precedente",
+      "next": "Successivo",
+      "more": "Ci sono altre modifiche da importare: la prossima sincronizzazione riprenderà da qui.",
+      "trigger": {
+        "scheduled": "Pianificata",
+        "manual": "Manuale"
+      },
+      "status": {
+        "running": "In esecuzione",
+        "success": "Riuscita",
+        "partial": "Parziale",
+        "error": "Errore",
+        "skipped": "Saltata"
+      }
+    },
+    "workspace": {
+      "enabled": "Abilitato",
+      "disabled": "Disabilitato",
+      "not_configured": "Non configurato",
+      "enable_label": "Abilita per questo spazio di lavoro",
+      "settings_title": "Connessione",
+      "save": "Salva",
+      "saved": "Impostazioni salvate",
+      "save_failed": "Impossibile salvare le impostazioni",
+      "test_connection": "Verifica connessione",
+      "test_success": "La connessione funziona",
+      "test_failed": "La connessione non è riuscita",
+      "read_only": "Solo gli admin dello spazio di lavoro possono modificare queste impostazioni.",
+      "version": "Versione {version}",
+      "empty_title": "Nessuna integrazione disponibile",
+      "empty_description": "Un amministratore dell’istanza attiva le integrazioni in God Mode.",
+      "not_found": "Questa integrazione non è disponibile."
+    },
+    "project": {
+      "settings_title": "Impostazioni del collegamento",
+      "save": "Salva",
+      "saved": "Collegamento salvato",
+      "link": "Collega progetto",
+      "linked": "Progetto collegato. La prima importazione è stata avviata.",
+      "save_failed": "Impossibile salvare il collegamento",
+      "unlink": "Scollega",
+      "unlink_title": "Scollegare {name}?",
+      "unlink_description": "La sincronizzazione si interrompe. Gli elementi di lavoro già importati restano in questo progetto e ricollegarlo in seguito non li duplicherà.",
+      "sync_now": "Sincronizza ora",
+      "sync_queued": "Sincronizzazione avviata",
+      "sync_failed": "Impossibile avviare la sincronizzazione",
+      "sync_enabled": "Sincronizzazione abilitata",
+      "paused": "Sincronizzazione in pausa",
+      "resumed": "Sincronizzazione ripresa",
+      "last_sync": "Ultima sincronizzazione",
+      "next_sync": "Prossima sincronizzazione",
+      "never": "Mai",
+      "imported_label": "Importati",
+      "imported": "{count, plural, one {# elemento di lavoro} many {# di elementi di lavoro} other {# elementi di lavoro}}",
+      "one_way_note": "Solo importazione: le modifiche fatte qui non vengono inviate a {name} e un campo importato modificato qui viene sovrascritto la prossima volta che l’elemento cambia in {name}.",
+      "not_enabled": "{name} non è ancora configurato per questo spazio di lavoro.",
+      "go_to_workspace": "Apri le integrazioni dello spazio di lavoro",
+      "ask_admin": "Chieda a un admin dello spazio di lavoro di configurarlo.",
+      "workspace_disabled": "Non configurato",
+      "linked_badge": "Collegato",
+      "not_linked": "Non collegato",
+      "status": {
+        "idle": "In attesa",
+        "syncing": "Sincronizzazione in corso",
+        "success": "Aggiornato",
+        "partial": "Sincronizzato con errori",
+        "error": "Errore",
+        "paused": "In pausa"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Mappatura degli stati"
+      },
+      "epic_mode": {
+        "label": "Gli Epics diventano",
+        "hint": "Gli Epics vengono importati come elementi di lavoro principali o come moduli.",
+        "options": {
+          "parent": "Elementi di lavoro principali",
+          "module": "Moduli"
+        }
+      },
+      "archive_deleted": {
+        "label": "Archivia gli elementi di lavoro eliminati nell’origine"
+      },
+      "sync_interval_minutes": {
+        "label": "Sincronizza ogni (minuti)"
+      }
+    }
   }
 }

@@ -256,6 +256,11 @@
         "duration": "Send reminder before"
       }
     },
+    "integrations": {
+      "label": "Integrations",
+      "heading": "Integrations",
+      "description": "Link this project to a board or list in another tool to import its work items, and keep importing changes."
+    },
     "empty_state": {
       "labels": {
         "title": "No labels yet",

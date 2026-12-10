@@ -346,5 +346,124 @@
     "finished": "完了",
     "error": "エラー",
     "cancelled": "キャンセル済み"
+  },
+  "plugins": {
+    "source": "ソース",
+    "imported_from": "{name} からインポート",
+    "activity_via": "{name} 経由",
+    "secret_set": "保存済みです。そのままにすると現在の値を保持します。変更する場合は新しい値を入力してください。",
+    "options": {
+      "loading": "読み込み中…",
+      "select": "選択",
+      "search": "検索",
+      "empty": "オプションがありません",
+      "load_failed": "オプションを読み込めませんでした。"
+    },
+    "status_map": {
+      "automatic": "自動",
+      "description": "各ステータスがこのプロジェクトでどの状態になるかを設定します。「自動」では、同じ名前の状態、なければ同じグループの状態、それもなければデフォルトの状態を使用します。",
+      "external": "{name} のステータス",
+      "state": "このプロジェクトの状態",
+      "load_failed": "ステータスを読み込めませんでした。",
+      "empty": "マッピングするステータスがまだありません。先に上の設定を入力してください。"
+    },
+    "runs": {
+      "title": "同期履歴",
+      "empty": "まだ同期はありません。",
+      "started": "開始日時",
+      "status_label": "ステータス",
+      "created": "作成",
+      "updated": "更新",
+      "skipped": "変更なし",
+      "failed": "失敗",
+      "previous": "前へ",
+      "next": "次へ",
+      "more": "インポートする変更がまだあります。次回の同期はここから続行します。",
+      "trigger": {
+        "scheduled": "スケジュール",
+        "manual": "手動"
+      },
+      "status": {
+        "running": "実行中",
+        "success": "成功",
+        "partial": "一部成功",
+        "error": "エラー",
+        "skipped": "スキップ"
+      }
+    },
+    "workspace": {
+      "enabled": "有効",
+      "disabled": "無効",
+      "not_configured": "未設定",
+      "enable_label": "このワークスペースで有効にする",
+      "settings_title": "接続",
+      "save": "保存",
+      "saved": "設定を保存しました",
+      "save_failed": "設定を保存できませんでした",
+      "test_connection": "接続をテスト",
+      "test_success": "接続は正常です",
+      "test_failed": "接続に失敗しました",
+      "read_only": "これらの設定を変更できるのはワークスペース管理者のみです。",
+      "version": "バージョン {version}",
+      "empty_title": "利用可能なインテグレーションがありません",
+      "empty_description": "インスタンス管理者が God Mode でインテグレーションを有効にします。",
+      "not_found": "このインテグレーションは利用できません。"
+    },
+    "project": {
+      "settings_title": "リンク設定",
+      "save": "保存",
+      "saved": "リンクを保存しました",
+      "link": "プロジェクトをリンク",
+      "linked": "プロジェクトをリンクしました。最初のインポートを開始しました。",
+      "save_failed": "リンクを保存できませんでした",
+      "unlink": "リンク解除",
+      "unlink_title": "{name} のリンクを解除しますか？",
+      "unlink_description": "同期が停止します。すでにインポートされた作業項目はこのプロジェクトに残り、後で再度リンクしても重複しません。",
+      "sync_now": "今すぐ同期",
+      "sync_queued": "同期を開始しました",
+      "sync_failed": "同期を開始できませんでした",
+      "sync_enabled": "同期有効",
+      "paused": "同期を一時停止しました",
+      "resumed": "同期を再開しました",
+      "last_sync": "最終同期",
+      "next_sync": "次回の同期",
+      "never": "なし",
+      "imported_label": "インポート済み",
+      "imported": "{count, plural, one {# 件の作業項目} other {# 件の作業項目}}",
+      "one_way_note": "インポートのみ：ここで行った変更は {name} に送信されません。また、ここで変更したインポート済みのフィールドは、次に {name} でその項目が変更されたときに上書きされます。",
+      "not_enabled": "{name} はまだこのワークスペースで設定されていません。",
+      "go_to_workspace": "ワークスペースのインテグレーションを開く",
+      "ask_admin": "ワークスペース管理者に設定を依頼してください。",
+      "workspace_disabled": "未設定",
+      "linked_badge": "リンク済み",
+      "not_linked": "未リンク",
+      "status": {
+        "idle": "待機中",
+        "syncing": "同期中",
+        "success": "最新",
+        "partial": "エラーありで同期",
+        "error": "エラー",
+        "paused": "一時停止中"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "ステータスマッピング"
+      },
+      "epic_mode": {
+        "label": "エピックのインポート先",
+        "hint": "エピックは親作業項目またはモジュールとしてインポートされます。",
+        "options": {
+          "parent": "親作業項目",
+          "module": "モジュール"
+        }
+      },
+      "archive_deleted": {
+        "label": "ソースで削除された作業項目をアーカイブ"
+      },
+      "sync_interval_minutes": {
+        "label": "同期間隔（分）"
+      }
+    }
   }
 }

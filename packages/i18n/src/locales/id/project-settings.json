@@ -256,6 +256,11 @@
         "duration": "Kirim pengingat sebelum"
       }
     },
+    "integrations": {
+      "label": "Integrasi",
+      "heading": "Integrasi",
+      "description": "Tautkan proyek ini ke papan atau daftar di alat lain untuk mengimpor item kerjanya, dan terus mengimpor perubahannya."
+    },
     "empty_state": {
       "labels": {
         "title": "Belum ada label",

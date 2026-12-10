@@ -17,7 +17,9 @@ create / update / comment / cycle / module path already calls, with the activiti
 GitHub development events come from ``plane.utils.github_events.on_development_event`` (:func:`emit_github_event`).
 
 Events caused by an automation carry ``origin="automation"``, the causing rule and ``depth`` (the marker's depth),
-which the engine uses for loop protection.
+which the engine uses for loop protection. Changes imported by a plugin carry ``origin="integration"`` (depth 0,
+the actor is the plugin's bot user, ``integration`` = ``{"plugin_id", "plugin_name", "url"}``): rules react to them
+like to a user's change (there is no loop: imports never come from Plane changes).
 """
 
 # Python imports
@@ -30,7 +32,7 @@ from django.db import transaction
 # Module imports
 from plane.db.models import IssueDevelopmentLink
 from plane.utils.automation import registry as R
-from plane.utils.automation.conditions import ORIGIN_AUTOMATION, ORIGIN_USER
+from plane.utils.automation.conditions import ORIGIN_AUTOMATION, ORIGIN_INTEGRATION, ORIGIN_USER
 
 logger = logging.getLogger("plane.worker")
 
@@ -85,30 +87,41 @@ def _changes(activities):
     return changes
 
 
-def _base_event(workspace_id, project_id, issue_id, actor_id, automation):
+def _base_event(workspace_id, project_id, issue_id, actor_id, automation, integration=None):
     automation = automation if isinstance(automation, dict) else None
-    return {
+    integration = integration if isinstance(integration, dict) and not automation else None
+    event = {
         "workspace_id": str(workspace_id),
         "project_id": str(project_id),
         "issue_id": str(issue_id),
         "actor_id": _str(actor_id),
-        "origin": ORIGIN_AUTOMATION if automation else ORIGIN_USER,
+        "origin": ORIGIN_AUTOMATION if automation else (ORIGIN_INTEGRATION if integration else ORIGIN_USER),
         "depth": int(automation.get("depth") or 1) if automation else 0,
         "rule_id": _str(automation.get("rule_id")) if automation else None,
         "github": None,
         "url": None,
     }
+    if integration:
+        event["integration"] = {
+            "plugin_id": integration.get("plugin_id"),
+            "plugin_name": integration.get("plugin_name"),
+            "url": integration.get("url"),
+        }
+        event["url"] = integration.get("url") or None
+    return event
 
 
-def build_activity_events(activity_type, issue_id, project_id, workspace_id, actor_id, activities, automation=None):
+def build_activity_events(
+    activity_type, issue_id, project_id, workspace_id, actor_id, activities, automation=None, integration=None
+):
     """The events for one ``issue_activity`` call (see the module docstring)."""
     events = []
     if activity_type == "issue.activity.created" and issue_id:
-        event = _base_event(workspace_id, project_id, issue_id, actor_id, automation)
+        event = _base_event(workspace_id, project_id, issue_id, actor_id, automation, integration)
         events.append({**event, "triggers": [R.T_WORK_ITEM_CREATED], "changes": {}, "summary": "Work item created"})
     elif activity_type == "comment.activity.created" and issue_id:
         comment_id = next((a.issue_comment_id for a in activities if a.field == "comment"), None)
-        event = _base_event(workspace_id, project_id, issue_id, actor_id, automation)
+        event = _base_event(workspace_id, project_id, issue_id, actor_id, automation, integration)
         events.append(
             {
                 **event,
@@ -136,7 +149,7 @@ def build_activity_events(activity_type, issue_id, project_id, workspace_id, act
             triggers = [R.T_WORK_ITEM_UPDATED]
             if "state" in changes:
                 triggers.append(R.T_STATE_CHANGED)
-            event = _base_event(workspace_id, project_id, item_id, actor_id, automation)
+            event = _base_event(workspace_id, project_id, item_id, actor_id, automation, integration)
             events.append(
                 {
                     **event,
@@ -160,11 +173,13 @@ def _queue(events, project_id, workspace_id):
             transaction.on_commit(lambda event=event: automation_dispatch.delay(event))
 
 
-def emit_activity_events(activity_type, issue_id, project_id, workspace_id, actor_id, activities, automation=None):
+def emit_activity_events(
+    activity_type, issue_id, project_id, workspace_id, actor_id, activities, automation=None, integration=None
+):
     """Queue the automation events of an ``issue_activity`` call. Never raises."""
     try:
         events = build_activity_events(
-            activity_type, issue_id, project_id, workspace_id, actor_id, activities, automation
+            activity_type, issue_id, project_id, workspace_id, actor_id, activities, automation, integration
         )
         _queue(events, project_id, workspace_id)
     except Exception:

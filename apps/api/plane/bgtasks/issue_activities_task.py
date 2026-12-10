@@ -1558,6 +1558,18 @@ def automation_activity_marker(automation):
     }
 
 
+def integration_activity_marker(integration):
+    """What an activity imported by a plugin stores: ``{"plugin_id", "plugin_name", "url"}`` (url: http(s) only)."""
+    if not isinstance(integration, dict) or not integration.get("plugin_id"):
+        return None
+    url = integration.get("url")
+    return {
+        "plugin_id": str(integration.get("plugin_id"))[:64],
+        "plugin_name": str(integration.get("plugin_name") or "")[:255],
+        "url": url if isinstance(url, str) and url.startswith(("https://", "http://")) and len(url) <= 1000 else None,
+    }
+
+
 # Receive message from room group
 @shared_task
 def issue_activity(
@@ -1573,10 +1585,15 @@ def issue_activity(
     origin=None,
     intake=None,
     automation=None,
+    integration=None,
 ):
     """``automation``: set only by ``plane.utils.automation.actions`` (never from request data, so it can't be
     spoofed) when a rule made the change: ``{"rule_id", "rule_name", "url", "depth"}``. The activities are marked
-    with it and the automation events they emit carry ``origin="automation"`` and that depth."""
+    with it and the automation events they emit carry ``origin="automation"`` and that depth.
+
+    ``integration``: set only by the plugin importer (``plane.plugins.importer``) for imported changes:
+    ``{"plugin_id", "plugin_name", "url"}``. Stored on the activities (in the ``automation`` column) and the events
+    they emit carry ``origin="integration"``."""
     try:
         issue_activities = []
 
@@ -1644,6 +1661,9 @@ def issue_activity(
             )
 
         marker = automation_activity_marker(automation)
+        integration_marker = integration_activity_marker(integration) if marker is None else None
+        if integration_marker is not None:
+            marker = integration_marker
         if marker is not None:
             for activity in issue_activities:
                 activity.automation = marker
@@ -1664,7 +1684,8 @@ def issue_activity(
             workspace_id,
             actor_id,
             issue_activities_created,
-            automation=automation if marker is not None else None,
+            automation=automation if marker is not None and integration_marker is None else None,
+            integration=integration_marker,
         )
 
         if notification:

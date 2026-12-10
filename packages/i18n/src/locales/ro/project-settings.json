@@ -256,6 +256,11 @@
         "duration": "Trimite avertizare înainte"
       }
     },
+    "integrations": {
+      "label": "Integrări",
+      "heading": "Integrări",
+      "description": "Legați acest proiect de un panou sau o listă dintr-un alt instrument pentru a-i importa activitățile și a continua importul modificărilor."
+    },
     "empty_state": {
       "labels": {
         "title": "Nicio etichetă încă",

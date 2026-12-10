@@ -7,8 +7,9 @@
 import { useTranslation } from "@plane/i18n";
 import type { TIssueActivity } from "@plane/types";
 
-/** A change made by an automation rule: the rule's name and the event's URL (e.g. the pull request), when known. */
-export type TActivityAutomation = { ruleName: string | null; url: string | null };
+/** A change made by an automation rule: the rule's name and the event's URL (e.g. the pull request), when known.
+ * Changes imported by a plugin carry `pluginName` (and the external item's URL) instead. */
+export type TActivityAutomation = { ruleName: string | null; url: string | null; pluginName?: string | null };
 
 // IssueActivity.comment of state changes made by the GitHub-only automations (PR #45); kept so their
 // activity still reads "via automation"
@@ -34,6 +35,16 @@ export const getActivityAutomation = (activity: TIssueActivity | undefined): TAc
   for (const entry of attachments) {
     const record = asRecord(entry);
     if (!record) continue;
+    const integration = asRecord(record.integration);
+    if (integration && typeof integration.plugin_id === "string")
+      return {
+        ruleName: null,
+        pluginName:
+          typeof integration.plugin_name === "string" && integration.plugin_name
+            ? integration.plugin_name
+            : integration.plugin_id,
+        url: safeUrl(integration.url),
+      };
     const data = asRecord(record.automation) ?? record;
     if (typeof data.rule_name === "string" || typeof data.rule_id === "string")
       return {
@@ -54,9 +65,11 @@ export function ActivityAutomationMarker(props: { activity: TIssueActivity | und
   const { t } = useTranslation();
   const automation = getActivityAutomation(props.activity);
   if (!automation) return null;
-  const text = automation.ruleName
-    ? t("automation_rules.activity.via_rule", { name: automation.ruleName })
-    : t("automation_rules.activity.via_automation");
+  const text = automation.pluginName
+    ? t("plugins.activity_via", { name: automation.pluginName })
+    : automation.ruleName
+      ? t("automation_rules.activity.via_rule", { name: automation.ruleName })
+      : t("automation_rules.activity.via_automation");
   return (
     <span className="text-tertiary">
       {" · "}

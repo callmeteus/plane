@@ -346,5 +346,124 @@
     "finished": "Dokončeno",
     "error": "Chyba",
     "cancelled": "Zrušeno"
+  },
+  "plugins": {
+    "source": "Zdroj",
+    "imported_from": "Importováno z {name}",
+    "activity_via": "přes {name}",
+    "secret_set": "Uloženo. Ponechte beze změny, chcete-li zachovat stávající hodnotu, nebo zadejte novou.",
+    "options": {
+      "loading": "Načítání…",
+      "select": "Vybrat",
+      "search": "Hledat",
+      "empty": "Žádné možnosti",
+      "load_failed": "Možnosti se nepodařilo načíst."
+    },
+    "status_map": {
+      "automatic": "Automaticky",
+      "description": "Na jaký stav v tomto projektu se převede každý status. Volba Automaticky použije stav se stejným názvem, jinak stav ze stejné skupiny, jinak výchozí stav.",
+      "external": "Status v {name}",
+      "state": "Stav v tomto projektu",
+      "load_failed": "Statusy se nepodařilo načíst.",
+      "empty": "Zatím nejsou žádné statusy k namapování. Nejprve vyplňte nastavení výše."
+    },
+    "runs": {
+      "title": "Historie synchronizací",
+      "empty": "Zatím žádné synchronizace.",
+      "started": "Zahájeno",
+      "status_label": "Stav",
+      "created": "Vytvořeno",
+      "updated": "Aktualizováno",
+      "skipped": "Beze změny",
+      "failed": "Selhalo",
+      "previous": "Předchozí",
+      "next": "Další",
+      "more": "Zbývají další změny k importu: další synchronizace bude pokračovat odsud.",
+      "trigger": {
+        "scheduled": "Plánovaná",
+        "manual": "Ruční"
+      },
+      "status": {
+        "running": "Probíhá",
+        "success": "Úspěch",
+        "partial": "Částečně",
+        "error": "Chyba",
+        "skipped": "Přeskočeno"
+      }
+    },
+    "workspace": {
+      "enabled": "Povoleno",
+      "disabled": "Zakázáno",
+      "not_configured": "Nenakonfigurováno",
+      "enable_label": "Povolit pro tento pracovní prostor",
+      "settings_title": "Připojení",
+      "save": "Uložit",
+      "saved": "Nastavení uloženo",
+      "save_failed": "Nastavení se nepodařilo uložit",
+      "test_connection": "Otestovat připojení",
+      "test_success": "Připojení funguje",
+      "test_failed": "Připojení selhalo",
+      "read_only": "Tato nastavení mohou měnit jen správci pracovního prostoru.",
+      "version": "Verze {version}",
+      "empty_title": "Žádné dostupné integrace",
+      "empty_description": "Integrace zapíná správce instance v God Mode.",
+      "not_found": "Tato integrace není dostupná."
+    },
+    "project": {
+      "settings_title": "Nastavení propojení",
+      "save": "Uložit",
+      "saved": "Propojení uloženo",
+      "link": "Propojit projekt",
+      "linked": "Projekt propojen. Začal první import.",
+      "save_failed": "Propojení se nepodařilo uložit",
+      "unlink": "Zrušit propojení",
+      "unlink_title": "Zrušit propojení s {name}?",
+      "unlink_description": "Synchronizace se zastaví. Již importované pracovní položky zůstanou v tomto projektu a pozdější opětovné propojení je nezduplikuje.",
+      "sync_now": "Synchronizovat nyní",
+      "sync_queued": "Synchronizace zahájena",
+      "sync_failed": "Synchronizaci se nepodařilo zahájit",
+      "sync_enabled": "Synchronizace povolena",
+      "paused": "Synchronizace pozastavena",
+      "resumed": "Synchronizace obnovena",
+      "last_sync": "Poslední synchronizace",
+      "next_sync": "Příští synchronizace",
+      "never": "Nikdy",
+      "imported_label": "Importováno",
+      "imported": "{count, plural, one {# pracovní položka} few {# pracovní položky} many {# pracovní položky} other {# pracovních položek}}",
+      "one_way_note": "Pouze import: změny provedené zde se do {name} neodesílají a importované pole změněné zde bude přepsáno, jakmile se položka v {name} příště změní.",
+      "not_enabled": "Integrace {name} zatím není pro tento pracovní prostor nastavena.",
+      "go_to_workspace": "Otevřít integrace pracovního prostoru",
+      "ask_admin": "Požádejte správce pracovního prostoru o její nastavení.",
+      "workspace_disabled": "Nenastaveno",
+      "linked_badge": "Propojeno",
+      "not_linked": "Nepropojeno",
+      "status": {
+        "idle": "Čeká",
+        "syncing": "Synchronizace",
+        "success": "Aktuální",
+        "partial": "Synchronizováno s chybami",
+        "error": "Chyba",
+        "paused": "Pozastaveno"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Mapování statusů"
+      },
+      "epic_mode": {
+        "label": "Importovat epiky jako",
+        "hint": "Epiky se importují jako nadřazené pracovní položky nebo jako moduly.",
+        "options": {
+          "parent": "Nadřazené pracovní položky",
+          "module": "Moduly"
+        }
+      },
+      "archive_deleted": {
+        "label": "Archivovat pracovní položky smazané ve zdroji"
+      },
+      "sync_interval_minutes": {
+        "label": "Synchronizovat každých (minut)"
+      }
+    }
   }
 }

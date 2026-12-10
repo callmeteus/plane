@@ -39,8 +39,9 @@ def _bot_username(workspace_id):
     return f"automation_bot_{workspace_id}"
 
 
-def get_automation_bot(workspace_id):
-    username = _bot_username(workspace_id)
+def get_or_create_bot_user(username, display_name, bot_type):
+    """The bot user ``username``, created on first use. Bots are never workspace or project members (so they stay
+    out of member pickers) and can't sign in."""
     bot = User.objects.filter(username=username).first()
     if bot is not None:
         return bot
@@ -50,16 +51,20 @@ def get_automation_bot(workspace_id):
             return User.objects.create(
                 username=username,
                 email=f"{username}@{host}",
-                display_name=BOT_DISPLAY_NAME,
-                first_name=BOT_DISPLAY_NAME,
+                display_name=display_name,
+                first_name=display_name,
                 last_name="",
                 is_bot=True,
-                bot_type=BotTypeEnum.AUTOMATION,
+                bot_type=bot_type,
                 password=make_password(uuid.uuid4().hex),
                 is_password_autoset=True,
             )
     except IntegrityError:
         return User.objects.get(username=username)
+
+
+def get_automation_bot(workspace_id):
+    return get_or_create_bot_user(_bot_username(workspace_id), BOT_DISPLAY_NAME, BotTypeEnum.AUTOMATION)
 
 
 def can_edit_work_items(user, rule, project_id):

@@ -346,5 +346,124 @@
     "finished": "Selesai",
     "error": "Kesalahan",
     "cancelled": "Dibatalkan"
+  },
+  "plugins": {
+    "source": "Sumber",
+    "imported_from": "Diimpor dari {name}",
+    "activity_via": "melalui {name}",
+    "secret_set": "Tersimpan. Biarkan apa adanya untuk mempertahankannya, atau ketik nilai baru.",
+    "options": {
+      "loading": "Memuat…",
+      "select": "Pilih",
+      "search": "Cari",
+      "empty": "Tidak ada opsi",
+      "load_failed": "Tidak dapat memuat opsi."
+    },
+    "status_map": {
+      "automatic": "Otomatis",
+      "description": "Menentukan status di proyek ini untuk setiap status eksternal. Otomatis memakai status dengan nama yang sama, jika tidak ada maka status dari kelompok yang sama, jika tidak ada juga maka status default.",
+      "external": "Status di {name}",
+      "state": "Status di proyek ini",
+      "load_failed": "Tidak dapat memuat status.",
+      "empty": "Belum ada status untuk dipetakan. Isi pengaturan di atas terlebih dahulu."
+    },
+    "runs": {
+      "title": "Riwayat sinkronisasi",
+      "empty": "Belum ada sinkronisasi.",
+      "started": "Dimulai",
+      "status_label": "Status",
+      "created": "Dibuat",
+      "updated": "Diperbarui",
+      "skipped": "Tidak berubah",
+      "failed": "Gagal",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "more": "Masih ada perubahan lain untuk diimpor: sinkronisasi berikutnya akan melanjutkan dari sini.",
+      "trigger": {
+        "scheduled": "Terjadwal",
+        "manual": "Manual"
+      },
+      "status": {
+        "running": "Berjalan",
+        "success": "Berhasil",
+        "partial": "Sebagian",
+        "error": "Kesalahan",
+        "skipped": "Dilewati"
+      }
+    },
+    "workspace": {
+      "enabled": "Diaktifkan",
+      "disabled": "Dinonaktifkan",
+      "not_configured": "Belum dikonfigurasi",
+      "enable_label": "Aktifkan untuk ruang kerja ini",
+      "settings_title": "Koneksi",
+      "save": "Simpan",
+      "saved": "Pengaturan disimpan",
+      "save_failed": "Tidak dapat menyimpan pengaturan",
+      "test_connection": "Uji koneksi",
+      "test_success": "Koneksi berfungsi",
+      "test_failed": "Koneksi gagal",
+      "read_only": "Hanya admin ruang kerja yang dapat mengubah pengaturan ini.",
+      "version": "Versi {version}",
+      "empty_title": "Tidak ada integrasi yang tersedia",
+      "empty_description": "Admin instansi mengaktifkan integrasi di God Mode.",
+      "not_found": "Integrasi ini tidak tersedia."
+    },
+    "project": {
+      "settings_title": "Pengaturan tautan",
+      "save": "Simpan",
+      "saved": "Tautan disimpan",
+      "link": "Tautkan proyek",
+      "linked": "Proyek ditautkan. Impor pertama telah dimulai.",
+      "save_failed": "Tidak dapat menyimpan tautan",
+      "unlink": "Putuskan tautan",
+      "unlink_title": "Putuskan tautan {name}?",
+      "unlink_description": "Sinkronisasi berhenti. Item kerja yang sudah diimpor tetap berada di proyek ini, dan menautkannya lagi nanti tidak akan menduplikasinya.",
+      "sync_now": "Sinkronkan sekarang",
+      "sync_queued": "Sinkronisasi dimulai",
+      "sync_failed": "Tidak dapat memulai sinkronisasi",
+      "sync_enabled": "Sinkronisasi diaktifkan",
+      "paused": "Sinkronisasi dijeda",
+      "resumed": "Sinkronisasi dilanjutkan",
+      "last_sync": "Sinkronisasi terakhir",
+      "next_sync": "Sinkronisasi berikutnya",
+      "never": "Belum pernah",
+      "imported_label": "Diimpor",
+      "imported": "{count, plural, one {# item kerja} other {# item kerja}}",
+      "one_way_note": "Hanya impor: perubahan yang dibuat di sini tidak dikirim ke {name}, dan kolom hasil impor yang diubah di sini akan ditimpa saat item tersebut berubah lagi di {name}.",
+      "not_enabled": "{name} belum disiapkan untuk ruang kerja ini.",
+      "go_to_workspace": "Buka integrasi ruang kerja",
+      "ask_admin": "Minta admin ruang kerja untuk menyiapkannya.",
+      "workspace_disabled": "Belum disiapkan",
+      "linked_badge": "Tertaut",
+      "not_linked": "Tidak tertaut",
+      "status": {
+        "idle": "Menunggu",
+        "syncing": "Menyinkronkan",
+        "success": "Terbaru",
+        "partial": "Tersinkron dengan kesalahan",
+        "error": "Kesalahan",
+        "paused": "Dijeda"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Pemetaan status"
+      },
+      "epic_mode": {
+        "label": "Epik diimpor sebagai",
+        "hint": "Epik diimpor sebagai item kerja induk atau sebagai modul.",
+        "options": {
+          "parent": "Item kerja induk",
+          "module": "Modul"
+        }
+      },
+      "archive_deleted": {
+        "label": "Arsipkan item kerja yang dihapus di sumber"
+      },
+      "sync_interval_minutes": {
+        "label": "Sinkronkan setiap (menit)"
+      }
+    }
   }
 }

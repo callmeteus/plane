@@ -256,6 +256,11 @@
         "duration": "Invia promemoria prima di"
       }
     },
+    "integrations": {
+      "label": "Integrazioni",
+      "heading": "Integrazioni",
+      "description": "Colleghi questo progetto a una bacheca o a un elenco di un altro strumento per importarne gli elementi di lavoro e continuare a importare le modifiche."
+    },
     "empty_state": {
       "labels": {
         "title": "Nessuna etichetta ancora",

@@ -256,6 +256,11 @@
         "duration": "Stuur herinnering voor"
       }
     },
+    "integrations": {
+      "label": "Integraties",
+      "heading": "Integraties",
+      "description": "Koppel dit project aan een bord of lijst in een andere tool om de werkitems ervan te importeren en wijzigingen te blijven importeren."
+    },
     "empty_state": {
       "labels": {
         "title": "Nog geen labels",

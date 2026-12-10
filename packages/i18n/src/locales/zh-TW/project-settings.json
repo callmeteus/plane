@@ -256,6 +256,11 @@
         "duration": "提前提醒"
       }
     },
+    "integrations": {
+      "label": "整合",
+      "heading": "整合",
+      "description": "將此專案連結到其他工具中的看板或清單，以匯入其工作事項，並持續匯入後續變更。"
+    },
     "empty_state": {
       "labels": {
         "title": "尚無標籤",

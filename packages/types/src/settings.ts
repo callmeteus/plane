@@ -17,6 +17,7 @@ export type TWorkspaceSettingsTabs =
   | "permissions"
   | "identity_groups"
   | "automations"
+  | "integrations"
   | "github"
   | "export"
   | "webhooks";
@@ -39,7 +40,8 @@ export type TProjectSettingsTabs =
   | "states"
   | "labels"
   | "estimates"
-  | "automations";
+  | "automations"
+  | "integrations";
 export type TProjectSettingsItem = {
   key: TProjectSettingsTabs;
   i18n_label: string;

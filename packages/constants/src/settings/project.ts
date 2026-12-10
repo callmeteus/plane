@@ -108,6 +108,14 @@ export const PROJECT_SETTINGS: Record<TProjectSettingsTabs, TProjectSettingsItem
     // the list and the rule editor (`/automations/new`, `/automations/<ruleId>`)
     highlight: (pathname: string, baseUrl: string) => pathname.startsWith(`${baseUrl}/automations/`),
   },
+  integrations: {
+    key: "integrations",
+    i18n_label: "project_settings.integrations.label",
+    href: `/integrations`,
+    access: [EUserProjectRoles.ADMIN],
+    // the list and each plugin's link (`/integrations/<pluginId>`)
+    highlight: (pathname: string, baseUrl: string) => pathname.startsWith(`${baseUrl}/integrations/`),
+  },
 };
 
 export const PROJECT_SETTINGS_FLAT_MAP: TProjectSettingsItem[] = Object.values(PROJECT_SETTINGS);
@@ -126,5 +134,5 @@ export const GROUPED_PROJECT_SETTINGS: Record<PROJECT_SETTINGS_CATEGORY, TProjec
     PROJECT_SETTINGS["labels"],
     PROJECT_SETTINGS["estimates"],
   ],
-  [PROJECT_SETTINGS_CATEGORY.EXECUTION]: [PROJECT_SETTINGS["automations"]],
+  [PROJECT_SETTINGS_CATEGORY.EXECUTION]: [PROJECT_SETTINGS["automations"], PROJECT_SETTINGS["integrations"]],
 };

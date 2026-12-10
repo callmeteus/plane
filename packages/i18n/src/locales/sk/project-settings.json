@@ -256,6 +256,11 @@
         "duration": "Poslať upozornenie pred"
       }
     },
+    "integrations": {
+      "label": "Integrácie",
+      "heading": "Integrácie",
+      "description": "Prepojte tento projekt s nástenkou alebo zoznamom v inom nástroji, aby ste z neho importovali pracovné položky a priebežne preberali zmeny."
+    },
     "empty_state": {
       "labels": {
         "title": "Žiadne štítky",

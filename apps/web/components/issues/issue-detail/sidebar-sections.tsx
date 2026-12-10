@@ -11,6 +11,7 @@ import {
   CyclesOutline,
   DueDateOutline,
   EstimateOutline,
+  IntegrationsOutline,
   LabelsOutline,
   ModuleOutline,
   ParentOutline,
@@ -44,6 +45,8 @@ import { useMember } from "@/hooks/store/use-member";
 import { useProject } from "@/hooks/store/use-project";
 import { useProjectState } from "@/hooks/store/use-project-state";
 import { useUserProfile } from "@/hooks/store/user";
+// plugins
+import { ExternalSourceBadge } from "@/plugins/components/external-source-badge";
 // local imports
 import { IssueCycleSelect } from "./cycle-select";
 import { IssueDevelopmentSection } from "./development/root";
@@ -217,6 +220,11 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
         </IssueDetailSidebarGroup>
 
         <IssueDetailSidebarGroup label={t("issue.sidebar.information")}>
+          {issue.external_source && (
+            <SidebarPropertyListItem icon={IntegrationsOutline} label={t("plugins.source")}>
+              <ExternalSourceBadge source={issue.external_source} />
+            </SidebarPropertyListItem>
+          )}
           {createdByName && (
             <SidebarPropertyListItem icon={UserOutline} label={t("issue.sidebar.reporter")}>
               <div className="flex h-8 min-w-0 items-center gap-2 px-2 text-body-xs-regular text-primary">
