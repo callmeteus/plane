@@ -551,7 +551,7 @@ class TestRules:
         runs = dispatch(_event(env, ["manual"]))
         assert [run.rule_id for run in runs] == [p1.id, p2.id, ws_scoped.id, ws_late.id]
 
-    def test_later_rules_see_earlier_changes(self, env, pipeline):
+    def test_rules_of_one_event_do_not_see_each_others_changes(self, env, pipeline):
         make_rule(
             env["workspace"],
             env["project"],
@@ -568,8 +568,10 @@ class TestRules:
             actions=[{"type": "set_state", "config": {"state_id": str(env["states"]["progress"].id)}}],
         )
         dispatch(_event(env, ["manual"]))
-        assert AutomationRun.objects.get(rule=second).status == "success"
-        assert _reload(env["issue"]).state_id == env["states"]["progress"].id
+        # every rule of one event checks its conditions against the item as it was when the event happened, so
+        # the second rule doesn't see the first one's change (chaining goes through the follow-up event instead)
+        assert AutomationRun.objects.get(rule=second).status == "no_match"
+        assert _reload(env["issue"]).state_id != env["states"]["progress"].id
 
     def test_trigger_config_mismatch_logs_nothing_and_conditions_log_no_match(self, env, pipeline):
         to_done = make_rule(
@@ -674,6 +676,41 @@ class TestRules:
         assert all(run.depth == 5 for run in skipped)
         assert "Loop protection" in skipped.first().error
         assert AutomationRun.objects.filter(depth__gt=5).count() == 0
+        # conditions are checked against the item as it was when the event happened, so only one of the two rules
+        # runs per event: the loop goes one step per level instead of doubling at each level
+        for depth in range(1, 5):
+            assert AutomationRun.objects.filter(status="success", depth=depth).count() == 1, depth
+
+    def test_rules_of_one_event_see_the_item_as_it_was(self, env, pipeline):
+        # the first rule changes the priority; the second, on the same event, must not match the new value
+        make_rule(
+            env["workspace"],
+            env["project"],
+            trigger="work_item_updated",
+            config={"fields": ["priority"]},
+            conditions={"match": "all", "items": [{"field": "priority", "operator": "in", "value": ["high"]}]},
+            actions=[{"type": "set_priority", "config": {"priority": "low"}}],
+            allow_automation_triggers=True,
+            name="first: high->low",
+            sort_order=1,
+        )
+        second = make_rule(
+            env["workspace"],
+            env["project"],
+            trigger="work_item_updated",
+            config={"fields": ["priority"]},
+            conditions={"match": "all", "items": [{"field": "priority", "operator": "in", "value": ["low"]}]},
+            actions=[{"type": "add_comment", "config": {"body": "saw low"}}],
+            allow_automation_triggers=True,
+            name="second: comment on low",
+            sort_order=2,
+        )
+        _manual(env, [{"type": "set_priority", "config": {"priority": "high"}}], allow_automation_triggers=True)
+        # on the "→ high" event (depth 1) the second rule is a no-match; it matches on the next event ("→ low",
+        # depth 2), the follow-up the first rule's change caused
+        second_runs = AutomationRun.objects.filter(rule=second)
+        assert list(second_runs.filter(status="no_match").values_list("depth", flat=True)) == [1]
+        assert list(second_runs.filter(status="success").values_list("depth", flat=True)) == [2]
 
     def test_sub_work_items_completed(self, env, pipeline):
         parent = make_issue(env["project"], env["states"]["progress"], name="Epic")

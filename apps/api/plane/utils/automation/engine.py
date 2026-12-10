@@ -166,8 +166,16 @@ def condition_context(issue, event, today):
     return ConditionContext(snapshot(issue), issue.state.group if issue.state_id else None, event, today)
 
 
-def run_rule(rule, issue, event, trigger_type, run_id=None, dedupe_key=None, check_trigger=True):
-    """Run one rule for one work item. Returns the ``AutomationRun`` or None when nothing was logged."""
+def run_rule(
+    rule, issue, event, trigger_type, run_id=None, dedupe_key=None, check_trigger=True, condition_issue=None
+):
+    """Run one rule for one work item. Returns the ``AutomationRun`` or None when nothing was logged.
+
+    ``condition_issue`` is the work item as it was when the event happened: every rule of one event checks its
+    conditions against it, so a rule doesn't see what an earlier rule of the same event just changed (two rules
+    that undo each other would otherwise both run and double the follow-up events at each level). The actions
+    apply to ``issue``, the current state.
+    """
     started = time.monotonic()
     event = {**event, "trigger": trigger_type}
     if check_trigger and not trigger_matches(rule, event, trigger_type):
@@ -200,7 +208,7 @@ def run_rule(rule, issue, event, trigger_type, run_id=None, dedupe_key=None, che
         )
 
     today = local_today(issue.workspace)
-    if not matches(rule.conditions, condition_context(issue, event, today)):
+    if not matches(rule.conditions, condition_context(condition_issue or issue, event, today)):
         return record_run(
             rule,
             issue,
@@ -291,12 +299,16 @@ def dispatch(event):
         return []
     runs = []
     target_rule_id = event.get("target_rule_id")
+    # conditions are checked against the work item as it was when the event happened (see run_rule)
+    event_issue = issue
     for trigger_type in event.get("triggers") or []:
         if trigger_type not in R.TRIGGERS:
             continue
         for rule in rules_for(issue.workspace_id, issue.project_id, trigger_type, rule_id=target_rule_id):
             try:
-                run = run_rule(rule, issue, event, trigger_type, run_id=event.get("run_id"))
+                run = run_rule(
+                    rule, issue, event, trigger_type, run_id=event.get("run_id"), condition_issue=event_issue
+                )
             except Exception as e:  # noqa: BLE001
                 logger.exception("Automation rule failed", extra={"rule_id": str(rule.id)})
                 run = record_run(rule, issue, event, trigger_type, AutomationRun.STATUS_ERROR, error=str(e))
