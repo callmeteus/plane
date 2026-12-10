@@ -1,0 +1,316 @@
+# Plugins (API)
+
+A plugin adds an integration to Plane: today, **importers** that continuously import work items from another tool
+(Jira, ClickUp, ...) into a project. One-way: changes made in Plane are never sent back.
+
+```
+plane/plugins/
+  base.py           Plugin, SettingField, Option, PluginContext, errors        ← the contract
+  registry.py       get_plugin(id), all_plugins(), activation checks
+  discovery.py      which plugin packages are installed (used by the settings)
+  config.py         settings validation, encryption of secrets, masking
+  http.py           PluginHTTPClient: SSRF-safe requests, retries, Retry-After
+  importer/
+    base.py         Importer, ExternalItem, ExternalComment, ExternalAttachment, ExternalSprint, ...
+    engine.py       the import pipeline (sync_link)
+  tasks.py          Celery: scheduler (every 5 min), per-link sync with a lock, run purge
+  views.py urls.py  the API (instance / workspace / project)
+  example/          built-in example plugin (hidden outside DEBUG), used by the tests
+  <your_plugin>/    ← a plugin
+```
+
+## Lifecycle
+
+1. **Installed**: the package exists in `plane/plugins/<id>/` and is listed in `PLANE_PLUGINS` (env, comma separated
+   ids; unset or `*` = every bundled plugin). The settings add `plane.plugins.<id>` to `INSTALLED_APPS` and
+   `plane.plugins.<id>.tasks` (when `tasks.py` exists) to `CELERY_IMPORTS`.
+2. **Enabled for the instance**: an instance admin turns it on in God Mode → Plugins (`InstancePlugin`).
+3. **Enabled for a workspace**: a workspace admin fills in the workspace settings (one token per workspace per
+   plugin) in Settings → Integrations and turns it on (`WorkspacePlugin`, secrets encrypted).
+4. **Linked to a project**: a project admin picks e.g. the board, maps statuses and saves in Project settings →
+   Integrations (`ProjectPluginLink`). The first import starts right away; then the scheduler syncs the link every
+   `sync_interval_minutes` (default 15, minimum 5).
+
+Hidden plugins (`hidden = True`, like `example`) are only listed when `DEBUG` or `PLANE_PLUGINS_SHOW_HIDDEN=1`.
+
+## Writing a plugin
+
+A plugin is a Django app package with an `apps.py` and a `plugin.py`:
+
+```
+plane/plugins/acme/
+  __init__.py
+  apps.py        AppConfig, label "plugin_acme"
+  plugin.py      exactly one Plugin subclass (id == package name)
+  importer.py    the Importer subclass
+  tasks.py       optional: the plugin's own Celery tasks (registered automatically)
+```
+
+Rules:
+
+- `id` matches the package name (`[a-z][a-z0-9_]*`); the app label is `plugin_<id>`.
+- No models of its own unless really needed (use the framework's `ExternalObjectMap`, link `settings` and `cursor`).
+  If you add models, generate the migration with `uv run python manage.py makemigrations plugin_<id> -n <name>`.
+- Never log or return secrets. Raise `PluginError` subclasses with user-facing messages (no tokens in them).
+- Use `PluginHTTPClient` for every HTTP call (SSRF protection, 429/5xx retries, 401/403 → `PluginAuthError`). A
+  self-hosted service on a private network must be allowed with `WEBHOOK_ALLOWED_HOSTS` / `WEBHOOK_ALLOWED_IPS`.
+
+### Complete minimal example
+
+`apps.py`:
+
+```python
+from django.apps import AppConfig
+
+
+class AcmePluginConfig(AppConfig):
+    name = "plane.plugins.acme"
+    label = "plugin_acme"
+    verbose_name = "Acme"
+```
+
+`plugin.py`:
+
+```python
+from plane.plugins.base import (
+    CAPABILITY_IMPORTER, KIND_SECRET, KIND_SELECT, KIND_URL, Option, Plugin, PluginValidationError, SettingField,
+)
+from .importer import AcmeImporter, acme_client
+
+
+class AcmePlugin(Plugin):
+    id = "acme"
+    name = "Acme"
+    description = "Import tasks from Acme boards."
+    version = "1.0.0"
+    icon = "acme"                      # key of the web plugin registry (apps/web/plugins); generic icon otherwise
+    capabilities = (CAPABILITY_IMPORTER,)
+    importer_class = AcmeImporter
+    external_name = "task"
+
+    # Workspace: one token per workspace. Secrets are encrypted and never sent to the browser.
+    workspace_settings_schema = [
+        SettingField(key="base_url", kind=KIND_URL, label="Acme URL", required=True,
+                     placeholder="https://yourcompany.acme.com"),
+        SettingField(key="api_token", kind=KIND_SECRET, label="API token", required=True,
+                     hint="Create one in Acme → Profile → API tokens."),
+    ]
+    # Project link. Importers also get status_map, epic_mode, archive_deleted and sync_interval_minutes.
+    project_settings_schema = [
+        SettingField(key="board", kind=KIND_SELECT, label="Board", required=True, options_source="boards"),
+    ]
+
+    def validate_workspace_settings(self, context):
+        me = acme_client(context.workspace_settings).get_json("/api/me")   # raises PluginAuthError on 401/403
+        return f"Connected as {me['name']}."
+
+    def validate_project_settings(self, context):
+        board = context.project_settings.get("board")
+        if not board:
+            raise PluginValidationError("Pick a board.", field="board")
+
+    def list_options(self, source, context, query="", params=None):
+        if source != "boards":
+            return super().list_options(source, context, query, params)
+        boards = acme_client(context.workspace_settings).get_json("/api/boards", params={"q": query})
+        return [Option(value=str(b["id"]), label=b["name"]) for b in boards]
+```
+
+`importer.py`:
+
+```python
+from plane.plugins.http import PluginHTTPClient
+from plane.plugins.importer import (
+    ChangeBatch, ExternalAttachment, ExternalComment, ExternalItem, ExternalSprint, ExternalStatus, Importer,
+)
+from django.conf import settings
+
+
+def acme_client(workspace_settings):
+    return PluginHTTPClient(
+        workspace_settings["base_url"], headers={"Authorization": f"Bearer {workspace_settings['api_token']}"}
+    )
+
+
+class AcmeImporter(Importer):
+    def __init__(self, context):
+        super().__init__(context)
+        self.client = acme_client(self.workspace_settings)
+        self.board = self.project_settings["board"]
+
+    def fetch_changes(self, cursor):
+        # cursor = {} on the first run (full import); then whatever this method returned last time
+        page = self.client.get_json(
+            f"/api/boards/{self.board}/tasks",
+            params={"updated_since": cursor.get("since"), "page_token": cursor.get("page_token"), "limit": 100},
+        )
+        items = [self._item(task) for task in page["tasks"]]
+        if page.get("next_page_token"):
+            return ChangeBatch(items, {"since": cursor.get("since"), "page_token": page["next_page_token"]},
+                               has_more=True)
+        newest = max([cursor.get("since") or ""] + [t["updated_at"] for t in page["tasks"]])
+        return ChangeBatch(items, {"since": newest}, has_more=False)
+
+    def _item(self, task):
+        return ExternalItem(
+            external_id=str(task["id"]), key=task["key"], url=task["url"], title=task["title"],
+            description_html=task["description_html"],
+            status_id=str(task["status"]["id"]), status_name=task["status"]["name"],
+            status_category={"todo": "unstarted", "doing": "started", "done": "completed"}.get(
+                task["status"]["category"], ""),
+            priority={"P1": "urgent", "P2": "high", "P3": "medium", "P4": "low"}.get(task["priority"], "none"),
+            assignee_emails=[a["email"] for a in task["assignees"]],
+            reporter_email=task["reporter"]["email"], reporter_name=task["reporter"]["name"],
+            labels=task["tags"], parent_external_id=task.get("parent_id"), epic_external_id=task.get("epic_id"),
+            is_epic=task["type"] == "epic",
+            sprint=ExternalSprint(str(task["sprint"]["id"]), task["sprint"]["name"], task["sprint"]["start"],
+                                  task["sprint"]["end"]) if task.get("sprint") else None,
+            updated_at=task["updated_at"], start_date=task.get("start_date"), due_date=task.get("due_date"),
+            comments=None,      # None → fetch_comments(item) is called when the item changed
+            attachments=[
+                ExternalAttachment(
+                    external_id=str(f["id"]), filename=f["name"], size=f["size"], mime_type=f["mime"],
+                    download=lambda url=f["url"]: self.client.download(url, settings.PLUGIN_ATTACHMENT_MAX_SIZE),
+                )
+                for f in task["files"]
+            ],
+        )
+
+    def fetch_comments(self, item):
+        rows = self.client.get_json(f"/api/tasks/{item.external_id}/comments")
+        return [ExternalComment(str(c["id"]), c["html"], c["author"]["email"], c["author"]["name"]) for c in rows]
+
+    def list_statuses(self):
+        rows = self.client.get_json(f"/api/boards/{self.board}/statuses")
+        return [ExternalStatus(str(s["id"]), s["name"], "") for s in rows]
+
+    def list_external_ids(self):
+        return None   # or every task id of the board, to archive tasks deleted in Acme (archive_deleted)
+```
+
+That's all: the web app renders the forms from the schemas, the status mapping from `list_statuses()`, and the
+framework does the rest. Optional web extras (icon, custom field controls) are described in
+`apps/web/plugins/README.md`.
+
+## The contract
+
+### `Plugin` (`plane/plugins/base.py`)
+
+| Attribute / hook                                                       | Meaning                                                                                                           |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `id`, `name`, `description`, `version`, `icon`                         | Manifest. `icon` is a key of the web registry.                                                                    |
+| `capabilities`                                                         | `("importer",)` today.                                                                                            |
+| `workspace_settings_schema`, `project_settings_schema`                 | Lists of `SettingField`.                                                                                          |
+| `importer_class`                                                       | `Importer` subclass (importer capability).                                                                        |
+| `hidden`                                                               | Only listed when `DEBUG` / `PLANE_PLUGINS_SHOW_HIDDEN=1`.                                                         |
+| `validate_workspace_settings(context) -> str \| None`                  | Connection test ("Test connection"). Return a success message; raise `PluginValidationError` / `PluginAuthError`. |
+| `validate_project_settings(context) -> None`                           | Called when a project admin saves the link; raise `PluginValidationError(message, field=...)`.                    |
+| `list_options(source, context, query="", params=None) -> list[Option]` | Dynamic select choices (`SettingField.options_source`); `params` = current values of the field's `depends_on`.    |
+| `get_importer(context) -> Importer`                                    | Defaults to `importer_class(context)`.                                                                            |
+
+`PluginContext`: `plugin`, `workspace`, `workspace_settings` (decrypted, defaults filled), `project`,
+`project_settings` (the link settings).
+
+### `SettingField`
+
+`SettingField(key, kind, label, hint="", required=False, default=None, placeholder="", options=(),
+options_source=None, depends_on=(), min_value=None, max_value=None)`
+
+- `kind`: `text`, `secret`, `url`, `email`, `select`, `boolean`, `number`, `status_map` (project only).
+- `label` / `hint` are English. The web app shows `plugin_catalog.<id>.fields.<key>.label` / `.hint` (and
+  `plugin_catalog.<id>.name` / `.description`, `.fields.<key>.options.<value>`) when the locale has the key, so
+  translations live in `packages/i18n/src/locales/*/integration.json` and are optional.
+- Secrets: stored with `encrypt_data`; the API returns `••••••••` (and `secrets_set`); sending the mask back keeps the
+  stored secret, `""` clears it.
+
+### `Importer` (`plane/plugins/importer/base.py`)
+
+| Method                                                                | Meaning                                                                                                                                                                                           |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fetch_changes(cursor: dict) -> ChangeBatch(items, cursor, has_more)` | **Required.** Changes since `cursor` (`{}` = full import), one page per call. Keys starting with `_` are reserved for the framework. A plain `(items, cursor)` tuple is accepted (no more pages). |
+| `fetch_comments(item) -> list[ExternalComment]`                       | When an item has `comments=None` and changed.                                                                                                                                                     |
+| `fetch_attachments(item) -> list[ExternalAttachment]`                 | When an item has `attachments=None` and changed.                                                                                                                                                  |
+| `list_statuses() -> list[ExternalStatus]`                             | For the status mapping UI.                                                                                                                                                                        |
+| `list_users() -> list[ExternalUser]`                                  | Informational (matching is by email).                                                                                                                                                             |
+| `list_external_ids() -> set[str] \| None`                             | Every id that still exists (archives deleted items when `archive_deleted`).                                                                                                                       |
+
+`ExternalItem(external_id, title, key="", url="", description_html="", status_id="", status_name="",
+status_category="", priority="none", assignee_emails=[], reporter_email="", reporter_name="", labels=[],
+parent_external_id=None, epic_external_id=None, is_epic=False, sprint=None, created_at=None, updated_at=None,
+start_date=None, due_date=None, estimate=None, comments=None, attachments=None, is_deleted=False)`
+
+- `priority`: `urgent | high | medium | low | none`. `status_category`: a Plane state group (`backlog`,
+  `unstarted`, `started`, `completed`, `cancelled`), used when the status is not mapped.
+- `ExternalSprint(external_id, name, start_date=None, end_date=None, state="")`
+- `ExternalComment(external_id, body_html, author_email="", author_name="", created_at=None, updated_at=None)`
+- `ExternalAttachment(external_id, filename, size=0, mime_type="application/octet-stream", download=None)` —
+  `download()` returns bytes; use `PluginHTTPClient.download(url, max_bytes)`.
+
+## What the framework does (`importer/engine.py`)
+
+- **Idempotent upserts**: every imported object is recorded in `ExternalObjectMap` (project, plugin, kind
+  `work_item | comment | cycle | module | label | attachment`, external id → Plane id, key, url, content hash).
+  Unchanged items (same hash) are skipped. An object deleted in Plane is **not** recreated. Unlinking keeps the map,
+  so linking again does not duplicate anything.
+- **Same path as the app**: work items are created/updated with `IssueCreateSerializer` and queue `issue_activity`
+  and `model_activity`, so activity, notifications, webhooks and automations work. The actor is the workspace's
+  bot user of the plugin (`get_plugin_bot`, username `plugin_<id>_bot_<workspace_id>`, display name = plugin name,
+  never a workspace/project member). The first full import sends no notifications.
+- **Marked as imported**: activities carry `{"plugin_id", "plugin_name", "url"}` (shown as "via <plugin>"), and the
+  automation events they emit have `origin="integration"` (depth 0): automation rules react to imported changes like
+  to a user's change; the event's actor is the bot.
+- **Status → state**: link `status_map` (external status id or name → state id) → state with the same name →
+  first state of the `status_category` group → project default state (with a warning in the run).
+- **People**: assignees and comment authors are matched by email to active workspace members; assignees must also be
+  project members (Member or above). Unmatched people are left out with a warning. Work items are created by the
+  bot; the reporter is written in a footer of the description ("Imported from Acme KEY-1 · Reporter: Jane").
+- **Labels** are created in the project by name. **Sprints** become cycles (created/updated by external id; an item
+  leaving the sprint leaves the imported cycle). **Epics** become parent work items (`epic_mode="parent"`, default:
+  an item's `epic_external_id` is its parent when it has no `parent_external_id`) or modules (`"module"`).
+- **Parents** are resolved after each page (two passes); a parent not imported yet waits in the cursor
+  (`_pending_parents`) and is set when it arrives.
+- **Comments**: created/updated by external id; authored by the matched member, else by the bot with an
+  "Author (via Acme):" heading.
+- **Attachments**: downloaded and stored like uploaded attachments (`FileAsset`, issue attachment entity,
+  `S3Storage.upload_file`); larger than `PLUGIN_ATTACHMENT_MAX_SIZE` (default 25 MB) or of a type not in
+  `ATTACHMENT_MIME_TYPES` (unless `application/octet-stream` is allowed) → skipped with a warning.
+- **Deletions**: `is_deleted=True` items and mapped items missing from `list_external_ids()` are archived when the
+  link's `archive_deleted` is on (default off).
+- **Fields overwritten**: one-way sync, so an imported field changed in Plane is overwritten the next time the item
+  changes in the source (only the fields that differ are written).
+- **Runs**: each sync writes a `PluginSyncRun` (status `success | partial | error | skipped`, counts, capped errors
+  and warnings, details). Errors of one item don't stop the run (`partial`). `PluginAuthError` stops it and marks the
+  link `error` ("check the credentials"). Runs are kept 30 days.
+- **Paging & cursor**: up to 20 pages per run; the cursor is saved after every page, so an interrupted import
+  resumes. When pages remain, the link is due again at once (next scheduler tick).
+- **Scheduling & locking**: `schedule_plugin_syncs` (beat, every 5 minutes) queues `sync_project_plugin` for due
+  links of instance- and workspace-enabled plugins and pushes `next_sync_at` forward; each run holds
+  `cache.add("plugin_sync_lock:<link>")` (1 h timeout), so runs of a link never overlap. "Sync now" queues a run
+  (409 while one is running).
+
+## API
+
+| Endpoint                                                                                                                            | Who                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `GET /api/instances/plugins/`, `PATCH /api/instances/plugins/<id>/ {is_enabled}`                                                    | Instance admins                                               |
+| `GET /api/workspaces/<slug>/plugins/`, `GET .../plugins/<id>/`                                                                      | Workspace Admin/Member (secrets masked)                       |
+| `PATCH .../plugins/<id>/ {is_enabled?, settings?}`, `POST .../plugins/<id>/test/ {settings?}`                                       | Workspace admins                                              |
+| `GET .../plugins/<id>/options/<source>/?q=&<depends_on>=`                                                                           | Workspace Admin/Member                                        |
+| `GET /api/workspaces/<slug>/projects/<pid>/plugins/`, `GET .../plugins/<id>/`, `GET .../statuses/`, `GET .../runs/?page=&per_page=` | Project Admin/Member                                          |
+| `PUT .../plugins/<id>/ {is_enabled?, settings}`, `DELETE .../plugins/<id>/`, `POST .../sync/`                                       | Project admins (and workspace admins who are project members) |
+
+Work item detail (`GET .../issues/<id>/`) returns `external_source: {plugin, plugin_name, key, url}` for imported
+work items (`null` otherwise).
+
+## Celery
+
+The worker only registers tasks from `CELERY_IMPORTS` and autodiscovered `tasks.py`. The settings add
+`plane.plugins.tasks` and every installed plugin's `plane.plugins.<id>.tasks`;
+`plane/tests/unit/plugins/test_registry.py` fails when a plugin task module or a beat entry is not registered.
+Plugins don't add beat entries: the framework's scheduler runs their importers.
+
+## Tests
+
+The `example` plugin imports items described in its `data` setting (see `example/importer.py`) and is what the
+framework tests use (`plane/tests/unit/plugins/`, `plane/tests/contract/app/test_plugins_app.py`). A new plugin needs
+its own tests with the external API mocked (e.g. patch `PluginHTTPClient._send` or the client methods).

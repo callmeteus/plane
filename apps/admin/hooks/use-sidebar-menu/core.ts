@@ -10,6 +10,7 @@ import {
   ImageOutline,
   PaletteOutline,
   IntegrationsOutline,
+  AddCubeOutline,
   LockOutline,
   MailOutline,
   SettingsOutline,
@@ -25,6 +26,7 @@ export type TCoreSidebarMenuKey =
   | "workspace"
   | "authentication"
   | "externalApplications"
+  | "plugins"
   | "ai"
   | "image";
 
@@ -64,6 +66,12 @@ export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem>
     name: "External applications",
     description: "Connect Google and GitHub.",
     href: `/external-applications/`,
+  },
+  plugins: {
+    Icon: AddCubeOutline,
+    name: "Plugins",
+    description: "Turn on integrations workspaces can use.",
+    href: `/plugins/`,
   },
   ai: {
     Icon: AiStarFourOutline,

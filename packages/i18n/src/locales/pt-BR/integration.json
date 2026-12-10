@@ -346,5 +346,124 @@
     "finished": "Finalizado",
     "error": "Erro",
     "cancelled": "Cancelado"
+  },
+  "plugins": {
+    "source": "Origem",
+    "imported_from": "Importado de {name}",
+    "activity_via": "via {name}",
+    "secret_set": "Salvo. Deixe como está para mantê-lo ou digite um novo valor.",
+    "options": {
+      "loading": "Carregando…",
+      "select": "Selecionar",
+      "search": "Pesquisar",
+      "empty": "Nenhuma opção",
+      "load_failed": "Não foi possível carregar as opções."
+    },
+    "status_map": {
+      "automatic": "Automático",
+      "description": "O estado que cada status assume neste projeto. Automático usa o estado com o mesmo nome; na falta dele, um do mesmo grupo; e, por fim, o estado padrão.",
+      "external": "Status em {name}",
+      "state": "Estado neste projeto",
+      "load_failed": "Não foi possível carregar os status.",
+      "empty": "Ainda não há status para mapear. Preencha primeiro as configurações acima."
+    },
+    "runs": {
+      "title": "Histórico de sincronizações",
+      "empty": "Nenhuma sincronização ainda.",
+      "started": "Início",
+      "status_label": "Status",
+      "created": "Criados",
+      "updated": "Atualizados",
+      "skipped": "Inalterados",
+      "failed": "Com falha",
+      "previous": "Anterior",
+      "next": "Próximo",
+      "more": "Há mais alterações para importar: a próxima sincronização continua daqui.",
+      "trigger": {
+        "scheduled": "Agendada",
+        "manual": "Manual"
+      },
+      "status": {
+        "running": "Em execução",
+        "success": "Sucesso",
+        "partial": "Parcial",
+        "error": "Erro",
+        "skipped": "Ignorada"
+      }
+    },
+    "workspace": {
+      "enabled": "Habilitado",
+      "disabled": "Desabilitado",
+      "not_configured": "Não configurado",
+      "enable_label": "Habilitar para este workspace",
+      "settings_title": "Conexão",
+      "save": "Salvar",
+      "saved": "Configurações salvas",
+      "save_failed": "Não foi possível salvar as configurações",
+      "test_connection": "Testar conexão",
+      "test_success": "A conexão funciona",
+      "test_failed": "A conexão falhou",
+      "read_only": "Apenas administradores do workspace podem alterar estas configurações.",
+      "version": "Versão {version}",
+      "empty_title": "Nenhuma integração disponível",
+      "empty_description": "Um administrador da instância ativa as integrações no God Mode.",
+      "not_found": "Esta integração não está disponível."
+    },
+    "project": {
+      "settings_title": "Configurações do vínculo",
+      "save": "Salvar",
+      "saved": "Vínculo salvo",
+      "link": "Vincular projeto",
+      "linked": "Projeto vinculado. A primeira importação começou.",
+      "save_failed": "Não foi possível salvar o vínculo",
+      "unlink": "Desvincular",
+      "unlink_title": "Desvincular {name}?",
+      "unlink_description": "A sincronização para. Os itens de trabalho já importados permanecem neste projeto, e vinculá-lo novamente depois não os duplicará.",
+      "sync_now": "Sincronizar agora",
+      "sync_queued": "Sincronização iniciada",
+      "sync_failed": "Não foi possível iniciar a sincronização",
+      "sync_enabled": "Sincronização habilitada",
+      "paused": "Sincronização pausada",
+      "resumed": "Sincronização retomada",
+      "last_sync": "Última sincronização",
+      "next_sync": "Próxima sincronização",
+      "never": "Nunca",
+      "imported_label": "Importados",
+      "imported": "{count, plural, one {# item de trabalho} many {# de itens de trabalho} other {# itens de trabalho}}",
+      "one_way_note": "Somente importação: as alterações feitas aqui não são enviadas para {name}, e um campo importado alterado aqui é sobrescrito na próxima vez que o item mudar em {name}.",
+      "not_enabled": "{name} ainda não está configurado para este workspace.",
+      "go_to_workspace": "Abrir as integrações do workspace",
+      "ask_admin": "Peça a um administrador do workspace para configurá-lo.",
+      "workspace_disabled": "Não configurado",
+      "linked_badge": "Vinculado",
+      "not_linked": "Não vinculado",
+      "status": {
+        "idle": "Aguardando",
+        "syncing": "Sincronizando",
+        "success": "Atualizado",
+        "partial": "Sincronizado com erros",
+        "error": "Erro",
+        "paused": "Pausado"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Mapeamento de status"
+      },
+      "epic_mode": {
+        "label": "Os Epics se tornam",
+        "hint": "Os Epics são importados como itens de trabalho pai ou como módulos.",
+        "options": {
+          "parent": "Itens de trabalho pai",
+          "module": "Módulos"
+        }
+      },
+      "archive_deleted": {
+        "label": "Arquivar itens de trabalho excluídos na origem"
+      },
+      "sync_interval_minutes": {
+        "label": "Sincronizar a cada (minutos)"
+      }
+    }
   }
 }

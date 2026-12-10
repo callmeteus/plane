@@ -256,6 +256,11 @@
         "duration": "Hatırlatma gönderimi öncesi"
       }
     },
+    "integrations": {
+      "label": "Entegrasyonlar",
+      "heading": "Entegrasyonlar",
+      "description": "Bu projeyi başka bir araçtaki bir pano veya listeye bağlayarak iş öğelerini içe aktarın ve değişiklikleri içe aktarmaya devam edin."
+    },
     "empty_state": {
       "labels": {
         "title": "Henüz etiket yok",

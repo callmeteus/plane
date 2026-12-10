@@ -346,5 +346,124 @@
     "finished": "Hoàn thành",
     "error": "Lỗi",
     "cancelled": "Đã hủy"
+  },
+  "plugins": {
+    "source": "Nguồn",
+    "imported_from": "Được nhập từ {name}",
+    "activity_via": "qua {name}",
+    "secret_set": "Đã lưu. Để nguyên để giữ giá trị hiện tại, hoặc nhập giá trị mới.",
+    "options": {
+      "loading": "Đang tải…",
+      "select": "Chọn",
+      "search": "Tìm kiếm",
+      "empty": "Không có tùy chọn",
+      "load_failed": "Không thể tải các tùy chọn."
+    },
+    "status_map": {
+      "automatic": "Tự động",
+      "description": "Mỗi trạng thái bên ngoài sẽ trở thành trạng thái nào trong dự án này. Tự động sẽ dùng trạng thái cùng tên, nếu không có thì dùng một trạng thái cùng nhóm, nếu vẫn không có thì dùng trạng thái mặc định.",
+      "external": "Trạng thái trong {name}",
+      "state": "Trạng thái trong dự án này",
+      "load_failed": "Không thể tải các trạng thái.",
+      "empty": "Chưa có trạng thái nào để ánh xạ. Hãy điền các cài đặt ở trên trước."
+    },
+    "runs": {
+      "title": "Lịch sử đồng bộ",
+      "empty": "Chưa có lần đồng bộ nào.",
+      "started": "Bắt đầu",
+      "status_label": "Trạng thái",
+      "created": "Đã tạo",
+      "updated": "Đã cập nhật",
+      "skipped": "Không đổi",
+      "failed": "Thất bại",
+      "previous": "Trước",
+      "next": "Tiếp",
+      "more": "Vẫn còn thay đổi cần nhập: lần đồng bộ tiếp theo sẽ tiếp tục từ đây.",
+      "trigger": {
+        "scheduled": "Theo lịch",
+        "manual": "Thủ công"
+      },
+      "status": {
+        "running": "Đang chạy",
+        "success": "Thành công",
+        "partial": "Một phần",
+        "error": "Lỗi",
+        "skipped": "Đã bỏ qua"
+      }
+    },
+    "workspace": {
+      "enabled": "Đã bật",
+      "disabled": "Đã tắt",
+      "not_configured": "Chưa cấu hình",
+      "enable_label": "Bật cho không gian làm việc này",
+      "settings_title": "Kết nối",
+      "save": "Lưu",
+      "saved": "Đã lưu cài đặt",
+      "save_failed": "Không thể lưu cài đặt",
+      "test_connection": "Kiểm tra kết nối",
+      "test_success": "Kết nối hoạt động bình thường",
+      "test_failed": "Kết nối thất bại",
+      "read_only": "Chỉ quản trị viên không gian làm việc mới có thể thay đổi các cài đặt này.",
+      "version": "Phiên bản {version}",
+      "empty_title": "Không có tích hợp nào khả dụng",
+      "empty_description": "Quản trị viên hệ thống bật các tích hợp trong God Mode.",
+      "not_found": "Tích hợp này không khả dụng."
+    },
+    "project": {
+      "settings_title": "Cài đặt liên kết",
+      "save": "Lưu",
+      "saved": "Đã lưu liên kết",
+      "link": "Liên kết dự án",
+      "linked": "Đã liên kết dự án. Lần nhập đầu tiên đã bắt đầu.",
+      "save_failed": "Không thể lưu liên kết",
+      "unlink": "Hủy liên kết",
+      "unlink_title": "Hủy liên kết {name}?",
+      "unlink_description": "Quá trình đồng bộ sẽ dừng. Các mục công việc đã nhập vẫn ở lại trong dự án này và việc liên kết lại sau này sẽ không tạo bản trùng lặp.",
+      "sync_now": "Đồng bộ ngay",
+      "sync_queued": "Đã bắt đầu đồng bộ",
+      "sync_failed": "Không thể bắt đầu đồng bộ",
+      "sync_enabled": "Đã bật đồng bộ",
+      "paused": "Đã tạm dừng đồng bộ",
+      "resumed": "Đã tiếp tục đồng bộ",
+      "last_sync": "Lần đồng bộ gần nhất",
+      "next_sync": "Lần đồng bộ tiếp theo",
+      "never": "Chưa bao giờ",
+      "imported_label": "Đã nhập",
+      "imported": "{count, plural, one {# mục công việc} other {# mục công việc}}",
+      "one_way_note": "Chỉ nhập: các thay đổi thực hiện ở đây không được gửi đến {name}, và trường đã nhập nếu bị thay đổi ở đây sẽ bị ghi đè vào lần tiếp theo mục đó thay đổi trong {name}.",
+      "not_enabled": "{name} chưa được thiết lập cho không gian làm việc này.",
+      "go_to_workspace": "Mở tích hợp của không gian làm việc",
+      "ask_admin": "Hãy yêu cầu quản trị viên không gian làm việc thiết lập.",
+      "workspace_disabled": "Chưa thiết lập",
+      "linked_badge": "Đã liên kết",
+      "not_linked": "Chưa liên kết",
+      "status": {
+        "idle": "Đang chờ",
+        "syncing": "Đang đồng bộ",
+        "success": "Đã cập nhật mới nhất",
+        "partial": "Đã đồng bộ nhưng có lỗi",
+        "error": "Lỗi",
+        "paused": "Đã tạm dừng"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Ánh xạ trạng thái"
+      },
+      "epic_mode": {
+        "label": "Epic được nhập thành",
+        "hint": "Epic được nhập dưới dạng mục công việc cha hoặc mô-đun.",
+        "options": {
+          "parent": "Mục công việc cha",
+          "module": "Mô-đun"
+        }
+      },
+      "archive_deleted": {
+        "label": "Lưu trữ các mục công việc đã bị xóa ở nguồn"
+      },
+      "sync_interval_minutes": {
+        "label": "Đồng bộ mỗi (phút)"
+      }
+    }
   }
 }

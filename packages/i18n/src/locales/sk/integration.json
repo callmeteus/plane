@@ -346,5 +346,124 @@
     "finished": "Dokončené",
     "error": "Chyba",
     "cancelled": "Zrušené"
+  },
+  "plugins": {
+    "source": "Zdroj",
+    "imported_from": "Importované z {name}",
+    "activity_via": "cez {name}",
+    "secret_set": "Uložené. Ak chcete zachovať aktuálnu hodnotu, nechajte ju bez zmeny, alebo zadajte novú.",
+    "options": {
+      "loading": "Načítava sa…",
+      "select": "Vybrať",
+      "search": "Hľadať",
+      "empty": "Žiadne možnosti",
+      "load_failed": "Možnosti sa nepodarilo načítať."
+    },
+    "status_map": {
+      "automatic": "Automaticky",
+      "description": "Na aký stav v tomto projekte sa prevedie každý status. Možnosť Automaticky použije stav s rovnakým názvom, inak stav z rovnakej skupiny, inak predvolený stav.",
+      "external": "Status v {name}",
+      "state": "Stav v tomto projekte",
+      "load_failed": "Statusy sa nepodarilo načítať.",
+      "empty": "Zatiaľ nie sú žiadne statusy na namapovanie. Najprv vyplňte nastavenia vyššie."
+    },
+    "runs": {
+      "title": "História synchronizácií",
+      "empty": "Zatiaľ žiadne synchronizácie.",
+      "started": "Spustené",
+      "status_label": "Stav",
+      "created": "Vytvorené",
+      "updated": "Aktualizované",
+      "skipped": "Bez zmeny",
+      "failed": "Zlyhané",
+      "previous": "Predchádzajúce",
+      "next": "Ďalšie",
+      "more": "Zostávajú ďalšie zmeny na import: ďalšia synchronizácia bude pokračovať odtiaľto.",
+      "trigger": {
+        "scheduled": "Plánovaná",
+        "manual": "Manuálna"
+      },
+      "status": {
+        "running": "Prebieha",
+        "success": "Úspech",
+        "partial": "Čiastočne",
+        "error": "Chyba",
+        "skipped": "Preskočené"
+      }
+    },
+    "workspace": {
+      "enabled": "Povolené",
+      "disabled": "Zakázané",
+      "not_configured": "Nenakonfigurované",
+      "enable_label": "Povoliť pre tento pracovný priestor",
+      "settings_title": "Pripojenie",
+      "save": "Uložiť",
+      "saved": "Nastavenia uložené",
+      "save_failed": "Nastavenia sa nepodarilo uložiť",
+      "test_connection": "Otestovať pripojenie",
+      "test_success": "Pripojenie funguje",
+      "test_failed": "Pripojenie zlyhalo",
+      "read_only": "Tieto nastavenia môžu meniť len správcovia pracovného priestoru.",
+      "version": "Verzia {version}",
+      "empty_title": "Žiadne dostupné integrácie",
+      "empty_description": "Integrácie zapína správca inštancie v God Mode.",
+      "not_found": "Táto integrácia nie je dostupná."
+    },
+    "project": {
+      "settings_title": "Nastavenia prepojenia",
+      "save": "Uložiť",
+      "saved": "Prepojenie uložené",
+      "link": "Prepojiť projekt",
+      "linked": "Projekt prepojený. Začal sa prvý import.",
+      "save_failed": "Prepojenie sa nepodarilo uložiť",
+      "unlink": "Zrušiť prepojenie",
+      "unlink_title": "Zrušiť prepojenie s {name}?",
+      "unlink_description": "Synchronizácia sa zastaví. Už importované pracovné položky zostanú v tomto projekte a neskoršie opätovné prepojenie ich nezduplikuje.",
+      "sync_now": "Synchronizovať teraz",
+      "sync_queued": "Synchronizácia spustená",
+      "sync_failed": "Synchronizáciu sa nepodarilo spustiť",
+      "sync_enabled": "Synchronizácia povolená",
+      "paused": "Synchronizácia pozastavená",
+      "resumed": "Synchronizácia obnovená",
+      "last_sync": "Posledná synchronizácia",
+      "next_sync": "Ďalšia synchronizácia",
+      "never": "Nikdy",
+      "imported_label": "Importované",
+      "imported": "{count, plural, one {# pracovná položka} few {# pracovné položky} many {# pracovnej položky} other {# pracovných položiek}}",
+      "one_way_note": "Iba import: zmeny vykonané tu sa do {name} neodosielajú a importované pole zmenené tu sa prepíše, keď sa položka v {name} nabudúce zmení.",
+      "not_enabled": "Integrácia {name} ešte nie je pre tento pracovný priestor nastavená.",
+      "go_to_workspace": "Otvoriť integrácie pracovného priestoru",
+      "ask_admin": "Požiadajte správcu pracovného priestoru, aby ju nastavil.",
+      "workspace_disabled": "Nenastavené",
+      "linked_badge": "Prepojené",
+      "not_linked": "Neprepojené",
+      "status": {
+        "idle": "Čaká",
+        "syncing": "Synchronizuje sa",
+        "success": "Aktuálne",
+        "partial": "Synchronizované s chybami",
+        "error": "Chyba",
+        "paused": "Pozastavené"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Mapovanie statusov"
+      },
+      "epic_mode": {
+        "label": "Importovať epiky ako",
+        "hint": "Epiky sa importujú ako nadradené pracovné položky alebo ako moduly.",
+        "options": {
+          "parent": "Nadradené pracovné položky",
+          "module": "Moduly"
+        }
+      },
+      "archive_deleted": {
+        "label": "Archivovať pracovné položky odstránené v zdroji"
+      },
+      "sync_interval_minutes": {
+        "label": "Synchronizovať každých (minút)"
+      }
+    }
   }
 }

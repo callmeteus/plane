@@ -346,5 +346,124 @@
     "finished": "Abgeschlossen",
     "error": "Fehler",
     "cancelled": "Abgebrochen"
+  },
+  "plugins": {
+    "source": "Quelle",
+    "imported_from": "Importiert aus {name}",
+    "activity_via": "über {name}",
+    "secret_set": "Gespeichert. Unverändert lassen, um den Wert zu behalten, oder einen neuen Wert eingeben.",
+    "options": {
+      "loading": "Wird geladen…",
+      "select": "Auswählen",
+      "search": "Suchen",
+      "empty": "Keine Optionen",
+      "load_failed": "Die Optionen konnten nicht geladen werden."
+    },
+    "status_map": {
+      "automatic": "Automatisch",
+      "description": "Welcher Status dieses Projekts jedem externen Status entspricht. „Automatisch“ verwendet den Status mit demselben Namen, sonst einen derselben Gruppe, sonst den Standardstatus.",
+      "external": "Status in {name}",
+      "state": "Status in diesem Projekt",
+      "load_failed": "Die Status konnten nicht geladen werden.",
+      "empty": "Noch keine Status zum Zuordnen. Zuerst die Einstellungen oben ausfüllen."
+    },
+    "runs": {
+      "title": "Synchronisierungsverlauf",
+      "empty": "Noch keine Synchronisierungen.",
+      "started": "Gestartet",
+      "status_label": "Status",
+      "created": "Erstellt",
+      "updated": "Aktualisiert",
+      "skipped": "Unverändert",
+      "failed": "Fehlgeschlagen",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "more": "Es gibt weitere Änderungen zum Importieren: Die nächste Synchronisierung setzt hier fort.",
+      "trigger": {
+        "scheduled": "Geplant",
+        "manual": "Manuell"
+      },
+      "status": {
+        "running": "Läuft",
+        "success": "Erfolgreich",
+        "partial": "Teilweise",
+        "error": "Fehler",
+        "skipped": "Übersprungen"
+      }
+    },
+    "workspace": {
+      "enabled": "Aktiviert",
+      "disabled": "Deaktiviert",
+      "not_configured": "Nicht konfiguriert",
+      "enable_label": "Für diesen Arbeitsbereich aktivieren",
+      "settings_title": "Verbindung",
+      "save": "Speichern",
+      "saved": "Einstellungen gespeichert",
+      "save_failed": "Die Einstellungen konnten nicht gespeichert werden",
+      "test_connection": "Verbindung testen",
+      "test_success": "Die Verbindung funktioniert",
+      "test_failed": "Die Verbindung ist fehlgeschlagen",
+      "read_only": "Nur Arbeitsbereichs-Admins können diese Einstellungen ändern.",
+      "version": "Version {version}",
+      "empty_title": "Keine Integrationen verfügbar",
+      "empty_description": "Ein Instanz-Administrator aktiviert Integrationen im God Mode.",
+      "not_found": "Diese Integration ist nicht verfügbar."
+    },
+    "project": {
+      "settings_title": "Verknüpfungseinstellungen",
+      "save": "Speichern",
+      "saved": "Verknüpfung gespeichert",
+      "link": "Projekt verknüpfen",
+      "linked": "Projekt verknüpft. Der erste Import wurde gestartet.",
+      "save_failed": "Die Verknüpfung konnte nicht gespeichert werden",
+      "unlink": "Verknüpfung aufheben",
+      "unlink_title": "Verknüpfung mit {name} aufheben?",
+      "unlink_description": "Die Synchronisierung wird beendet. Bereits importierte Arbeitselemente bleiben in diesem Projekt, und ein erneutes Verknüpfen später erzeugt keine Duplikate.",
+      "sync_now": "Jetzt synchronisieren",
+      "sync_queued": "Synchronisierung gestartet",
+      "sync_failed": "Die Synchronisierung konnte nicht gestartet werden",
+      "sync_enabled": "Synchronisierung aktiviert",
+      "paused": "Synchronisierung pausiert",
+      "resumed": "Synchronisierung fortgesetzt",
+      "last_sync": "Letzte Synchronisierung",
+      "next_sync": "Nächste Synchronisierung",
+      "never": "Nie",
+      "imported_label": "Importiert",
+      "imported": "{count, plural, one {# Arbeitselement} other {# Arbeitselemente}}",
+      "one_way_note": "Nur Import: Hier vorgenommene Änderungen werden nicht an {name} gesendet, und ein hier geändertes importiertes Feld wird überschrieben, sobald sich das Element in {name} das nächste Mal ändert.",
+      "not_enabled": "{name} ist für diesen Arbeitsbereich noch nicht eingerichtet.",
+      "go_to_workspace": "Integrationen des Arbeitsbereichs öffnen",
+      "ask_admin": "Bitten Sie einen Arbeitsbereichs-Admin, es einzurichten.",
+      "workspace_disabled": "Nicht eingerichtet",
+      "linked_badge": "Verknüpft",
+      "not_linked": "Nicht verknüpft",
+      "status": {
+        "idle": "Wartend",
+        "syncing": "Wird synchronisiert",
+        "success": "Aktuell",
+        "partial": "Mit Fehlern synchronisiert",
+        "error": "Fehler",
+        "paused": "Pausiert"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Statuszuordnung"
+      },
+      "epic_mode": {
+        "label": "Epics werden zu",
+        "hint": "Epics werden als übergeordnete Arbeitselemente oder als Module importiert.",
+        "options": {
+          "parent": "Übergeordnete Arbeitselemente",
+          "module": "Module"
+        }
+      },
+      "archive_deleted": {
+        "label": "In der Quelle gelöschte Arbeitselemente archivieren"
+      },
+      "sync_interval_minutes": {
+        "label": "Synchronisieren alle (Minuten)"
+      }
+    }
   }
 }

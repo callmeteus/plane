@@ -346,5 +346,124 @@
     "finished": "Tamamlandı",
     "error": "Hata",
     "cancelled": "İptal Edildi"
+  },
+  "plugins": {
+    "source": "Kaynak",
+    "imported_from": "{name} kaynağından içe aktarıldı",
+    "activity_via": "{name} aracılığıyla",
+    "secret_set": "Kaydedildi. Korumak için olduğu gibi bırakın veya yeni bir değer yazın.",
+    "options": {
+      "loading": "Yükleniyor…",
+      "select": "Seç",
+      "search": "Ara",
+      "empty": "Seçenek yok",
+      "load_failed": "Seçenekler yüklenemedi."
+    },
+    "status_map": {
+      "automatic": "Otomatik",
+      "description": "Her harici durumun bu projede hangi duruma dönüşeceğini belirler. Otomatik, aynı ada sahip durumu, yoksa aynı gruptan bir durumu, o da yoksa varsayılan durumu kullanır.",
+      "external": "{name} içindeki durum",
+      "state": "Bu projedeki durum",
+      "load_failed": "Durumlar yüklenemedi.",
+      "empty": "Henüz eşlenecek durum yok. Önce yukarıdaki ayarları doldurun."
+    },
+    "runs": {
+      "title": "Senkronizasyon geçmişi",
+      "empty": "Henüz senkronizasyon yok.",
+      "started": "Başlangıç",
+      "status_label": "Durum",
+      "created": "Oluşturulan",
+      "updated": "Güncellenen",
+      "skipped": "Değişmeyen",
+      "failed": "Başarısız",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "more": "İçe aktarılacak başka değişiklikler var: sonraki senkronizasyon buradan devam edecek.",
+      "trigger": {
+        "scheduled": "Zamanlanmış",
+        "manual": "Manuel"
+      },
+      "status": {
+        "running": "Çalışıyor",
+        "success": "Başarılı",
+        "partial": "Kısmi",
+        "error": "Hata",
+        "skipped": "Atlandı"
+      }
+    },
+    "workspace": {
+      "enabled": "Etkin",
+      "disabled": "Devre dışı",
+      "not_configured": "Yapılandırılmadı",
+      "enable_label": "Bu çalışma alanı için etkinleştir",
+      "settings_title": "Bağlantı",
+      "save": "Kaydet",
+      "saved": "Ayarlar kaydedildi",
+      "save_failed": "Ayarlar kaydedilemedi",
+      "test_connection": "Bağlantıyı test et",
+      "test_success": "Bağlantı çalışıyor",
+      "test_failed": "Bağlantı başarısız oldu",
+      "read_only": "Bu ayarları yalnızca çalışma alanı yöneticileri değiştirebilir.",
+      "version": "Sürüm {version}",
+      "empty_title": "Kullanılabilir entegrasyon yok",
+      "empty_description": "Instance yöneticisi entegrasyonları God Mode üzerinden etkinleştirir.",
+      "not_found": "Bu entegrasyon kullanılamıyor."
+    },
+    "project": {
+      "settings_title": "Bağlantı ayarları",
+      "save": "Kaydet",
+      "saved": "Bağlantı kaydedildi",
+      "link": "Projeyi bağla",
+      "linked": "Proje bağlandı. İlk içe aktarma başladı.",
+      "save_failed": "Bağlantı kaydedilemedi",
+      "unlink": "Bağlantıyı kes",
+      "unlink_title": "{name} bağlantısı kesilsin mi?",
+      "unlink_description": "Senkronizasyon durur. Zaten içe aktarılmış iş öğeleri bu projede kalır ve daha sonra yeniden bağlamak bunları çoğaltmaz.",
+      "sync_now": "Şimdi senkronize et",
+      "sync_queued": "Senkronizasyon başladı",
+      "sync_failed": "Senkronizasyon başlatılamadı",
+      "sync_enabled": "Senkronizasyon etkin",
+      "paused": "Senkronizasyon duraklatıldı",
+      "resumed": "Senkronizasyon sürdürüldü",
+      "last_sync": "Son senkronizasyon",
+      "next_sync": "Sonraki senkronizasyon",
+      "never": "Hiçbir zaman",
+      "imported_label": "İçe aktarılan",
+      "imported": "{count, plural, one {# iş öğesi} other {# iş öğesi}}",
+      "one_way_note": "Yalnızca içe aktarma: burada yapılan değişiklikler {name} aracına gönderilmez ve burada değiştirilen içe aktarılmış bir alanın üzerine, öğe {name} içinde bir sonraki değiştiğinde yazılır.",
+      "not_enabled": "{name} bu çalışma alanı için henüz ayarlanmadı.",
+      "go_to_workspace": "Çalışma alanı entegrasyonlarını aç",
+      "ask_admin": "Ayarlaması için bir çalışma alanı yöneticisine başvurun.",
+      "workspace_disabled": "Ayarlanmadı",
+      "linked_badge": "Bağlı",
+      "not_linked": "Bağlı değil",
+      "status": {
+        "idle": "Bekliyor",
+        "syncing": "Senkronize ediliyor",
+        "success": "Güncel",
+        "partial": "Hatalarla senkronize edildi",
+        "error": "Hata",
+        "paused": "Duraklatıldı"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Durum eşleme"
+      },
+      "epic_mode": {
+        "label": "Epikler şuna dönüşür",
+        "hint": "Epikler üst iş öğeleri veya modüller olarak içe aktarılır.",
+        "options": {
+          "parent": "Üst iş öğeleri",
+          "module": "Modüller"
+        }
+      },
+      "archive_deleted": {
+        "label": "Kaynakta silinen iş öğelerini arşivle"
+      },
+      "sync_interval_minutes": {
+        "label": "Senkronizasyon aralığı (dakika)"
+      }
+    }
   }
 }

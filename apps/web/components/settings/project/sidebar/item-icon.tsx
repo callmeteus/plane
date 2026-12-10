@@ -9,6 +9,7 @@ import {
   CyclesOutline,
   EstimateOutline,
   IntakeOutline,
+  IntegrationsOutline,
   LabelsOutline,
   MembersOutline,
   ModuleOutline,
@@ -35,4 +36,5 @@ export const PROJECT_SETTINGS_ICONS: Record<TProjectSettingsTabs, IconGlyph | Re
   labels: LabelsOutline,
   estimates: EstimateOutline,
   automations: TriggerOutline,
+  integrations: IntegrationsOutline,
 };

@@ -256,6 +256,11 @@
         "duration": "Enviar recordatorio antes"
       }
     },
+    "integrations": {
+      "label": "Integraciones",
+      "heading": "Integraciones",
+      "description": "Vincule este proyecto a un tablero o lista de otra herramienta para importar sus elementos de trabajo y seguir importando los cambios."
+    },
     "empty_state": {
       "labels": {
         "title": "Aún no hay etiquetas",

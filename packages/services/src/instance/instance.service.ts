@@ -13,6 +13,7 @@ import type {
   IInstanceAdmin,
   IInstanceConfiguration,
   IInstanceInfo,
+  TInstancePlugin,
   TInstanceGithubApp,
   TInstanceGithubAppManifestRequest,
   TInstanceBrandingSlot,
@@ -144,6 +145,34 @@ export class InstanceService extends APIService {
    */
   async disableEmail(): Promise<void> {
     return this.delete("/api/instances/configurations/disable-email-feature/")
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Lists the installed plugins and whether this instance enabled them
+   * @returns {Promise<TInstancePlugin[]>} Promise resolving to the plugins
+   * @throws {Error} If the API request fails
+   */
+  async plugins(): Promise<TInstancePlugin[]> {
+    return this.get("/api/instances/plugins/")
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Enables or disables a plugin for the instance (workspaces then enable and configure it)
+   * @param {string} pluginId - The plugin id
+   * @param {boolean} isEnabled - Whether workspaces can use it
+   * @returns {Promise<TInstancePlugin>} Promise resolving to the updated plugin
+   * @throws {Error} If the API request fails
+   */
+  async updatePlugin(pluginId: string, isEnabled: boolean): Promise<TInstancePlugin> {
+    return this.patch(`/api/instances/plugins/${pluginId}/`, { is_enabled: isEnabled })
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;

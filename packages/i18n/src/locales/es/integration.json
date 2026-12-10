@@ -346,5 +346,124 @@
     "finished": "Finalizado",
     "error": "Error",
     "cancelled": "Cancelado"
+  },
+  "plugins": {
+    "source": "Origen",
+    "imported_from": "Importado de {name}",
+    "activity_via": "mediante {name}",
+    "secret_set": "Guardado. Déjelo como está para conservarlo o escriba un valor nuevo.",
+    "options": {
+      "loading": "Cargando…",
+      "select": "Seleccionar",
+      "search": "Buscar",
+      "empty": "No hay opciones",
+      "load_failed": "No se pudieron cargar las opciones."
+    },
+    "status_map": {
+      "automatic": "Automático",
+      "description": "El estado de este proyecto que corresponde a cada estado de origen. Automático usa el estado con el mismo nombre; si no existe, uno del mismo grupo; y si no, el estado predeterminado.",
+      "external": "Estado en {name}",
+      "state": "Estado en este proyecto",
+      "load_failed": "No se pudieron cargar los estados.",
+      "empty": "Aún no hay estados que asignar. Complete primero la configuración de arriba."
+    },
+    "runs": {
+      "title": "Historial de sincronizaciones",
+      "empty": "Aún no hay sincronizaciones.",
+      "started": "Inicio",
+      "status_label": "Estado",
+      "created": "Creados",
+      "updated": "Actualizados",
+      "skipped": "Sin cambios",
+      "failed": "Fallidos",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "more": "Hay más cambios por importar: la próxima sincronización continuará desde aquí.",
+      "trigger": {
+        "scheduled": "Programada",
+        "manual": "Manual"
+      },
+      "status": {
+        "running": "En ejecución",
+        "success": "Correcta",
+        "partial": "Parcial",
+        "error": "Error",
+        "skipped": "Omitida"
+      }
+    },
+    "workspace": {
+      "enabled": "Habilitado",
+      "disabled": "Deshabilitado",
+      "not_configured": "No configurado",
+      "enable_label": "Habilitar para este espacio de trabajo",
+      "settings_title": "Conexión",
+      "save": "Guardar",
+      "saved": "Configuración guardada",
+      "save_failed": "No se pudo guardar la configuración",
+      "test_connection": "Probar conexión",
+      "test_success": "La conexión funciona",
+      "test_failed": "La conexión falló",
+      "read_only": "Solo los administradores del espacio de trabajo pueden cambiar esta configuración.",
+      "version": "Versión {version}",
+      "empty_title": "No hay integraciones disponibles",
+      "empty_description": "Un administrador de la instancia activa las integraciones en God Mode.",
+      "not_found": "Esta integración no está disponible."
+    },
+    "project": {
+      "settings_title": "Configuración del vínculo",
+      "save": "Guardar",
+      "saved": "Vínculo guardado",
+      "link": "Vincular proyecto",
+      "linked": "Proyecto vinculado. La primera importación ha comenzado.",
+      "save_failed": "No se pudo guardar el vínculo",
+      "unlink": "Desvincular",
+      "unlink_title": "¿Desvincular {name}?",
+      "unlink_description": "La sincronización se detiene. Los elementos de trabajo ya importados permanecen en este proyecto y, si vuelve a vincularlo más adelante, no se duplicarán.",
+      "sync_now": "Sincronizar ahora",
+      "sync_queued": "Sincronización iniciada",
+      "sync_failed": "No se pudo iniciar la sincronización",
+      "sync_enabled": "Sincronización habilitada",
+      "paused": "Sincronización pausada",
+      "resumed": "Sincronización reanudada",
+      "last_sync": "Última sincronización",
+      "next_sync": "Próxima sincronización",
+      "never": "Nunca",
+      "imported_label": "Importados",
+      "imported": "{count, plural, one {# elemento de trabajo} other {# elementos de trabajo}}",
+      "one_way_note": "Solo importación: los cambios hechos aquí no se envían a {name}, y un campo importado que se cambie aquí se sobrescribe la próxima vez que el elemento cambie en {name}.",
+      "not_enabled": "{name} aún no está configurado para este espacio de trabajo.",
+      "go_to_workspace": "Abrir las integraciones del espacio de trabajo",
+      "ask_admin": "Pida a un administrador del espacio de trabajo que lo configure.",
+      "workspace_disabled": "No configurado",
+      "linked_badge": "Vinculado",
+      "not_linked": "No vinculado",
+      "status": {
+        "idle": "En espera",
+        "syncing": "Sincronizando",
+        "success": "Actualizado",
+        "partial": "Sincronizado con errores",
+        "error": "Error",
+        "paused": "Pausado"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Asignación de estados"
+      },
+      "epic_mode": {
+        "label": "Los Epics se convierten en",
+        "hint": "Los Epics se importan como elementos de trabajo padre o como módulos.",
+        "options": {
+          "parent": "Elementos de trabajo padre",
+          "module": "Módulos"
+        }
+      },
+      "archive_deleted": {
+        "label": "Archivar elementos de trabajo eliminados en el origen"
+      },
+      "sync_interval_minutes": {
+        "label": "Sincronizar cada (minutos)"
+      }
+    }
   }
 }

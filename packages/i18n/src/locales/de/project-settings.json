@@ -256,6 +256,11 @@
         "duration": "Erinnerung vor"
       }
     },
+    "integrations": {
+      "label": "Integrationen",
+      "heading": "Integrationen",
+      "description": "Verknüpfen Sie dieses Projekt mit einem Board oder einer Liste in einem anderen Tool, um dessen Arbeitselemente zu importieren und Änderungen fortlaufend zu übernehmen."
+    },
     "empty_state": {
       "labels": {
         "title": "Keine Labels",

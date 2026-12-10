@@ -256,6 +256,11 @@
         "duration": "Envoyer un rappel avant"
       }
     },
+    "integrations": {
+      "label": "Intégrations",
+      "heading": "Intégrations",
+      "description": "Liez ce projet à un tableau ou à une liste d’un autre outil pour importer ses éléments de travail et continuer à importer les modifications."
+    },
     "empty_state": {
       "labels": {
         "title": "Pas encore d’étiquettes",

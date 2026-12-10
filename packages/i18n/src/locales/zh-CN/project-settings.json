@@ -256,6 +256,11 @@
         "duration": "提前提醒"
       }
     },
+    "integrations": {
+      "label": "集成",
+      "heading": "集成",
+      "description": "将此项目关联到其他工具中的看板或列表，以导入其工作项，并持续导入后续变更。"
+    },
     "empty_state": {
       "labels": {
         "title": "尚无标签",

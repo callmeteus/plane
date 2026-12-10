@@ -346,5 +346,124 @@
     "finished": "Finished",
     "error": "Error",
     "cancelled": "Cancelled"
+  },
+  "plugins": {
+    "source": "Source",
+    "imported_from": "Imported from {name}",
+    "activity_via": "via {name}",
+    "secret_set": "Saved. Leave it as is to keep it, or type a new value.",
+    "options": {
+      "loading": "Loading…",
+      "select": "Select",
+      "search": "Search",
+      "empty": "No options",
+      "load_failed": "Could not load the options."
+    },
+    "status_map": {
+      "automatic": "Automatic",
+      "description": "Which state each status becomes in this project. Automatic uses the state with the same name, else one of the same group, else the default state.",
+      "external": "Status in {name}",
+      "state": "State in this project",
+      "load_failed": "Could not load the statuses.",
+      "empty": "No statuses to map yet. Fill in the settings above first."
+    },
+    "runs": {
+      "title": "Sync history",
+      "empty": "No syncs yet.",
+      "started": "Started",
+      "status_label": "Status",
+      "created": "Created",
+      "updated": "Updated",
+      "skipped": "Unchanged",
+      "failed": "Failed",
+      "previous": "Previous",
+      "next": "Next",
+      "more": "There are more changes to import: the next sync continues from here.",
+      "trigger": {
+        "scheduled": "Scheduled",
+        "manual": "Manual"
+      },
+      "status": {
+        "running": "Running",
+        "success": "Success",
+        "partial": "Partial",
+        "error": "Error",
+        "skipped": "Skipped"
+      }
+    },
+    "workspace": {
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "not_configured": "Not configured",
+      "enable_label": "Enable for this workspace",
+      "settings_title": "Connection",
+      "save": "Save",
+      "saved": "Settings saved",
+      "save_failed": "Could not save the settings",
+      "test_connection": "Test connection",
+      "test_success": "The connection works",
+      "test_failed": "The connection failed",
+      "read_only": "Only workspace admins can change these settings.",
+      "version": "Version {version}",
+      "empty_title": "No integrations available",
+      "empty_description": "An instance admin turns integrations on in God Mode.",
+      "not_found": "This integration is not available."
+    },
+    "project": {
+      "settings_title": "Link settings",
+      "save": "Save",
+      "saved": "Link saved",
+      "link": "Link project",
+      "linked": "Project linked. The first import has started.",
+      "save_failed": "Could not save the link",
+      "unlink": "Unlink",
+      "unlink_title": "Unlink {name}?",
+      "unlink_description": "Syncing stops. Work items already imported stay in this project, and linking it again later won't duplicate them.",
+      "sync_now": "Sync now",
+      "sync_queued": "Sync started",
+      "sync_failed": "Could not start the sync",
+      "sync_enabled": "Sync enabled",
+      "paused": "Sync paused",
+      "resumed": "Sync resumed",
+      "last_sync": "Last sync",
+      "next_sync": "Next sync",
+      "never": "Never",
+      "imported_label": "Imported",
+      "imported": "{count, plural, one {# work item} other {# work items}}",
+      "one_way_note": "Import only: changes made here are not sent to {name}, and an imported field changed here is overwritten the next time the item changes in {name}.",
+      "not_enabled": "{name} is not set up for this workspace yet.",
+      "go_to_workspace": "Open the workspace integrations",
+      "ask_admin": "Ask a workspace admin to set it up.",
+      "workspace_disabled": "Not set up",
+      "linked_badge": "Linked",
+      "not_linked": "Not linked",
+      "status": {
+        "idle": "Waiting",
+        "syncing": "Syncing",
+        "success": "Up to date",
+        "partial": "Synced with errors",
+        "error": "Error",
+        "paused": "Paused"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Status mapping"
+      },
+      "epic_mode": {
+        "label": "Epics become",
+        "hint": "Epics are imported as parent work items or as modules.",
+        "options": {
+          "parent": "Parent work items",
+          "module": "Modules"
+        }
+      },
+      "archive_deleted": {
+        "label": "Archive work items deleted in the source"
+      },
+      "sync_interval_minutes": {
+        "label": "Sync every (minutes)"
+      }
+    }
   }
 }

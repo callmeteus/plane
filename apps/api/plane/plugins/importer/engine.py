@@ -115,6 +115,11 @@ def _as_date(value):
 def _as_datetime(value):
     if value is None:
         return None
+    if isinstance(value, str) and len(value) > 10:
+        try:
+            value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            pass
     if isinstance(value, datetime):
         return value if timezone.is_aware(value) else timezone.make_aware(value)
     day = _as_date(value)
@@ -611,7 +616,7 @@ class _Run:
                 external_key=item.key[:255],
                 external_url=item.url[:1000],
                 content_hash=content,
-                external_updated_at=item.updated_at,
+                external_updated_at=_as_datetime(item.updated_at),
             )
             self.count("modules_created")
         elif mapping.content_hash != content:
@@ -624,7 +629,12 @@ class _Run:
                 name=name, start_date=start, target_date=target, updated_by=self.bot
             )
             self.set_map(
-                M.KIND_MODULE, key, module.id, mapping, content_hash=content, external_updated_at=item.updated_at
+                M.KIND_MODULE,
+                key,
+                module.id,
+                mapping,
+                content_hash=content,
+                external_updated_at=_as_datetime(item.updated_at),
             )
             self.count("modules_updated")
         self._modules[key] = module
@@ -830,7 +840,7 @@ class _Run:
         map_fields = {
             "external_key": (item.key or "")[:255],
             "external_url": (item.url or "")[:1000],
-            "external_updated_at": item.updated_at,
+            "external_updated_at": _as_datetime(item.updated_at),
             "content_hash": content,
         }
         if mapping is None:
@@ -858,11 +868,12 @@ class _Run:
             self.set_cycle(issue, item.sprint)
             if self.epic_mode == EPIC_MODE_MODULE:
                 self.set_epic_module(issue, item.epic_external_id)
-        # parent: resolved after the batch
-        parent = item.parent_external_id
-        if not parent and self.epic_mode != EPIC_MODE_MODULE and item.epic_external_id:
-            parent = item.epic_external_id
-        self.parent_wanted[str(item.external_id)] = str(parent) if parent else None
+        if changed:
+            # parent: resolved after the page (it may come later); like other fields, only when the item changed
+            parent = item.parent_external_id
+            if not parent and self.epic_mode != EPIC_MODE_MODULE and item.epic_external_id:
+                parent = item.epic_external_id
+            self.parent_wanted[str(item.external_id)] = str(parent) if parent else None
         if changed or item.comments is not None:
             self.upsert_comments(issue, item, importer)
         if changed or item.attachments is not None:

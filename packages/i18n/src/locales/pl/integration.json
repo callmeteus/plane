@@ -346,5 +346,124 @@
     "finished": "Zakończono",
     "error": "Błąd",
     "cancelled": "Anulowano"
+  },
+  "plugins": {
+    "source": "Źródło",
+    "imported_from": "Zaimportowano z {name}",
+    "activity_via": "przez {name}",
+    "secret_set": "Zapisano. Pozostaw bez zmian, aby zachować obecną wartość, lub wpisz nową.",
+    "options": {
+      "loading": "Ładowanie…",
+      "select": "Wybierz",
+      "search": "Szukaj",
+      "empty": "Brak opcji",
+      "load_failed": "Nie udało się wczytać opcji."
+    },
+    "status_map": {
+      "automatic": "Automatycznie",
+      "description": "Określa, na jaki stan w tym projekcie zmienia się każdy status. Opcja Automatycznie używa stanu o tej samej nazwie, w przeciwnym razie stanu z tej samej grupy, a w ostateczności stanu domyślnego.",
+      "external": "Status w {name}",
+      "state": "Stan w tym projekcie",
+      "load_failed": "Nie udało się wczytać statusów.",
+      "empty": "Brak statusów do zmapowania. Najpierw uzupełnij ustawienia powyżej."
+    },
+    "runs": {
+      "title": "Historia synchronizacji",
+      "empty": "Nie było jeszcze synchronizacji.",
+      "started": "Rozpoczęto",
+      "status_label": "Status",
+      "created": "Utworzone",
+      "updated": "Zaktualizowane",
+      "skipped": "Bez zmian",
+      "failed": "Nieudane",
+      "previous": "Poprzednie",
+      "next": "Następne",
+      "more": "Pozostały jeszcze zmiany do zaimportowania: następna synchronizacja będzie kontynuowana od tego miejsca.",
+      "trigger": {
+        "scheduled": "Zaplanowana",
+        "manual": "Ręczna"
+      },
+      "status": {
+        "running": "W toku",
+        "success": "Sukces",
+        "partial": "Częściowo",
+        "error": "Błąd",
+        "skipped": "Pominięta"
+      }
+    },
+    "workspace": {
+      "enabled": "Włączona",
+      "disabled": "Wyłączona",
+      "not_configured": "Nie skonfigurowano",
+      "enable_label": "Włącz dla tego obszaru roboczego",
+      "settings_title": "Połączenie",
+      "save": "Zapisz",
+      "saved": "Zapisano ustawienia",
+      "save_failed": "Nie udało się zapisać ustawień",
+      "test_connection": "Testuj połączenie",
+      "test_success": "Połączenie działa",
+      "test_failed": "Połączenie nie powiodło się",
+      "read_only": "Tylko administratorzy obszaru roboczego mogą zmieniać te ustawienia.",
+      "version": "Wersja {version}",
+      "empty_title": "Brak dostępnych integracji",
+      "empty_description": "Administrator instancji włącza integracje w God Mode.",
+      "not_found": "Ta integracja jest niedostępna."
+    },
+    "project": {
+      "settings_title": "Ustawienia powiązania",
+      "save": "Zapisz",
+      "saved": "Zapisano powiązanie",
+      "link": "Powiąż projekt",
+      "linked": "Projekt powiązany. Rozpoczął się pierwszy import.",
+      "save_failed": "Nie udało się zapisać powiązania",
+      "unlink": "Usuń powiązanie",
+      "unlink_title": "Usunąć powiązanie z {name}?",
+      "unlink_description": "Synchronizacja zostanie zatrzymana. Zaimportowane już elementy pracy pozostaną w tym projekcie, a ponowne powiązanie w przyszłości nie utworzy ich duplikatów.",
+      "sync_now": "Synchronizuj teraz",
+      "sync_queued": "Rozpoczęto synchronizację",
+      "sync_failed": "Nie udało się rozpocząć synchronizacji",
+      "sync_enabled": "Synchronizacja włączona",
+      "paused": "Synchronizacja wstrzymana",
+      "resumed": "Synchronizacja wznowiona",
+      "last_sync": "Ostatnia synchronizacja",
+      "next_sync": "Następna synchronizacja",
+      "never": "Nigdy",
+      "imported_label": "Zaimportowano",
+      "imported": "{count, plural, one {# element pracy} few {# elementy pracy} many {# elementów pracy} other {# elementu pracy}}",
+      "one_way_note": "Tylko import: zmiany wprowadzone tutaj nie są wysyłane do {name}, a zaimportowane pole zmienione tutaj zostanie nadpisane przy następnej zmianie elementu w {name}.",
+      "not_enabled": "Integracja {name} nie jest jeszcze skonfigurowana dla tego obszaru roboczego.",
+      "go_to_workspace": "Otwórz integracje obszaru roboczego",
+      "ask_admin": "Poproś administratora obszaru roboczego o jej konfigurację.",
+      "workspace_disabled": "Nie skonfigurowano",
+      "linked_badge": "Powiązany",
+      "not_linked": "Niepowiązany",
+      "status": {
+        "idle": "Oczekuje",
+        "syncing": "Synchronizowanie",
+        "success": "Aktualne",
+        "partial": "Zsynchronizowano z błędami",
+        "error": "Błąd",
+        "paused": "Wstrzymano"
+      }
+    },
+    "link_fields": {
+      "status_map": {
+        "label": "Mapowanie statusów"
+      },
+      "epic_mode": {
+        "label": "Importuj epiki jako",
+        "hint": "Epiki są importowane jako nadrzędne elementy pracy lub jako moduły.",
+        "options": {
+          "parent": "Nadrzędne elementy pracy",
+          "module": "Moduły"
+        }
+      },
+      "archive_deleted": {
+        "label": "Archiwizuj elementy pracy usunięte w źródle"
+      },
+      "sync_interval_minutes": {
+        "label": "Synchronizuj co (minuty)"
+      }
+    }
   }
 }

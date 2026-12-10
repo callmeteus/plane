@@ -288,6 +288,14 @@ export const coreRoutes: RouteConfigEntry[] = [
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/github/page.tsx"
           ),
           route(
+            ":workspaceSlug/settings/integrations",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/integrations/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/integrations/:pluginId",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/integrations/[pluginId]/page.tsx"
+          ),
+          route(
             ":workspaceSlug/settings/automations",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/automations/page.tsx"
           ),
@@ -366,6 +374,15 @@ export const coreRoutes: RouteConfigEntry[] = [
             route(
               ":workspaceSlug/settings/projects/:projectId/estimates",
               "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/estimates/page.tsx"
+            ),
+            // Project Integrations (plugins)
+            route(
+              ":workspaceSlug/settings/projects/:projectId/integrations",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/integrations/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/settings/projects/:projectId/integrations/:pluginId",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/integrations/[pluginId]/page.tsx"
             ),
             // Project Automations
             layout("./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/automations/layout.tsx", [

@@ -256,6 +256,11 @@
         "duration": "Gửi nhắc nhở trước"
       }
     },
+    "integrations": {
+      "label": "Tích hợp",
+      "heading": "Tích hợp",
+      "description": "Liên kết dự án này với một bảng hoặc danh sách trong công cụ khác để nhập các mục công việc của nó và tiếp tục nhập các thay đổi."
+    },
     "empty_state": {
       "labels": {
         "title": "Chưa có nhãn",
