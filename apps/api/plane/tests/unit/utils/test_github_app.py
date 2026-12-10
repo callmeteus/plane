@@ -131,6 +131,7 @@ class TestManifest:
                 "pull_requests": "write",
                 "metadata": "read",
                 "members": "read",
+                "emails": "read",
             },
             "default_events": ["push", "pull_request", "create", "delete"],
         }

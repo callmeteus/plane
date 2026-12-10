@@ -102,8 +102,9 @@ export const GithubLoginFeature = observer(function GithubLoginFeature(props: Pr
         <div className="flex flex-col gap-4 border-l-2 border-subtle pl-4">
           {usesGithubApp && githubApp?.permissions_url && (
             <div className="rounded-md bg-layer-1 px-4 py-3 text-body-xs-regular text-secondary">
-              <span className="text-body-xs-medium text-primary">One step on GitHub: </span>
-              GitHub doesn&apos;t let Plane request this when it creates the app, so open the app&apos;s{" "}
+              <span className="text-body-xs-medium text-primary">Check on GitHub: </span>
+              apps created before this version didn&apos;t ask for it, so if the login fails to read the email, open the
+              app&apos;s{" "}
               <a
                 href={githubApp.permissions_url}
                 target="_blank"
