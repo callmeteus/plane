@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Importe continuamente os itens de um quadro do Jira: status, pessoas, comentários, sprints e Epics.",
+      "fields": {
+        "site_url": {
+          "label": "URL do site do Jira",
+          "hint": "O endereço do seu Jira Cloud. Um Jira em uma rede privada precisa ser liberado pelo administrador da instância (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "E-mail da conta Atlassian",
+          "hint": "A conta dona do token de API. Só é importado o que essa conta consegue ver no Jira."
+        },
+        "api_token": {
+          "label": "Token de API",
+          "hint": "Crie um em https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Quadro do Jira",
+          "hint": "Todos os itens do quadro são importados: backlog, sprints e os Epics a que pertencem."
+        },
+        "jql_filter": {
+          "label": "Filtro JQL adicional",
+          "hint": "Opcional. Só são importados os itens do quadro que também atendem a este JQL."
+        }
+      },
+      "help": {
+        "title": "Como conectar o Jira",
+        "step_site": "Informe o endereço do seu site do Jira, como https://your-company.atlassian.net.",
+        "step_token": "Crie um token de API para a sua conta Atlassian:",
+        "create_token": "abrir a página de tokens de API",
+        "step_email": "Informe o e-mail dessa conta Atlassian e o token e teste a conexão.",
+        "step_board": "Nas configurações de integração de cada projeto, escolha o quadro do Jira a importar."
+      }
     }
   }
 }

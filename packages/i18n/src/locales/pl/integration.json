@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Ciągle importuj zgłoszenia z tablicy Jira: statusy, osoby, komentarze, sprinty i Epiki.",
+      "fields": {
+        "site_url": {
+          "label": "Adres URL witryny Jira",
+          "hint": "Adres Twojej Jira Cloud. Jira w sieci prywatnej musi zostać dopuszczona przez administratora instancji (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "E-mail konta Atlassian",
+          "hint": "Konto, do którego należy token API. Importowane jest tylko to, co to konto widzi w Jira."
+        },
+        "api_token": {
+          "label": "Token API",
+          "hint": "Utwórz go na stronie https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Tablica Jira",
+          "hint": "Importowane są wszystkie zgłoszenia z tablicy: backlog, sprinty i Epiki, do których należą."
+        },
+        "jql_filter": {
+          "label": "Dodatkowy filtr JQL",
+          "hint": "Opcjonalnie. Importowane są tylko zgłoszenia z tablicy, które spełniają również ten JQL."
+        }
+      },
+      "help": {
+        "title": "Jak połączyć Jira",
+        "step_site": "Wpisz adres swojej witryny Jira, np. https://your-company.atlassian.net.",
+        "step_token": "Utwórz token API dla swojego konta Atlassian:",
+        "create_token": "otwórz stronę tokenów API",
+        "step_email": "Wpisz e-mail tego konta Atlassian i token, a następnie przetestuj połączenie.",
+        "step_board": "W ustawieniach integracji każdego projektu wybierz tablicę Jira do zaimportowania."
+      }
     }
   }
 }

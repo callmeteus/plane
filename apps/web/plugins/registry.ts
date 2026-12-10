@@ -8,6 +8,7 @@ import type { TPluginUI } from "./types";
 // plugins
 import { CLICKUP_PLUGIN_UI } from "./clickup";
 import { EXAMPLE_PLUGIN_UI } from "./example";
+import { JIRA_PLUGIN_UI } from "./jira";
 
 /**
  * Plugin id (the backend `Plugin.id`) → its optional web extras. Static imports, so a plugin's UI is part of the
@@ -16,6 +17,7 @@ import { EXAMPLE_PLUGIN_UI } from "./example";
 export const PLUGIN_UI_REGISTRY: Record<string, TPluginUI> = {
   clickup: CLICKUP_PLUGIN_UI,
   example: EXAMPLE_PLUGIN_UI,
+  jira: JIRA_PLUGIN_UI,
 };
 
 const EMPTY: TPluginUI = {};

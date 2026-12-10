@@ -132,6 +132,7 @@ class ExternalItem:
     - ``comments`` / ``attachments``: None = not fetched with the item; the framework then calls
       :meth:`Importer.fetch_comments` / :meth:`Importer.fetch_attachments` when the item changed.
     - ``is_deleted``: the source reports it deleted (archived when the link's ``archive_deleted`` is on).
+    - ``warnings``: messages about the item to show in the run (e.g. an assignee whose email is hidden).
     """
 
     external_id: str
@@ -159,6 +160,7 @@ class ExternalItem:
     comments: Optional[list] = None
     attachments: Optional[list] = None
     is_deleted: bool = False
+    warnings: list = field(default_factory=list)
 
 
 @dataclass

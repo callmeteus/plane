@@ -122,6 +122,7 @@ def to_item(raw):
         ],
         attachments=[_attachment(a) for a in raw.get("attachments") or []],
         is_deleted=bool(raw.get("deleted")),
+        warnings=list(raw.get("warnings") or []),
     )
 
 

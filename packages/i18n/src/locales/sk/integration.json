@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Priebežne importujte úlohy z tabule Jira: stavy, osoby, komentáre, šprinty a Epiky.",
+      "fields": {
+        "site_url": {
+          "label": "URL lokality Jira",
+          "hint": "Adresa vašej Jira Cloud. Jira v súkromnej sieti musí povoliť správca inštancie (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "E-mail účtu Atlassian",
+          "hint": "Účet, ktorému patrí token API. Importuje sa len to, čo tento účet v Jira vidí."
+        },
+        "api_token": {
+          "label": "Token API",
+          "hint": "Vytvorte ho na https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Tabuľa Jira",
+          "hint": "Importujú sa všetky úlohy tabule: backlog, šprinty a Epiky, do ktorých patria."
+        },
+        "jql_filter": {
+          "label": "Doplnkový filter JQL",
+          "hint": "Voliteľné. Importujú sa len úlohy tabule, ktoré zároveň zodpovedajú tomuto JQL."
+        }
+      },
+      "help": {
+        "title": "Ako pripojiť Jira",
+        "step_site": "Zadajte adresu svojej lokality Jira, napríklad https://your-company.atlassian.net.",
+        "step_token": "Vytvorte token API pre svoj účet Atlassian:",
+        "create_token": "otvoriť stránku tokenov API",
+        "step_email": "Zadajte e-mail tohto účtu Atlassian a token a otestujte pripojenie.",
+        "step_board": "V nastaveniach integrácií každého projektu vyberte tabuľu Jira, ktorú chcete importovať."
+      }
     }
   }
 }

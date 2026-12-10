@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Importa in modo continuo i ticket di una board di Jira: stati, persone, commenti, sprint ed Epics.",
+      "fields": {
+        "site_url": {
+          "label": "URL del sito Jira",
+          "hint": "L'indirizzo del tuo Jira Cloud. Un Jira su una rete privata deve essere autorizzato dall'amministratore dell'istanza (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "Email dell'account Atlassian",
+          "hint": "L'account a cui appartiene il token API. Viene importato solo ciò che questo account può vedere in Jira."
+        },
+        "api_token": {
+          "label": "Token API",
+          "hint": "Creane uno su https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Board di Jira",
+          "hint": "Vengono importati tutti i ticket della board: backlog, sprint e gli Epics a cui appartengono."
+        },
+        "jql_filter": {
+          "label": "Filtro JQL aggiuntivo",
+          "hint": "Facoltativo. Vengono importati solo i ticket della board che corrispondono anche a questo JQL."
+        }
+      },
+      "help": {
+        "title": "Come collegare Jira",
+        "step_site": "Inserisci l'indirizzo del tuo sito Jira, ad esempio https://your-company.atlassian.net.",
+        "step_token": "Crea un token API per il tuo account Atlassian:",
+        "create_token": "apri la pagina dei token API",
+        "step_email": "Inserisci l'email di quell'account Atlassian e il token, poi verifica la connessione.",
+        "step_board": "Nelle impostazioni di integrazione di ogni progetto, scegli la board di Jira da importare."
+      }
     }
   }
 }

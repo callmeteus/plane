@@ -17,6 +17,7 @@ plane/plugins/
   views.py urls.py  the API (instance / workspace / project)
   example/          built-in example plugin (hidden outside DEBUG), used by the tests
   clickup/          ClickUp importer (a ClickUp List → a project; see clickup/importer.py for the mapping)
+  jira/             Jira Cloud importer (a board → a project; see jira/importer.py)
   <your_plugin>/    ← a plugin
 ```
 
@@ -238,8 +239,10 @@ options_source=None, depends_on=(), min_value=None, max_value=None)`
 `ExternalItem(external_id, title, key="", url="", description_html="", status_id="", status_name="",
 status_category="", priority="none", assignee_emails=[], reporter_email="", reporter_name="", labels=[],
 parent_external_id=None, epic_external_id=None, is_epic=False, sprint=None, created_at=None, updated_at=None,
-start_date=None, due_date=None, estimate=None, comments=None, attachments=None, is_deleted=False)`
+start_date=None, due_date=None, estimate=None, comments=None, attachments=None, is_deleted=False,
+warnings=[])`
 
+- `warnings`: messages about the item added to the run's warnings (e.g. an assignee whose email is hidden).
 - `priority`: `urgent | high | medium | low | none`. `status_category`: a Plane state group (`backlog`,
   `unstarted`, `started`, `completed`, `cancelled`), used when the status is not mapped.
 - `ExternalSprint(external_id, name, start_date=None, end_date=None, state="")`
