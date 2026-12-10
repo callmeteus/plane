@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "持續匯入 Jira 看板中的議題：狀態、人員、留言、衝刺和史詩。",
+      "fields": {
+        "site_url": {
+          "label": "Jira 網站 URL",
+          "hint": "您的 Jira Cloud 位址。私人網路中的 Jira 需要執行個體管理員允許（WEBHOOK_ALLOWED_HOSTS）。"
+        },
+        "email": {
+          "label": "Atlassian 帳戶電子郵件",
+          "hint": "擁有該 API 權杖的帳戶。只會匯入此帳戶在 Jira 中可見的內容。"
+        },
+        "api_token": {
+          "label": "API 權杖",
+          "hint": "請在 https://id.atlassian.com/manage-profile/security/api-tokens 建立。"
+        },
+        "board_id": {
+          "label": "Jira 看板",
+          "hint": "匯入看板中的所有議題：待辦項目、衝刺以及它們所屬的史詩。"
+        },
+        "jql_filter": {
+          "label": "額外 JQL 篩選器",
+          "hint": "選填。只匯入同時符合此 JQL 的看板議題。"
+        }
+      },
+      "help": {
+        "title": "如何連接 Jira",
+        "step_site": "輸入您的 Jira 網站位址，例如 https://your-company.atlassian.net。",
+        "step_token": "為您的 Atlassian 帳戶建立 API 權杖：",
+        "create_token": "開啟 API 權杖頁面",
+        "step_email": "輸入該 Atlassian 帳戶的電子郵件和權杖，然後測試連線。",
+        "step_board": "在每個專案的整合設定中，選擇要匯入的 Jira 看板。"
+      }
     }
   }
 }

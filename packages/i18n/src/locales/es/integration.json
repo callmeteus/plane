@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Importe de forma continua las incidencias de un tablero de Jira: estados, personas, comentarios, sprints y Epics.",
+      "fields": {
+        "site_url": {
+          "label": "URL del sitio de Jira",
+          "hint": "La dirección de su Jira Cloud. Un Jira en una red privada debe ser autorizado por el administrador de la instancia (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "Correo de la cuenta de Atlassian",
+          "hint": "La cuenta propietaria del token de API. Solo se importa lo que esta cuenta puede ver en Jira."
+        },
+        "api_token": {
+          "label": "Token de API",
+          "hint": "Cree uno en https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Tablero de Jira",
+          "hint": "Se importan todas las incidencias del tablero: backlog, sprints y los Epics a los que pertenecen."
+        },
+        "jql_filter": {
+          "label": "Filtro JQL adicional",
+          "hint": "Opcional. Solo se importan las incidencias del tablero que también cumplen este JQL."
+        }
+      },
+      "help": {
+        "title": "Cómo conectar Jira",
+        "step_site": "Introduzca la dirección de su sitio de Jira, por ejemplo https://your-company.atlassian.net.",
+        "step_token": "Cree un token de API para su cuenta de Atlassian:",
+        "create_token": "abrir la página de tokens de API",
+        "step_email": "Introduzca el correo de esa cuenta de Atlassian y el token, y pruebe la conexión.",
+        "step_board": "En la configuración de integraciones de cada proyecto, elija el tablero de Jira que desea importar."
+      }
     }
   }
 }

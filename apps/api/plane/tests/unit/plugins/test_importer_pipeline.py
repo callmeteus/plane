@@ -338,6 +338,15 @@ def test_relinking_does_not_duplicate(env):
     assert Issue.objects.filter(project=env["project"]).count() == 3
 
 
+def test_item_warnings_are_added_to_the_run(env):
+    data = base_data()
+    data["items"][1]["warnings"] = ["EX-2: the assignee's email is hidden."]
+    set_data(env["link"], data)
+    result = run(env["link"])
+    assert result.status == PluginSyncRun.STATUS_SUCCESS
+    assert "EX-2: the assignee's email is hidden." in result.warnings
+
+
 def test_disabled_plugin_skips(env):
     WorkspacePlugin.objects.filter(workspace=env["workspace"]).update(is_enabled=False)
     result = run(env["link"])

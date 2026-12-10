@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Importieren Sie fortlaufend die Vorgänge eines Jira-Boards: Status, Personen, Kommentare, Sprints und Epics.",
+      "fields": {
+        "site_url": {
+          "label": "Jira-Site-URL",
+          "hint": "Die Adresse Ihrer Jira Cloud. Ein Jira in einem privaten Netzwerk muss vom Instanzadministrator freigegeben werden (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "E-Mail des Atlassian-Kontos",
+          "hint": "Das Konto, dem das API-Token gehört. Importiert wird nur, was dieses Konto in Jira sehen kann."
+        },
+        "api_token": {
+          "label": "API-Token",
+          "hint": "Erstellen Sie eines unter https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Jira-Board",
+          "hint": "Alle Vorgänge des Boards werden importiert: Backlog, Sprints und die Epics, zu denen sie gehören."
+        },
+        "jql_filter": {
+          "label": "Zusätzlicher JQL-Filter",
+          "hint": "Optional. Nur Vorgänge des Boards, die auch diesem JQL entsprechen, werden importiert."
+        }
+      },
+      "help": {
+        "title": "So verbinden Sie Jira",
+        "step_site": "Geben Sie die Adresse Ihrer Jira-Site ein, z. B. https://your-company.atlassian.net.",
+        "step_token": "Erstellen Sie ein API-Token für Ihr Atlassian-Konto:",
+        "create_token": "Seite für API-Tokens öffnen",
+        "step_email": "Geben Sie die E-Mail dieses Atlassian-Kontos und das Token ein und testen Sie die Verbindung.",
+        "step_board": "Wählen Sie in den Integrationseinstellungen jedes Projekts das zu importierende Jira-Board aus."
+      }
     }
   }
 }

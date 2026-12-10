@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "持续导入 Jira 看板中的事务：状态、人员、评论、冲刺和史诗。",
+      "fields": {
+        "site_url": {
+          "label": "Jira 站点 URL",
+          "hint": "您的 Jira Cloud 地址。私有网络中的 Jira 需要实例管理员允许（WEBHOOK_ALLOWED_HOSTS）。"
+        },
+        "email": {
+          "label": "Atlassian 账户邮箱",
+          "hint": "拥有该 API 令牌的账户。只会导入此账户在 Jira 中可见的内容。"
+        },
+        "api_token": {
+          "label": "API 令牌",
+          "hint": "请在 https://id.atlassian.com/manage-profile/security/api-tokens 创建。"
+        },
+        "board_id": {
+          "label": "Jira 看板",
+          "hint": "导入看板中的所有事务：待办事项、冲刺以及它们所属的史诗。"
+        },
+        "jql_filter": {
+          "label": "附加 JQL 筛选器",
+          "hint": "可选。只导入同时符合此 JQL 的看板事务。"
+        }
+      },
+      "help": {
+        "title": "如何连接 Jira",
+        "step_site": "输入您的 Jira 站点地址，例如 https://your-company.atlassian.net。",
+        "step_token": "为您的 Atlassian 账户创建 API 令牌：",
+        "create_token": "打开 API 令牌页面",
+        "step_email": "输入该 Atlassian 账户的邮箱和令牌，然后测试连接。",
+        "step_board": "在每个项目的集成设置中，选择要导入的 Jira 看板。"
+      }
     }
   }
 }

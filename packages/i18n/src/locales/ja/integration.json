@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Jira ボードの課題を継続的にインポートします：ステータス、担当者、コメント、スプリント、エピック。",
+      "fields": {
+        "site_url": {
+          "label": "Jira サイトの URL",
+          "hint": "Jira Cloud のアドレスです。プライベートネットワーク上の Jira は、インスタンス管理者による許可が必要です（WEBHOOK_ALLOWED_HOSTS）。"
+        },
+        "email": {
+          "label": "Atlassian アカウントのメールアドレス",
+          "hint": "API トークンを所有するアカウントです。このアカウントが Jira で閲覧できる内容のみがインポートされます。"
+        },
+        "api_token": {
+          "label": "API トークン",
+          "hint": "https://id.atlassian.com/manage-profile/security/api-tokens で作成してください。"
+        },
+        "board_id": {
+          "label": "Jira ボード",
+          "hint": "ボードのすべての課題がインポートされます：バックログ、スプリント、および所属するエピック。"
+        },
+        "jql_filter": {
+          "label": "追加の JQL フィルター",
+          "hint": "任意。この JQL にも一致するボードの課題のみがインポートされます。"
+        }
+      },
+      "help": {
+        "title": "Jira の接続方法",
+        "step_site": "Jira サイトのアドレスを入力します（例：https://your-company.atlassian.net）。",
+        "step_token": "Atlassian アカウントの API トークンを作成します：",
+        "create_token": "API トークンのページを開く",
+        "step_email": "その Atlassian アカウントのメールアドレスとトークンを入力し、接続をテストします。",
+        "step_board": "各プロジェクトの連携設定で、インポートする Jira ボードを選択します。"
+      }
     }
   }
 }

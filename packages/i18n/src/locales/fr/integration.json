@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Importez en continu les tickets d'un tableau Jira : statuts, personnes, commentaires, sprints et Epics.",
+      "fields": {
+        "site_url": {
+          "label": "URL du site Jira",
+          "hint": "L'adresse de votre Jira Cloud. Un Jira sur un réseau privé doit être autorisé par l'administrateur de l'instance (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "E-mail du compte Atlassian",
+          "hint": "Le compte propriétaire du jeton d'API. Seul ce que ce compte peut voir dans Jira est importé."
+        },
+        "api_token": {
+          "label": "Jeton d'API",
+          "hint": "Créez-en un sur https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Tableau Jira",
+          "hint": "Tous les tickets du tableau sont importés : backlog, sprints et les Epics auxquels ils appartiennent."
+        },
+        "jql_filter": {
+          "label": "Filtre JQL supplémentaire",
+          "hint": "Facultatif. Seuls les tickets du tableau qui correspondent aussi à ce JQL sont importés."
+        }
+      },
+      "help": {
+        "title": "Comment connecter Jira",
+        "step_site": "Saisissez l'adresse de votre site Jira, par exemple https://your-company.atlassian.net.",
+        "step_token": "Créez un jeton d'API pour votre compte Atlassian :",
+        "create_token": "ouvrir la page des jetons d'API",
+        "step_email": "Saisissez l'e-mail de ce compte Atlassian et le jeton, puis testez la connexion.",
+        "step_board": "Dans les paramètres d'intégration de chaque projet, choisissez le tableau Jira à importer."
+      }
     }
   }
 }

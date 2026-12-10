@@ -823,6 +823,8 @@ class _Run:
 
     def process_item(self, item, importer):
         label = item.key or item.external_id
+        for message in getattr(item, "warnings", None) or []:
+            self.warn(str(message)[:500])
         if item.is_deleted:
             issue = self.mapped_issue(item.external_id)
             if issue is not None and self.archive_deleted and self.archive_issue(issue, item.url):

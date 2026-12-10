@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Liên tục nhập các vấn đề của một bảng Jira: trạng thái, người dùng, bình luận, sprint và Epic.",
+      "fields": {
+        "site_url": {
+          "label": "URL trang Jira",
+          "hint": "Địa chỉ Jira Cloud của bạn. Jira trong mạng riêng phải được quản trị viên phiên bản cho phép (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "Email tài khoản Atlassian",
+          "hint": "Tài khoản sở hữu API token. Chỉ những gì tài khoản này thấy được trong Jira mới được nhập."
+        },
+        "api_token": {
+          "label": "API token",
+          "hint": "Tạo một token tại https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Bảng Jira",
+          "hint": "Mọi vấn đề của bảng đều được nhập: backlog, sprint và các Epic mà chúng thuộc về."
+        },
+        "jql_filter": {
+          "label": "Bộ lọc JQL bổ sung",
+          "hint": "Tùy chọn. Chỉ nhập các vấn đề của bảng cũng khớp với JQL này."
+        }
+      },
+      "help": {
+        "title": "Cách kết nối Jira",
+        "step_site": "Nhập địa chỉ trang Jira của bạn, ví dụ https://your-company.atlassian.net.",
+        "step_token": "Tạo một API token cho tài khoản Atlassian của bạn:",
+        "create_token": "mở trang API token",
+        "step_email": "Nhập email của tài khoản Atlassian đó và token, sau đó kiểm tra kết nối.",
+        "step_board": "Trong cài đặt tích hợp của từng dự án, chọn bảng Jira cần nhập."
+      }
     }
   }
 }

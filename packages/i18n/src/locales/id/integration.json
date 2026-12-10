@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Impor isu dari papan Jira secara berkelanjutan: status, orang, komentar, sprint, dan Epik.",
+      "fields": {
+        "site_url": {
+          "label": "URL situs Jira",
+          "hint": "Alamat Jira Cloud Anda. Jira di jaringan privat harus diizinkan oleh admin instans (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "Email akun Atlassian",
+          "hint": "Akun pemilik token API. Hanya yang dapat dilihat akun ini di Jira yang diimpor."
+        },
+        "api_token": {
+          "label": "Token API",
+          "hint": "Buat token di https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Papan Jira",
+          "hint": "Semua isu di papan diimpor: backlog, sprint, dan Epik tempat isu tersebut berada."
+        },
+        "jql_filter": {
+          "label": "Filter JQL tambahan",
+          "hint": "Opsional. Hanya isu papan yang juga cocok dengan JQL ini yang diimpor."
+        }
+      },
+      "help": {
+        "title": "Cara menghubungkan Jira",
+        "step_site": "Masukkan alamat situs Jira Anda, misalnya https://your-company.atlassian.net.",
+        "step_token": "Buat token API untuk akun Atlassian Anda:",
+        "create_token": "buka halaman token API",
+        "step_email": "Masukkan email akun Atlassian tersebut dan tokennya, lalu uji koneksi.",
+        "step_board": "Di pengaturan integrasi setiap proyek, pilih papan Jira yang akan diimpor."
+      }
     }
   }
 }

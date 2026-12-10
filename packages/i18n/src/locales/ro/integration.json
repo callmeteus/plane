@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Importați continuu tichetele unui panou Jira: stări, persoane, comentarii, sprinturi și Epice.",
+      "fields": {
+        "site_url": {
+          "label": "URL-ul site-ului Jira",
+          "hint": "Adresa Jira Cloud. Un Jira dintr-o rețea privată trebuie permis de administratorul instanței (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "E-mailul contului Atlassian",
+          "hint": "Contul căruia îi aparține tokenul API. Se importă doar ce poate vedea acest cont în Jira."
+        },
+        "api_token": {
+          "label": "Token API",
+          "hint": "Creați unul la https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Panou Jira",
+          "hint": "Se importă toate tichetele panoului: backlog, sprinturi și Epicele din care fac parte."
+        },
+        "jql_filter": {
+          "label": "Filtru JQL suplimentar",
+          "hint": "Opțional. Se importă doar tichetele panoului care corespund și acestui JQL."
+        }
+      },
+      "help": {
+        "title": "Cum conectați Jira",
+        "step_site": "Introduceți adresa site-ului Jira, de exemplu https://your-company.atlassian.net.",
+        "step_token": "Creați un token API pentru contul Atlassian:",
+        "create_token": "deschideți pagina tokenurilor API",
+        "step_email": "Introduceți e-mailul acelui cont Atlassian și tokenul, apoi testați conexiunea.",
+        "step_board": "În setările de integrare ale fiecărui proiect, alegeți panoul Jira de importat."
+      }
     }
   }
 }

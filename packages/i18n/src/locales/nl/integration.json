@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Importeer doorlopend de issues van een Jira-bord: statussen, personen, opmerkingen, sprints en epics.",
+      "fields": {
+        "site_url": {
+          "label": "URL van de Jira-site",
+          "hint": "Het adres van uw Jira Cloud. Een Jira op een privénetwerk moet worden toegestaan door de beheerder van de instantie (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "E-mailadres van het Atlassian-account",
+          "hint": "Het account waarvan het API-token is. Alleen wat dit account in Jira kan zien, wordt geïmporteerd."
+        },
+        "api_token": {
+          "label": "API-token",
+          "hint": "Maak er een aan op https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Jira-bord",
+          "hint": "Alle issues van het bord worden geïmporteerd: backlog, sprints en de epics waartoe ze behoren."
+        },
+        "jql_filter": {
+          "label": "Extra JQL-filter",
+          "hint": "Optioneel. Alleen de issues van het bord die ook aan deze JQL voldoen, worden geïmporteerd."
+        }
+      },
+      "help": {
+        "title": "Jira koppelen",
+        "step_site": "Voer het adres van uw Jira-site in, bijvoorbeeld https://your-company.atlassian.net.",
+        "step_token": "Maak een API-token aan voor uw Atlassian-account:",
+        "create_token": "open de pagina met API-tokens",
+        "step_email": "Voer het e-mailadres van dat Atlassian-account en het token in en test de verbinding.",
+        "step_board": "Kies in de integratie-instellingen van elk project het Jira-bord dat u wilt importeren."
+      }
     }
   }
 }

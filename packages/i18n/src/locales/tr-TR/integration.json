@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Bir Jira panosundaki konuları sürekli olarak içe aktarın: durumlar, kişiler, yorumlar, sprintler ve Epikler.",
+      "fields": {
+        "site_url": {
+          "label": "Jira site URL'si",
+          "hint": "Jira Cloud adresiniz. Özel bir ağdaki Jira'ya örnek yöneticisinin izin vermesi gerekir (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "Atlassian hesabı e-postası",
+          "hint": "API token'ının sahibi olan hesap. Yalnızca bu hesabın Jira'da görebildikleri içe aktarılır."
+        },
+        "api_token": {
+          "label": "API token'ı",
+          "hint": "https://id.atlassian.com/manage-profile/security/api-tokens adresinden bir tane oluşturun."
+        },
+        "board_id": {
+          "label": "Jira panosu",
+          "hint": "Panodaki tüm konular içe aktarılır: backlog, sprintler ve ait oldukları Epikler."
+        },
+        "jql_filter": {
+          "label": "Ek JQL filtresi",
+          "hint": "İsteğe bağlı. Yalnızca bu JQL ile de eşleşen pano konuları içe aktarılır."
+        }
+      },
+      "help": {
+        "title": "Jira nasıl bağlanır",
+        "step_site": "Jira sitenizin adresini girin, örneğin https://your-company.atlassian.net.",
+        "step_token": "Atlassian hesabınız için bir API token'ı oluşturun:",
+        "create_token": "API token'ları sayfasını açın",
+        "step_email": "Bu Atlassian hesabının e-postasını ve token'ı girin, ardından bağlantıyı test edin.",
+        "step_board": "Her projenin entegrasyon ayarlarında içe aktarılacak Jira panosunu seçin."
+      }
     }
   }
 }

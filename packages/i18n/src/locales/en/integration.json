@@ -498,6 +498,40 @@
           }
         }
       }
+    },
+    "jira": {
+      "name": "Jira",
+      "description": "Continuously import the issues of a Jira board: statuses, people, comments, sprints and epics.",
+      "fields": {
+        "site_url": {
+          "label": "Jira site URL",
+          "hint": "Your Jira Cloud address. A Jira on a private network must be allowed by the instance admin (WEBHOOK_ALLOWED_HOSTS)."
+        },
+        "email": {
+          "label": "Atlassian account email",
+          "hint": "The account that owns the API token. Only what this account can see in Jira is imported."
+        },
+        "api_token": {
+          "label": "API token",
+          "hint": "Create one at https://id.atlassian.com/manage-profile/security/api-tokens."
+        },
+        "board_id": {
+          "label": "Jira board",
+          "hint": "Every issue of the board is imported: backlog, sprints and the epics they belong to."
+        },
+        "jql_filter": {
+          "label": "Extra JQL filter",
+          "hint": "Optional. Only the board's issues that also match this JQL are imported."
+        }
+      },
+      "help": {
+        "title": "How to connect Jira",
+        "step_site": "Enter your Jira site address, like https://your-company.atlassian.net.",
+        "step_token": "Create an API token for your Atlassian account:",
+        "create_token": "open the API token page",
+        "step_email": "Enter the email of that Atlassian account and the token, then test the connection.",
+        "step_board": "In each project's integration settings, pick the Jira board to import."
+      }
     }
   }
 }
