@@ -465,5 +465,39 @@
         "label": "同步間隔（分鐘）"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "持續匯入 ClickUp 清單中的任務：狀態、負責人、優先順序、標籤、留言、子任務、衝刺與附件。",
+      "fields": {
+        "api_token": {
+          "label": "API 權杖",
+          "hint": "個人 API 權杖：在 ClickUp 中開啟 Settings → Apps → API Token，產生或複製權杖。匯入可看到此 ClickUp 使用者能看到的內容。"
+        },
+        "team_id": {
+          "label": "ClickUp Workspace",
+          "hint": "請先儲存權杖，再選擇 Workspace。留空時，將使用權杖能看到的唯一 Workspace。"
+        },
+        "space_id": {
+          "label": "空間"
+        },
+        "list_id": {
+          "label": "清單",
+          "hint": "要匯入的清單（ClickUp 中的看板是清單的一種檢視）。子任務會一併匯入。"
+        },
+        "include_closed": {
+          "label": "匯入已關閉的任務",
+          "hint": "關閉時：首次匯入時已關閉的任務不會匯入。之後關閉的任務仍會更新。"
+        },
+        "sprint_folder_id": {
+          "label": "衝刺資料夾",
+          "hint": "啟用 Sprints ClickApp 後，每個衝刺都是衝刺資料夾中的一個清單。選擇該資料夾即可將衝刺匯入為週期。",
+          "options": {
+            "none": "無（不匯入衝刺）"
+          }
+        }
+      }
+    }
   }
 }

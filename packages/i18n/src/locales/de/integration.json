@@ -465,5 +465,39 @@
         "label": "Synchronisieren alle (Minuten)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Importiert fortlaufend die Aufgaben einer ClickUp-Liste: Status, Zuständige, Prioritäten, Tags, Kommentare, Unteraufgaben, Sprints und Anhänge.",
+      "fields": {
+        "api_token": {
+          "label": "API-Token",
+          "hint": "Ein persönliches API-Token: In ClickUp unter Settings → Apps → API Token erzeugen oder kopieren. Der Import sieht, was dieser ClickUp-Benutzer sieht."
+        },
+        "team_id": {
+          "label": "ClickUp-Workspace",
+          "hint": "Zuerst das Token speichern, dann den Workspace auswählen. Bleibt das Feld leer, wird der einzige Workspace verwendet, den das Token sieht."
+        },
+        "space_id": {
+          "label": "Space"
+        },
+        "list_id": {
+          "label": "Liste",
+          "hint": "Die zu importierende Liste (ein Board in ClickUp ist eine Ansicht einer Liste). Unteraufgaben werden mit importiert."
+        },
+        "include_closed": {
+          "label": "Geschlossene Aufgaben importieren",
+          "hint": "Aus: Aufgaben, die beim ersten Import bereits geschlossen sind, werden ausgelassen. Später geschlossene Aufgaben werden weiterhin aktualisiert."
+        },
+        "sprint_folder_id": {
+          "label": "Sprint-Ordner",
+          "hint": "Mit der ClickApp Sprints ist jeder Sprint eine Liste in einem Sprint-Ordner. Diesen auswählen, um Sprints als Zyklen zu importieren.",
+          "options": {
+            "none": "Keiner (Sprints nicht importieren)"
+          }
+        }
+      }
+    }
   }
 }

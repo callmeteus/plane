@@ -465,5 +465,39 @@
         "label": "Sync every (minutes)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Continuously import the tasks of a ClickUp List: statuses, assignees, priorities, tags, comments, subtasks, sprints and attachments.",
+      "fields": {
+        "api_token": {
+          "label": "API token",
+          "hint": "A personal API token: in ClickUp, open Settings → Apps → API Token and generate or copy it. The import sees what this ClickUp user sees."
+        },
+        "team_id": {
+          "label": "ClickUp Workspace",
+          "hint": "Save the token first, then pick the Workspace. Left empty, the only Workspace the token sees is used."
+        },
+        "space_id": {
+          "label": "Space"
+        },
+        "list_id": {
+          "label": "List",
+          "hint": "The List to import (a board in ClickUp is a view of a List). Subtasks come along."
+        },
+        "include_closed": {
+          "label": "Import closed tasks",
+          "hint": "Off: tasks already closed at the first import are left out. Tasks closed later are still updated."
+        },
+        "sprint_folder_id": {
+          "label": "Sprint Folder",
+          "hint": "With the Sprints ClickApp, each sprint is a List inside a Sprint Folder. Pick it to import sprints as cycles.",
+          "options": {
+            "none": "None (don't import sprints)"
+          }
+        }
+      }
+    }
   }
 }

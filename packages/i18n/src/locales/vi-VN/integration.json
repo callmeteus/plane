@@ -465,5 +465,39 @@
         "label": "Đồng bộ mỗi (phút)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Liên tục nhập các tác vụ của một Danh sách ClickUp: trạng thái, người được giao, mức ưu tiên, thẻ, bình luận, tác vụ con, sprint và tệp đính kèm.",
+      "fields": {
+        "api_token": {
+          "label": "Mã thông báo API",
+          "hint": "Mã thông báo API cá nhân: trong ClickUp, mở Settings → Apps → API Token rồi tạo hoặc sao chép mã. Quá trình nhập thấy những gì người dùng ClickUp này thấy."
+        },
+        "team_id": {
+          "label": "Workspace ClickUp",
+          "hint": "Lưu mã thông báo trước, sau đó chọn Workspace. Nếu để trống, Workspace duy nhất mà mã thông báo thấy sẽ được dùng."
+        },
+        "space_id": {
+          "label": "Không gian"
+        },
+        "list_id": {
+          "label": "Danh sách",
+          "hint": "Danh sách cần nhập (bảng trong ClickUp là một chế độ xem của Danh sách). Các tác vụ con cũng được nhập theo."
+        },
+        "include_closed": {
+          "label": "Nhập các tác vụ đã đóng",
+          "hint": "Tắt: các tác vụ đã đóng ở lần nhập đầu tiên sẽ bị bỏ qua. Các tác vụ đóng sau đó vẫn được cập nhật."
+        },
+        "sprint_folder_id": {
+          "label": "Thư mục sprint",
+          "hint": "Với ClickApp Sprints, mỗi sprint là một Danh sách trong Thư mục sprint. Chọn thư mục đó để nhập các sprint thành chu kỳ.",
+          "options": {
+            "none": "Không có (không nhập sprint)"
+          }
+        }
+      }
+    }
   }
 }

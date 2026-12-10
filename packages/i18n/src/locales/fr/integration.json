@@ -465,5 +465,39 @@
         "label": "Synchroniser toutes les (minutes)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Importe en continu les tâches d’une Liste ClickUp : statuts, responsables, priorités, tags, commentaires, sous-tâches, sprints et pièces jointes.",
+      "fields": {
+        "api_token": {
+          "label": "Jeton d’API",
+          "hint": "Un jeton d’API personnel : dans ClickUp, ouvrez Settings → Apps → API Token, puis générez-le ou copiez-le. L’import voit ce que voit cet utilisateur ClickUp."
+        },
+        "team_id": {
+          "label": "Workspace ClickUp",
+          "hint": "Enregistrez d’abord le jeton, puis choisissez le Workspace. Laissé vide, le seul Workspace visible par le jeton est utilisé."
+        },
+        "space_id": {
+          "label": "Espace"
+        },
+        "list_id": {
+          "label": "Liste",
+          "hint": "La Liste à importer (un tableau dans ClickUp est une vue d’une Liste). Les sous-tâches suivent."
+        },
+        "include_closed": {
+          "label": "Importer les tâches fermées",
+          "hint": "Désactivé : les tâches déjà fermées lors du premier import sont ignorées. Les tâches fermées plus tard sont toujours mises à jour."
+        },
+        "sprint_folder_id": {
+          "label": "Dossier de sprints",
+          "hint": "Avec le ClickApp Sprints, chaque sprint est une Liste dans un Dossier de sprints. Choisissez-le pour importer les sprints en tant que cycles.",
+          "options": {
+            "none": "Aucun (ne pas importer les sprints)"
+          }
+        }
+      }
+    }
   }
 }

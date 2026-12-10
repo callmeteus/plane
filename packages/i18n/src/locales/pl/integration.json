@@ -465,5 +465,39 @@
         "label": "Synchronizuj co (minuty)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Stale importuje zadania z listy ClickUp: statusy, osoby przypisane, priorytety, tagi, komentarze, podzadania, sprinty i załączniki.",
+      "fields": {
+        "api_token": {
+          "label": "Token API",
+          "hint": "Osobisty token API: w ClickUp otwórz Settings → Apps → API Token i wygeneruj lub skopiuj token. Import widzi to, co widzi ten użytkownik ClickUp."
+        },
+        "team_id": {
+          "label": "Workspace ClickUp",
+          "hint": "Najpierw zapisz token, a potem wybierz Workspace. Jeśli pole zostanie puste, używany jest jedyny Workspace widoczny dla tokenu."
+        },
+        "space_id": {
+          "label": "Przestrzeń"
+        },
+        "list_id": {
+          "label": "Lista",
+          "hint": "Lista do zaimportowania (tablica w ClickUp to widok listy). Podzadania są importowane razem z nią."
+        },
+        "include_closed": {
+          "label": "Importuj zamknięte zadania",
+          "hint": "Wyłączone: zadania zamknięte już przy pierwszym imporcie są pomijane. Zadania zamknięte później są nadal aktualizowane."
+        },
+        "sprint_folder_id": {
+          "label": "Folder sprintów",
+          "hint": "Z ClickApp Sprints każdy sprint jest listą w folderze sprintów. Wybierz go, aby importować sprinty jako cykle.",
+          "options": {
+            "none": "Brak (nie importuj sprintów)"
+          }
+        }
+      }
+    }
   }
 }

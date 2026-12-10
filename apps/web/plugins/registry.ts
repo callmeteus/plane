@@ -6,6 +6,7 @@
 
 import type { TPluginUI } from "./types";
 // plugins
+import { CLICKUP_PLUGIN_UI } from "./clickup";
 import { EXAMPLE_PLUGIN_UI } from "./example";
 
 /**
@@ -13,6 +14,7 @@ import { EXAMPLE_PLUGIN_UI } from "./example";
  * build. A plugin missing here still works: generic icon and forms rendered from its schema.
  */
 export const PLUGIN_UI_REGISTRY: Record<string, TPluginUI> = {
+  clickup: CLICKUP_PLUGIN_UI,
   example: EXAMPLE_PLUGIN_UI,
 };
 

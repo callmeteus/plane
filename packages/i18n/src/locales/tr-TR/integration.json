@@ -465,5 +465,39 @@
         "label": "Senkronizasyon aralığı (dakika)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Bir ClickUp Listesindeki görevleri sürekli içe aktarır: durumlar, atananlar, öncelikler, etiketler, yorumlar, alt görevler, sprintler ve ekler.",
+      "fields": {
+        "api_token": {
+          "label": "API belirteci",
+          "hint": "Kişisel bir API belirteci: ClickUp'ta Settings → Apps → API Token bölümünü açın ve belirteci oluşturun ya da kopyalayın. İçe aktarma, bu ClickUp kullanıcısının gördüklerini görür."
+        },
+        "team_id": {
+          "label": "ClickUp Workspace",
+          "hint": "Önce belirteci kaydedin, ardından Workspace'i seçin. Boş bırakılırsa belirtecin gördüğü tek Workspace kullanılır."
+        },
+        "space_id": {
+          "label": "Alan"
+        },
+        "list_id": {
+          "label": "Liste",
+          "hint": "İçe aktarılacak Liste (ClickUp'taki bir pano, bir Listenin görünümüdür). Alt görevler de gelir."
+        },
+        "include_closed": {
+          "label": "Kapalı görevleri içe aktar",
+          "hint": "Kapalı: ilk içe aktarmada zaten kapalı olan görevler dahil edilmez. Daha sonra kapatılan görevler güncellenmeye devam eder."
+        },
+        "sprint_folder_id": {
+          "label": "Sprint Klasörü",
+          "hint": "Sprints ClickApp ile her sprint, bir Sprint Klasörü içindeki bir Listedir. Sprintleri döngü olarak içe aktarmak için bu klasörü seçin.",
+          "options": {
+            "none": "Yok (sprintleri içe aktarma)"
+          }
+        }
+      }
+    }
   }
 }

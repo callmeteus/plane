@@ -9,6 +9,7 @@ apps/web/plugins/
   registry.ts                  PLUGIN_UI_REGISTRY: plugin id → TPluginUI (static imports, part of the build)
   types.ts                     TPluginUI and the props of custom components
   example/                     the example plugin's entry (icon only)
+  clickup/                     the ClickUp importer's entry (inline logo only; its forms are generic)
   components/
     settings-form.tsx          PluginSettingsForm: a form from a schema (text/secret/url/email/number/select/boolean,
                                dynamic selects through the options endpoint)
