@@ -200,6 +200,14 @@ class Importer:
         accepted too (no more pages)."""
         raise NotImplementedError
 
+    def fetch_items(self, external_ids: list) -> list:
+        """Optional. The current :class:`ExternalItem` of each id (at most 100 per call), for the retry of items that
+        failed to import in an earlier run. Ids that no longer exist (or are no longer part of the linked board/list)
+        are left out; extra items (e.g. an epic an item belongs to) may be returned too.
+
+        Not implemented (the default): a failed item is only imported again when it changes in the source."""
+        raise NotImplementedError
+
     def fetch_comments(self, item: ExternalItem) -> list:
         """The :class:`ExternalComment` list of ``item`` when it came without ``comments``."""
         return []

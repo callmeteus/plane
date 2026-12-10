@@ -403,7 +403,9 @@ class JiraImporter(Importer):
         self._require_board()
         cursor = dict(cursor or {})
         self._load_fields(cursor)
-        self._epics = {str(k): v for k, v in (cursor.get("epics") or {}).items() if isinstance(v, list)}
+        stored = {str(k): v for k, v in (cursor.get("epics") or {}).items() if isinstance(v, list)}
+        # epics fetched earlier in this run (fetch_items) are newer than the stored ones
+        self._epics = {**stored, **(self._epics or {})}
         since = parse_datetime(cursor.get("since"))
         seen = {str(k): v for k, v in (cursor.get("seen") or {}).items()}
         window = self.window_start(since) if since else None
@@ -493,6 +495,18 @@ class JiraImporter(Importer):
         return [self.to_item(raw, keys, force_epic=True) for raw in epic_raws] + [
             self.to_item(raw, keys) for raw in raws
         ]
+
+    def fetch_items(self, external_ids):
+        """The items to retry (bulkfetch, up to 100 ids per call), plus the epics they belong to that were never
+        imported. Issues that no longer exist or can't be seen are left out."""
+        self._load_fields({})
+        if self._epics is None:
+            self._epics = {}
+        ids = [str(i) for i in external_ids if i]
+        items = []
+        for start in range(0, len(ids), BULK_SIZE):
+            items += self.items_for(ids[start : start + BULK_SIZE])
+        return items
 
     def refresh_epics(self):
         """The epics imported by reference that changed since (they are not listed by scrum boards)."""

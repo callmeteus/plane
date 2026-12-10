@@ -243,3 +243,25 @@ def test_a_failing_comment_fetch_only_fails_that_task(env):
     assert result.status == PluginSyncRun.STATUS_PARTIAL
     assert [e["external_id"] for e in result.errors] == ["t2"]
     assert Issue.objects.filter(project=env["project"]).count() == 3
+
+
+def test_a_failed_task_is_retried_on_the_next_run(env):
+    api = fake_api()
+    api.comments["t2"] = [
+        {"id": "c9", "comment_text": "later", "user": {"username": "alice", "email": "alice@example.com"}, "date": "1"}
+    ]
+    api.fail["/task/t2/comment"] = 500
+    run(env["link"], api)
+    assert ProjectPluginLink.objects.get(pk=env["link"].pk).cursor["_retry"] == {"t2": 1}
+
+    # ClickUp recovered; t2 did not change, so only the retry reads it (GET /task/t2)
+    del api.fail["/task/t2/comment"]
+    api.requests.clear()
+    result = run(env["link"], api)
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, result.errors
+    assert result.created_count == 1
+    assert "/task/t2" in api.paths() and "/task/t2/comment" in api.paths()
+    two = issue_for(env, "t2")
+    assert two.name == "Backend"
+    assert IssueComment.objects.filter(issue=two).count() == 1
+    assert "_retry" not in ProjectPluginLink.objects.get(pk=env["link"].pk).cursor

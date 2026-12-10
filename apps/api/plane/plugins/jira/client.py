@@ -2,28 +2,17 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-"""HTTP access to a Jira site: the site URL, Basic auth (``email:api_token``) and redirects that never carry the
-credentials to another host."""
+"""HTTP access to a Jira site: the site URL and Basic auth (``email:api_token``). Redirects are followed by the core
+client, which never carries the credentials to another origin (Jira redirects attachment downloads to a media host)."""
 
 # Python imports
 import re
-from urllib.parse import urljoin, urlparse
-
-# Django imports
-from django.conf import settings
-
-# Third party imports
-import requests
+from urllib.parse import urlparse
 
 # Module imports
 from plane.plugins.base import PluginValidationError
 from plane.plugins.http import PluginHTTPClient, basic_auth_header
-from plane.utils.url_security import pinned_fetch
 
-REDIRECT_STATUSES = {301, 302, 303, 307, 308}
-MAX_REDIRECTS = 5
-# Headers that are dropped when a redirect leaves the site (e.g. an attachment stored on Atlassian's media host)
-CREDENTIAL_HEADERS = ("authorization", "cookie", "proxy-authorization")
 # Path segments of Jira web pages, cut from a pasted self-hosted URL ("https://example.com/jira/browse/WEB-1" →
 # "https://example.com/jira"); Jira Cloud sites keep only their origin
 UI_PATH_RE = re.compile(r"/(browse|secure|projects|rest|plugins|issues|servicedesk)(/|$).*", re.IGNORECASE)
@@ -51,42 +40,10 @@ def normalize_site_url(raw):
     return f"https://{netloc}{path}"
 
 
-def _origin(url):
-    parsed = urlparse(url)
-    port = parsed.port or (443 if parsed.scheme == "https" else 80)
-    return (parsed.scheme.lower(), (parsed.hostname or "").lower(), port)
-
-
 class JiraHTTPClient(PluginHTTPClient):
-    """:class:`PluginHTTPClient` that follows redirects itself: every hop is still validated and pinned (SSRF), and
-    the ``Authorization`` header is only sent to the site's own origin (Jira redirects attachment downloads to a
-    media host, which gets a signed URL and must not get the API token)."""
-
-    def _send(self, method, url, headers, **kwargs):
-        origin = _origin(url)
-        current = url
-        for _ in range(MAX_REDIRECTS + 1):
-            hop_headers = headers
-            if _origin(current) != origin:
-                hop_headers = {k: v for k, v in headers.items() if k.lower() not in CREDENTIAL_HEADERS}
-            response = pinned_fetch(
-                method,
-                current,
-                allowed_ips=settings.WEBHOOK_ALLOWED_IPS,
-                allowed_hosts=settings.WEBHOOK_ALLOWED_HOSTS,
-                headers=hop_headers,
-                timeout=self.timeout,
-                **kwargs,
-            )
-            location = response.headers.get("Location") if response.status_code in REDIRECT_STATUSES else None
-            if not location:
-                return response
-            response.close()
-            current = urljoin(current, location)
-            if response.status_code == 303 and method != "HEAD":
-                method = "GET"
-                kwargs.pop("data", None)
-        raise requests.TooManyRedirects(f"More than {MAX_REDIRECTS} redirects.")
+    """The Jira site's client. The core client follows redirects hop by hop (each one validated and pinned) and only
+    sends the ``Authorization`` header to the site's own origin (an attachment download is redirected to a media host,
+    which gets a signed URL and must not get the API token)."""
 
 
 def jira_client(workspace_settings, **kwargs):

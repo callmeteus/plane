@@ -20,7 +20,8 @@
     }
 
 ``fetch_changes`` returns the items updated after the cursor's ``since`` (all on the first run), ``page_size`` at
-a time (cursor ``offset``), like a real incremental API.
+a time (cursor ``offset``), like a real incremental API. ``fetch_items`` returns the items with the given ids (the
+retry of failed items).
 """
 
 # Python imports
@@ -149,6 +150,11 @@ class ExampleImporter(Importer):
             )
         newest = max([since] + [i.get("updated_at") or "" for i in items])
         return ChangeBatch(items=[to_item(i) for i in page], cursor={"since": newest}, has_more=False)
+
+    def fetch_items(self, external_ids):
+        self._check_token()
+        wanted = {str(i) for i in external_ids}
+        return [to_item(i) for i in self.data.get("items", []) if str(i["id"]) in wanted]
 
     def list_statuses(self):
         self._check_token()

@@ -314,6 +314,151 @@ def test_item_errors_make_a_partial_run(env):
     assert ProjectPluginLink.objects.get(pk=env["link"].pk).status == ProjectPluginLink.STATUS_PARTIAL
 
 
+@contextmanager
+def failing(*external_ids):
+    original = engine._Run.process_item
+
+    def flaky(self, item, importer):
+        if item.external_id in external_ids:
+            raise ValueError("boom")
+        return original(self, item, importer)
+
+    with patch.object(engine._Run, "process_item", flaky):
+        yield
+
+
+@contextmanager
+def spy_fetch_items():
+    from plane.plugins.example.importer import ExampleImporter
+
+    calls = []
+    original = ExampleImporter.fetch_items
+
+    def fetch_items(self, external_ids):
+        calls.append(list(external_ids))
+        return original(self, external_ids)
+
+    with patch.object(ExampleImporter, "fetch_items", fetch_items):
+        yield calls
+
+
+def link_cursor(env):
+    return ProjectPluginLink.objects.get(pk=env["link"].pk).cursor
+
+
+def test_a_failed_item_is_retried_on_the_next_run(env):
+    with failing("2"):
+        first = run(env["link"])
+    assert first.status == PluginSyncRun.STATUS_PARTIAL
+    cursor = link_cursor(env)
+    assert cursor[engine.RETRY] == {"2": 1}
+    # the page moved on: item 2 is not a change any more
+    assert cursor["since"] == "2026-01-01T12:00:00Z"
+    assert engine.PENDING_PARENTS in cursor  # 3 waits for its epic
+
+    with spy_fetch_items() as calls:
+        second = run(env["link"])
+    assert calls == [["2"]]
+    assert second.status == PluginSyncRun.STATUS_SUCCESS, second.errors
+    assert second.created_count == 1 and second.details["retried"] == 1
+    cursor = link_cursor(env)
+    assert engine.RETRY not in cursor and engine.PENDING_PARENTS not in cursor
+    assert issue_for(env, "3").parent_id == issue_for(env, "2").id
+
+    with spy_fetch_items() as calls:
+        third = run(env["link"])
+    assert calls == [] and third.created_count == 0
+
+
+def test_an_item_failing_three_times_is_dropped_with_a_warning(env):
+    with failing("2"), spy_fetch_items() as calls:
+        runs = []
+        for expected in ({"2": 1}, {"2": 2}, None):
+            runs.append(run(env["link"]))
+            assert link_cursor(env).get(engine.RETRY) == expected
+        fourth = run(env["link"])
+    assert calls == [["2"], ["2"]]
+    assert [r.failed_count for r in runs] == [1, 1, 1] and fourth.failed_count == 0
+    assert not any("gave up" in w.lower() for r in runs[:2] for w in r.warnings)
+    assert "Gave up on EX-2 after 3 attempts" in " ".join(runs[2].warnings)
+    assert engine.RETRY not in link_cursor(env)
+    assert not ExternalObjectMap.objects.filter(project=env["project"], external_id="2").exists()
+
+
+def test_the_attempts_are_counted_per_run(env):
+    with failing("2"):
+        run(env["link"])
+        assert link_cursor(env)[engine.RETRY] == {"2": 1}
+        # it changes in the source too: fetched by the retry and in the page, failing twice in the same run
+        data = base_data()
+        data["items"][1]["updated_at"] = "2026-02-01T00:00:00Z"
+        set_data(env["link"], data)
+        second = run(env["link"])
+    assert second.failed_count == 2
+    assert link_cursor(env)[engine.RETRY] == {"2": 2}
+
+
+def test_items_deleted_in_the_source_leave_the_retry_list(env):
+    with failing("2"):
+        run(env["link"])
+    data = base_data()
+    del data["items"][1]
+    set_data(env["link"], data)
+    with spy_fetch_items() as calls:
+        result = run(env["link"])
+    assert calls == [["2"]]
+    assert result.status == PluginSyncRun.STATUS_SUCCESS and result.created_count == 0
+    assert engine.RETRY not in link_cursor(env)
+
+
+def test_a_failed_retry_fetch_counts_as_an_attempt(env):
+    from plane.plugins.base import PluginError
+    from plane.plugins.example.importer import ExampleImporter
+
+    with failing("2"):
+        run(env["link"])
+
+    def broken(self, external_ids):
+        raise PluginError("HTTP 500")
+
+    with patch.object(ExampleImporter, "fetch_items", broken):
+        result = run(env["link"])
+    assert "Could not fetch the work items to retry: HTTP 500" in result.warnings
+    assert link_cursor(env)[engine.RETRY] == {"2": 2}
+
+
+def test_importers_without_fetch_items_keep_working(env):
+    from plane.plugins.example.importer import ExampleImporter
+    from plane.plugins.importer import Importer
+
+    with patch.object(ExampleImporter, "fetch_items", Importer.fetch_items):
+        assert not engine.supports_fetch_items(ExampleImporter(None))
+        with failing("2"):
+            first = run(env["link"])
+        assert first.status == PluginSyncRun.STATUS_PARTIAL
+        warnings = [w for w in first.warnings if "only imported again when they change" in w]
+        assert warnings == ["1 work item(s) that failed are only imported again when they change in the source: 2."]
+        assert engine.RETRY not in link_cursor(env)
+
+        # like before: nothing changed, so nothing is imported again
+        second = run(env["link"])
+        assert second.status == PluginSyncRun.STATUS_SUCCESS and second.created_count == 0
+        assert not any("only imported again" in w for w in second.warnings)
+
+        # a retry list left by a version of the plugin that had fetch_items: dropped with the warning
+        ProjectPluginLink.objects.filter(pk=env["link"].pk).update(cursor={**link_cursor(env), engine.RETRY: {"2": 1}})
+        third = run(env["link"])
+        assert any("only imported again" in w and ": 2." in w for w in third.warnings)
+        assert engine.RETRY not in link_cursor(env)
+
+        # it changes in the source: imported
+        data = base_data()
+        data["items"][1]["updated_at"] = "2026-02-01T00:00:00Z"
+        set_data(env["link"], data)
+        fourth = run(env["link"])
+    assert fourth.created_count == 1
+
+
 def test_work_items_deleted_in_plane_are_not_recreated(env):
     run(env["link"])
     with patch("celery.app.task.Task.delay"):
