@@ -57,6 +57,10 @@ app.conf.beat_schedule = {
         "task": "plane.bgtasks.automation_task.run_automation_scheduler",
         "schedule": crontab(minute="*/5"),  # Every 5 minutes
     },
+    "check-every-five-minutes-to-sync-plugins": {
+        "task": "plane.plugins.tasks.schedule_plugin_syncs",
+        "schedule": crontab(minute="*/5"),  # Every 5 minutes
+    },
     "push-instance-metrics": {
         "task": "plane.license.bgtasks.telemetry_metrics.push_instance_metrics",
         "schedule": schedule(run_every=timedelta(minutes=METRICS_PUSH_INTERVAL_MINUTES)),
@@ -101,6 +105,10 @@ app.conf.beat_schedule = {
     "check-every-day-to-delete-automation-runs": {
         "task": "plane.bgtasks.automation_task.purge_automation_runs",
         "schedule": crontab(hour=4, minute=0),  # UTC 04:00
+    },
+    "check-every-day-to-delete-plugin-sync-runs": {
+        "task": "plane.plugins.tasks.purge_plugin_sync_runs",
+        "schedule": crontab(hour=4, minute=15),  # UTC 04:15
     },
     "check-every-day-to-delete-exporter-history": {
         "task": "plane.bgtasks.exporter_expired_task.delete_old_s3_link",

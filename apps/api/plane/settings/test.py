@@ -14,3 +14,6 @@ EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 INSTALLED_APPS.append(  # noqa
     "plane.tests"
 )
+
+# The built-in "example" plugin is hidden outside DEBUG (pytest-django runs with DEBUG=False); the plugin tests use it
+PLANE_PLUGINS_SHOW_HIDDEN = True

@@ -1,0 +1,1058 @@
+# Copyright (c) 2023-present Plane Software, Inc. and contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+# See the LICENSE file for details.
+
+"""The import pipeline of a project link: :func:`sync_link`.
+
+One run: ask the importer for pages of changes (``fetch_changes(cursor)``, up to :data:`MAX_BATCHES_PER_RUN`), and
+for each page upsert every item, then resolve parents (two passes, so the order of items doesn't matter; parents
+that are not imported yet wait in the cursor), then save the cursor. One-way: Plane changes are never pushed back,
+and an imported field changed in Plane is overwritten the next time the item changes in the source.
+
+- Idempotent: every imported object is recorded in :class:`ExternalObjectMap` (plugin, project, kind, external id →
+  Plane id, with a content hash). Unchanged items are skipped; a mapped object deleted in Plane is not recreated.
+- Changes go through the app's path (``IssueCreateSerializer`` + ``issue_activity`` + ``model_activity``) as the
+  plugin's bot user, with ``integration`` = ``{"plugin_id", "plugin_name", "url"}`` on the activities (shown as
+  "via <plugin>") and ``origin="integration"`` on the automation events. The first (full) import sends no
+  notifications.
+- Status → state: the link's ``status_map`` (status id or name → state id), else the state with the same name,
+  else the first state of the status category's group, else the project's default state (warning).
+- People: assignees / comment authors are matched by email to active workspace members (assignees must also be
+  project members, Member role or above); the rest are left out with a warning. Work items are created by the bot;
+  the reporter is written in the description footer.
+- Labels are created in the project by name. Sprints become cycles. Epics become parent work items (``epic_mode``
+  "parent", default) or modules ("module").
+- Comments: authored by the matched member, else by the bot with an "Author (via Plugin)" heading.
+- Attachments: downloaded and stored like uploaded attachments (``FileAsset``, issue attachment); larger than
+  ``PLUGIN_ATTACHMENT_MAX_SIZE`` or of a type Plane does not accept → skipped with a warning.
+- Deleted in the source (``is_deleted`` or missing from ``list_external_ids()``): archived when the link's
+  ``archive_deleted`` is on.
+"""
+
+# Python imports
+import hashlib
+import json
+import logging
+import uuid
+from datetime import date, datetime, time, timedelta
+from html import escape
+from io import BytesIO
+
+# Django imports
+from django.conf import settings
+from django.core import serializers as django_serializers
+from django.core.serializers.json import DjangoJSONEncoder
+from django.db import transaction
+from django.utils import timezone
+
+# Third party imports
+from crum import impersonate
+
+# Module imports
+from plane.db.models import (
+    Cycle,
+    CycleIssue,
+    ExternalObjectMap,
+    FileAsset,
+    Issue,
+    IssueComment,
+    Label,
+    Module,
+    ModuleIssue,
+    PluginSyncRun,
+    ProjectPluginLink,
+    ProjectMember,
+    State,
+    WorkspaceMember,
+)
+from plane.db.models.user import BotTypeEnum
+from plane.plugins.base import PluginAuthError, PluginContext, PluginError
+from plane.plugins.importer.base import (
+    EPIC_MODE_MODULE,
+    MIN_SYNC_INTERVAL_MINUTES,
+    PRIORITIES,
+    STATUS_CATEGORIES,
+    ChangeBatch,
+)
+from plane.utils.automation.actors import get_or_create_bot_user
+from plane.utils.automation.items import snapshot
+
+logger = logging.getLogger("plane.worker")
+
+MAX_BATCHES_PER_RUN = 20
+MAX_ERRORS = 50
+MAX_WARNINGS = 50
+PENDING_PARENTS = "_pending_parents"
+INITIAL_DONE = "_initial_import_done"
+LABEL_COLORS = ("#3f76ff", "#f59e0b", "#10b981", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16")
+M = ExternalObjectMap
+
+
+def get_plugin_bot(workspace_id, plugin):
+    """The workspace's bot user of ``plugin`` (e.g. "Jira"), created on first use; never a member."""
+    return get_or_create_bot_user(f"plugin_{plugin.id}_bot_{workspace_id}", plugin.name, BotTypeEnum.INTEGRATION)
+
+
+def _iso(value):
+    if value is None:
+        return None
+    return value.isoformat() if hasattr(value, "isoformat") else str(value)
+
+
+def _as_date(value):
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return None
+
+
+def _as_datetime(value):
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value if timezone.is_aware(value) else timezone.make_aware(value)
+    day = _as_date(value)
+    return timezone.make_aware(datetime.combine(day, time.min)) if day else None
+
+
+def _hash(data):
+    return hashlib.sha256(json.dumps(data, sort_keys=True, cls=DjangoJSONEncoder).encode()).hexdigest()
+
+
+def item_hash(item):
+    sprint = item.sprint
+    return _hash(
+        {
+            "title": item.title,
+            "key": item.key,
+            "url": item.url,
+            "description_html": item.description_html,
+            "status": [item.status_id, item.status_name, item.status_category],
+            "priority": item.priority,
+            "assignees": sorted(e.lower() for e in item.assignee_emails or []),
+            "reporter": [item.reporter_email, item.reporter_name],
+            "labels": sorted(item.labels or []),
+            "parent": item.parent_external_id,
+            "epic": item.epic_external_id,
+            "is_epic": item.is_epic,
+            "sprint": [sprint.external_id, sprint.name, _iso(sprint.start_date), _iso(sprint.end_date)]
+            if sprint
+            else None,
+            "start_date": _iso(item.start_date),
+            "due_date": _iso(item.due_date),
+        }
+    )
+
+
+class _Run:
+    def __init__(self, link, plugin, trigger):
+        self.link = link
+        self.plugin = plugin
+        self.project = link.project
+        self.workspace = link.project.workspace
+        self.bot = get_plugin_bot(self.workspace.id, plugin)
+        self.settings = link.settings or {}
+        self.epic_mode = self.settings.get("epic_mode") or "parent"
+        self.archive_deleted = bool(self.settings.get("archive_deleted"))
+        self.cursor = dict(link.cursor or {})
+        self.initial = not self.cursor.get(INITIAL_DONE)
+        self.notify = not self.initial
+        self.run = PluginSyncRun.objects.create(
+            link=link,
+            workspace=self.workspace,
+            project=self.project,
+            plugin_id=plugin.id,
+            trigger=trigger,
+            status=PluginSyncRun.STATUS_RUNNING,
+            started_at=timezone.now(),
+        )
+        self.errors = []
+        self.warnings = []
+        self._warning_set = set()
+        self.details = {}
+        self.counts = {"created": 0, "updated": 0, "skipped": 0, "failed": 0}
+        self._states = None
+        self._members = None
+        self._labels = None
+        self._assignable = None
+        self._cycles = {}
+        self._modules = {}
+        self.parent_wanted = {}
+
+    # ------------------------------------------------------------------------------------------------------
+    # Bookkeeping
+    # ------------------------------------------------------------------------------------------------------
+
+    def warn(self, message):
+        if message in self._warning_set:
+            return
+        self._warning_set.add(message)
+        if len(self.warnings) < MAX_WARNINGS:
+            self.warnings.append(message)
+
+    def error(self, external_id, message):
+        self.counts["failed"] += 1
+        if len(self.errors) < MAX_ERRORS:
+            self.errors.append({"external_id": external_id, "message": str(message)[:500]})
+
+    def count(self, key, by=1):
+        self.details[key] = self.details.get(key, 0) + by
+
+    def marker(self, url=None):
+        return {"plugin_id": self.plugin.id, "plugin_name": self.plugin.name, "url": url or None}
+
+    def queue_activity(self, url=None, notification=None, **kwargs):
+        from plane.bgtasks.issue_activities_task import issue_activity
+
+        actor_id = str(self.bot.id)
+        marker = self.marker(url)
+        notify = self.notify if notification is None else notification
+        epoch = int(timezone.now().timestamp())
+        transaction.on_commit(
+            lambda: issue_activity.delay(
+                actor_id=actor_id, epoch=epoch, notification=notify, origin=None, integration=marker, **kwargs
+            )
+        )
+
+    def queue_model_activity(self, **kwargs):
+        from plane.bgtasks.webhook_task import model_activity
+
+        actor_id = str(self.bot.id)
+        slug = self.workspace.slug
+        transaction.on_commit(lambda: model_activity.delay(actor_id=actor_id, slug=slug, origin=None, **kwargs))
+
+    # ------------------------------------------------------------------------------------------------------
+    # Map
+    # ------------------------------------------------------------------------------------------------------
+
+    def get_map(self, kind, external_id):
+        return M.objects.filter(
+            project=self.project, plugin_id=self.plugin.id, kind=kind, external_id=str(external_id)
+        ).first()
+
+    def set_map(self, kind, external_id, object_id, mapping=None, **fields):
+        if mapping is None:
+            mapping = M(
+                workspace=self.workspace,
+                project=self.project,
+                plugin_id=self.plugin.id,
+                kind=kind,
+                external_id=str(external_id)[:255],
+                object_id=object_id,
+            )
+        mapping.object_id = object_id
+        for key, value in fields.items():
+            setattr(mapping, key, value)
+        if mapping._state.adding:
+            mapping.save(created_by_id=self.bot.id)
+        else:
+            mapping.save(disable_auto_set_user=True)
+        return mapping
+
+    def mapped_issue(self, external_id):
+        if not external_id:
+            return None
+        mapping = self.get_map(M.KIND_WORK_ITEM, external_id)
+        if mapping is None:
+            return None
+        return Issue.objects.filter(pk=mapping.object_id, project=self.project).first()
+
+    # ------------------------------------------------------------------------------------------------------
+    # Lookups
+    # ------------------------------------------------------------------------------------------------------
+
+    @property
+    def states(self):
+        if self._states is None:
+            self._states = list(State.objects.filter(project=self.project).order_by("sequence"))
+        return self._states
+
+    def resolve_state(self, item):
+        status_map = self.settings.get("status_map") or {}
+        by_id = {str(s.id): s for s in self.states}
+        target = status_map.get(item.status_id) if item.status_id else None
+        if not target and item.status_name:
+            target = status_map.get(item.status_name)
+        if target and str(target) in by_id:
+            return by_id[str(target)]
+        name = (item.status_name or "").strip().lower()
+        if name:
+            for state in self.states:
+                if state.name.strip().lower() == name:
+                    return state
+        label = item.status_name or item.status_id
+        if item.status_category in STATUS_CATEGORIES:
+            group = [s for s in self.states if s.group == item.status_category]
+            if group:
+                return sorted(group, key=lambda s: (not s.default, s.sequence))[0]
+        default = next((s for s in self.states if s.default), self.states[0] if self.states else None)
+        if label and default is not None:
+            self.warn(f'Status "{label}" is not mapped; "{default.name}" was used.')
+        return default
+
+    @property
+    def members(self):
+        """{email (lowercase): user id} of active, non-bot workspace members."""
+        if self._members is None:
+            rows = WorkspaceMember.objects.filter(
+                workspace=self.workspace, is_active=True, member__is_bot=False, member__is_active=True
+            ).values_list("member__email", "member_id")
+            self._members = {email.lower(): member_id for email, member_id in rows if email}
+        return self._members
+
+    def match_user(self, email, what="User"):
+        if not email:
+            return None
+        user_id = self.members.get(email.strip().lower())
+        if user_id is None:
+            self.warn(f"{what} {email} is not a member of this workspace.")
+        return user_id
+
+    @property
+    def assignable(self):
+        """Ids (str) of the users that can be assigned in the project (active members, role Member or above)."""
+        if self._assignable is None:
+            self._assignable = {
+                str(i)
+                for i in ProjectMember.objects.filter(
+                    project=self.project, is_active=True, role__gte=15, member__is_bot=False
+                ).values_list("member_id", flat=True)
+            }
+        return self._assignable
+
+    @property
+    def labels(self):
+        if self._labels is None:
+            self._labels = {
+                label.name.strip().lower(): label.id for label in Label.objects.filter(project=self.project)
+            }
+        return self._labels
+
+    def label_ids(self, names):
+        ids = []
+        for raw in names or []:
+            name = str(raw).strip()[:255]
+            if not name:
+                continue
+            label_id = self.labels.get(name.lower())
+            if label_id is None:
+                label = Label(
+                    name=name,
+                    project=self.project,
+                    workspace=self.workspace,
+                    color=LABEL_COLORS[len(self.labels) % len(LABEL_COLORS)],
+                    external_source=self.plugin.id,
+                    external_id=name,
+                )
+                label.save(created_by_id=self.bot.id)
+                label_id = label.id
+                self.labels[name.lower()] = label_id
+                self.set_map(M.KIND_LABEL, name.lower(), label_id)
+                self.count("labels_created")
+            ids.append(str(label_id))
+        return sorted(set(ids))
+
+    # ------------------------------------------------------------------------------------------------------
+    # Work items
+    # ------------------------------------------------------------------------------------------------------
+
+    def description(self, item):
+        body = item.description_html or ""
+        parts = [f"Imported from {escape(self.plugin.name)}"]
+        if item.key or item.url:
+            label = escape(item.key or item.url)
+            parts[0] += f' <a href="{escape(item.url, quote=True)}">{label}</a>' if item.url else f" {label}"
+        if item.reporter_name or item.reporter_email:
+            parts.append(f"Reporter: {escape(item.reporter_name or item.reporter_email)}")
+        footer = f"<p><em>{' · '.join(parts)}</em></p>"
+        return f"{body}{footer}" if body else footer
+
+    def item_data(self, item):
+        data = {
+            "name": (item.title or item.key or item.external_id)[:255],
+            "description_html": self.description(item),
+            "priority": item.priority if item.priority in PRIORITIES else "none",
+            "start_date": _iso(_as_date(item.start_date)),
+            "target_date": _iso(_as_date(item.due_date)),
+            "label_ids": self.label_ids(item.labels),
+        }
+        if data["start_date"] and data["target_date"] and data["start_date"] > data["target_date"]:
+            data["start_date"] = None
+            self.warn(f"{item.key or item.external_id}: the start date is after the due date and was left out.")
+        state = self.resolve_state(item)
+        if state is not None:
+            data["state_id"] = str(state.id)
+        assignees = []
+        for email in item.assignee_emails or []:
+            user_id = self.match_user(email, "Assignee")
+            if user_id is None:
+                continue
+            if str(user_id) not in self.assignable:
+                self.warn(f"Assignee {email} is not a member of this project.")
+                continue
+            assignees.append(str(user_id))
+        data["assignee_ids"] = sorted(set(assignees))
+        return data
+
+    def create_issue(self, item, data):
+        from plane.app.serializers import IssueCreateSerializer
+
+        serializer = IssueCreateSerializer(
+            data=data,
+            context={
+                "project_id": self.project.id,
+                "workspace_id": self.workspace.id,
+                "default_assignee_id": None,
+            },
+        )
+        serializer.is_valid(raise_exception=True)
+        with impersonate(self.bot):
+            issue = serializer.save()
+        Issue.objects.filter(pk=issue.pk).update(
+            external_source=self.plugin.id, external_id=str(item.external_id)[:255]
+        )
+        self.queue_activity(
+            url=item.url,
+            type="issue.activity.created",
+            requested_data=json.dumps(data, cls=DjangoJSONEncoder),
+            issue_id=str(issue.id),
+            project_id=str(self.project.id),
+            current_instance=None,
+        )
+        self.queue_model_activity(
+            model_name="issue", model_id=str(issue.id), requested_data=data, current_instance=None
+        )
+        return issue
+
+    def update_issue(self, issue, data, url=None):
+        """Apply the fields of ``data`` that differ from the work item. Returns True when something changed."""
+        from plane.app.serializers import IssueCreateSerializer
+
+        current = snapshot(issue)
+        changed = {}
+        for key, value in data.items():
+            now = current.get(key) if key != "description_html" else issue.description_html
+            if key in ("assignee_ids", "label_ids"):
+                if sorted(now or []) != sorted(value or []):
+                    changed[key] = value
+            elif now != value:
+                changed[key] = value
+        if not changed:
+            return False
+        current_instance = json.dumps(current, cls=DjangoJSONEncoder)
+        serializer = IssueCreateSerializer(issue, data=changed, partial=True, context={"project_id": issue.project_id})
+        serializer.is_valid(raise_exception=True)
+        with impersonate(self.bot):
+            serializer.save()
+        if "description_html" in changed:
+            # the editor loads description_binary first: drop it so the new HTML is shown
+            Issue.objects.filter(pk=issue.pk).update(description_binary=None)
+        self.queue_activity(
+            url=url,
+            type="issue.activity.updated",
+            requested_data=json.dumps(changed, cls=DjangoJSONEncoder),
+            issue_id=str(issue.id),
+            project_id=str(issue.project_id),
+            current_instance=current_instance,
+        )
+        self.queue_model_activity(
+            model_name="issue", model_id=str(issue.id), requested_data=changed, current_instance=current_instance
+        )
+        return True
+
+    def archive_issue(self, issue, url=None):
+        if issue.archived_at is not None:
+            return False
+        from plane.app.serializers import IssueSerializer
+
+        current_instance = json.dumps(IssueSerializer(issue).data, cls=DjangoJSONEncoder)
+        today = timezone.now().date()
+        Issue.objects.filter(pk=issue.pk).update(archived_at=today, updated_by=self.bot, updated_at=timezone.now())
+        self.queue_activity(
+            url=url,
+            type="issue.activity.updated",
+            requested_data=json.dumps({"archived_at": str(today), "automation": False}),
+            issue_id=str(issue.id),
+            project_id=str(issue.project_id),
+            current_instance=current_instance,
+        )
+        self.count("archived")
+        return True
+
+    # ------------------------------------------------------------------------------------------------------
+    # Cycles and modules
+    # ------------------------------------------------------------------------------------------------------
+
+    def cycle_for(self, sprint):
+        key = str(sprint.external_id)
+        if key in self._cycles:
+            return self._cycles[key]
+        mapping = self.get_map(M.KIND_CYCLE, key)
+        cycle = Cycle.objects.filter(pk=mapping.object_id, project=self.project).first() if mapping else None
+        if mapping is not None and cycle is None:
+            # deleted in Plane: don't recreate
+            self._cycles[key] = None
+            return None
+        start = _as_datetime(sprint.start_date)
+        end = _as_datetime(sprint.end_date)
+        if not (start and end) or start > end:
+            start = end = None
+        name = (sprint.name or key)[:255]
+        if cycle is None:
+            cycle = Cycle(
+                name=name,
+                project=self.project,
+                workspace=self.workspace,
+                start_date=start,
+                end_date=end,
+                owned_by=self.bot,
+                external_source=self.plugin.id,
+                external_id=key,
+            )
+            cycle.save(created_by_id=self.bot.id)
+            self.set_map(M.KIND_CYCLE, key, cycle.id, external_key=name[:255])
+            self.count("cycles_created")
+        elif (cycle.name, cycle.start_date, cycle.end_date) != (name, start, end):
+            Cycle.objects.filter(pk=cycle.pk).update(name=name, start_date=start, end_date=end, updated_by=self.bot)
+            self.count("cycles_updated")
+        self._cycles[key] = cycle
+        return cycle
+
+    def set_cycle(self, issue, sprint):
+        existing = CycleIssue.objects.filter(issue_id=issue.id, project_id=issue.project_id).first()
+        if sprint is None:
+            if existing is None:
+                return
+            imported = M.objects.filter(
+                project=self.project, plugin_id=self.plugin.id, kind=M.KIND_CYCLE, object_id=existing.cycle_id
+            ).exists()
+            if not imported:
+                return
+            cycle_id = existing.cycle_id
+            existing.delete()
+            self.queue_activity(
+                type="cycle.activity.deleted",
+                requested_data=json.dumps({"cycle_id": str(cycle_id), "issues": [str(issue.id)]}),
+                issue_id=str(issue.id),
+                project_id=str(issue.project_id),
+                current_instance=None,
+            )
+            return
+        cycle = self.cycle_for(sprint)
+        if cycle is None or (existing is not None and existing.cycle_id == cycle.id):
+            return
+        updated, created = [], []
+        if existing is not None:
+            updated.append(
+                {"old_cycle_id": str(existing.cycle_id), "new_cycle_id": str(cycle.id), "issue_id": str(issue.id)}
+            )
+            CycleIssue.objects.filter(pk=existing.pk).update(
+                cycle_id=cycle.id, updated_by=self.bot, updated_at=timezone.now()
+            )
+        else:
+            created = CycleIssue.objects.bulk_create(
+                [
+                    CycleIssue(
+                        project_id=issue.project_id,
+                        workspace_id=issue.workspace_id,
+                        created_by_id=self.bot.id,
+                        updated_by_id=self.bot.id,
+                        cycle_id=cycle.id,
+                        issue_id=issue.id,
+                    )
+                ]
+            )
+        self.queue_activity(
+            type="cycle.activity.created",
+            requested_data=json.dumps({"cycles_list": [str(issue.id)]}),
+            issue_id=None,
+            project_id=str(issue.project_id),
+            current_instance=json.dumps(
+                {
+                    "updated_cycle_issues": updated,
+                    "created_cycle_issues": django_serializers.serialize("json", created),
+                }
+            ),
+        )
+
+    def upsert_module(self, item):
+        key = str(item.external_id)
+        mapping = self.get_map(M.KIND_MODULE, key)
+        module = Module.objects.filter(pk=mapping.object_id, project=self.project).first() if mapping else None
+        if mapping is not None and module is None:
+            return None
+        content = item_hash(item)
+        name = (item.title or item.key or key)[:255]
+        start, target = _as_date(item.start_date), _as_date(item.due_date)
+        if start and target and start > target:
+            start = None
+        if module is None:
+            if Module.objects.filter(project=self.project, name=name).exists():
+                name = f"{name[:240]} ({item.key or key})"[:255]
+            module = Module(
+                name=name,
+                project=self.project,
+                workspace=self.workspace,
+                description=item.key or "",
+                start_date=start,
+                target_date=target,
+            )
+            module.save(created_by_id=self.bot.id)
+            self.set_map(
+                M.KIND_MODULE,
+                key,
+                module.id,
+                external_key=item.key[:255],
+                external_url=item.url[:1000],
+                content_hash=content,
+                external_updated_at=item.updated_at,
+            )
+            self.count("modules_created")
+        elif mapping.content_hash != content:
+            if (
+                name != module.name
+                and Module.objects.filter(project=self.project, name=name).exclude(pk=module.pk).exists()
+            ):
+                name = module.name
+            Module.objects.filter(pk=module.pk).update(
+                name=name, start_date=start, target_date=target, updated_by=self.bot
+            )
+            self.set_map(
+                M.KIND_MODULE, key, module.id, mapping, content_hash=content, external_updated_at=item.updated_at
+            )
+            self.count("modules_updated")
+        self._modules[key] = module
+        return module
+
+    def set_epic_module(self, issue, epic_external_id):
+        if not epic_external_id:
+            return
+        mapping = self.get_map(M.KIND_MODULE, epic_external_id)
+        if mapping is None:
+            return
+        if ModuleIssue.objects.filter(issue_id=issue.id, module_id=mapping.object_id).exists():
+            return
+        if not Module.objects.filter(pk=mapping.object_id, project=self.project).exists():
+            return
+        ModuleIssue.objects.bulk_create(
+            [
+                ModuleIssue(
+                    issue_id=issue.id,
+                    module_id=mapping.object_id,
+                    project_id=issue.project_id,
+                    workspace_id=issue.workspace_id,
+                    created_by_id=self.bot.id,
+                    updated_by_id=self.bot.id,
+                )
+            ],
+            ignore_conflicts=True,
+        )
+        self.queue_activity(
+            type="module.activity.created",
+            requested_data=json.dumps({"module_id": str(mapping.object_id)}),
+            issue_id=str(issue.id),
+            project_id=str(issue.project_id),
+            current_instance=None,
+        )
+
+    # ------------------------------------------------------------------------------------------------------
+    # Comments and attachments
+    # ------------------------------------------------------------------------------------------------------
+
+    def comment_html(self, comment, author_id):
+        body = comment.body_html or "<p></p>"
+        if author_id is not None:
+            return body
+        author = escape(comment.author_name or comment.author_email or "Unknown")
+        return f"<p><strong>{author}</strong> (via {escape(self.plugin.name)}):</p>{body}"
+
+    def upsert_comments(self, issue, item, importer):
+        comments = item.comments if item.comments is not None else importer.fetch_comments(item)
+        for comment in comments or []:
+            key = str(comment.external_id)
+            author_id = self.match_user(comment.author_email, "Comment author") if comment.author_email else None
+            html = self.comment_html(comment, author_id)
+            content = _hash({"html": html, "author": str(author_id)})
+            mapping = self.get_map(M.KIND_COMMENT, key)
+            if mapping is not None:
+                if mapping.content_hash == content:
+                    continue
+                existing = IssueComment.objects.filter(pk=mapping.object_id, issue_id=issue.id).first()
+                if existing is None:
+                    continue
+                current_instance = json.dumps(
+                    {"id": str(existing.id), "comment_html": existing.comment_html}, cls=DjangoJSONEncoder
+                )
+                existing.comment_html = html
+                existing.edited_at = timezone.now()
+                existing.save(disable_auto_set_user=True)
+                self.set_map(M.KIND_COMMENT, key, existing.id, mapping, content_hash=content)
+                self.queue_activity(
+                    url=item.url,
+                    type="comment.activity.updated",
+                    requested_data=json.dumps({"comment_html": html}),
+                    issue_id=str(issue.id),
+                    project_id=str(issue.project_id),
+                    current_instance=current_instance,
+                )
+                self.count("comments_updated")
+                continue
+            actor_id = author_id or self.bot.id
+            new = IssueComment(
+                issue_id=issue.id,
+                project_id=issue.project_id,
+                workspace_id=issue.workspace_id,
+                comment_html=html,
+                actor_id=actor_id,
+                external_source=self.plugin.id,
+                external_id=key[:255],
+            )
+            new.save(created_by_id=actor_id)
+            if comment.created_at:
+                IssueComment.objects.filter(pk=new.pk).update(created_at=_as_datetime(comment.created_at))
+            self.set_map(M.KIND_COMMENT, key, new.id, content_hash=content)
+            from plane.app.serializers import IssueCommentSerializer
+
+            self.queue_activity(
+                url=item.url,
+                type="comment.activity.created",
+                requested_data=json.dumps(IssueCommentSerializer(new).data, cls=DjangoJSONEncoder),
+                issue_id=str(issue.id),
+                project_id=str(issue.project_id),
+                current_instance=None,
+            )
+            self.count("comments_created")
+
+    def upsert_attachments(self, issue, item, importer):
+        attachments = item.attachments if item.attachments is not None else importer.fetch_attachments(item)
+        limit = int(getattr(settings, "PLUGIN_ATTACHMENT_MAX_SIZE", 25 * 1024 * 1024))
+        allowed = set(getattr(settings, "ATTACHMENT_MIME_TYPES", []) or [])
+        for attachment in attachments or []:
+            key = str(attachment.external_id)
+            if self.get_map(M.KIND_ATTACHMENT, key) is not None:
+                continue
+            name = attachment.filename or key
+            if attachment.size and attachment.size > limit:
+                self.warn(
+                    f"{item.key or item.external_id}: {name} is larger than {limit // (1024 * 1024)} MB, skipped."
+                )
+                self.count("attachments_skipped")
+                continue
+            mime = (attachment.mime_type or "application/octet-stream").split(";")[0].strip().lower()
+            if allowed and mime not in allowed:
+                if "application/octet-stream" in allowed:
+                    mime = "application/octet-stream"
+                else:
+                    self.warn(f"{item.key or item.external_id}: {name} has a file type Plane does not accept.")
+                    self.count("attachments_skipped")
+                    continue
+            if attachment.download is None:
+                continue
+            try:
+                content = attachment.download()
+            except PluginAuthError:
+                raise
+            except PluginError as e:
+                self.warn(f"{item.key or item.external_id}: {name} could not be downloaded ({e.message}).")
+                self.count("attachments_skipped")
+                continue
+            if hasattr(content, "read"):
+                content = content.read()
+            if content is None or len(content) > limit:
+                self.warn(
+                    f"{item.key or item.external_id}: {name} is larger than {limit // (1024 * 1024)} MB, skipped."
+                )
+                self.count("attachments_skipped")
+                continue
+            self.store_attachment(issue, item, attachment, name, mime, content)
+
+    def store_attachment(self, issue, item, attachment, name, mime, content):
+        from plane.app.serializers import IssueAttachmentSerializer
+        from plane.settings.storage import S3Storage
+        from plane.utils.path_validator import sanitize_filename
+
+        safe_name = sanitize_filename(name) or "unnamed"
+        asset_key = f"{self.workspace.id}/{uuid.uuid4().hex}-{safe_name}"
+        if not S3Storage().upload_file(BytesIO(content), asset_key, content_type=mime):
+            self.warn(f"{item.key or item.external_id}: {safe_name} could not be stored.")
+            self.count("attachments_skipped")
+            return
+        asset = FileAsset(
+            attributes={"name": safe_name, "type": mime, "size": len(content)},
+            asset=asset_key,
+            size=len(content),
+            workspace_id=self.workspace.id,
+            project_id=issue.project_id,
+            issue_id=issue.id,
+            entity_type=FileAsset.EntityTypeContext.ISSUE_ATTACHMENT,
+            is_uploaded=True,
+            external_source=self.plugin.id,
+            external_id=str(attachment.external_id)[:255],
+        )
+        asset.save(created_by_id=self.bot.id)
+        self.set_map(M.KIND_ATTACHMENT, attachment.external_id, asset.id)
+        self.queue_activity(
+            url=item.url,
+            type="attachment.activity.created",
+            requested_data=None,
+            issue_id=str(issue.id),
+            project_id=str(issue.project_id),
+            current_instance=json.dumps(IssueAttachmentSerializer(asset).data, cls=DjangoJSONEncoder),
+        )
+        self.count("attachments_created")
+
+    # ------------------------------------------------------------------------------------------------------
+    # Items
+    # ------------------------------------------------------------------------------------------------------
+
+    def process_item(self, item, importer):
+        label = item.key or item.external_id
+        if item.is_deleted:
+            issue = self.mapped_issue(item.external_id)
+            if issue is not None and self.archive_deleted and self.archive_issue(issue, item.url):
+                self.counts["updated"] += 1
+            else:
+                self.counts["skipped"] += 1
+            return
+        if item.is_epic and self.epic_mode == EPIC_MODE_MODULE:
+            self.upsert_module(item)
+            self.counts["skipped"] += 1
+            return
+
+        content = item_hash(item)
+        mapping = self.get_map(M.KIND_WORK_ITEM, item.external_id)
+        map_fields = {
+            "external_key": (item.key or "")[:255],
+            "external_url": (item.url or "")[:1000],
+            "external_updated_at": item.updated_at,
+            "content_hash": content,
+        }
+        if mapping is None:
+            issue = self.create_issue(item, self.item_data(item))
+            self.set_map(M.KIND_WORK_ITEM, item.external_id, issue.id, **map_fields)
+            self.counts["created"] += 1
+            changed = True
+        else:
+            issue = Issue.objects.filter(pk=mapping.object_id, project=self.project).first()
+            if issue is None:
+                # deleted in Plane: not recreated
+                self.counts["skipped"] += 1
+                return
+            changed = mapping.content_hash != content
+            if changed:
+                if self.update_issue(issue, self.item_data(item), item.url):
+                    self.counts["updated"] += 1
+                else:
+                    self.counts["skipped"] += 1
+                self.set_map(M.KIND_WORK_ITEM, item.external_id, issue.id, mapping, **map_fields)
+                issue.refresh_from_db()
+            else:
+                self.counts["skipped"] += 1
+        if changed:
+            self.set_cycle(issue, item.sprint)
+            if self.epic_mode == EPIC_MODE_MODULE:
+                self.set_epic_module(issue, item.epic_external_id)
+        # parent: resolved after the batch
+        parent = item.parent_external_id
+        if not parent and self.epic_mode != EPIC_MODE_MODULE and item.epic_external_id:
+            parent = item.epic_external_id
+        self.parent_wanted[str(item.external_id)] = str(parent) if parent else None
+        if changed or item.comments is not None:
+            self.upsert_comments(issue, item, importer)
+        if changed or item.attachments is not None:
+            self.upsert_attachments(issue, item, importer)
+        logger.debug("Imported %s", label)
+
+    def resolve_parents(self):
+        pending = dict(self.cursor.get(PENDING_PARENTS) or {})
+        wanted = {**pending, **self.parent_wanted}
+        still_pending = {}
+        for child_id, parent_id in wanted.items():
+            child = self.mapped_issue(child_id)
+            if child is None:
+                continue
+            if parent_id is None:
+                if (
+                    child.parent_id
+                    and M.objects.filter(
+                        project=self.project, plugin_id=self.plugin.id, kind=M.KIND_WORK_ITEM, object_id=child.parent_id
+                    ).exists()
+                ):
+                    try:
+                        with transaction.atomic():
+                            self.update_issue(child, {"parent_id": None})
+                    except Exception as e:
+                        self.error(child_id, f"Could not clear the parent: {e}")
+                continue
+            parent = self.mapped_issue(parent_id)
+            if parent is None:
+                still_pending[child_id] = parent_id
+                continue
+            if child.parent_id == parent.id or parent.id == child.id:
+                continue
+            try:
+                with transaction.atomic():
+                    self.update_issue(child, {"parent_id": str(parent.id)})
+            except Exception as e:
+                self.error(child_id, f"Could not set the parent: {e}")
+        self.parent_wanted = {}
+        if still_pending:
+            self.cursor[PENDING_PARENTS] = still_pending
+        else:
+            self.cursor.pop(PENDING_PARENTS, None)
+
+    def archive_missing(self, importer):
+        if not self.archive_deleted:
+            return
+        existing = importer.list_external_ids()
+        if existing is None:
+            return
+        existing = {str(i) for i in existing}
+        mappings = M.objects.filter(project=self.project, plugin_id=self.plugin.id, kind=M.KIND_WORK_ITEM).exclude(
+            external_id__in=existing
+        )
+        for mapping in mappings:
+            issue = Issue.objects.filter(pk=mapping.object_id, project=self.project, archived_at__isnull=True).first()
+            if issue is None:
+                continue
+            with transaction.atomic():
+                if self.archive_issue(issue, mapping.external_url or None):
+                    self.counts["updated"] += 1
+
+    # ------------------------------------------------------------------------------------------------------
+    # Run
+    # ------------------------------------------------------------------------------------------------------
+
+    def execute(self, importer):
+        has_more = False
+        for _ in range(MAX_BATCHES_PER_RUN):
+            cursor_in = {k: v for k, v in self.cursor.items() if not k.startswith("_")}
+            batch = importer.fetch_changes(cursor_in)
+            if isinstance(batch, tuple):
+                batch = ChangeBatch(
+                    items=batch[0], cursor=batch[1], has_more=bool(batch[2]) if len(batch) > 2 else False
+                )
+            for item in batch.items or []:
+                try:
+                    with transaction.atomic():
+                        self.process_item(item, importer)
+                except PluginAuthError:
+                    raise
+                except Exception as e:
+                    logger.warning("Plugin import of %s failed: %s", item.external_id, e)
+                    self.error(str(item.external_id), _error_message(e))
+            self.resolve_parents()
+            reserved = {k: v for k, v in self.cursor.items() if k.startswith("_")}
+            self.cursor = {**(batch.cursor or {}), **reserved}
+            has_more = bool(batch.has_more)
+            ProjectPluginLink.objects.filter(pk=self.link.pk).update(cursor=self.cursor)
+            if not has_more:
+                break
+        if not has_more:
+            self.archive_missing(importer)
+            self.cursor[INITIAL_DONE] = True
+        return has_more
+
+
+def _error_message(error):
+    detail = getattr(error, "detail", None)
+    if detail is not None:
+        return json.dumps(detail, cls=DjangoJSONEncoder)[:500]
+    return getattr(error, "message", None) or str(error) or type(error).__name__
+
+
+def plugin_context(plugin, link):
+    """The :class:`PluginContext` of a project link (decrypted workspace settings)."""
+    from plane.db.models import WorkspacePlugin
+    from plane.plugins.config import decrypt_settings
+
+    workspace_plugin = WorkspacePlugin.objects.filter(workspace_id=link.workspace_id, plugin_id=plugin.id).first()
+    return PluginContext(
+        plugin=plugin,
+        workspace=link.project.workspace,
+        workspace_settings=decrypt_settings(
+            plugin.get_workspace_settings_schema(), workspace_plugin.settings if workspace_plugin else {}
+        ),
+        project=link.project,
+        project_settings=dict(link.settings or {}),
+    )
+
+
+def sync_link(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED):
+    """Run one sync of ``link`` (the caller holds the link's lock). Returns the :class:`PluginSyncRun`."""
+    from plane.plugins.registry import get_plugin, is_enabled_for_workspace
+
+    plugin = get_plugin(link.plugin_id)
+    now = timezone.now()
+    if plugin is None or not plugin.is_importer or not is_enabled_for_workspace(link.plugin_id, link.workspace_id):
+        run = PluginSyncRun.objects.create(
+            link=link,
+            workspace_id=link.workspace_id,
+            project_id=link.project_id,
+            plugin_id=link.plugin_id,
+            trigger=trigger,
+            status=PluginSyncRun.STATUS_SKIPPED,
+            started_at=now,
+            finished_at=now,
+            warnings=["The plugin is not enabled for this workspace."],
+        )
+        return run
+
+    state = _Run(link, plugin, trigger)
+    ProjectPluginLink.objects.filter(pk=link.pk).update(status=ProjectPluginLink.STATUS_SYNCING)
+    fatal = None
+    has_more = False
+    try:
+        importer = plugin.get_importer(plugin_context(plugin, link))
+        has_more = state.execute(importer)
+    except PluginAuthError as e:
+        fatal = f"{e.message} Check the credentials in the workspace integration settings."
+    except PluginError as e:
+        fatal = e.message
+    except Exception as e:  # noqa: BLE001 - a broken plugin must not break the worker
+        logger.exception("Plugin sync failed", extra={"plugin": link.plugin_id, "link": str(link.id)})
+        fatal = f"Unexpected error ({type(e).__name__})."
+
+    finished = timezone.now()
+    run = state.run
+    if fatal:
+        status = PluginSyncRun.STATUS_ERROR
+        if len(state.errors) < MAX_ERRORS:
+            state.errors.append({"external_id": None, "message": fatal})
+    elif state.counts["failed"]:
+        status = PluginSyncRun.STATUS_PARTIAL
+    else:
+        status = PluginSyncRun.STATUS_SUCCESS
+    run.status = status
+    run.finished_at = finished
+    run.created_count = state.counts["created"]
+    run.updated_count = state.counts["updated"]
+    run.skipped_count = state.counts["skipped"]
+    run.failed_count = state.counts["failed"]
+    run.errors = state.errors
+    run.warnings = state.warnings
+    run.details = state.details
+    run.has_more = has_more
+    run.save(disable_auto_set_user=True)
+
+    interval = max(int(link.sync_interval_minutes or 0), MIN_SYNC_INTERVAL_MINUTES)
+    link_status = {
+        PluginSyncRun.STATUS_ERROR: ProjectPluginLink.STATUS_ERROR,
+        PluginSyncRun.STATUS_PARTIAL: ProjectPluginLink.STATUS_PARTIAL,
+    }.get(status, ProjectPluginLink.STATUS_SUCCESS)
+    last_error = fatal or (state.errors[0]["message"] if state.errors else None)
+    ProjectPluginLink.objects.filter(pk=link.pk).update(
+        status=link_status,
+        last_sync_at=finished,
+        last_error=last_error,
+        cursor=state.cursor,
+        # more pages waiting: continue on the next scheduler tick
+        next_sync_at=finished if has_more else finished + timedelta(minutes=interval),
+    )
+    return run

@@ -52,6 +52,7 @@ def get_default_product_tour():
 class BotTypeEnum(models.TextChoices):
     WORKSPACE_SEED = "WORKSPACE_SEED", "Workspace Seed"
     AUTOMATION = "AUTOMATION", "Automation"
+    INTEGRATION = "INTEGRATION", "Integration"
 
 
 class User(AbstractBaseUser, PermissionsMixin):

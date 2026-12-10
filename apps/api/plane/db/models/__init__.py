@@ -19,6 +19,7 @@ from .estimate import Estimate, EstimatePoint
 from .exporter import ExporterHistory
 from .github_development import IssueDevelopmentLink, WorkspaceGitHubInstallation, WorkspaceGitHubRepository
 from .automation import AutomationRule, AutomationRun
+from .plugin import ExternalObjectMap, InstancePlugin, PluginSyncRun, ProjectPluginLink, WorkspacePlugin
 from .importer import Importer
 from .intake import Intake, IntakeIssue
 from .integration import (

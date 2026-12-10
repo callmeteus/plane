@@ -24,6 +24,8 @@ from plane.utils.automation.items import parse_date
 
 ORIGIN_USER = "user"
 ORIGIN_AUTOMATION = "automation"
+# changes imported by a plugin (plane.plugins.importer); the actor is the plugin's bot user
+ORIGIN_INTEGRATION = "integration"
 # scheduler / due date events: nobody acted
 ORIGIN_SYSTEM = "system"
 
