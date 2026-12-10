@@ -27,6 +27,10 @@ once per run.
 (``GET /task/{id}`` when the list response doesn't carry them). Both are fetched lazily, while the framework
 processes the task, so a failure only fails that task.
 
+**Retries.** A task that failed to import is read again on the next run with ``GET /task/{id}``
+(:meth:`ClickUpImporter.fetch_items`) and mapped like a task of the List (same lazy comments and attachments, same
+sprint resolution).
+
 **Not imported:** time estimates and sprint points (Plane estimates are per-project point scales, so there's no
 safe mapping), custom fields, checklists, watchers. ClickUp has no epics, so ``is_epic`` is never set.
 """
@@ -196,6 +200,24 @@ class ClickUpImporter(Importer):
             if since is not None:
                 next_since = max(next_since, since)
         return ChangeBatch(items=items, cursor={"since": next_since}, has_more=False)
+
+    def fetch_items(self, external_ids):
+        """The tasks to retry, one ``GET /task/{id}`` each (the client waits for ClickUp's rate limit). Tasks that
+        no longer exist or left the linked List are left out (archived ones are returned, as deleted items)."""
+        self._require_list()
+        items = []
+        for task_id in external_ids:
+            task = self.client.task_detail(str(task_id))
+            if not task or not task.get("id") or not self.in_list(task):
+                continue
+            items.append(self.to_item(task))
+        return items
+
+    def in_list(self, task):
+        """Whether ``task`` is in the linked List (its home List or, with Tasks in Multiple Lists, a location)."""
+        list_ids = {str((task.get("list") or {}).get("id") or "")}
+        list_ids |= {str(location.get("id")) for location in task.get("locations") or [] if isinstance(location, dict)}
+        return self.list_id in list_ids
 
     def to_item(self, task):
         task_id = str(task["id"])

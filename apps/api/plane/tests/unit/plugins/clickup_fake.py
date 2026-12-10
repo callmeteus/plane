@@ -148,6 +148,11 @@ class FakeClickUp:
             result.append(row)
         return {"tasks": result, "last_page": (page + 1) * self.page_size >= len(rows)}
 
+    def find_task(self, task_id):
+        """A copy of the task ``task_id`` (from any List), or None."""
+        row = next((t for tasks in self.tasks.values() for t in tasks if t["id"] == task_id), None)
+        return copy.deepcopy(row) if row is not None else None
+
     def handle(self, method, url, headers):
         parsed = urlparse(url)
         query = parse_qs(parsed.query)
@@ -185,7 +190,14 @@ class FakeClickUp:
         if len(parts) == 3 and parts[0] == "list" and parts[2] == "task":
             return response(body=self.task_page(parts[1], query))
         if len(parts) == 2 and parts[0] == "task":
-            return response(body={"id": parts[1], "attachments": self.attachments.get(parts[1], [])})
+            row = self.find_task(parts[1])
+            if row is None:
+                if parts[1] in self.attachments:
+                    return response(body={"id": parts[1], "attachments": self.attachments[parts[1]]})
+                return response(404, {"err": "Task not found, deleted", "ECODE": "ITEM_013"})
+            if query.get("include_markdown_description", ["false"])[0] != "true":
+                row.pop("markdown_description", None)
+            return response(body={**row, "attachments": self.attachments.get(parts[1], [])})
         if len(parts) == 3 and parts[0] == "task" and parts[2] == "comment":
             rows = sorted(self.comments.get(parts[1], []), key=lambda c: int(c["date"]), reverse=True)
             if "start" in query:

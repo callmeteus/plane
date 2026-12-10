@@ -561,3 +561,70 @@ def test_external_ids_for_deletions():
 def test_missing_list_is_a_validation_error():
     with pytest.raises(PluginValidationError):
         importer(MagicMock(), list_id="").fetch_changes({})
+    with pytest.raises(PluginValidationError):
+        importer(MagicMock(), list_id="").fetch_items(["t1"])
+
+
+def test_fetch_items_reads_each_task():
+    api = FakeClickUp()
+    api.tasks["L1"] = [
+        task("t1", "One", T0, markdown_description="**bold**", locations=[{"id": "SP2", "name": "Sprint 2"}]),
+        task("t2", "Two", T0 + 1, parent="t1", archived=True),
+        task("t5", "Elsewhere", T0 + 2, list={"id": "L2"}, locations=[{"id": "L1"}]),  # added to L1 too
+    ]
+    api.tasks["L2"] = [task("t9", "Other list", T0, list={"id": "L2"})]
+    api.comments["t1"] = [{"id": "c1", "comment_text": "hi", "user": {"username": "a"}, "date": str(T0)}]
+    api.attachments["t1"] = [{"id": "a1", "title": "n.txt", "url": "https://t900.p.clickup-attachments.com/a1/n.txt"}]
+    with api.serve():
+        imp = importer(api, sprint_folder_id="F1")
+        items = imp.fetch_items(["t1", "t2", "t5", "t9", "gone"])
+        task_reads = [(m, url) for m, url, _ in api.requests if "/task/" in url]
+        # comments are still read lazily, attachments come with the task
+        assert not any("/comment" in url for _, url in task_reads)
+        assert [c.external_id for c in items[0].comments] == ["c1"]
+        assert [a.external_id for a in items[0].attachments] == ["a1"]
+    # missing and other-List tasks are left out; archived ones come back as deleted
+    assert [i.external_id for i in items] == ["t1", "t2", "t5"]
+    assert items[1].is_deleted and items[1].parent_external_id == "t1"
+    assert items[0].description_html == "<p><strong>bold</strong></p>"
+    assert items[0].sprint.external_id == "SP2"
+    assert [url.split("?")[0].removeprefix("https://api.clickup.com/api/v2") for _, url in task_reads] == [
+        "/task/t1",
+        "/task/t2",
+        "/task/t5",
+        "/task/t9",
+        "/task/gone",
+    ]
+    assert all("include_markdown_description=true" in url and "include_subtasks=false" in url for _, url in task_reads)
+
+
+def test_fetch_items_waits_for_the_rate_limit():
+    api = FakeClickUp()
+    api.tasks["L1"] = [task("t1", "One", T0)]
+    sleeps = []
+    answers = iter([response(429, headers={"X-RateLimit-Reset": str(NOW / 1000 + 20)})])
+
+    def send(client, method, url, headers, **kwargs):
+        limited = next(answers, None)
+        return limited if limited is not None else api.handle(method, url, headers)
+
+    with patch.object(PluginHTTPClient, "_send", autospec=True, side_effect=send):
+        client = ClickUpClient(TOKEN, sleep=sleeps.append, clock=lambda: NOW / 1000)
+        imp = ClickUpImporter(context(), client=client, clock=lambda: NOW / 1000)
+        assert [i.external_id for i in imp.fetch_items(["t1"])] == ["t1"]
+    assert sleeps == [20.0]
+
+
+def test_fetch_items_raises_other_errors():
+    api = FakeClickUp()
+    api.tasks["L1"] = [task("t1", "One", T0)]
+    api.fail["/task/t1"] = 500
+    with api.serve():
+        imp = ClickUpImporter(context(), client=ClickUpClient(TOKEN, sleep=lambda s: None, max_retries=0))
+        with pytest.raises(PluginError) as error:
+            imp.fetch_items(["t1"])
+    assert error.value.code == "http_500"
+    api.token = "pk_rotated"
+    api.fail.clear()
+    with api.serve(), pytest.raises(PluginAuthError):
+        importer(api).fetch_items(["t1"])

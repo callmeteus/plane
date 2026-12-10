@@ -118,6 +118,21 @@ class ClickUpClient(PluginHTTPClient):
     def task(self, task_id):
         return self.get_json(f"/task/{task_id}") or {}
 
+    def task_detail(self, task_id):
+        """One task with its Markdown description (no subtasks), like a row of :meth:`tasks`; None when it doesn't
+        exist (404)."""
+        try:
+            return self.get_json(
+                f"/task/{task_id}",
+                params={"include_markdown_description": "true", "include_subtasks": "false"},
+            ) or None
+        except PluginAuthError:
+            raise
+        except PluginError as e:
+            if e.code == "http_404":
+                return None
+            raise
+
     def comments(self, task_id, start=None, start_id=None):
         params = {"start": start, "start_id": start_id} if start and start_id else None
         return (self.get_json(f"/task/{task_id}/comment", params=params) or {}).get("comments") or []

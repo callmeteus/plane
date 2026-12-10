@@ -27,6 +27,11 @@ and an imported field changed in Plane is overwritten the next time the item cha
   ``PLUGIN_ATTACHMENT_MAX_SIZE`` or of a type Plane does not accept → skipped with a warning.
 - Deleted in the source (``is_deleted`` or missing from ``list_external_ids()``): archived when the link's
   ``archive_deleted`` is on.
+- Failed items: the cursor of their page still moves on, so the ids are kept in the cursor (``_retry``: external id →
+  failed attempts) and the next run fetches them again with ``Importer.fetch_items`` before the new changes. An item
+  is dropped from it when it is imported, when the source no longer returns it, or after :data:`MAX_ITEM_ATTEMPTS`
+  failed attempts (warning). Importers without ``fetch_items``: the item is imported again when it changes in the
+  source (warning in the run).
 """
 
 # Python imports
@@ -73,6 +78,7 @@ from plane.plugins.importer.base import (
     PRIORITIES,
     STATUS_CATEGORIES,
     ChangeBatch,
+    Importer,
 )
 from plane.utils.automation.actors import get_or_create_bot_user
 from plane.utils.automation.items import snapshot
@@ -84,6 +90,12 @@ MAX_ERRORS = 50
 MAX_WARNINGS = 50
 PENDING_PARENTS = "_pending_parents"
 INITIAL_DONE = "_initial_import_done"
+RETRY = "_retry"
+MAX_ITEM_ATTEMPTS = 3
+RETRY_BATCH_SIZE = 100
+MAX_RETRIES_PER_RUN = 200
+MAX_RETRY_IDS = 1000
+MAX_LISTED_IDS = 20
 LABEL_COLORS = ("#3f76ff", "#f59e0b", "#10b981", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16")
 M = ExternalObjectMap
 
@@ -189,6 +201,10 @@ class _Run:
         self._cycles = {}
         self._modules = {}
         self.parent_wanted = {}
+        self.retry = _retry_entries(self.cursor.get(RETRY))
+        self.can_fetch_items = None  # known once the importer exists
+        self._failed_now = set()
+        self._not_retried = []
 
     # ------------------------------------------------------------------------------------------------------
     # Bookkeeping
@@ -939,11 +955,111 @@ class _Run:
                     self.counts["updated"] += 1
 
     # ------------------------------------------------------------------------------------------------------
+    # Failed items
+    # ------------------------------------------------------------------------------------------------------
+
+    def import_item(self, item, importer):
+        """:meth:`process_item` in its own transaction. A failure is recorded (error + retry); True on success."""
+        external_id = str(item.external_id)
+        try:
+            with transaction.atomic():
+                self.process_item(item, importer)
+        except PluginAuthError:
+            raise
+        except Exception as e:
+            logger.warning("Plugin import of %s failed: %s", external_id, e)
+            self.error(external_id, _error_message(e))
+            self.item_failed(external_id, item.key or external_id)
+            return False
+        self.retry.pop(external_id, None)
+        return True
+
+    def item_failed(self, external_id, label):
+        """Count a failed attempt of ``external_id`` (once per run); the next run retries it, up to
+        :data:`MAX_ITEM_ATTEMPTS` attempts."""
+        if external_id in self._failed_now:
+            return
+        self._failed_now.add(external_id)
+        if not self.can_fetch_items:
+            self._not_retried.append(external_id)
+            return
+        attempts = self.retry.get(external_id, 0) + 1
+        if attempts >= MAX_ITEM_ATTEMPTS:
+            self.retry.pop(external_id, None)
+            self.warn(
+                f"Gave up on {label} after {MAX_ITEM_ATTEMPTS} attempts: it is imported again when it changes in "
+                "the source."
+            )
+        elif external_id in self.retry or len(self.retry) < MAX_RETRY_IDS:
+            self.retry[external_id] = attempts
+        else:
+            self._not_retried.append(external_id)
+
+    def retry_failed(self, importer):
+        """Import again the items that failed in earlier runs (``fetch_items``), before the new changes."""
+        if not self.retry:
+            return
+        if not self.can_fetch_items:
+            # e.g. the plugin dropped fetch_items: they wait for a change in the source like before
+            self._not_retried.extend(self.retry)
+            self.retry = {}
+            return
+        ids = list(self.retry)[:MAX_RETRIES_PER_RUN]
+        for start in range(0, len(ids), RETRY_BATCH_SIZE):
+            chunk = ids[start : start + RETRY_BATCH_SIZE]
+            try:
+                items = list(importer.fetch_items(chunk) or [])
+            except PluginAuthError:
+                raise
+            except NotImplementedError:
+                self.can_fetch_items = False
+                self._not_retried.extend(self.retry)
+                self.retry = {}
+                return
+            except Exception as e:
+                logger.warning("Plugin retry fetch failed: %s", e)
+                self.warn(f"Could not fetch the work items to retry: {_error_message(e)}")
+                for external_id in chunk:
+                    self.item_failed(external_id, external_id)
+                continue
+            returned = set()
+            for item in items:
+                returned.add(str(item.external_id))
+                self.import_item(item, importer)
+            for external_id in chunk:
+                if external_id not in returned:
+                    # deleted in the source (or no longer visible / part of the link): nothing to retry
+                    self.retry.pop(external_id, None)
+            self.count("retried", len(chunk))
+        self.resolve_parents()
+        self.store_retry()
+        ProjectPluginLink.objects.filter(pk=self.link.pk).update(cursor=self.cursor)
+
+    def store_retry(self):
+        if self.retry:
+            self.cursor[RETRY] = dict(self.retry)
+        else:
+            self.cursor.pop(RETRY, None)
+
+    def finish(self):
+        """End of the run (also after a fatal error): the retry list into the cursor, and a warning for failed items
+        the importer can't fetch again."""
+        self.store_retry()
+        if self._not_retried:
+            ids = list(dict.fromkeys(self._not_retried))
+            self.warn(
+                f"{len(ids)} work item(s) that failed are only imported again when they change in the source: "
+                f"{_id_list(ids)}."
+            )
+
+    # ------------------------------------------------------------------------------------------------------
     # Run
     # ------------------------------------------------------------------------------------------------------
 
     def execute(self, importer):
         has_more = False
+        self.can_fetch_items = supports_fetch_items(importer)
+        self.retry_failed(importer)
         for _ in range(MAX_BATCHES_PER_RUN):
             cursor_in = {k: v for k, v in self.cursor.items() if not k.startswith("_")}
             batch = importer.fetch_changes(cursor_in)
@@ -952,15 +1068,9 @@ class _Run:
                     items=batch[0], cursor=batch[1], has_more=bool(batch[2]) if len(batch) > 2 else False
                 )
             for item in batch.items or []:
-                try:
-                    with transaction.atomic():
-                        self.process_item(item, importer)
-                except PluginAuthError:
-                    raise
-                except Exception as e:
-                    logger.warning("Plugin import of %s failed: %s", item.external_id, e)
-                    self.error(str(item.external_id), _error_message(e))
+                self.import_item(item, importer)
             self.resolve_parents()
+            self.store_retry()
             reserved = {k: v for k, v in self.cursor.items() if k.startswith("_")}
             self.cursor = {**(batch.cursor or {}), **reserved}
             has_more = bool(batch.has_more)
@@ -971,6 +1081,28 @@ class _Run:
             self.archive_missing(importer)
             self.cursor[INITIAL_DONE] = True
         return has_more
+
+
+def _retry_entries(value):
+    entries = {}
+    for external_id, attempts in (value or {}).items() if isinstance(value, dict) else ():
+        try:
+            entries[str(external_id)] = max(int(attempts), 0)
+        except (TypeError, ValueError):
+            entries[str(external_id)] = 0
+    return entries
+
+
+def supports_fetch_items(importer):
+    """Whether ``importer`` implements :meth:`Importer.fetch_items`."""
+    method = getattr(type(importer), "fetch_items", None)
+    return callable(method) and method is not Importer.fetch_items
+
+
+def _id_list(ids):
+    ids = list(ids)
+    listed = ", ".join(ids[:MAX_LISTED_IDS])
+    return f"{listed} and {len(ids) - MAX_LISTED_IDS} more" if len(ids) > MAX_LISTED_IDS else listed
 
 
 def _error_message(error):
@@ -1031,6 +1163,7 @@ def sync_link(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED):
     except Exception as e:  # noqa: BLE001 - a broken plugin must not break the worker
         logger.exception("Plugin sync failed", extra={"plugin": link.plugin_id, "link": str(link.id)})
         fatal = f"Unexpected error ({type(e).__name__})."
+    state.finish()
 
     finished = timezone.now()
     run = state.run

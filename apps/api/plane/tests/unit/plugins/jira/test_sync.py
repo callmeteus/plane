@@ -403,3 +403,52 @@ def test_status_map_is_used(env):
     set_settings(env["link"], status_map={"3": str(env["states"]["review"].id)})
     run(env["link"])
     assert issue_for(env, "101").state_id == env["states"]["review"].id
+
+
+def test_fetch_items_reads_the_issues_and_their_epics(env):
+    fake = env["jira"]
+    plugin = get_plugin("jira")
+    importer = plugin.get_importer(plugin_context(plugin, env["link"]))
+    fake.calls.clear()
+    items = importer.fetch_items(["101", "103", "999"])
+    # the missing issue is left out; the epics they belong to come first (never imported yet)
+    assert [i.external_id for i in items] == ["100", "200", "101", "103"]
+    assert [i.is_epic for i in items] == [True, True, False, False]
+    story, bug = items[2], items[3]
+    assert story.epic_external_id == "100" and bug.epic_external_id == "200"
+    assert story.description_html and story.attachments and len(bug.comments) == 3
+    assert fake.count("/bulkfetch") == 2
+    # the epics stay known to the incremental fetch of the same run
+    batch = importer.fetch_changes({})
+    assert set(batch.cursor["epics"]) == {"100", "200"}
+
+    # more than 100 ids: one bulk read per 100
+    fake.calls.clear()
+    items = plugin.get_importer(plugin_context(plugin, env["link"])).fetch_items(
+        ["102"] + [str(5000 + n) for n in range(149)]
+    )
+    assert [i.external_id for i in items] == ["102"]
+    assert fake.count("/bulkfetch") == 2
+
+
+def test_failed_issues_are_retried_with_a_bulk_read(env):
+    original = engine._Run.process_item
+
+    def flaky(self, item, importer):
+        if item.external_id == "103":
+            raise ValueError("boom")
+        return original(self, item, importer)
+
+    with patch.object(engine._Run, "process_item", flaky):
+        first = run(env["link"])
+    assert first.status == PluginSyncRun.STATUS_PARTIAL
+    assert cursor(env)[engine.RETRY] == {"103": 1}
+
+    # 103 did not change in Jira (the incremental read skips it): only the retry reads it again
+    second = run(env["link"])
+    assert second.status == PluginSyncRun.STATUS_SUCCESS, second.errors
+    assert second.created_count == 1 and second.details["retried"] == 1
+    assert engine.RETRY not in cursor(env)
+    bug = issue_for(env, "103")
+    assert bug.parent_id == issue_for(env, "200").id
+    assert IssueComment.objects.filter(issue=bug).count() == 3

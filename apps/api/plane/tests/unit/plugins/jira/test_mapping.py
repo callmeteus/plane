@@ -67,7 +67,7 @@ def test_redirects_keep_the_credentials_on_the_site_only():
         _hop(302, "https://api.media.atlassian.com/file/1/binary?token=signed"),
         _hop(200),
     ]
-    with patch("plane.plugins.jira.client.pinned_fetch", side_effect=hops) as fetch:
+    with patch("plane.plugins.http.pinned_fetch", side_effect=hops) as fetch:
         response = client._send(
             "GET", "https://acme.atlassian.net/rest/api/3/attachment/content/1", dict(client.headers)
         )
@@ -87,7 +87,7 @@ def test_redirect_loops_stop():
     import requests
 
     client = JiraHTTPClient("https://acme.atlassian.net", headers={"Authorization": "Basic x"}, max_retries=0)
-    with patch("plane.plugins.jira.client.pinned_fetch", side_effect=lambda *a, **k: _hop(302, "/loop")):
+    with patch("plane.plugins.http.pinned_fetch", side_effect=lambda *a, **k: _hop(302, "/loop")):
         with pytest.raises(requests.TooManyRedirects):
             client._send("GET", "https://acme.atlassian.net/x", dict(client.headers))
 

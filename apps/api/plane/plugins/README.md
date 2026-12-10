@@ -56,6 +56,11 @@ Rules:
 - Never log or return secrets. Raise `PluginError` subclasses with user-facing messages (no tokens in them).
 - Use `PluginHTTPClient` for every HTTP call (SSRF protection, 429/5xx retries, 401/403 → `PluginAuthError`). A
   self-hosted service on a private network must be allowed with `WEBHOOK_ALLOWED_HOSTS` / `WEBHOOK_ALLOWED_IPS`.
+- Redirects are followed by the client, every hop SSRF-checked again (at most 5). Credentials stay on the origin
+  (scheme, host, port) of the requested URL: once a redirect leaves it (e.g. an attachment URL redirected to S3),
+  `Authorization`, `Proxy-Authorization`, `Cookie` and the client's `sensitive_headers` are dropped for the rest of
+  the chain. A credential in another header must be declared: `class AcmeClient(PluginHTTPClient):
+sensitive_headers = ("X-Api-Key",)`.
 
 ### Complete minimal example
 
@@ -227,14 +232,15 @@ options_source=None, depends_on=(), min_value=None, max_value=None)`
 
 ### `Importer` (`plane/plugins/importer/base.py`)
 
-| Method                                                                | Meaning                                                                                                                                                                                           |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fetch_changes(cursor: dict) -> ChangeBatch(items, cursor, has_more)` | **Required.** Changes since `cursor` (`{}` = full import), one page per call. Keys starting with `_` are reserved for the framework. A plain `(items, cursor)` tuple is accepted (no more pages). |
-| `fetch_comments(item) -> list[ExternalComment]`                       | When an item has `comments=None` and changed.                                                                                                                                                     |
-| `fetch_attachments(item) -> list[ExternalAttachment]`                 | When an item has `attachments=None` and changed.                                                                                                                                                  |
-| `list_statuses() -> list[ExternalStatus]`                             | For the status mapping UI.                                                                                                                                                                        |
-| `list_users() -> list[ExternalUser]`                                  | Informational (matching is by email).                                                                                                                                                             |
-| `list_external_ids() -> set[str] \| None`                             | Every id that still exists (archives deleted items when `archive_deleted`).                                                                                                                       |
+| Method                                                                | Meaning                                                                                                                                                                                                                                                                                                                  |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `fetch_changes(cursor: dict) -> ChangeBatch(items, cursor, has_more)` | **Required.** Changes since `cursor` (`{}` = full import), one page per call. Keys starting with `_` are reserved for the framework. A plain `(items, cursor)` tuple is accepted (no more pages).                                                                                                                        |
+| `fetch_items(external_ids: list[str]) -> list[ExternalItem]`          | Optional. The current items of these ids (≤ 100 per call), to retry items that failed to import in an earlier run. Leave out ids that no longer exist (they are dropped from the retry); extra items (e.g. their epics) may be returned. Without it, a failed item is only imported again when it changes in the source. |
+| `fetch_comments(item) -> list[ExternalComment]`                       | When an item has `comments=None` and changed.                                                                                                                                                                                                                                                                            |
+| `fetch_attachments(item) -> list[ExternalAttachment]`                 | When an item has `attachments=None` and changed.                                                                                                                                                                                                                                                                         |
+| `list_statuses() -> list[ExternalStatus]`                             | For the status mapping UI.                                                                                                                                                                                                                                                                                               |
+| `list_users() -> list[ExternalUser]`                                  | Informational (matching is by email).                                                                                                                                                                                                                                                                                    |
+| `list_external_ids() -> set[str] \| None`                             | Every id that still exists (archives deleted items when `archive_deleted`).                                                                                                                                                                                                                                              |
 
 `ExternalItem(external_id, title, key="", url="", description_html="", status_id="", status_name="",
 status_category="", priority="none", assignee_emails=[], reporter_email="", reporter_name="", labels=[],
@@ -282,6 +288,12 @@ warnings=[])`
   link's `archive_deleted` is on (default off).
 - **Fields overwritten**: one-way sync, so an imported field changed in Plane is overwritten the next time the item
   changes in the source (only the fields that differ are written).
+- **Failed items are retried**: an item whose import fails is kept in the cursor (`_retry`: external id → failed
+  attempts), because its page's cursor still moves on. The next run calls `fetch_items` for them (batches of 100, up
+  to 200 per run) and imports them before the new changes. An id leaves `_retry` when it is imported, when
+  `fetch_items` doesn't return it (deleted in the source), or after 3 failed attempts (warning "Gave up on KEY after
+  3 attempts"). Importers without `fetch_items` keep the old behavior (imported again when the item changes), with a
+  warning in the run listing those ids.
 - **Runs**: each sync writes a `PluginSyncRun` (status `success | partial | error | skipped`, counts, capped errors
   and warnings, details). Errors of one item don't stop the run (`partial`). `PluginAuthError` stops it and marks the
   link `error` ("check the credentials"). Runs are kept 30 days.
