@@ -465,5 +465,39 @@
         "label": "Sinkronkan setiap (menit)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Mengimpor tugas dari sebuah List ClickUp secara berkelanjutan: status, penerima tugas, prioritas, tag, komentar, subtugas, sprint, dan lampiran.",
+      "fields": {
+        "api_token": {
+          "label": "Token API",
+          "hint": "Token API pribadi: di ClickUp, buka Settings → Apps → API Token lalu buat atau salin token. Impor melihat apa yang dilihat pengguna ClickUp ini."
+        },
+        "team_id": {
+          "label": "Workspace ClickUp",
+          "hint": "Simpan token terlebih dahulu, lalu pilih Workspace. Jika dibiarkan kosong, satu-satunya Workspace yang terlihat oleh token akan digunakan."
+        },
+        "space_id": {
+          "label": "Space"
+        },
+        "list_id": {
+          "label": "List",
+          "hint": "List yang diimpor (board di ClickUp adalah tampilan dari sebuah List). Subtugas ikut diimpor."
+        },
+        "include_closed": {
+          "label": "Impor tugas yang ditutup",
+          "hint": "Nonaktif: tugas yang sudah ditutup saat impor pertama tidak disertakan. Tugas yang ditutup kemudian tetap diperbarui."
+        },
+        "sprint_folder_id": {
+          "label": "Folder sprint",
+          "hint": "Dengan ClickApp Sprints, setiap sprint adalah List di dalam Folder sprint. Pilih folder tersebut untuk mengimpor sprint sebagai siklus.",
+          "options": {
+            "none": "Tidak ada (jangan impor sprint)"
+          }
+        }
+      }
+    }
   }
 }

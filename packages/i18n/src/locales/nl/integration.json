@@ -465,5 +465,39 @@
         "label": "Synchroniseren elke (minuten)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Importeert doorlopend de taken van een ClickUp-lijst: statussen, toegewezen personen, prioriteiten, tags, opmerkingen, subtaken, sprints en bijlagen.",
+      "fields": {
+        "api_token": {
+          "label": "API-token",
+          "hint": "Een persoonlijk API-token: open in ClickUp Settings → Apps → API Token en genereer of kopieer het. De import ziet wat deze ClickUp-gebruiker ziet."
+        },
+        "team_id": {
+          "label": "ClickUp-workspace",
+          "hint": "Sla eerst het token op en kies daarna de workspace. Leeg gelaten wordt de enige workspace gebruikt die het token ziet."
+        },
+        "space_id": {
+          "label": "Space"
+        },
+        "list_id": {
+          "label": "Lijst",
+          "hint": "De lijst die wordt geïmporteerd (een bord in ClickUp is een weergave van een lijst). Subtaken komen mee."
+        },
+        "include_closed": {
+          "label": "Gesloten taken importeren",
+          "hint": "Uit: taken die bij de eerste import al gesloten zijn, worden overgeslagen. Taken die later worden gesloten, worden nog steeds bijgewerkt."
+        },
+        "sprint_folder_id": {
+          "label": "Sprintmap",
+          "hint": "Met de ClickApp Sprints is elke sprint een lijst in een sprintmap. Kies die map om sprints als cycli te importeren.",
+          "options": {
+            "none": "Geen (sprints niet importeren)"
+          }
+        }
+      }
+    }
   }
 }

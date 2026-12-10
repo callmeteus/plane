@@ -465,5 +465,39 @@
         "label": "Synchronizovať každých (minút)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Priebežne importuje úlohy zo zoznamu ClickUp: stavy, riešiteľov, priority, štítky, komentáre, podúlohy, sprinty a prílohy.",
+      "fields": {
+        "api_token": {
+          "label": "Token API",
+          "hint": "Osobný token API: v ClickUp otvorte Settings → Apps → API Token a vygenerujte alebo skopírujte token. Import vidí to, čo vidí tento používateľ ClickUp."
+        },
+        "team_id": {
+          "label": "Workspace ClickUp",
+          "hint": "Najprv uložte token a potom vyberte Workspace. Ak pole zostane prázdne, použije sa jediný Workspace, ktorý token vidí."
+        },
+        "space_id": {
+          "label": "Priestor"
+        },
+        "list_id": {
+          "label": "Zoznam",
+          "hint": "Zoznam na import (nástenka v ClickUp je zobrazenie zoznamu). Podúlohy sa importujú s ním."
+        },
+        "include_closed": {
+          "label": "Importovať uzavreté úlohy",
+          "hint": "Vypnuté: úlohy uzavreté už pri prvom importe sa vynechajú. Úlohy uzavreté neskôr sa stále aktualizujú."
+        },
+        "sprint_folder_id": {
+          "label": "Priečinok sprintov",
+          "hint": "S ClickApp Sprints je každý sprint zoznamom v priečinku sprintov. Vyberte ho, ak chcete importovať sprinty ako cykly.",
+          "options": {
+            "none": "Žiadny (neimportovať sprinty)"
+          }
+        }
+      }
+    }
   }
 }

@@ -465,5 +465,39 @@
         "label": "同步间隔（分钟）"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "持续导入 ClickUp 列表中的任务：状态、负责人、优先级、标签、评论、子任务、冲刺和附件。",
+      "fields": {
+        "api_token": {
+          "label": "API 令牌",
+          "hint": "个人 API 令牌：在 ClickUp 中打开 Settings → Apps → API Token，生成或复制令牌。导入可以看到该 ClickUp 用户能看到的内容。"
+        },
+        "team_id": {
+          "label": "ClickUp Workspace",
+          "hint": "请先保存令牌，再选择 Workspace。留空时，将使用令牌能看到的唯一 Workspace。"
+        },
+        "space_id": {
+          "label": "空间"
+        },
+        "list_id": {
+          "label": "列表",
+          "hint": "要导入的列表（ClickUp 中的看板是列表的一种视图）。子任务会一并导入。"
+        },
+        "include_closed": {
+          "label": "导入已关闭的任务",
+          "hint": "关闭时：首次导入时已关闭的任务不会导入。之后关闭的任务仍会更新。"
+        },
+        "sprint_folder_id": {
+          "label": "冲刺文件夹",
+          "hint": "启用 Sprints ClickApp 后，每个冲刺都是冲刺文件夹中的一个列表。选择该文件夹即可将冲刺导入为周期。",
+          "options": {
+            "none": "无（不导入冲刺）"
+          }
+        }
+      }
+    }
   }
 }

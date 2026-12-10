@@ -465,5 +465,39 @@
         "label": "Sincronizza ogni (minuti)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Importa in modo continuo le attività di una Lista di ClickUp: stati, assegnatari, priorità, tag, commenti, sottoattività, sprint e allegati.",
+      "fields": {
+        "api_token": {
+          "label": "Token API",
+          "hint": "Un token API personale: in ClickUp apra Settings → Apps → API Token e lo generi o lo copi. L’importazione vede ciò che vede questo utente di ClickUp."
+        },
+        "team_id": {
+          "label": "Workspace di ClickUp",
+          "hint": "Salvi prima il token, poi scelga il Workspace. Se resta vuoto, viene usato l’unico Workspace visibile al token."
+        },
+        "space_id": {
+          "label": "Spazio"
+        },
+        "list_id": {
+          "label": "Lista",
+          "hint": "La Lista da importare (una bacheca in ClickUp è una vista di una Lista). Le sottoattività vengono incluse."
+        },
+        "include_closed": {
+          "label": "Importa attività chiuse",
+          "hint": "Disattivato: le attività già chiuse alla prima importazione vengono escluse. Le attività chiuse in seguito vengono comunque aggiornate."
+        },
+        "sprint_folder_id": {
+          "label": "Cartella degli sprint",
+          "hint": "Con il ClickApp Sprints, ogni sprint è una Lista dentro una Cartella degli sprint. La scelga per importare gli sprint come cicli.",
+          "options": {
+            "none": "Nessuna (non importare gli sprint)"
+          }
+        }
+      }
+    }
   }
 }

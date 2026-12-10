@@ -465,5 +465,39 @@
         "label": "Sincronizează la fiecare (minute)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Importă continuu sarcinile dintr-o Listă ClickUp: statusuri, responsabili, priorități, etichete, comentarii, subsarcini, sprinturi și atașamente.",
+      "fields": {
+        "api_token": {
+          "label": "Token API",
+          "hint": "Un token API personal: în ClickUp, deschideți Settings → Apps → API Token și generați-l sau copiați-l. Importul vede ce vede acest utilizator ClickUp."
+        },
+        "team_id": {
+          "label": "Workspace ClickUp",
+          "hint": "Salvați mai întâi tokenul, apoi alegeți Workspace-ul. Dacă rămâne gol, se folosește singurul Workspace vizibil pentru token."
+        },
+        "space_id": {
+          "label": "Spațiu"
+        },
+        "list_id": {
+          "label": "Listă",
+          "hint": "Lista de importat (un panou în ClickUp este o vizualizare a unei Liste). Subsarcinile sunt incluse."
+        },
+        "include_closed": {
+          "label": "Importă sarcinile închise",
+          "hint": "Dezactivat: sarcinile deja închise la primul import sunt omise. Sarcinile închise ulterior sunt în continuare actualizate."
+        },
+        "sprint_folder_id": {
+          "label": "Dosar de sprinturi",
+          "hint": "Cu ClickApp-ul Sprints, fiecare sprint este o Listă într-un Dosar de sprinturi. Alegeți-l pentru a importa sprinturile drept cicluri.",
+          "options": {
+            "none": "Niciunul (nu importa sprinturile)"
+          }
+        }
+      }
+    }
   }
 }

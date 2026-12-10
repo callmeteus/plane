@@ -16,6 +16,7 @@ plane/plugins/
   tasks.py          Celery: scheduler (every 5 min), per-link sync with a lock, run purge
   views.py urls.py  the API (instance / workspace / project)
   example/          built-in example plugin (hidden outside DEBUG), used by the tests
+  clickup/          ClickUp importer (a ClickUp List → a project; see clickup/importer.py for the mapping)
   <your_plugin>/    ← a plugin
 ```
 

@@ -465,5 +465,39 @@
         "label": "Sincronizar cada (minutos)"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "Importa de forma continua las tareas de una Lista de ClickUp: estados, responsables, prioridades, etiquetas, comentarios, subtareas, sprints y adjuntos.",
+      "fields": {
+        "api_token": {
+          "label": "Token de API",
+          "hint": "Un token de API personal: en ClickUp, abra Settings → Apps → API Token y genérelo o cópielo. La importación ve lo que ve este usuario de ClickUp."
+        },
+        "team_id": {
+          "label": "Workspace de ClickUp",
+          "hint": "Guarde primero el token y después elija el Workspace. Si se deja vacío, se usa el único Workspace que ve el token."
+        },
+        "space_id": {
+          "label": "Espacio"
+        },
+        "list_id": {
+          "label": "Lista",
+          "hint": "La Lista que se importa (un tablero en ClickUp es una vista de una Lista). Las subtareas se incluyen."
+        },
+        "include_closed": {
+          "label": "Importar tareas cerradas",
+          "hint": "Desactivado: las tareas ya cerradas en la primera importación se omiten. Las tareas que se cierren después se siguen actualizando."
+        },
+        "sprint_folder_id": {
+          "label": "Carpeta de sprints",
+          "hint": "Con el ClickApp Sprints, cada sprint es una Lista dentro de una Carpeta de sprints. Elíjala para importar los sprints como ciclos.",
+          "options": {
+            "none": "Ninguna (no importar sprints)"
+          }
+        }
+      }
+    }
   }
 }

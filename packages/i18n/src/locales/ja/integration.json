@@ -465,5 +465,39 @@
         "label": "同期間隔（分）"
       }
     }
+  },
+  "plugin_catalog": {
+    "clickup": {
+      "name": "ClickUp",
+      "description": "ClickUp のリストのタスクを継続的にインポートします。ステータス、担当者、優先度、タグ、コメント、サブタスク、スプリント、添付ファイルが対象です。",
+      "fields": {
+        "api_token": {
+          "label": "API トークン",
+          "hint": "個人用 API トークンです。ClickUp で Settings → Apps → API Token を開き、トークンを生成またはコピーしてください。インポートでは、この ClickUp ユーザーが参照できる内容が対象になります。"
+        },
+        "team_id": {
+          "label": "ClickUp の Workspace",
+          "hint": "先にトークンを保存してから Workspace を選択してください。空欄の場合は、トークンが参照できる唯一の Workspace が使用されます。"
+        },
+        "space_id": {
+          "label": "スペース"
+        },
+        "list_id": {
+          "label": "リスト",
+          "hint": "インポートするリストです（ClickUp のボードはリストのビューです）。サブタスクも一緒にインポートされます。"
+        },
+        "include_closed": {
+          "label": "完了したタスクをインポート",
+          "hint": "オフ: 最初のインポート時点で完了済みのタスクは除外されます。その後に完了したタスクは引き続き更新されます。"
+        },
+        "sprint_folder_id": {
+          "label": "スプリントフォルダー",
+          "hint": "Sprints ClickApp では、各スプリントはスプリントフォルダー内のリストです。スプリントをサイクルとしてインポートするには、このフォルダーを選択してください。",
+          "options": {
+            "none": "なし（スプリントをインポートしない）"
+          }
+        }
+      }
+    }
   }
 }
