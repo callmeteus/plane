@@ -143,6 +143,7 @@ class TestGitHubAppManifest:
             "pull_requests": "write",
             "metadata": "read",
             "members": "read",
+            "emails": "read",
         }
         assert manifest["default_events"] == ["push", "pull_request", "create", "delete"]
         assert data["url"] == f"https://github.com/settings/apps/new?state={data['state']}"
