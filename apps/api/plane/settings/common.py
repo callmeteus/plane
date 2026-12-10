@@ -386,6 +386,8 @@ CELERY_IMPORTS = (
     "plane.bgtasks.issue_description_version_sync",
     # GitHub App webhooks (queued by the webhook view)
     "plane.bgtasks.github_webhook_task",
+    "plane.bgtasks.automation_task",
+    "plane.bgtasks.deletion_task",
 )
 
 FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))
