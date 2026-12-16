@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Zusätzlicher JQL-Filter",
           "hint": "Optional. Nur Vorgänge des Boards, die auch diesem JQL entsprechen, werden importiert."
+        },
+        "import_development": {
+          "label": "Entwicklung importieren",
+          "hint": "Pull Requests, Branches und Commits, die mit den Vorgängen verknüpft sind, im Bereich „Entwicklung“ des Arbeitselements."
+        },
+        "create_members": {
+          "label": "Personen als Mitglieder hinzufügen",
+          "hint": "Bearbeiter, Melder und Kommentarautoren mit sichtbarer E-Mail-Adresse werden Mitglieder des Arbeitsbereichs und des Projekts (für neue E-Mail-Adressen wird ein Plane-Konto angelegt). Nur Admins des Arbeitsbereichs können dies aktivieren."
         }
       },
       "help": {

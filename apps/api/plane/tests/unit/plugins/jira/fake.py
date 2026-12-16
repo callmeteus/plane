@@ -110,6 +110,11 @@ class FakeJira:
         self.calls = []
         self.board_jql = []
         self.bad_jql = "bad jql"
+        self.rendered = {}  # issue id -> renderedFields (returned when bulkfetch expands renderedFields)
+        self.rendered_comments = {}  # comment id -> renderedBody (comment API with expand=renderedBody)
+        self.dev = {}  # issue id -> {"summary": {...}, "detail": {(applicationType, dataType): body}}
+        self.dev_status = None  # an HTTP status every dev-status request answers with (e.g. 404)
+        self.bulk_bodies = []
 
     # -- data builders -------------------------------------------------------------------------------------------
 
@@ -217,7 +222,17 @@ class FakeJira:
             rows = self.comments.get(match.group(1), [])
             start = int(query.get("startAt") or 0)
             size = int(query.get("maxResults") or 100)
-            return _response(200, {"comments": rows[start : start + size], "startAt": start, "total": len(rows)})
+            page = rows[start : start + size]
+            if query.get("expand") == "renderedBody":
+                page = [
+                    {**row, "renderedBody": self.rendered_comments[row["id"]]}
+                    if row["id"] in self.rendered_comments
+                    else row
+                    for row in page
+                ]
+            return _response(200, {"comments": page, "startAt": start, "total": len(rows)})
+        if path.startswith("/rest/dev-status/latest/issue/"):
+            return self.dev_status_response(path, query)
         match = re.fullmatch(r"/rest/api/3/attachment/content/(\w+)", path)
         if match:
             assert query.get("redirect") == "false"
@@ -256,22 +271,32 @@ class FakeJira:
         return _response(200, body)
 
     def bulkfetch(self, body):
+        self.bulk_bodies.append(body)
         wanted = body["issueIdsOrKeys"]
         assert len(wanted) <= 100
         fields = set(body["fields"])
+        expand_rendered = "renderedFields" in (body.get("expand") or [])
         found = []
         for ref in wanted:
             issue = self.issues.get(ref) or next((i for i in self.issues.values() if i["key"] == ref), None)
             if issue is not None and issue not in found:
                 found.append(issue)
         found.sort(key=lambda i: int(i["id"]))
-        return _response(
-            200,
-            {
-                "issues": [
-                    {"id": i["id"], "key": i["key"], "fields": {k: v for k, v in i["fields"].items() if k in fields}}
-                    for i in found
-                ],
-                "issueErrors": [],
-            },
-        )
+        issues = []
+        for i in found:
+            row = {"id": i["id"], "key": i["key"], "fields": {k: v for k, v in i["fields"].items() if k in fields}}
+            if expand_rendered:
+                row["renderedFields"] = self.rendered.get(i["id"], {})
+            issues.append(row)
+        return _response(200, {"issues": issues, "issueErrors": []})
+
+    def dev_status_response(self, path, query):
+        if self.dev_status is not None:
+            return _response(self.dev_status, {"errorMessages": ["dev-status unavailable"]})
+        data = self.dev.get(query.get("issueId"), {})
+        if path.endswith("/summary"):
+            return _response(200, {"errors": [], "summary": data.get("summary", {})})
+        if path.endswith("/detail"):
+            body = data.get("detail", {}).get((query.get("applicationType"), query.get("dataType")))
+            return _response(200, body or {"errors": [], "detail": []})
+        return _response(404, {"errorMessages": ["Unknown dev-status path"]})

@@ -265,23 +265,32 @@ options_source=None, depends_on=(), min_value=None, max_value=None)`
 
 ### `Importer` (`plane/plugins/importer/base.py`)
 
-| Method                                                                | Meaning                                                                                                                                                                                                                                                                                                                  |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `fetch_changes(cursor: dict) -> ChangeBatch(items, cursor, has_more)` | **Required.** Changes since `cursor` (`{}` = full import), one page per call. Keys starting with `_` are reserved for the framework. A plain `(items, cursor)` tuple is accepted (no more pages).                                                                                                                        |
-| `fetch_items(external_ids: list[str]) -> list[ExternalItem]`          | Optional. The current items of these ids (≤ 100 per call), to retry items that failed to import in an earlier run. Leave out ids that no longer exist (they are dropped from the retry); extra items (e.g. their epics) may be returned. Without it, a failed item is only imported again when it changes in the source. |
-| `fetch_comments(item) -> list[ExternalComment]`                       | When an item has `comments=None` and changed.                                                                                                                                                                                                                                                                            |
-| `fetch_attachments(item) -> list[ExternalAttachment]`                 | When an item has `attachments=None` and changed.                                                                                                                                                                                                                                                                         |
-| `list_statuses() -> list[ExternalStatus]`                             | For the status mapping UI.                                                                                                                                                                                                                                                                                               |
-| `list_users() -> list[ExternalUser]`                                  | Informational (matching is by email).                                                                                                                                                                                                                                                                                    |
-| `list_external_ids() -> set[str] \| None`                             | Every id that still exists (archives deleted items when `archive_deleted`).                                                                                                                                                                                                                                              |
+| Method                                                                | Meaning                                                                                                                                                                                                                                                                                                                                |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fetch_changes(cursor: dict) -> ChangeBatch(items, cursor, has_more)` | **Required.** Changes since `cursor` (`{}` = full import), one page per call. Keys starting with `_` are reserved for the framework. A plain `(items, cursor)` tuple is accepted (no more pages).                                                                                                                                      |
+| `fetch_items(external_ids: list[str]) -> list[ExternalItem]`          | Optional. The current items of these ids (≤ 100 per call), to retry items that failed to import in an earlier run. Leave out ids that no longer exist (they are dropped from the retry); extra items (e.g. their epics) may be returned. Without it, a failed item is only imported again when it changes in the source.               |
+| `fetch_comments(item) -> list[ExternalComment]`                       | When an item has `comments=None` and changed.                                                                                                                                                                                                                                                                                          |
+| `fetch_attachments(item) -> list[ExternalAttachment]`                 | When an item has `attachments=None` and changed.                                                                                                                                                                                                                                                                                       |
+| `fetch_development(item) -> list[ExternalDevelopmentLink] \| None`    | Optional. Pull requests, branches and commits of an item that came with `development=None`, for every item of a page when the link option `import_development` is on. The list is complete (links imported earlier and missing from it are removed). Raise `PluginError` when unreadable (code `DEVELOPMENT_PARTIAL`: this item only). |
+| `list_statuses() -> list[ExternalStatus]`                             | For the status mapping UI.                                                                                                                                                                                                                                                                                                             |
+| `list_users() -> list[ExternalUser]`                                  | Informational (matching is by email).                                                                                                                                                                                                                                                                                                  |
+| `list_external_ids() -> set[str] \| None`                             | Every id that still exists (archives deleted items when `archive_deleted`).                                                                                                                                                                                                                                                            |
 
 `ExternalItem(external_id, title, key="", url="", description_html="", status_id="", status_name="",
 status_category="", priority="none", assignee_emails=[], reporter_email="", reporter_name="", labels=[],
 parent_external_id=None, epic_external_id=None, is_epic=False, sprint=None, created_at=None, updated_at=None,
 start_date=None, due_date=None, estimate=None, comments=None, attachments=None, is_deleted=False,
-warnings=[])`
+warnings=[], inline_images=[], people=[], development=None)`
 
 - `warnings`: messages about the item added to the run's warnings (e.g. an assignee whose email is hidden).
+- `inline_images`: the `ExternalAttachment` of each `inline_image_html(external_id, width=None, height=None)`
+  placeholder in `description_html` (a block element; `ExternalComment.inline_images` for comments). The framework
+  uploads them as editor images; see "Inline images" below.
+- `people`: `ExternalUser(external_id, email, name, avatar_url="", is_bot=False, is_active=True)` seen on the item
+  (assignee, reporter, comment authors), for the link option `create_members`.
+- `development`: `ExternalDevelopmentLink(kind, repository, external_id, url="", title="", state="", author_login="",
+author_avatar_url="", occurred_at=None, provider="", metadata={})` list (`kind`: `pull_request | branch | commit`;
+  `repository`: `owner/repo`; `external_id`: PR number / branch name / commit sha); None = ask `fetch_development`.
 - `priority`: `urgent | high | medium | low | none`. `status_category`: a Plane state group (`backlog`,
   `unstarted`, `started`, `completed`, `cancelled`), used when the status is not mapped.
 - `ExternalSprint(external_id, name, start_date=None, end_date=None, state="")`
@@ -315,9 +324,33 @@ warnings=[])`
 - **Comments**: created/updated by external id; authored by the matched member, else by the bot with an
   "Author (via Acme):" heading. Skipped when the instance option `import_comments` is off.
 - **Attachments**: downloaded and stored like uploaded attachments (`FileAsset`, issue attachment entity,
-  `S3Storage.upload_file`); larger than the instance option `max_attachment_size_mb` (default 25 MB) or of a type
-  not in `ATTACHMENT_MIME_TYPES` (unless `application/octet-stream` is allowed) → skipped with a warning. Skipped
-  entirely when the instance option `import_attachments` is off.
+  `S3Storage.upload_file`); larger than the instance option `max_attachment_size_mb` (default 25 MB) → skipped with
+  a warning. A type not in `ATTACHMENT_MIME_TYPES` is stored with the type guessed from the file name, else as
+  `application/octet-stream` (skipped only when neither is accepted). Skipped entirely when the instance option
+  `import_attachments` is off.
+- **Inline images**: each `inline_image_html` placeholder of a description / comment becomes an editor image
+  (`<image-component src="<asset id>">`, a `FileAsset` of entity `ISSUE_DESCRIPTION` / `COMMENT_DESCRIPTION`
+  linked to the work item / comment). JPEG, PNG, GIF and WebP only (what the editor's upload accepts), within
+  `max_attachment_size_mb` and when `import_attachments` is on; otherwise a `[Image: name]` line (with a warning when
+  the download failed or the file is too large). Mapped as `attachment` `inline:item:<item id>:<file id>` /
+  `inline:comment:<comment id>:<file id>`, so a re-import reuses the asset (and one deleted in Plane is not recreated); a
+  file that is both an inline image and an attachment is downloaded once per item.
+- **Development** (link option `import_development`, default on, importers with `fetch_development`): every item of
+  a page gets its pull requests, branches and commits as `IssueDevelopmentLink` rows (the work item's Development
+  panel, shown as soon as a work item has links, with or without a GitHub installation), `metadata.source` = the
+  plugin id. The key is the GitHub integration's (issue, kind, repository, external id): a link created by the
+  GitHub integration (it has a `repository`) is never duplicated, only its empty fields are filled
+  (`metadata.also_in` lists the plugin), and it is never removed by the import. Imported links missing from a later
+  list are removed. A `PluginError` while reading them is a warning and stops reading them for the rest of the run.
+  No automation events are emitted for imported links.
+- **Members** (link option `create_members`, stored `true`; only a workspace admin can turn it on, see the API
+  section): before each page, the `people` of its items with a visible email get a Plane account when they have
+  none (like an invited user: random password with `is_password_autoset`, the source's name and avatar URL), an
+  active workspace membership (Member) when they have none and a project membership (Member, Guest for workspace
+  guests) when they have none. Existing roles are never changed, deactivated users and memberships are left alone,
+  bots, inactive people and no-reply addresses are skipped (`plane/plugins/importer/people.py`). The run lists who
+  was added (warnings) and counts it in its details (`users_created`, `workspace_members_added`,
+  `project_members_added`).
 - **Deletions**: `is_deleted=True` items and mapped items missing from `list_external_ids()` are archived when the
   link's `archive_deleted` is on (default off).
 - **Fields overwritten**: one-way sync, so an imported field changed in Plane is overwritten the next time the item
@@ -356,6 +389,10 @@ settings present), `last_test` (`{ok, message, tested_at}` of the last "Test con
 `WorkspacePlugin`, or `null`), `linked_projects`, `last_sync_at` / `last_sync_status` (the link synced most
 recently) and `errors_24h` (sync runs of the last 24 hours that ended `error` or `partial`). Workspaces that use the
 plugin come first.
+
+Project link option `create_members` (when the plugin's project schema has it, e.g. `create_members_field()`):
+always stored as a boolean; a project admin who is not a workspace admin can't turn it on (it keeps its stored
+value, off for a new link), and an old link that never stored it reads as off.
 
 Work item detail (`GET .../issues/<id>/`) returns `external_source: {plugin, plugin_name, key, url}` for imported
 work items (`null` otherwise).

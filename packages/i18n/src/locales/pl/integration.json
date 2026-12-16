@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Dodatkowy filtr JQL",
           "hint": "Opcjonalnie. Importowane są tylko zgłoszenia z tablicy, które spełniają również ten JQL."
+        },
+        "import_development": {
+          "label": "Importuj programowanie",
+          "hint": "Pull requesty, gałęzie i commity powiązane ze zgłoszeniami, widoczne w panelu Programowanie elementu pracy."
+        },
+        "create_members": {
+          "label": "Dodaj osoby jako członków",
+          "hint": "Osoby przypisane, zgłaszający i autorzy komentarzy z widocznym adresem e-mail zostają członkami przestrzeni roboczej i projektu (dla nowych adresów tworzone jest konto Plane). Włączyć to mogą tylko administratorzy przestrzeni roboczej."
         }
       },
       "help": {

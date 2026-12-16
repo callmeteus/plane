@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Filter JQL tambahan",
           "hint": "Opsional. Hanya isu papan yang juga cocok dengan JQL ini yang diimpor."
+        },
+        "import_development": {
+          "label": "Impor pengembangan",
+          "hint": "Pull request, branch, dan commit yang terhubung ke isu, ditampilkan di panel Pengembangan item kerja."
+        },
+        "create_members": {
+          "label": "Tambahkan orang sebagai anggota",
+          "hint": "Penerima tugas, pelapor, dan penulis komentar yang emailnya terlihat menjadi anggota ruang kerja dan proyek (akun Plane dibuat untuk email baru). Hanya admin ruang kerja yang dapat mengaktifkannya."
         }
       },
       "help": {

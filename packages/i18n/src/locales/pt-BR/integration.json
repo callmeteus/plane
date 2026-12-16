@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Filtro JQL adicional",
           "hint": "Opcional. Só são importados os itens do quadro que também atendem a este JQL."
+        },
+        "import_development": {
+          "label": "Importar desenvolvimento",
+          "hint": "Pull requests, branches e commits vinculados aos itens, exibidos no painel Desenvolvimento do item de trabalho."
+        },
+        "create_members": {
+          "label": "Adicionar pessoas como membros",
+          "hint": "Responsáveis, relatores e autores de comentários com e-mail visível viram membros do workspace e do projeto (uma conta do Plane é criada para e-mails novos). Só administradores do workspace podem ativar isso."
         }
       },
       "help": {

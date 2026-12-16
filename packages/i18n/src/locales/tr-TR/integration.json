@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Ek JQL filtresi",
           "hint": "İsteğe bağlı. Yalnızca bu JQL ile de eşleşen pano konuları içe aktarılır."
+        },
+        "import_development": {
+          "label": "Geliştirmeyi içe aktar",
+          "hint": "Kayıtlara bağlı pull request'ler, dallar ve commit'ler, iş öğesinin Geliştirme panelinde gösterilir."
+        },
+        "create_members": {
+          "label": "Kişileri üye olarak ekle",
+          "hint": "E-postası görünen atananlar, raporlayanlar ve yorum yazarları çalışma alanının ve projenin üyesi olur (yeni e-postalar için bir Plane hesabı oluşturulur). Bunu yalnızca çalışma alanı yöneticileri açabilir."
         }
       },
       "help": {

@@ -56,7 +56,7 @@ from plane.plugins.config import (
     public_settings,
     resolve_form_settings,
 )
-from plane.plugins.importer.base import sync_interval_minutes
+from plane.plugins.importer.base import CREATE_MEMBERS, sync_interval_minutes
 from plane.plugins.registry import (
     all_plugins,
     get_instance_settings,
@@ -429,7 +429,11 @@ def _project(slug, project_id):
 def serialize_link(plugin, link):
     if link is None:
         return None
-    values, secrets_set = public_settings(plugin.get_project_settings_schema(), link.settings)
+    schema = plugin.get_project_settings_schema()
+    values, secrets_set = public_settings(schema, link.settings)
+    if any(f.key == CREATE_MEMBERS for f in schema):
+        # only a stored true counts (see _guard_create_members), whatever the field's default
+        values[CREATE_MEMBERS] = (link.settings or {}).get(CREATE_MEMBERS) is True
     return {
         "id": str(link.id),
         "plugin_id": link.plugin_id,
@@ -465,6 +469,22 @@ def serialize_run(run):
         "details": run.details,
         "has_more": run.has_more,
     }
+
+
+def _guard_create_members(schema, values, stored, is_workspace_admin):
+    """``create_members`` adds people to the workspace, so only a workspace admin can turn it on: for anybody else it
+    keeps its stored value (off when never stored). It is always stored explicitly; when not sent: the field's default
+    for a new link (``stored`` None), else the stored value."""
+    field = next((f for f in schema if f.key == CREATE_MEMBERS), None)
+    if field is None:
+        return
+    previous = (stored or {}).get(CREATE_MEMBERS) is True
+    wanted = values.get(CREATE_MEMBERS)
+    if wanted is None:
+        wanted = bool(field.default) if stored is None else previous
+    if wanted is True and not previous and not is_workspace_admin:
+        wanted = False
+    values[CREATE_MEMBERS] = bool(wanted)
 
 
 def _link(project, plugin_id):
@@ -537,6 +557,12 @@ class ProjectPluginLinkEndpoint(BaseAPIView):
         errors = _check_status_map(project, values)
         if errors:
             return _settings_error(SettingsError(errors))
+        _guard_create_members(
+            schema,
+            values,
+            None if is_new else (link.settings or {}),
+            _is_workspace_admin(request.user, project.workspace_id),
+        )
         from plane.plugins.importer.engine import plugin_context
 
         link.settings = values

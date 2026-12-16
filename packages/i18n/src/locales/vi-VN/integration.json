@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Bộ lọc JQL bổ sung",
           "hint": "Tùy chọn. Chỉ nhập các vấn đề của bảng cũng khớp với JQL này."
+        },
+        "import_development": {
+          "label": "Nhập thông tin phát triển",
+          "hint": "Các pull request, nhánh và commit liên kết với vấn đề, hiển thị trong bảng Phát triển của mục công việc."
+        },
+        "create_members": {
+          "label": "Thêm mọi người làm thành viên",
+          "hint": "Người được giao, người báo cáo và người bình luận có email hiển thị sẽ trở thành thành viên của không gian làm việc và dự án (tài khoản Plane được tạo cho email mới). Chỉ quản trị viên không gian làm việc mới có thể bật tùy chọn này."
         }
       },
       "help": {

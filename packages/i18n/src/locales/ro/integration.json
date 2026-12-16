@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Filtru JQL suplimentar",
           "hint": "Opțional. Se importă doar tichetele panoului care corespund și acestui JQL."
+        },
+        "import_development": {
+          "label": "Importă dezvoltarea",
+          "hint": "Pull requesturile, ramurile și commiturile legate de tichete, afișate în panoul Dezvoltare al activității."
+        },
+        "create_members": {
+          "label": "Adaugă persoanele ca membri",
+          "hint": "Responsabilii, raportorii și autorii comentariilor cu e-mail vizibil devin membri ai spațiului de lucru și ai proiectului (pentru e-mailurile noi se creează un cont Plane). Doar administratorii spațiului de lucru pot activa această opțiune."
         }
       },
       "help": {

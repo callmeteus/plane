@@ -21,6 +21,11 @@ Incremental sync (the cursor):
 - ``fields``: the custom field ids found by name/schema (Sprint, Epic Link, story points, Start date).
 - ``ids_checked_at``: the last deletion check (``archive_deleted``), at most every
   :data:`DELETION_CHECK_MINUTES`.
+
+Images pasted in descriptions and comments become inline images (matched to the issue's attachments through
+``renderedFields``, see :mod:`plane.plugins.jira.media`); they are imported as attachments too, like Jira lists them.
+Pull requests, branches and commits come from the dev-status API (:mod:`plane.plugins.jira.development`). The
+assignee, the reporter and the comment authors are listed as ``people`` (link option ``create_members``).
 """
 
 # Python imports
@@ -28,6 +33,7 @@ import logging
 import re
 from datetime import date, datetime, timedelta
 from datetime import timezone as dt_timezone
+from html import escape
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 # Django imports
@@ -42,11 +48,14 @@ from plane.plugins.importer import (
     ExternalItem,
     ExternalSprint,
     ExternalStatus,
+    ExternalUser,
     Importer,
+    inline_image_html,
 )
 
-from .adf import adf_to_html
+from .adf import adf_to_html, media_nodes
 from .client import jira_client
+from .media import map_media, rendered_attachment_ids
 
 logger = logging.getLogger("plane.worker")
 
@@ -255,6 +264,33 @@ def _user(value):
     return str(value.get("emailAddress") or "").strip(), str(value.get("displayName") or "").strip()
 
 
+def person(value):
+    """The :class:`ExternalUser` of a Jira user, or None. Apps (``accountType`` "app") and Service Management
+    customers ("customer") are bots for the importer: only Atlassian accounts ("atlassian") become members."""
+    if not isinstance(value, dict) or not (value.get("accountId") or value.get("emailAddress")):
+        return None
+    email, name = _user(value)
+    account_type = str(value.get("accountType") or "atlassian").lower()
+    avatars = value.get("avatarUrls") if isinstance(value.get("avatarUrls"), dict) else {}
+    return ExternalUser(
+        external_id=str(value.get("accountId") or email),
+        email=email,
+        name=name,
+        avatar_url=str(avatars.get("48x48") or ""),
+        is_bot=account_type != "atlassian",
+        is_active=value.get("active") is not False,
+    )
+
+
+IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg", ".tif", ".tiff", ".heic")
+
+
+def is_image(attachment):
+    return str(attachment.mime_type or "").lower().startswith("image/") or str(
+        attachment.filename or ""
+    ).lower().endswith(IMAGE_EXTENSIONS)
+
+
 def discover_fields(rows, estimation_field=None):
     """The custom field ids the importer reads, from ``GET /rest/api/3/field`` (by schema, else by name)."""
     found = {"sprint": None, "epic_link": None, "story_points": [], "start_date": None}
@@ -365,15 +401,17 @@ class JiraImporter(Importer):
         return fields
 
     def bulk_fetch(self, ids_or_keys, fields=None):
-        """The issues (v3, ADF), in chunks of :data:`BULK_SIZE`; missing / forbidden ones are left out."""
+        """The issues (v3, ADF), in chunks of :data:`BULK_SIZE`; missing / forbidden ones are left out. A full read
+        (no ``fields``) also asks for ``renderedFields``: the HTML of the description and comments says which
+        attachment each image shows (see :mod:`plane.plugins.jira.media`)."""
         issues = []
         wanted = [str(i) for i in ids_or_keys if i]
         for start in range(0, len(wanted), BULK_SIZE):
             chunk = wanted[start : start + BULK_SIZE]
-            data = self.client.post_json(
-                "/rest/api/3/issue/bulkfetch",
-                {"issueIdsOrKeys": chunk, "fields": fields or self._field_list(), "fieldsByKeys": False},
-            )
+            body = {"issueIdsOrKeys": chunk, "fields": fields or self._field_list(), "fieldsByKeys": False}
+            if not fields:
+                body["expand"] = ["renderedFields"]
+            data = self.client.post_json("/rest/api/3/issue/bulkfetch", body)
             issues += [i for i in (data or {}).get("issues") or [] if isinstance(i, dict) and i.get("id")]
         return issues
 
@@ -560,6 +598,16 @@ class JiraImporter(Importer):
         elif epic_key:
             epic_id = (keys or {}).get(epic_key)
 
+        people = [p for p in (person(fields.get("assignee")), person(fields.get("reporter"))) if p is not None]
+        files = self._files(fields.get("attachment"))
+        rendered = raw.get("renderedFields") if isinstance(raw.get("renderedFields"), dict) else {}
+        description, inline_images = self.rich_text(fields.get("description"), rendered.get("description"), files)
+        rendered_comments = {
+            str(c.get("id")): c.get("body")
+            for c in (rendered.get("comment") or {}).get("comments") or []
+            if isinstance(c, dict) and c.get("id")
+        }
+
         assignee_emails = []
         assignee = fields.get("assignee")
         if isinstance(assignee, dict):
@@ -585,7 +633,8 @@ class JiraImporter(Importer):
             key=key,
             url=f"{self.site}/browse/{key}" if key else "",
             title=str(fields.get("summary") or key or issue_id),
-            description_html=adf_to_html(fields.get("description")),
+            description_html=description,
+            inline_images=inline_images,
             status_id=str(status.get("id") or ""),
             status_name=str(status.get("name") or ""),
             status_category=map_status_category(status),
@@ -603,49 +652,103 @@ class JiraImporter(Importer):
             start_date=parse_date(fields.get(custom["start_date"])) if custom.get("start_date") else None,
             due_date=parse_date(fields.get("duedate")),
             estimate=estimate,
-            comments=self._comments(issue_id, fields["comment"]) if "comment" in fields else None,
-            attachments=[self.attachment(a) for a in fields.get("attachment") or [] if isinstance(a, dict)]
-            if "attachment" in fields
+            comments=self._comments(issue_id, fields["comment"], files, rendered_comments, people)
+            if "comment" in fields
             else None,
+            attachments=list(files.values()) if "attachment" in fields else None,
             warnings=warnings,
+            people=people,
         )
 
-    def _comment(self, raw):
+    # -- rich text and images ------------------------------------------------------------------------------------
+
+    def _files(self, value):
+        """``{attachment id: ExternalAttachment}`` of the issue's ``attachment`` field."""
+        files = {}
+        for raw in value or []:
+            if isinstance(raw, dict) and raw.get("id"):
+                attachment = self.attachment(raw)
+                files[attachment.external_id] = attachment
+        return files
+
+    def rich_text(self, document, rendered_html, files):
+        """``(html, inline images)`` of an ADF description / comment: images that are attachments of the issue become
+        inline image placeholders (the framework uploads them), other files their name (see
+        :mod:`plane.plugins.jira.media` for how a media node is matched to an attachment)."""
+        nodes = media_nodes(document) if isinstance(document, dict) and files else []
+        if not nodes:
+            return adf_to_html(document), []
+        mapping = map_media(nodes, rendered_attachment_ids(rendered_html), {k: f.filename for k, f in files.items()})
+        inline = {}
+
+        def media(node):
+            attachment = files.get(mapping.get(id(node)))
+            if attachment is None:
+                return None
+            if not is_image(attachment):
+                return f"<p><em>[{escape(f'Attachment: {attachment.filename}')}]</em></p>"
+            inline[attachment.external_id] = attachment
+            attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
+            return inline_image_html(attachment.external_id, attrs.get("width"), attrs.get("height"))
+
+        html = adf_to_html(document, media)
+        return html, list(inline.values())
+
+    # -- comments ------------------------------------------------------------------------------------------------
+
+    def _comment(self, raw, files=None, rendered_html=None, people=None):
         email, name = _user(raw.get("author"))
+        author = person(raw.get("author"))
+        if author is not None and people is not None:
+            people.append(author)
+        if rendered_html is None:
+            rendered_html = raw.get("renderedBody")
+        body, inline_images = self.rich_text(raw.get("body"), rendered_html, files or {})
         return ExternalComment(
             external_id=str(raw["id"]),
-            body_html=adf_to_html(raw.get("body")) or "<p></p>",
+            body_html=body or "<p></p>",
             author_email=email,
             author_name=name,
             created_at=parse_datetime(raw.get("created")),
             updated_at=parse_datetime(raw.get("updated")),
+            inline_images=inline_images,
         )
 
-    def _comments(self, issue_id, value):
+    def _comments(self, issue_id, value, files=None, rendered=None, people=None):
         value = value or {}
         rows = [c for c in value.get("comments") or [] if isinstance(c, dict) and c.get("id")]
         total = _int(value.get("total"))
         if total > len(rows):
-            return self.fetch_comment_rows(issue_id)
-        return [self._comment(c) for c in rows]
+            return self.fetch_comment_rows(issue_id, files, people)
+        return [self._comment(c, files, (rendered or {}).get(str(c["id"])), people) for c in rows]
 
-    def fetch_comment_rows(self, issue_id):
+    def fetch_comment_rows(self, issue_id, files=None, people=None):
         comments = []
         start = 0
         for _ in range(MAX_COMMENT_PAGES):
             page = self.client.get_json(
                 f"/rest/api/3/issue/{issue_id}/comment",
-                params={"startAt": start, "maxResults": PAGE_SIZE, "orderBy": "created"},
+                params={"startAt": start, "maxResults": PAGE_SIZE, "orderBy": "created", "expand": "renderedBody"},
             )
             rows = [c for c in (page or {}).get("comments") or [] if isinstance(c, dict) and c.get("id")]
-            comments += [self._comment(c) for c in rows]
+            comments += [self._comment(c, files, None, people) for c in rows]
             start += len(rows)
             if not rows or start >= _int((page or {}).get("total")):
                 break
         return comments
 
     def fetch_comments(self, item):
-        return self.fetch_comment_rows(item.external_id)
+        files = {str(a.external_id): a for a in item.attachments or []}
+        return self.fetch_comment_rows(item.external_id, files)
+
+    # -- development ---------------------------------------------------------------------------------------------
+
+    def fetch_development(self, item):
+        """Pull requests, branches and commits of the issue (Jira's dev-status API, see
+        :mod:`plane.plugins.jira.development`)."""
+        from .development import fetch_development
+
+        return fetch_development(self.client, item.external_id, parse_datetime)
 
     def attachment(self, raw):
         attachment_id = str(raw.get("id") or "")

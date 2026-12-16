@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Doplňkový filtr JQL",
           "hint": "Volitelné. Importují se jen úkoly tabule, které zároveň odpovídají tomuto JQL."
+        },
+        "import_development": {
+          "label": "Importovat vývoj",
+          "hint": "Pull requesty, větve a commity propojené s úkoly, zobrazené v panelu Vývoj pracovní položky."
+        },
+        "create_members": {
+          "label": "Přidat osoby jako členy",
+          "hint": "Řešitelé, autoři hlášení a autoři komentářů s viditelným e-mailem se stanou členy pracovního prostoru a projektu (pro nové e-maily se vytvoří účet Plane). Zapnout to mohou jen správci pracovního prostoru."
         }
       },
       "help": {

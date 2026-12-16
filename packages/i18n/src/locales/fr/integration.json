@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Filtre JQL supplémentaire",
           "hint": "Facultatif. Seuls les tickets du tableau qui correspondent aussi à ce JQL sont importés."
+        },
+        "import_development": {
+          "label": "Importer le développement",
+          "hint": "Pull requests, branches et commits liés aux tickets, affichés dans le panneau Développement de l’élément de travail."
+        },
+        "create_members": {
+          "label": "Ajouter les personnes comme membres",
+          "hint": "Les responsables, rapporteurs et auteurs de commentaires dont l’e-mail est visible deviennent membres de l’espace de travail et du projet (un compte Plane est créé pour les nouveaux e-mails). Seuls les administrateurs de l’espace de travail peuvent l’activer."
         }
       },
       "help": {

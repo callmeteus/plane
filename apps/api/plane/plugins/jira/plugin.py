@@ -7,7 +7,9 @@
 Workspace settings (one Jira account per workspace): ``site_url`` (``https://<site>.atlassian.net``; another https
 host is accepted, e.g. a custom domain; a host on a private network must be allowed with ``WEBHOOK_ALLOWED_HOSTS``),
 ``email`` and ``api_token`` (Basic auth). Project link: ``board_id`` (a Jira board; its backlog and sprints) and an
-optional ``jql_filter`` ANDed with the board's filter. See :mod:`plane.plugins.jira.importer`.
+optional ``jql_filter`` ANDed with the board's filter, ``import_development`` (pull requests, branches and commits
+from Jira's development panel, default on) and ``create_members`` (people with a visible email become members; only a
+workspace admin can turn it on). See :mod:`plane.plugins.jira.importer`.
 """
 
 # Module imports
@@ -25,6 +27,8 @@ from plane.plugins.base import (
     PluginValidationError,
     SettingField,
 )
+
+from plane.plugins.importer import create_members_field, import_development_field
 
 from .client import jira_client
 from .importer import JiraImporter, clean_jql
@@ -55,9 +59,10 @@ class JiraPlugin(Plugin):
     imports = (
         "Issues (title, description, priority, labels, start and due dates)",
         "Statuses, mapped to project states",
-        "Assignees and reporters, matched by email",
+        "Assignees and reporters, matched by email (optionally added as members)",
         "Comments",
-        "Attachments",
+        "Attachments, and images inside descriptions and comments",
+        "Pull requests, branches and commits (Development panel)",
         "Sub-tasks as sub-work items",
         "Sprints as cycles",
         "Epics as parent work items or modules",
@@ -105,6 +110,8 @@ class JiraPlugin(Plugin):
             placeholder='issuetype != Bug AND labels = "plane"',
             hint="Optional. Only the board's issues that also match this JQL are imported.",
         ),
+        import_development_field(),
+        create_members_field(),
     ]
 
     def validate_workspace_settings(self, context):

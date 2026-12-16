@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Extra JQL-filter",
           "hint": "Optioneel. Alleen de issues van het bord die ook aan deze JQL voldoen, worden geïmporteerd."
+        },
+        "import_development": {
+          "label": "Ontwikkeling importeren",
+          "hint": "Pull requests, branches en commits die aan de issues zijn gekoppeld, getoond in het paneel Ontwikkeling van het werkitem."
+        },
+        "create_members": {
+          "label": "Personen als leden toevoegen",
+          "hint": "Toegewezen personen, melders en auteurs van opmerkingen met een zichtbaar e-mailadres worden lid van de werkruimte en het project (voor nieuwe e-mailadressen wordt een Plane-account aangemaakt). Alleen beheerders van de werkruimte kunnen dit inschakelen."
         }
       },
       "help": {
