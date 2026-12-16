@@ -329,6 +329,40 @@ class TestProjectPlugins:
         body = {"settings": {"board": "board-1", **settings}}
         return (client or _client(env["project_admin"])).put(f"{env['project_url']}example/", body, format="json")
 
+    def test_only_workspace_admins_turn_on_member_creation(self, env):
+        from plane.plugins.example.plugin import ExamplePlugin
+        from plane.plugins.importer import create_members_field
+
+        _enable_instance(env)
+        _enable_workspace(env)
+        schema = [*ExamplePlugin.project_settings_schema, create_members_field()]
+        with (
+            patch.object(ExamplePlugin, "project_settings_schema", schema),
+            patch.object(tasks.sync_project_plugin, "delay"),
+        ):
+            # a project admin who is not a workspace admin: stored off, whatever was sent or the default says
+            response = self._link(env)
+            assert response.status_code == 201, response.data
+            assert response.data["link"]["settings"]["create_members"] is False
+            assert self._link(env, create_members=True).data["link"]["settings"]["create_members"] is False
+            assert ProjectPluginLink.objects.get(project=env["project"]).settings["create_members"] is False
+
+            # a workspace admin turns it on; the project admin can then keep it or turn it off
+            admin = _client(env["admin"])
+            response = self._link(env, client=admin, create_members=True)
+            assert response.data["link"]["settings"]["create_members"] is True
+            assert self._link(env, archive_deleted=True).data["link"]["settings"]["create_members"] is True
+            assert self._link(env, create_members=False).data["link"]["settings"]["create_members"] is False
+
+            # a new link by a workspace admin gets the default (on); an old link without the key shows off
+            ProjectPluginLink.objects.filter(project=env["project"]).delete(soft=False)
+            assert self._link(env, client=admin).data["link"]["settings"]["create_members"] is True
+            link = ProjectPluginLink.objects.get(project=env["project"])
+            link.settings = {k: v for k, v in link.settings.items() if k != "create_members"}
+            link.save()
+            listed = _client(env["member"]).get(f"{env['project_url']}example/").data
+            assert listed["link"]["settings"]["create_members"] is False
+
     def test_link_lifecycle(self, env):
         _enable_instance(env)
         listed = _client(env["member"]).get(env["project_url"]).data

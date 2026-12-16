@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Filtro JQL aggiuntivo",
           "hint": "Facoltativo. Vengono importati solo i ticket della board che corrispondono anche a questo JQL."
+        },
+        "import_development": {
+          "label": "Importa lo sviluppo",
+          "hint": "Pull request, branch e commit collegati alle issue, mostrati nel pannello Sviluppo dell’elemento di lavoro."
+        },
+        "create_members": {
+          "label": "Aggiungi le persone come membri",
+          "hint": "Assegnatari, segnalatori e autori dei commenti con email visibile diventano membri dello spazio di lavoro e del progetto (per le nuove email viene creato un account Plane). Solo gli amministratori dello spazio di lavoro possono attivarlo."
         }
       },
       "help": {

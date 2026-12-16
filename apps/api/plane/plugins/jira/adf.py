@@ -8,7 +8,8 @@ Every text and attribute is escaped; only a fixed set of tags is produced and li
 ``mailto`` URLs only, so nothing from Jira can inject markup. Covered: paragraphs, headings, bold / italic / strike /
 underline / code / sub / sup / links, bullet / ordered / task / decision lists, code blocks, blockquotes, panels (as
 blockquotes), expands, rules, hard breaks, mentions (``@name``), emoji, dates, status lozenges, smart links, tables
-and media (a placeholder with the file name). Unknown nodes keep their text. A plain string (wiki markup of older
+and media (a placeholder with the file name, or what the caller's ``media`` hook returns, e.g. an inline image
+placeholder; external images become links). Unknown nodes keep their text. A plain string (wiki markup of older
 APIs) becomes escaped paragraphs.
 """
 
@@ -105,7 +106,31 @@ def plain_text(node):
     return "".join(parts)
 
 
+def media_nodes(value):
+    """The ``media`` / ``mediaInline`` nodes of a document that point to a file (``attrs.type`` "file"), in document
+    order (the order Jira renders them in ``renderedFields``). Iterative, like :func:`plain_text`."""
+    found = []
+    stack = [value]
+    visited = 0
+    while stack and visited < MAX_NODES:
+        current = stack.pop()
+        visited += 1
+        if isinstance(current, list):
+            stack.extend(reversed(current))
+        elif isinstance(current, dict):
+            attrs = current.get("attrs") if isinstance(current.get("attrs"), dict) else {}
+            if current.get("type") in ("media", "mediaInline") and attrs.get("type", "file") == "file":
+                found.append(current)
+            elif isinstance(current.get("content"), list):
+                stack.append(current["content"])
+    return found
+
+
 class _Converter:
+    def __init__(self, media=None):
+        # media(node) -> HTML of a media node, or None for the default placeholder
+        self.media = media
+
     def children(self, node, depth):
         content = node.get("content") if isinstance(node, dict) else None
         if not isinstance(content, list):
@@ -251,8 +276,12 @@ class _Converter:
         return str(attrs.get("alt") or attrs.get("filename") or attrs.get("__fileName") or "").strip()
 
     def n_media(self, node, attrs, depth):
-        if attrs.get("type") == "link" and safe_url(attrs.get("url")):
+        if attrs.get("type") in ("link", "external") and safe_url(attrs.get("url")):
             return f"<p>{_link(attrs.get('url'), _text(attrs.get('url')))}</p>"
+        if self.media is not None:
+            html = self.media(node)
+            if html is not None:
+                return html
         name = self._media_name(attrs)
         label = f"Attachment: {name}" if name else "Attachment"
         return f"<p><em>[{_text(label)}]</em></p>"
@@ -323,8 +352,11 @@ INLINE_TYPES = {
 _CONVERTER = _Converter()
 
 
-def adf_to_html(value):
-    """HTML of an ADF document (dict), of a plain string (escaped paragraphs), or "" for anything else."""
+def adf_to_html(value, media=None):
+    """HTML of an ADF document (dict), of a plain string (escaped paragraphs), or "" for anything else.
+
+    ``media``: called with each block ``media`` node pointing to a file; returns its HTML (a block, e.g. an inline
+    image placeholder) or None for the "[Attachment: name]" line. Its output is trusted (not escaped)."""
     if value is None:
         return ""
     if isinstance(value, str):
@@ -335,4 +367,4 @@ def adf_to_html(value):
         return "".join(f"<p>{'<br>'.join(_text(line) for line in p.split(chr(10)))}</p>" for p in paragraphs)
     if not isinstance(value, dict):
         return ""
-    return _CONVERTER.node(value)
+    return (_Converter(media) if media is not None else _CONVERTER).node(value)

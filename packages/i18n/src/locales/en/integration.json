@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Extra JQL filter",
           "hint": "Optional. Only the board's issues that also match this JQL are imported."
+        },
+        "import_development": {
+          "label": "Import development",
+          "hint": "Pull requests, branches and commits linked to the issues, shown in the work item's Development panel."
+        },
+        "create_members": {
+          "label": "Add people as members",
+          "hint": "Assignees, reporters and comment authors whose email is visible become workspace and project members (a Plane account is created for new emails). Only workspace admins can turn this on."
         }
       },
       "help": {

@@ -523,6 +523,14 @@
         "jql_filter": {
           "label": "Filtro JQL adicional",
           "hint": "Opcional. Solo se importan las incidencias del tablero que también cumplen este JQL."
+        },
+        "import_development": {
+          "label": "Importar desarrollo",
+          "hint": "Pull requests, ramas y commits vinculados a las incidencias, mostrados en el panel Desarrollo del elemento de trabajo."
+        },
+        "create_members": {
+          "label": "Agregar personas como miembros",
+          "hint": "Los responsables, informadores y autores de comentarios con correo visible pasan a ser miembros del espacio de trabajo y del proyecto (se crea una cuenta de Plane para los correos nuevos). Solo los administradores del espacio de trabajo pueden activarlo."
         }
       },
       "help": {

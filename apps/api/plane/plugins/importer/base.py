@@ -11,6 +11,7 @@ cycles, modules, labels and attachments. Importers only talk to the external ser
 # Python imports
 from dataclasses import dataclass, field
 from datetime import date, datetime
+from html import escape
 from typing import Any, Callable, Iterable, Optional, Union
 
 # Module imports
@@ -27,6 +28,40 @@ MIN_SYNC_INTERVAL_MINUTES = 5
 MAX_SYNC_INTERVAL_MINUTES = 24 * 60
 DEFAULT_MAX_ATTACHMENT_SIZE_MB = 25
 MAX_ATTACHMENT_SIZE_MB = 100
+
+# Project link options the framework reads (a plugin lists them in its project settings schema when it supports them)
+CREATE_MEMBERS = "create_members"
+IMPORT_DEVELOPMENT = "import_development"
+
+# Kinds of ExternalDevelopmentLink (the IssueDevelopmentLink kinds)
+DEV_PULL_REQUEST = "pull_request"
+DEV_BRANCH = "branch"
+DEV_COMMIT = "commit"
+DEV_KINDS = (DEV_PULL_REQUEST, DEV_BRANCH, DEV_COMMIT)
+# States of a pull request / branch (IssueDevelopmentLink.state)
+DEV_STATES = ("open", "draft", "merged", "closed", "active", "deleted")
+# ``PluginError.code`` for Importer.fetch_development: only some of the item's links could be read (warning for the
+# item, its links are left as they are, the next items are still read)
+DEVELOPMENT_PARTIAL = "development_partial"
+
+# Placeholder of an inline image in ``description_html`` / ``body_html`` (see :func:`inline_image_html`)
+INLINE_IMAGE_TAG = "plane-import-image"
+
+
+def inline_image_html(external_id, width=None, height=None):
+    """The placeholder of an inline image: the framework replaces it with the uploaded image (an ``image-component``
+    of the editor), or with a "[Image: name]" line when the image can't be imported. ``external_id`` is the
+    ``external_id`` of one of the item's (or comment's) ``inline_images``; ``width`` / ``height``: pixel size hints.
+    It is a block (put it between paragraphs, not inside one)."""
+    attrs = f' data-ref="{escape(str(external_id), quote=True)}"'
+    for name, value in (("width", width), ("height", height)):
+        try:
+            number = int(value)
+        except (TypeError, ValueError):
+            continue
+        if 0 < number < 100000:
+            attrs += f' data-{name}="{number}"'
+    return f"<{INLINE_IMAGE_TAG}{attrs}></{INLINE_IMAGE_TAG}>"
 
 
 def importer_link_fields():
@@ -65,6 +100,30 @@ def importer_link_fields():
             max_value=MAX_SYNC_INTERVAL_MINUTES,
         ),
     ]
+
+
+def create_members_field():
+    """The ``create_members`` link option, for importers that list :attr:`ExternalItem.people`. Only a workspace
+    admin can turn it on (the link API keeps it off for project admins who aren't workspace admins)."""
+    return SettingField(
+        key=CREATE_MEMBERS,
+        kind=KIND_BOOLEAN,
+        label="Add people as members",
+        hint="Assignees, reporters and comment authors whose email is visible become workspace and project members "
+        "(a Plane account is created for new emails). Only workspace admins can turn this on.",
+        default=True,
+    )
+
+
+def import_development_field():
+    """The ``import_development`` link option, for importers that implement :meth:`Importer.fetch_development`."""
+    return SettingField(
+        key=IMPORT_DEVELOPMENT,
+        kind=KIND_BOOLEAN,
+        label="Import development",
+        hint="Pull requests, branches and commits linked to the issues, shown in the work item's Development panel.",
+        default=True,
+    )
 
 
 def importer_instance_fields():
@@ -140,9 +199,16 @@ def instance_option_enabled(context, key):
 
 @dataclass
 class ExternalUser:
+    """A person of the source. With the link option ``create_members``, the people of ``ExternalItem.people`` with a
+    visible ``email`` become Plane users and workspace / project members (``is_bot`` and inactive people are
+    skipped). ``avatar_url``: an https URL used as the avatar of a user created this way."""
+
     external_id: str
     email: str = ""
     name: str = ""
+    avatar_url: str = ""
+    is_bot: bool = False
+    is_active: bool = True
 
 
 @dataclass
@@ -171,24 +237,53 @@ class ExternalSprint:
 
 @dataclass
 class ExternalComment:
+    """A comment. ``inline_images``: the :class:`ExternalAttachment` of each :func:`inline_image_html` placeholder
+    of ``body_html``."""
+
     external_id: str
     body_html: str
     author_email: str = ""
     author_name: str = ""
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
+    inline_images: list = field(default_factory=list)
 
 
 @dataclass
 class ExternalAttachment:
     """A file. ``download()`` returns its bytes (use ``PluginHTTPClient.download(url, max_bytes)``); it is only
-    called for new attachments whose ``size`` is within the limit."""
+    called for new attachments whose ``size`` is within the limit (once per item, even when the file is both an
+    attachment and an inline image)."""
 
     external_id: str
     filename: str
     size: int = 0
     mime_type: str = "application/octet-stream"
     download: Optional[Callable[[], bytes]] = None
+
+
+@dataclass
+class ExternalDevelopmentLink:
+    """A pull request, branch or commit linked to an item (shown in the work item's "Development" panel).
+
+    - ``kind``: one of :data:`DEV_KINDS`. ``repository``: ``owner/repo``. ``external_id``: the pull request number,
+      the branch name or the commit sha. (kind, repository, external_id) identifies the link on the work item, also
+      against links created by the GitHub integration.
+    - ``state``: pull requests ``open | draft | merged | closed``, branches ``active | deleted``, commits "".
+    - ``provider``: e.g. "GitHub" / "GitLab" / "Bitbucket" (informational, stored in the metadata).
+    """
+
+    kind: str
+    repository: str
+    external_id: str
+    url: str = ""
+    title: str = ""
+    state: str = ""
+    author_login: str = ""
+    author_avatar_url: str = ""
+    occurred_at: Optional[datetime] = None
+    provider: str = ""
+    metadata: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -207,6 +302,12 @@ class ExternalItem:
       :meth:`Importer.fetch_comments` / :meth:`Importer.fetch_attachments` when the item changed.
     - ``is_deleted``: the source reports it deleted (archived when the link's ``archive_deleted`` is on).
     - ``warnings``: messages about the item to show in the run (e.g. an assignee whose email is hidden).
+    - ``inline_images``: the :class:`ExternalAttachment` of each :func:`inline_image_html` placeholder of
+      ``description_html`` (stored as description images of the work item).
+    - ``people``: the :class:`ExternalUser` seen on the item (assignee, reporter, comment authors), for the link
+      option ``create_members``.
+    - ``development``: the :class:`ExternalDevelopmentLink` list; None = not fetched with the item (the framework then
+      calls :meth:`Importer.fetch_development` when the link option ``import_development`` is on).
     """
 
     external_id: str
@@ -235,6 +336,9 @@ class ExternalItem:
     attachments: Optional[list] = None
     is_deleted: bool = False
     warnings: list = field(default_factory=list)
+    inline_images: list = field(default_factory=list)
+    people: list = field(default_factory=list)
+    development: Optional[list] = None
 
 
 @dataclass
@@ -298,6 +402,14 @@ class Importer:
     def fetch_attachments(self, item: ExternalItem) -> list:
         """The :class:`ExternalAttachment` list of ``item`` when it came without ``attachments``."""
         return []
+
+    def fetch_development(self, item: ExternalItem) -> Optional[list]:
+        """Optional. The :class:`ExternalDevelopmentLink` list of ``item`` (pull requests, branches and commits) when
+        it came without ``development``; called for the items of each page when the link option
+        ``import_development`` is on. The list is complete: links imported earlier from this plugin that are missing
+        from it are removed. Raise ``PluginError`` when it can't be read (a warning in the run; the links stay as
+        they are and the run goes on). None (the default): not supported."""
+        return None
 
     def list_statuses(self) -> list:
         """The :class:`ExternalStatus` list of the linked board/list (status mapping UI)."""

@@ -25,8 +25,24 @@ and an imported field changed in Plane is overwritten the next time the item cha
 - Comments: authored by the matched member, else by the bot with an "Author (via Plugin)" heading. Not imported when
   the instance option ``import_comments`` is off.
 - Attachments: downloaded and stored like uploaded attachments (``FileAsset``, issue attachment); larger than the
-  instance option ``max_attachment_size_mb`` (default 25) or of a type Plane does not accept → skipped with a
-  warning. Not imported when the instance option ``import_attachments`` is off.
+  instance option ``max_attachment_size_mb`` (default 25) → skipped with a warning. A type Plane does not list in
+  ``ATTACHMENT_MIME_TYPES`` is stored with the type guessed from the file name, else as
+  ``application/octet-stream``. Not imported when the instance option ``import_attachments`` is off.
+- Inline images: the :func:`plane.plugins.importer.base.inline_image_html` placeholders of a description / comment
+  are replaced by images of the editor (``image-component`` with the id of a ``FileAsset`` of entity
+  ``ISSUE_DESCRIPTION`` / ``COMMENT_DESCRIPTION``, uploaded from ``inline_images``); JPEG, PNG, GIF and WebP only,
+  within the size limit and when ``import_attachments`` is on, else a "[Image: name]" line (with a warning when the
+  download failed). Mapped like attachments (``inline:item:<item id>:<file id>`` /
+  ``inline:comment:<comment id>:<file id>``), so a re-import reuses the asset; the file is downloaded once per item
+  even when it is also an attachment.
+- Development (link option ``import_development``, default on, importers with ``fetch_development``): the pull
+  requests, branches and commits of the items of each page become ``IssueDevelopmentLink`` rows (the "Development"
+  panel), keyed like the GitHub integration's (issue, kind, repository, external id): links created by the GitHub
+  integration only get their empty fields filled; links imported earlier and no longer listed are removed. A
+  ``PluginError`` while reading them is a warning and stops reading them for the run.
+- Members (link option ``create_members``, stored true; only a workspace admin can turn it on): the people of the
+  items of each page get Plane accounts and workspace / project memberships, see
+  :mod:`plane.plugins.importer.people`.
 - Instance options (God Mode, ``PluginContext.instance_settings``): ``default_sync_interval_minutes`` (links without
   their own interval), ``import_comments``, ``import_attachments``, ``max_attachment_size_mb``.
 - Deleted in the source (``is_deleted`` or missing from ``list_external_ids()``): archived when the link's
@@ -42,16 +58,18 @@ and an imported field changed in Plane is overwritten the next time the item cha
 import hashlib
 import json
 import logging
+import mimetypes
+import re
 import uuid
 from datetime import date, datetime, time, timedelta
-from html import escape
+from html import escape, unescape
 from io import BytesIO
 
 # Django imports
 from django.conf import settings
 from django.core import serializers as django_serializers
 from django.core.serializers.json import DjangoJSONEncoder
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 # Third party imports
@@ -65,6 +83,7 @@ from plane.db.models import (
     FileAsset,
     Issue,
     IssueComment,
+    IssueDevelopmentLink,
     Label,
     Module,
     ModuleIssue,
@@ -77,8 +96,15 @@ from plane.db.models import (
 from plane.db.models.user import BotTypeEnum
 from plane.plugins.base import PluginAuthError, PluginContext, PluginError
 from plane.plugins.importer.base import (
+    CREATE_MEMBERS,
     DEFAULT_MAX_ATTACHMENT_SIZE_MB,
+    DEVELOPMENT_PARTIAL,
+    DEV_COMMIT,
+    DEV_KINDS,
+    DEV_STATES,
     EPIC_MODE_MODULE,
+    IMPORT_DEVELOPMENT,
+    INLINE_IMAGE_TAG,
     MIN_SYNC_INTERVAL_MINUTES,
     PRIORITIES,
     STATUS_CATEGORIES,
@@ -106,6 +132,14 @@ MAX_RETRY_IDS = 1000
 MAX_LISTED_IDS = 20
 LABEL_COLORS = ("#3f76ff", "#f59e0b", "#10b981", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16")
 M = ExternalObjectMap
+INLINE_IMAGE_RE = re.compile(
+    rf'<{INLINE_IMAGE_TAG} data-ref="([^"<>]*)"(?: data-width="(\d{{1,5}})")?(?: data-height="(\d{{1,5}})")?>'
+    rf"</{INLINE_IMAGE_TAG}>"
+)
+LEFTOVER_INLINE_IMAGE_RE = re.compile(rf"</?{INLINE_IMAGE_TAG}\b[^>]*>")
+# The types the editor's image upload accepts (ProjectAssetEndpoint)
+INLINE_IMAGE_TYPES = ("image/jpeg", "image/png", "image/gif", "image/webp")
+MAX_INLINE_IMAGE_WIDTH = 640
 
 
 def get_plugin_bot(workspace_id, plugin):
@@ -185,6 +219,14 @@ class _Run:
         self.settings = link.settings or {}
         self.epic_mode = self.settings.get("epic_mode") or "parent"
         self.archive_deleted = bool(self.settings.get("archive_deleted"))
+        self.import_development = self.settings.get(IMPORT_DEVELOPMENT) is not False
+        # stored explicitly by a workspace admin (the link API never stores true for anybody else)
+        self.create_members = self.settings.get(CREATE_MEMBERS) is True
+        self._development_off = False
+        self._people_done = set()
+        # bytes of the inline images of the item being imported (reused when the file is also an attachment)
+        self._files = {}
+        self._unlinked_assets = []
         # instance options (God Mode), set by configure() once the plugin context is known
         self.import_comments = True
         self.import_attachments = True
@@ -412,10 +454,21 @@ class _Run:
         footer = f"<p><em>{' · '.join(parts)}</em></p>"
         return f"{body}{footer}" if body else footer
 
-    def item_data(self, item):
+    def item_data(self, item, issue=None):
+        """The fields of the work item. Inline images of the description are uploaded here; without ``issue`` (a new
+        work item) their assets wait in ``self._unlinked_assets`` for :meth:`link_assets`."""
+        description, assets = self.inline_images(
+            self.description(item),
+            item.inline_images,
+            f"inline:item:{item.external_id}",
+            item.key or item.external_id,
+            FileAsset.EntityTypeContext.ISSUE_DESCRIPTION,
+            issue_id=issue.id if issue is not None else None,
+        )
+        self._unlinked_assets = assets if issue is None else []
         data = {
             "name": (item.title or item.key or item.external_id)[:255],
-            "description_html": self.description(item),
+            "description_html": description,
             "priority": item.priority if item.priority in PRIORITIES else "none",
             "start_date": _iso(_as_date(item.start_date)),
             "target_date": _iso(_as_date(item.due_date)),
@@ -706,6 +759,122 @@ class _Run:
         )
 
     # ------------------------------------------------------------------------------------------------------
+    # Files: attachments and inline images
+    # ------------------------------------------------------------------------------------------------------
+
+    def download_file(self, attachment, label, keep=False):
+        """The bytes of ``attachment`` (None, with a warning, when too large or the download failed). ``keep``: kept
+        for the rest of the item (an inline image that is also an attachment is downloaded once)."""
+        key = str(attachment.external_id)
+        if key in self._files:
+            return self._files[key]
+        limit = self.attachment_limit
+        name = attachment.filename or key
+        too_large = f"{label}: {name} is larger than {limit // (1024 * 1024)} MB, skipped."
+        if attachment.size and attachment.size > limit:
+            self.warn(too_large)
+            return None
+        if attachment.download is None:
+            return None
+        try:
+            content = attachment.download()
+        except PluginAuthError:
+            raise
+        except PluginError as e:
+            self.warn(f"{label}: {name} could not be downloaded ({e.message}).")
+            return None
+        if hasattr(content, "read"):
+            content = content.read()
+        if content is None or len(content) > limit:
+            self.warn(too_large)
+            return None
+        if keep:
+            self._files[key] = content
+        return content
+
+    def upload_file(self, content, name, mime, label):
+        """Store ``content`` (S3); returns ``(asset key, safe name)`` or None (warning)."""
+        from plane.settings.storage import S3Storage
+        from plane.utils.path_validator import sanitize_filename
+
+        safe_name = sanitize_filename(name) or "unnamed"
+        asset_key = f"{self.workspace.id}/{uuid.uuid4().hex}-{safe_name}"
+        if not S3Storage().upload_file(BytesIO(content), asset_key, content_type=mime):
+            self.warn(f"{label}: {safe_name} could not be stored.")
+            return None
+        return asset_key, safe_name
+
+    def inline_images(self, html, images, scope, label, entity_type, issue_id=None, comment_id=None):
+        """``html`` with its inline image placeholders replaced (see the module docstring), and the ids of the assets
+        created for it."""
+        if not html or INLINE_IMAGE_TAG not in html:
+            return html, []
+        by_ref = {str(a.external_id): a for a in images or [] if a is not None}
+        created = []
+
+        def replace(match):
+            ref = unescape(match.group(1))
+            attachment = by_ref.get(ref)
+            asset_id = None
+            if attachment is not None:
+                asset_id = self.inline_asset(
+                    attachment, f"{scope}:{ref}"[:255], label, entity_type, issue_id, comment_id, created
+                )
+            if asset_id is None:
+                name = (attachment.filename if attachment is not None else "") or "image"
+                return f"<p><em>[{escape(f'Image: {name}')}]</em></p>"
+            return _image_component(asset_id, match.group(2), match.group(3))
+
+        html = INLINE_IMAGE_RE.sub(replace, html)
+        return LEFTOVER_INLINE_IMAGE_RE.sub("", html), created
+
+    def inline_asset(self, attachment, key, label, entity_type, issue_id, comment_id, created):
+        """The id of the description / comment image of ``attachment`` (uploaded once, then reused); None when it
+        can't be imported."""
+        mapping = self.get_map(M.KIND_ATTACHMENT, key)
+        if mapping is not None:
+            # deleted in Plane: not recreated
+            asset = FileAsset.objects.filter(pk=mapping.object_id, is_deleted=False).only("id").first()
+            return asset.id if asset is not None else None
+        if not self.import_attachments:
+            return None
+        name = attachment.filename or str(attachment.external_id)
+        mime = image_type(attachment.mime_type, name)
+        if mime is None:
+            # not an image the editor shows (e.g. SVG, TIFF): it stays an attachment
+            return None
+        content = self.download_file(attachment, label, keep=True)
+        if content is None:
+            return None
+        stored = self.upload_file(content, name, mime, label)
+        if stored is None:
+            return None
+        asset_key, safe_name = stored
+        asset = FileAsset(
+            attributes={"name": safe_name, "type": mime, "size": len(content)},
+            asset=asset_key,
+            size=len(content),
+            workspace_id=self.workspace.id,
+            project_id=self.project.id,
+            issue_id=issue_id,
+            comment_id=comment_id,
+            entity_type=entity_type,
+            is_uploaded=True,
+            external_source=self.plugin.id,
+            external_id=str(attachment.external_id)[:255],
+        )
+        asset.save(created_by_id=self.bot.id)
+        self.set_map(M.KIND_ATTACHMENT, key, asset.id)
+        created.append(asset.id)
+        self.count("inline_images_created")
+        return asset.id
+
+    def link_assets(self, asset_ids, **fields):
+        """Attach the inline images uploaded before their work item / comment existed."""
+        if asset_ids:
+            FileAsset.objects.filter(pk__in=asset_ids).update(**fields)
+
+    # ------------------------------------------------------------------------------------------------------
     # Comments and attachments
     # ------------------------------------------------------------------------------------------------------
 
@@ -733,6 +902,14 @@ class _Run:
                 current_instance = json.dumps(
                     {"id": str(existing.id), "comment_html": existing.comment_html}, cls=DjangoJSONEncoder
                 )
+                html, _ = self.inline_images(
+                    html,
+                    getattr(comment, "inline_images", None),
+                    f"inline:comment:{key}",
+                    item.key or item.external_id,
+                    FileAsset.EntityTypeContext.COMMENT_DESCRIPTION,
+                    comment_id=existing.id,
+                )
                 existing.comment_html = html
                 existing.edited_at = timezone.now()
                 existing.save(disable_auto_set_user=True)
@@ -748,6 +925,13 @@ class _Run:
                 self.count("comments_updated")
                 continue
             actor_id = author_id or self.bot.id
+            html, assets = self.inline_images(
+                html,
+                getattr(comment, "inline_images", None),
+                f"inline:comment:{key}",
+                item.key or item.external_id,
+                FileAsset.EntityTypeContext.COMMENT_DESCRIPTION,
+            )
             new = IssueComment(
                 issue_id=issue.id,
                 project_id=issue.project_id,
@@ -758,6 +942,7 @@ class _Run:
                 external_id=key[:255],
             )
             new.save(created_by_id=actor_id)
+            self.link_assets(assets, comment_id=new.id)
             if comment.created_at:
                 IssueComment.objects.filter(pk=new.pk).update(created_at=_as_datetime(comment.created_at))
             self.set_map(M.KIND_COMMENT, key, new.id, content_hash=content)
@@ -775,58 +960,33 @@ class _Run:
 
     def upsert_attachments(self, issue, item, importer):
         attachments = item.attachments if item.attachments is not None else importer.fetch_attachments(item)
-        limit = self.attachment_limit
-        allowed = set(getattr(settings, "ATTACHMENT_MIME_TYPES", []) or [])
+        label = item.key or item.external_id
         for attachment in attachments or []:
             key = str(attachment.external_id)
             if self.get_map(M.KIND_ATTACHMENT, key) is not None:
                 continue
             name = attachment.filename or key
-            if attachment.size and attachment.size > limit:
-                self.warn(
-                    f"{item.key or item.external_id}: {name} is larger than {limit // (1024 * 1024)} MB, skipped."
-                )
+            mime = attachment_type(attachment.mime_type, name)
+            if mime is None:
+                self.warn(f"{label}: {name} has a file type Plane does not accept.")
                 self.count("attachments_skipped")
                 continue
-            mime = (attachment.mime_type or "application/octet-stream").split(";")[0].strip().lower()
-            if allowed and mime not in allowed:
-                if "application/octet-stream" in allowed:
-                    mime = "application/octet-stream"
-                else:
-                    self.warn(f"{item.key or item.external_id}: {name} has a file type Plane does not accept.")
-                    self.count("attachments_skipped")
-                    continue
             if attachment.download is None:
                 continue
-            try:
-                content = attachment.download()
-            except PluginAuthError:
-                raise
-            except PluginError as e:
-                self.warn(f"{item.key or item.external_id}: {name} could not be downloaded ({e.message}).")
-                self.count("attachments_skipped")
-                continue
-            if hasattr(content, "read"):
-                content = content.read()
-            if content is None or len(content) > limit:
-                self.warn(
-                    f"{item.key or item.external_id}: {name} is larger than {limit // (1024 * 1024)} MB, skipped."
-                )
+            content = self.download_file(attachment, label)
+            if content is None:
                 self.count("attachments_skipped")
                 continue
             self.store_attachment(issue, item, attachment, name, mime, content)
 
     def store_attachment(self, issue, item, attachment, name, mime, content):
         from plane.app.serializers import IssueAttachmentSerializer
-        from plane.settings.storage import S3Storage
-        from plane.utils.path_validator import sanitize_filename
 
-        safe_name = sanitize_filename(name) or "unnamed"
-        asset_key = f"{self.workspace.id}/{uuid.uuid4().hex}-{safe_name}"
-        if not S3Storage().upload_file(BytesIO(content), asset_key, content_type=mime):
-            self.warn(f"{item.key or item.external_id}: {safe_name} could not be stored.")
+        stored = self.upload_file(content, name, mime, item.key or item.external_id)
+        if stored is None:
             self.count("attachments_skipped")
             return
+        asset_key, safe_name = stored
         asset = FileAsset(
             attributes={"name": safe_name, "type": mime, "size": len(content)},
             asset=asset_key,
@@ -850,6 +1010,157 @@ class _Run:
             current_instance=json.dumps(IssueAttachmentSerializer(asset).data, cls=DjangoJSONEncoder),
         )
         self.count("attachments_created")
+
+    # ------------------------------------------------------------------------------------------------------
+    # Development (pull requests, branches, commits)
+    # ------------------------------------------------------------------------------------------------------
+
+    def fetch_development(self, item, importer):
+        """The development links of ``item`` (None when not supported, switched off or unreadable)."""
+        if not self.import_development or self._development_off:
+            return None
+        if item.development is not None:
+            return item.development
+        try:
+            links = importer.fetch_development(item)
+        except NotImplementedError:
+            links = None
+        except PluginError as e:
+            if e.code == DEVELOPMENT_PARTIAL:
+                # this item only (e.g. one of its code hosts didn't answer): its links stay as they are
+                self.warn(
+                    f"{item.key or item.external_id}: some pull requests, branches or commits could not be read "
+                    f"({e.message})."
+                )
+                return None
+            # e.g. no development tools on the site, or the account can't see them: don't ask again in this run
+            self._development_off = True
+            self.warn(
+                f"Pull requests, branches and commits could not be read from {self.plugin.name} ({e.message}); "
+                "they are not imported in this run."
+            )
+            return None
+        if links is None:
+            # not supported by the importer
+            self._development_off = True
+        return links
+
+    def upsert_development(self, issue, item, importer):
+        links = self.fetch_development(item, importer)
+        if links is None:
+            return
+        listed = set()
+        for link in links:
+            values = _development_values(link)
+            if values is None:
+                continue
+            key = (values.pop("kind"), values.pop("repository_full_name"), values.pop("external_id"))
+            if key in listed:
+                continue
+            listed.add(key)
+            metadata = {
+                **(link.metadata if isinstance(link.metadata, dict) else {}),
+                "source": self.plugin.id,
+                "provider": str(link.provider or "")[:64],
+            }
+            lookup = {"issue": issue, "kind": key[0], "repository_full_name": key[1], "external_id": key[2]}
+            existing = IssueDevelopmentLink.objects.filter(**lookup).first()
+            if existing is None:
+                new = IssueDevelopmentLink(
+                    **lookup, project_id=issue.project_id, workspace_id=issue.workspace_id, metadata=metadata, **values
+                )
+                try:
+                    with transaction.atomic():
+                        new.save(created_by_id=self.bot.id)
+                except IntegrityError:
+                    continue
+                self.count("development_links_created")
+                continue
+            changed = False
+            if self.owns_development_link(existing):
+                for name, value in values.items():
+                    if getattr(existing, name) != value:
+                        setattr(existing, name, value)
+                        changed = True
+                merged = {**(existing.metadata or {}), **metadata}
+            else:
+                # created by the GitHub integration (fresher): only fill what it lacks
+                for name, value in values.items():
+                    if value and not getattr(existing, name):
+                        setattr(existing, name, value)
+                        changed = True
+                found_in = sorted({*((existing.metadata or {}).get("also_in") or []), self.plugin.id})
+                merged = {**(existing.metadata or {}), "also_in": found_in}
+            if merged != (existing.metadata or {}):
+                existing.metadata = merged
+                changed = True
+            if changed:
+                existing.save(disable_auto_set_user=True)
+                self.count("development_links_updated")
+        # links imported earlier that the source no longer lists
+        stale = [
+            link.pk
+            for link in IssueDevelopmentLink.objects.filter(
+                issue=issue, metadata__source=self.plugin.id, repository__isnull=True
+            )
+            if (link.kind, link.repository_full_name, link.external_id) not in listed
+        ]
+        if stale:
+            IssueDevelopmentLink.objects.filter(pk__in=stale).delete()
+            self.count("development_links_removed", len(stale))
+
+    def owns_development_link(self, link):
+        """Imported by this plugin (and not also found by the GitHub integration, which sets the repository)."""
+        return (link.metadata or {}).get("source") == self.plugin.id and link.repository_id is None
+
+    # ------------------------------------------------------------------------------------------------------
+    # People
+    # ------------------------------------------------------------------------------------------------------
+
+    def ensure_people(self, items):
+        """Plane users and memberships for the people of ``items`` (link option ``create_members``)."""
+        if not self.create_members:
+            return
+        from plane.plugins.importer.people import ensure_members, usable_email
+
+        people = []
+        for item in items:
+            for person in getattr(item, "people", None) or []:
+                email = usable_email(getattr(person, "email", ""))
+                if email and email not in self._people_done:
+                    self._people_done.add(email)
+                    people.append(person)
+        if not people:
+            return
+        try:
+            with transaction.atomic():
+                result = ensure_members(self.workspace, self.project, people, actor_id=self.bot.id)
+        except Exception as e:  # noqa: BLE001 - people are a bonus: the import goes on
+            logger.exception("Plugin member creation failed", extra={"link": str(self.link.id)})
+            self.warn(f"Could not add the people of {self.plugin.name} as members ({type(e).__name__}).")
+            return
+        if result.users_created:
+            self.count("users_created", len(result.users_created))
+        if result.workspace_members_added:
+            self.count("workspace_members_added", len(result.workspace_members_added))
+            self.warn(
+                f"Added {len(result.workspace_members_added)} people from {self.plugin.name} to the workspace: "
+                f"{_id_list(result.workspace_members_added)}."
+            )
+        if result.project_members_added:
+            self.count("project_members_added", len(result.project_members_added))
+            self.warn(
+                f"Added {len(result.project_members_added)} people from {self.plugin.name} to this project: "
+                f"{_id_list(result.project_members_added)}."
+            )
+        if result.workspace_members_added or result.project_members_added:
+            # the caches of members and assignable people are stale now
+            self._members = None
+            self._assignable = None
+        if result.left_out:
+            self.warn(
+                f"Not added as members (their Plane account or membership is deactivated): {_id_list(result.left_out)}."
+            )
 
     # ------------------------------------------------------------------------------------------------------
     # Items
@@ -881,6 +1192,7 @@ class _Run:
         }
         if mapping is None:
             issue = self.create_issue(item, self.item_data(item))
+            self.link_assets(self._unlinked_assets, issue_id=issue.id)
             self.set_map(M.KIND_WORK_ITEM, item.external_id, issue.id, **map_fields)
             self.counts["created"] += 1
             changed = True
@@ -892,7 +1204,7 @@ class _Run:
                 return
             changed = mapping.content_hash != content
             if changed:
-                if self.update_issue(issue, self.item_data(item), item.url):
+                if self.update_issue(issue, self.item_data(item, issue), item.url):
                     self.counts["updated"] += 1
                 else:
                     self.counts["skipped"] += 1
@@ -914,6 +1226,8 @@ class _Run:
             self.upsert_comments(issue, item, importer)
         if self.import_attachments and (changed or item.attachments is not None):
             self.upsert_attachments(issue, item, importer)
+        # every item of a page changed in the source, maybe only its development links: read them for each one
+        self.upsert_development(issue, item, importer)
         logger.debug("Imported %s", label)
 
     def resolve_parents(self):
@@ -989,6 +1303,9 @@ class _Run:
             self.error(external_id, _error_message(e))
             self.item_failed(external_id, item.key or external_id)
             return False
+        finally:
+            self._files = {}
+            self._unlinked_assets = []
         self.retry.pop(external_id, None)
         return True
 
@@ -1041,6 +1358,7 @@ class _Run:
                     self.item_failed(external_id, external_id)
                 continue
             returned = set()
+            self.ensure_people(items)
             for item in items:
                 returned.add(str(item.external_id))
                 self.import_item(item, importer)
@@ -1085,7 +1403,9 @@ class _Run:
                 batch = ChangeBatch(
                     items=batch[0], cursor=batch[1], has_more=bool(batch[2]) if len(batch) > 2 else False
                 )
-            for item in batch.items or []:
+            items = list(batch.items or [])
+            self.ensure_people(items)
+            for item in items:
                 self.import_item(item, importer)
             self.resolve_parents()
             self.store_retry()
@@ -1128,6 +1448,85 @@ def _error_message(error):
     if detail is not None:
         return json.dumps(detail, cls=DjangoJSONEncoder)[:500]
     return getattr(error, "message", None) or str(error) or type(error).__name__
+
+
+def _mime(value):
+    mime = str(value or "").split(";")[0].strip().lower()
+    return "image/jpeg" if mime in ("image/jpg", "image/pjpeg") else mime
+
+
+def attachment_type(mime_type, filename):
+    """The type to store an attachment with: its own when Plane accepts it (``ATTACHMENT_MIME_TYPES``), else the type
+    guessed from the file name, else ``application/octet-stream`` when accepted; None when nothing fits."""
+    allowed = set(getattr(settings, "ATTACHMENT_MIME_TYPES", []) or [])
+    mime = _mime(mime_type) or "application/octet-stream"
+    if not allowed or mime in allowed:
+        return mime
+    guessed = _mime(mimetypes.guess_type(str(filename or ""))[0])
+    if guessed and guessed in allowed:
+        return guessed
+    if "application/octet-stream" in allowed:
+        return "application/octet-stream"
+    return None
+
+
+def image_type(mime_type, filename):
+    """The type of an image the editor shows inline (:data:`INLINE_IMAGE_TYPES`), from the type or the file name."""
+    for candidate in (_mime(mime_type), _mime(mimetypes.guess_type(str(filename or ""))[0])):
+        if candidate in INLINE_IMAGE_TYPES:
+            return candidate
+    return None
+
+
+def _image_component(asset_id, width=None, height=None):
+    """The editor's image node for an uploaded description / comment image."""
+    attrs = [f'src="{asset_id}"']
+    try:
+        width = int(width) if width else None
+        height = int(height) if height else None
+    except (TypeError, ValueError):
+        width = height = None
+    if width:
+        if width > MAX_INLINE_IMAGE_WIDTH:
+            height = round(height * MAX_INLINE_IMAGE_WIDTH / width) if height else None
+            width = MAX_INLINE_IMAGE_WIDTH
+        attrs.append(f'width="{width}px"')
+        if height:
+            attrs += [f'height="{height}px"', f'aspectratio="{width / height:.4f}"']
+        else:
+            attrs.append('height="auto"')
+    attrs += ['alignment="left"', 'status="uploaded"']
+    return f"<image-component {' '.join(attrs)}></image-component>"
+
+
+def _http_url(value, max_length=2000):
+    url = str(value or "").strip()
+    if len(url) > max_length or any(ord(c) < 32 for c in url):
+        return ""
+    return url if url.lower().startswith(("https://", "http://")) else ""
+
+
+def _development_values(link):
+    """The ``IssueDevelopmentLink`` fields of an :class:`ExternalDevelopmentLink` (None when it is not usable)."""
+    kind = str(getattr(link, "kind", "") or "")
+    repository = str(getattr(link, "repository", "") or "").strip().strip("/")[:255]
+    external_id = str(getattr(link, "external_id", "") or "").strip()[:255]
+    if kind not in DEV_KINDS or not repository or not external_id:
+        return None
+    state = str(link.state or "").lower()
+    if kind == DEV_COMMIT or state not in DEV_STATES:
+        state = ""
+    return {
+        "kind": kind,
+        "repository_full_name": repository,
+        "external_id": external_id,
+        "url": _http_url(link.url),
+        "title": str(link.title or "").strip()[:512],
+        "state": state,
+        "author_login": str(link.author_login or "").strip()[:255],
+        "author_avatar_url": _http_url(link.author_avatar_url),
+        "occurred_at": _as_datetime(link.occurred_at),
+    }
 
 
 def plugin_context(plugin, link):
