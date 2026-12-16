@@ -8,6 +8,7 @@
   loaded from ``plane.plugins.<id>.plugin`` on first use).
 - :func:`is_enabled_for_instance` / :func:`is_enabled_for_workspace`: activation (instance admins enable a plugin
   in God Mode, then workspace admins enable and configure it for their workspace).
+- :func:`get_instance_settings`: the plugin's instance options (God Mode), decrypted with defaults filled in.
 """
 
 # Python imports
@@ -54,6 +55,7 @@ def check_plugin(plugin, plugin_id):
     if plugin.is_importer and plugin.importer_class is None and type(plugin).get_importer is Plugin.get_importer:
         raise PluginLoadError(f"Plugin {plugin_id} has the importer capability but no importer_class.")
     for scope, schema in (
+        ("instance", plugin.get_instance_settings_schema()),
         ("workspace", plugin.get_workspace_settings_schema()),
         ("project", plugin.get_project_settings_schema()),
     ):
@@ -62,8 +64,10 @@ def check_plugin(plugin, plugin_id):
             if not KEY_RE.match(field.key) or field.key in keys:
                 raise PluginLoadError(f"Plugin {plugin_id}: invalid or duplicated {scope} setting {field.key!r}.")
             keys.add(field.key)
-            if field.kind not in FIELD_KINDS or (scope == "workspace" and field.kind == KIND_STATUS_MAP):
+            if field.kind not in FIELD_KINDS or (scope != "project" and field.kind == KIND_STATUS_MAP):
                 raise PluginLoadError(f"Plugin {plugin_id}: invalid kind {field.kind!r} for {field.key!r}.")
+            if scope == "instance" and field.options_source:
+                raise PluginLoadError(f"Plugin {plugin_id}: instance setting {field.key!r} can't use options_source.")
             for dependency in field.depends_on:
                 if dependency not in {f.key for f in schema}:
                     raise PluginLoadError(f"Plugin {plugin_id}: {field.key!r} depends on unknown {dependency!r}.")
@@ -144,3 +148,12 @@ def is_enabled_for_workspace(plugin_id, workspace_id):
         is_enabled_for_instance(plugin_id)
         and WorkspacePlugin.objects.filter(workspace_id=workspace_id, plugin_id=plugin_id, is_enabled=True).exists()
     )
+
+
+def get_instance_settings(plugin):
+    """The instance options of ``plugin`` (``InstancePlugin.settings``): decrypted, schema defaults filled in."""
+    from plane.db.models import InstancePlugin
+    from plane.plugins.config import decrypt_settings
+
+    row = InstancePlugin.objects.filter(plugin_id=plugin.id).only("settings").first()
+    return decrypt_settings(plugin.get_instance_settings_schema(), row.settings if row else {})

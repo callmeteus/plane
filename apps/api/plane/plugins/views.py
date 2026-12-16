@@ -4,8 +4,9 @@
 
 """Plugin API.
 
-Instance (God Mode, instance admins): ``/api/instances/plugins/`` (list), ``/api/instances/plugins/<id>/`` (PATCH
-``{is_enabled}``).
+Instance (God Mode, instance admins): ``/api/instances/plugins/`` (list), ``/api/instances/plugins/<id>/`` (GET:
+manifest + instance options, secrets masked; PATCH ``{is_enabled?, settings?}``), ``.../plugins/<id>/workspaces/``
+(GET: every workspace's use of the plugin: enabled, configured, last connection test, links, last sync, errors).
 
 Workspace (admins write; Admin/Member read, secrets masked): ``/api/workspaces/<slug>/plugins/`` (instance-enabled
 plugins with the workspace's status), ``.../plugins/<id>/`` (GET, PATCH ``{is_enabled, settings}``),
@@ -20,9 +21,11 @@ imported items and the object map are kept), ``.../statuses/`` (external statuse
 
 # Python imports
 import logging
+from datetime import timedelta
 
 # Django imports
 from django.db import IntegrityError, transaction
+from django.db.models import Count, Q
 from django.utils import timezone
 
 # Third party imports
@@ -41,6 +44,7 @@ from plane.db.models import (
     State,
     Workspace,
     WorkspaceMember,
+    WorkspacePlugin,
 )
 from plane.license.api.permissions import InstanceAdminPermission
 from plane.plugins.base import KIND_STATUS_MAP, PluginContext, PluginError, PluginValidationError
@@ -52,8 +56,14 @@ from plane.plugins.config import (
     public_settings,
     resolve_form_settings,
 )
-from plane.plugins.importer.base import DEFAULT_SYNC_INTERVAL_MINUTES, MIN_SYNC_INTERVAL_MINUTES
-from plane.plugins.registry import all_plugins, get_plugin, instance_enabled_ids, is_enabled_for_instance
+from plane.plugins.importer.base import sync_interval_minutes
+from plane.plugins.registry import (
+    all_plugins,
+    get_instance_settings,
+    get_plugin,
+    instance_enabled_ids,
+    is_enabled_for_instance,
+)
 from plane.plugins.tasks import is_locked, sync_project_plugin
 
 logger = logging.getLogger("plane.api")
@@ -87,6 +97,17 @@ def serialize_instance_plugin(plugin, enabled_ids):
     return {**plugin.manifest(), "is_enabled": plugin.id in enabled_ids}
 
 
+def serialize_instance_plugin_detail(plugin, row):
+    values, secrets_set = public_settings(plugin.get_instance_settings_schema(), row.settings if row else {})
+    return {
+        **plugin.manifest(),
+        "is_enabled": bool(row and row.is_enabled),
+        "settings": values,
+        "secrets_set": secrets_set,
+        "updated_at": row.updated_at if row else None,
+    }
+
+
 class InstancePluginEndpoint(BaseAPIView):
     permission_classes = [InstanceAdminPermission]
 
@@ -98,19 +119,100 @@ class InstancePluginEndpoint(BaseAPIView):
 class InstancePluginDetailEndpoint(BaseAPIView):
     permission_classes = [InstanceAdminPermission]
 
+    def get(self, request, plugin_id):
+        plugin = get_plugin(plugin_id)
+        if plugin is None:
+            return _not_found()
+        row = InstancePlugin.objects.filter(plugin_id=plugin_id).first()
+        return Response(serialize_instance_plugin_detail(plugin, row), status=status.HTTP_200_OK)
+
     def patch(self, request, plugin_id):
         plugin = get_plugin(plugin_id)
         if plugin is None:
             return _not_found()
-        is_enabled = request.data.get("is_enabled")
-        if not isinstance(is_enabled, bool):
-            return Response({"error": "is_enabled must be true or false."}, status=status.HTTP_400_BAD_REQUEST)
+        if "is_enabled" not in request.data and "settings" not in request.data:
+            return Response({"error": "Send is_enabled or settings."}, status=status.HTTP_400_BAD_REQUEST)
         row = InstancePlugin.objects.filter(plugin_id=plugin_id).first()
         if row is None:
             row = InstancePlugin(plugin_id=plugin_id)
-        row.is_enabled = is_enabled
-        row.save()
-        return Response(serialize_instance_plugin(plugin, instance_enabled_ids()), status=status.HTTP_200_OK)
+        if "is_enabled" in request.data:
+            is_enabled = request.data.get("is_enabled")
+            if not isinstance(is_enabled, bool):
+                return Response({"error": "is_enabled must be true or false."}, status=status.HTTP_400_BAD_REQUEST)
+            row.is_enabled = is_enabled
+        if "settings" in request.data:
+            try:
+                row.settings = clean_settings(
+                    plugin.get_instance_settings_schema(), request.data.get("settings"), row.settings, partial=True
+                )
+            except SettingsError as e:
+                return _settings_error(e)
+        try:
+            row.save()
+        except IntegrityError:
+            return Response({"error": "Try again."}, status=status.HTTP_409_CONFLICT)
+        return Response(serialize_instance_plugin_detail(plugin, row), status=status.HTTP_200_OK)
+
+
+def serialize_last_test(row):
+    if row is None or row.last_tested_at is None:
+        return None
+    return {"ok": bool(row.last_test_ok), "message": row.last_test_message, "tested_at": row.last_tested_at}
+
+
+class InstancePluginWorkspacesEndpoint(BaseAPIView):
+    """Every workspace and its use of the plugin (God Mode overview). Workspaces using it come first."""
+
+    permission_classes = [InstanceAdminPermission]
+
+    def get(self, request, plugin_id):
+        plugin = get_plugin(plugin_id)
+        if plugin is None:
+            return _not_found()
+        schema = plugin.get_workspace_settings_schema()
+        rows = {r.workspace_id: r for r in WorkspacePlugin.objects.filter(plugin_id=plugin_id)}
+        links = {}
+        for link in (
+            ProjectPluginLink.objects.filter(plugin_id=plugin_id, project__deleted_at__isnull=True)
+            .only("workspace_id", "status", "last_sync_at")
+            .order_by("last_sync_at")
+        ):
+            summary = links.setdefault(link.workspace_id, {"count": 0, "last_sync_at": None, "last_sync_status": None})
+            summary["count"] += 1
+            if link.last_sync_at is not None:
+                # ordered by last_sync_at: the last one seen is the most recent sync
+                summary["last_sync_at"] = link.last_sync_at
+                summary["last_sync_status"] = link.status
+        since = timezone.now() - timedelta(hours=24)
+        errors = dict(
+            PluginSyncRun.objects.filter(plugin_id=plugin_id, started_at__gte=since)
+            .values("workspace_id")
+            .annotate(
+                errors=Count("id", filter=Q(status__in=(PluginSyncRun.STATUS_ERROR, PluginSyncRun.STATUS_PARTIAL)))
+            )
+            .values_list("workspace_id", "errors")
+        )
+        results = []
+        for workspace in Workspace.objects.only("id", "slug", "name").order_by("name"):
+            row = rows.get(workspace.id)
+            summary = links.get(workspace.id) or {}
+            results.append(
+                {
+                    "id": str(workspace.id),
+                    "slug": workspace.slug,
+                    "name": workspace.name,
+                    "is_enabled": bool(row and row.is_enabled),
+                    "is_configured": bool(row) and not missing_required(schema, row.settings),
+                    "last_test": serialize_last_test(row),
+                    "linked_projects": summary.get("count", 0),
+                    "last_sync_at": summary.get("last_sync_at"),
+                    "last_sync_status": summary.get("last_sync_status"),
+                    "errors_24h": errors.get(workspace.id, 0),
+                }
+            )
+        # workspaces that use the plugin first (enabled, then configured or linked), each group by name
+        results.sort(key=lambda r: (not r["is_enabled"], not (r["is_configured"] or r["linked_projects"])))
+        return Response(results, status=status.HTTP_200_OK)
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -119,8 +221,6 @@ class InstancePluginDetailEndpoint(BaseAPIView):
 
 
 def _workspace_plugin_row(workspace, plugin_id):
-    from plane.db.models import WorkspacePlugin
-
     return WorkspacePlugin.objects.filter(workspace=workspace, plugin_id=plugin_id).first()
 
 
@@ -136,6 +236,7 @@ def serialize_workspace_plugin(plugin, row, is_admin):
         "secrets_set": secrets_set,
         "can_edit": is_admin,
         "updated_at": row.updated_at if row else None,
+        "last_test": serialize_last_test(row),
     }
 
 
@@ -155,8 +256,6 @@ def _instance_plugin_or_404(plugin_id):
 class WorkspacePluginEndpoint(BaseAPIView):
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER], level="WORKSPACE")
     def get(self, request, slug):
-        from plane.db.models import WorkspacePlugin
-
         workspace = Workspace.objects.get(slug=slug)
         enabled = instance_enabled_ids()
         rows = {r.plugin_id: r for r in WorkspacePlugin.objects.filter(workspace=workspace)}
@@ -182,8 +281,6 @@ class WorkspacePluginDetailEndpoint(BaseAPIView):
 
     @allow_permission([ROLE.ADMIN], level="WORKSPACE")
     def patch(self, request, slug, plugin_id):
-        from plane.db.models import WorkspacePlugin
-
         plugin = _instance_plugin_or_404(plugin_id)
         if plugin is None:
             return _not_found()
@@ -236,16 +333,37 @@ class WorkspacePluginTestEndpoint(BaseAPIView):
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
+        context = PluginContext(
+            plugin=plugin,
+            workspace=workspace,
+            workspace_settings=values,
+            instance_settings=get_instance_settings(plugin),
+        )
         try:
-            message = plugin.validate_workspace_settings(
-                PluginContext(plugin=plugin, workspace=workspace, workspace_settings=values)
-            )
+            message = plugin.validate_workspace_settings(context)
         except PluginError as e:
+            _store_test_result(workspace, plugin_id, row, False, e.message)
             return _plugin_error(e)
         except Exception:
             logger.exception("Plugin connection test failed", extra={"plugin": plugin_id})
+            _store_test_result(workspace, plugin_id, row, False, "The connection test failed.")
             return Response({"ok": False, "error": "The connection test failed."}, status=status.HTTP_400_BAD_REQUEST)
+        _store_test_result(workspace, plugin_id, row, True, message or "")
         return Response({"ok": True, "message": message or ""}, status=status.HTTP_200_OK)
+
+
+def _store_test_result(workspace, plugin_id, row, ok, message):
+    """Keep the result of a connection test on the workspace's plugin row (God Mode shows it)."""
+    fields = {"last_test_ok": ok, "last_test_message": str(message or "")[:1000], "last_tested_at": timezone.now()}
+    if row is not None:
+        WorkspacePlugin.objects.filter(pk=row.pk).update(**fields)
+        return
+    try:
+        with transaction.atomic():
+            WorkspacePlugin.objects.create(workspace=workspace, plugin_id=plugin_id, **fields)
+    except IntegrityError:
+        # created meanwhile by a concurrent request
+        WorkspacePlugin.objects.filter(workspace=workspace, plugin_id=plugin_id).update(**fields)
 
 
 def _option_field(plugin, source):
@@ -271,7 +389,13 @@ class WorkspacePluginOptionsEndpoint(BaseAPIView):
         try:
             options = plugin.list_options(
                 source,
-                PluginContext(plugin=plugin, workspace=workspace, workspace_settings=values, project_settings=params),
+                PluginContext(
+                    plugin=plugin,
+                    workspace=workspace,
+                    workspace_settings=values,
+                    project_settings=params,
+                    instance_settings=get_instance_settings(plugin),
+                ),
                 query=(request.query_params.get("q") or "")[:200],
                 params=params,
             )
@@ -290,8 +414,6 @@ class WorkspacePluginOptionsEndpoint(BaseAPIView):
 
 def _workspace_enabled_plugin(slug, plugin_id):
     """The plugin when the instance and the workspace enabled it, else None."""
-    from plane.db.models import WorkspacePlugin
-
     plugin = _instance_plugin_or_404(plugin_id)
     if plugin is None:
         return None
@@ -352,8 +474,6 @@ def _link(project, plugin_id):
 class ProjectPluginEndpoint(BaseAPIView):
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
     def get(self, request, slug, project_id):
-        from plane.db.models import WorkspacePlugin
-
         project = _project(slug, project_id)
         if project is None:
             return _not_found("Project")
@@ -432,8 +552,8 @@ class ProjectPluginLinkEndpoint(BaseAPIView):
             if not isinstance(request.data.get("is_enabled"), bool):
                 return Response({"error": "is_enabled must be true or false."}, status=status.HTTP_400_BAD_REQUEST)
             link.is_enabled = request.data["is_enabled"]
-        interval = values.get("sync_interval_minutes") or DEFAULT_SYNC_INTERVAL_MINUTES
-        link.sync_interval_minutes = max(int(interval), MIN_SYNC_INTERVAL_MINUTES)
+        # its own interval, else the instance default (God Mode)
+        link.sync_interval_minutes = sync_interval_minutes(context)
         if is_new or link.next_sync_at is None:
             link.next_sync_at = timezone.now()
         try:

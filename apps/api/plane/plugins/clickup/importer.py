@@ -42,9 +42,6 @@ import time
 from datetime import datetime, timezone as dt_timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-# Django imports
-from django.conf import settings
-
 # Module imports
 from plane.plugins.base import PluginValidationError
 from plane.plugins.importer import (
@@ -392,12 +389,13 @@ class ClickUpImporter(Importer):
         except (TypeError, ValueError):
             size = 0
         url = raw["url"]
+        limit = self.attachment_max_bytes
         return ExternalAttachment(
             external_id=str(raw["id"]),
             filename=filename,
             size=size,
             mime_type=mime,
-            download=lambda: self.client.download_attachment(url, settings.PLUGIN_ATTACHMENT_MAX_SIZE),
+            download=lambda: self.client.download_attachment(url, limit),
         )
 
     # ------------------------------------------------------------------------------------------------------

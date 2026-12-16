@@ -462,7 +462,8 @@
         "label": "Kaynakta silinen iş öğelerini arşivle"
       },
       "sync_interval_minutes": {
-        "label": "Senkronizasyon aralığı (dakika)"
+        "label": "Senkronizasyon aralığı (dakika)",
+        "hint": "Instance varsayılanını kullanmak için boş bırakın."
       }
     }
   },

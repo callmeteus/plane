@@ -4,7 +4,8 @@
 
 """The example plugin's manifest. Hidden unless ``DEBUG`` or ``PLANE_PLUGINS_SHOW_HIDDEN=1``.
 
-Workspace settings: ``api_token`` (secret; "invalid" fails the connection test, "expired" fails syncs with an
+Instance settings (God Mode): ``instance_token`` (a secret, unused) and the importer options. Workspace settings:
+``api_token`` (secret; "invalid" fails the connection test, "expired" fails syncs with an
 auth error) and ``base_url``. Project settings: ``board`` (dynamic options from the "boards" source) and
 ``data`` (JSON describing the items, see :mod:`plane.plugins.example.importer`).
 """
@@ -42,6 +43,16 @@ class ExamplePlugin(Plugin):
     capabilities = (CAPABILITY_IMPORTER,)
     hidden = True
     importer_class = ExampleImporter
+    imports = ("Fake work items, comments and attachments described in the link settings",)
+    # instance options (God Mode): its own field, plus the importer framework's options
+    instance_settings_schema = [
+        SettingField(
+            key="instance_token",
+            kind=KIND_SECRET,
+            label="Instance token",
+            hint="Shows how secrets are masked in God Mode; not used.",
+        ),
+    ]
     workspace_settings_schema = [
         SettingField(key="base_url", kind=KIND_URL, label="Server URL", placeholder="https://example.com"),
         SettingField(

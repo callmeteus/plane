@@ -462,7 +462,8 @@
         "label": "Werkitems archiveren die in de bron zijn verwijderd"
       },
       "sync_interval_minutes": {
-        "label": "Synchroniseren elke (minuten)"
+        "label": "Synchroniseren elke (minuten)",
+        "hint": "Laat leeg om de standaardwaarde van de instance te gebruiken."
       }
     }
   },

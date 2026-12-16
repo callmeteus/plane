@@ -22,9 +22,13 @@ and an imported field changed in Plane is overwritten the next time the item cha
   the reporter is written in the description footer.
 - Labels are created in the project by name. Sprints become cycles. Epics become parent work items (``epic_mode``
   "parent", default) or modules ("module").
-- Comments: authored by the matched member, else by the bot with an "Author (via Plugin)" heading.
-- Attachments: downloaded and stored like uploaded attachments (``FileAsset``, issue attachment); larger than
-  ``PLUGIN_ATTACHMENT_MAX_SIZE`` or of a type Plane does not accept → skipped with a warning.
+- Comments: authored by the matched member, else by the bot with an "Author (via Plugin)" heading. Not imported when
+  the instance option ``import_comments`` is off.
+- Attachments: downloaded and stored like uploaded attachments (``FileAsset``, issue attachment); larger than the
+  instance option ``max_attachment_size_mb`` (default 25) or of a type Plane does not accept → skipped with a
+  warning. Not imported when the instance option ``import_attachments`` is off.
+- Instance options (God Mode, ``PluginContext.instance_settings``): ``default_sync_interval_minutes`` (links without
+  their own interval), ``import_comments``, ``import_attachments``, ``max_attachment_size_mb``.
 - Deleted in the source (``is_deleted`` or missing from ``list_external_ids()``): archived when the link's
   ``archive_deleted`` is on.
 - Failed items: the cursor of their page still moves on, so the ids are kept in the cursor (``_retry``: external id →
@@ -73,12 +77,16 @@ from plane.db.models import (
 from plane.db.models.user import BotTypeEnum
 from plane.plugins.base import PluginAuthError, PluginContext, PluginError
 from plane.plugins.importer.base import (
+    DEFAULT_MAX_ATTACHMENT_SIZE_MB,
     EPIC_MODE_MODULE,
     MIN_SYNC_INTERVAL_MINUTES,
     PRIORITIES,
     STATUS_CATEGORIES,
     ChangeBatch,
     Importer,
+    attachment_max_bytes,
+    instance_option_enabled,
+    sync_interval_minutes,
 )
 from plane.utils.automation.actors import get_or_create_bot_user
 from plane.utils.automation.items import snapshot
@@ -177,6 +185,10 @@ class _Run:
         self.settings = link.settings or {}
         self.epic_mode = self.settings.get("epic_mode") or "parent"
         self.archive_deleted = bool(self.settings.get("archive_deleted"))
+        # instance options (God Mode), set by configure() once the plugin context is known
+        self.import_comments = True
+        self.import_attachments = True
+        self.attachment_limit = DEFAULT_MAX_ATTACHMENT_SIZE_MB * 1024 * 1024
         self.cursor = dict(link.cursor or {})
         self.initial = not self.cursor.get(INITIAL_DONE)
         self.notify = not self.initial
@@ -205,6 +217,12 @@ class _Run:
         self.can_fetch_items = None  # known once the importer exists
         self._failed_now = set()
         self._not_retried = []
+
+    def configure(self, context):
+        """Apply the instance options of ``context`` (God Mode) to this run."""
+        self.import_comments = instance_option_enabled(context, "import_comments")
+        self.import_attachments = instance_option_enabled(context, "import_attachments")
+        self.attachment_limit = attachment_max_bytes(context)
 
     # ------------------------------------------------------------------------------------------------------
     # Bookkeeping
@@ -757,7 +775,7 @@ class _Run:
 
     def upsert_attachments(self, issue, item, importer):
         attachments = item.attachments if item.attachments is not None else importer.fetch_attachments(item)
-        limit = int(getattr(settings, "PLUGIN_ATTACHMENT_MAX_SIZE", 25 * 1024 * 1024))
+        limit = self.attachment_limit
         allowed = set(getattr(settings, "ATTACHMENT_MIME_TYPES", []) or [])
         for attachment in attachments or []:
             key = str(attachment.external_id)
@@ -892,9 +910,9 @@ class _Run:
             if not parent and self.epic_mode != EPIC_MODE_MODULE and item.epic_external_id:
                 parent = item.epic_external_id
             self.parent_wanted[str(item.external_id)] = str(parent) if parent else None
-        if changed or item.comments is not None:
+        if self.import_comments and (changed or item.comments is not None):
             self.upsert_comments(issue, item, importer)
-        if changed or item.attachments is not None:
+        if self.import_attachments and (changed or item.attachments is not None):
             self.upsert_attachments(issue, item, importer)
         logger.debug("Imported %s", label)
 
@@ -1113,9 +1131,10 @@ def _error_message(error):
 
 
 def plugin_context(plugin, link):
-    """The :class:`PluginContext` of a project link (decrypted workspace settings)."""
+    """The :class:`PluginContext` of a project link (decrypted workspace and instance settings)."""
     from plane.db.models import WorkspacePlugin
     from plane.plugins.config import decrypt_settings
+    from plane.plugins.registry import get_instance_settings
 
     workspace_plugin = WorkspacePlugin.objects.filter(workspace_id=link.workspace_id, plugin_id=plugin.id).first()
     return PluginContext(
@@ -1126,6 +1145,7 @@ def plugin_context(plugin, link):
         ),
         project=link.project,
         project_settings=dict(link.settings or {}),
+        instance_settings=get_instance_settings(plugin),
     )
 
 
@@ -1153,8 +1173,11 @@ def sync_link(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED):
     ProjectPluginLink.objects.filter(pk=link.pk).update(status=ProjectPluginLink.STATUS_SYNCING)
     fatal = None
     has_more = False
+    context = None
     try:
-        importer = plugin.get_importer(plugin_context(plugin, link))
+        context = plugin_context(plugin, link)
+        state.configure(context)
+        importer = plugin.get_importer(context)
         has_more = state.execute(importer)
     except PluginAuthError as e:
         fatal = f"{e.message} Check the credentials in the workspace integration settings."
@@ -1187,7 +1210,11 @@ def sync_link(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED):
     run.has_more = has_more
     run.save(disable_auto_set_user=True)
 
-    interval = max(int(link.sync_interval_minutes or 0), MIN_SYNC_INTERVAL_MINUTES)
+    # the link's own interval, else the instance default (it may have changed since the link was saved)
+    if context is not None:
+        interval = sync_interval_minutes(context)
+    else:
+        interval = max(int(link.sync_interval_minutes or 0), MIN_SYNC_INTERVAL_MINUTES)
     link_status = {
         PluginSyncRun.STATUS_ERROR: ProjectPluginLink.STATUS_ERROR,
         PluginSyncRun.STATUS_PARTIAL: ProjectPluginLink.STATUS_PARTIAL,
@@ -1198,6 +1225,7 @@ def sync_link(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED):
         last_sync_at=finished,
         last_error=last_error,
         cursor=state.cursor,
+        sync_interval_minutes=interval,
         # more pages waiting: continue on the next scheduler tick
         next_sync_at=finished if has_more else finished + timedelta(minutes=interval),
     )

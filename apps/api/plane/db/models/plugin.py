@@ -4,8 +4,9 @@
 
 """Plugin activation, settings, project links, sync runs and the external object map (see ``plane/plugins``).
 
-- :class:`InstancePlugin`: an instance admin enabled (or disabled) an installed plugin.
-- :class:`WorkspacePlugin`: a workspace enabled a plugin and stores its settings (secrets encrypted).
+- :class:`InstancePlugin`: an instance admin enabled (or disabled) an installed plugin and set its instance options.
+- :class:`WorkspacePlugin`: a workspace enabled a plugin and stores its settings (secrets encrypted) and the result
+  of its last connection test.
 - :class:`ProjectPluginLink`: a project is linked to something in the plugin's service (e.g. a Jira board) and
   imports from it periodically.
 - :class:`PluginSyncRun`: one sync of a link (kept 30 days).
@@ -24,6 +25,8 @@ from .base import BaseModel
 class InstancePlugin(BaseModel):
     plugin_id = models.CharField(max_length=64)
     is_enabled = models.BooleanField(default=False)
+    # instance options ({key: value} per ``Plugin.get_instance_settings_schema()``; secrets encrypted)
+    settings = models.JSONField(default=dict, blank=True)
 
     class Meta:
         verbose_name = "Instance Plugin"
@@ -44,8 +47,12 @@ class WorkspacePlugin(BaseModel):
     workspace = models.ForeignKey("db.Workspace", on_delete=models.CASCADE, related_name="plugins")
     plugin_id = models.CharField(max_length=64)
     is_enabled = models.BooleanField(default=False)
-    # {key: value}; ``secret`` fields hold encrypt_data() output. Never returned as is (see plane.plugins.settings)
+    # {key: value}; ``secret`` fields hold encrypt_data() output. Never returned as is (see plane.plugins.config)
     settings = models.JSONField(default=dict, blank=True)
+    # the last "Test connection" (shown to instance admins in God Mode)
+    last_test_ok = models.BooleanField(null=True, blank=True)
+    last_test_message = models.TextField(blank=True, default="")
+    last_tested_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         verbose_name = "Workspace Plugin"

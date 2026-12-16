@@ -110,13 +110,28 @@ class SettingField:
 
 @dataclass
 class PluginContext:
-    """What a hook gets: the plugin, the workspace (and project, for project hooks) and their decrypted settings."""
+    """What a hook gets: the plugin, the workspace (and project, for project hooks) and their settings.
+
+    ``workspace_settings`` and ``instance_settings`` are decrypted with their schema defaults filled in;
+    ``project_settings`` are the link's stored values. :meth:`setting` resolves a key across the levels.
+    """
 
     plugin: "Plugin"
     workspace: Any
     workspace_settings: dict
     project: Any = None
     project_settings: dict = field(default_factory=dict)
+    # set in God Mode (``InstancePlugin.settings``); {} for contexts built without them (code defaults apply)
+    instance_settings: dict = field(default_factory=dict)
+
+    def setting(self, key, default=None):
+        """The first non-empty value of ``key``: project link setting > workspace setting > instance setting >
+        ``default``."""
+        for values in (self.project_settings, self.workspace_settings, self.instance_settings):
+            value = (values or {}).get(key)
+            if value is not None and value != "":
+                return value
+        return default
 
 
 class Plugin:
@@ -131,6 +146,12 @@ class Plugin:
     - ``workspace_settings_schema`` / ``project_settings_schema``: lists of :class:`SettingField`.
       Importers also get the framework's link fields (``status_map``, ``epic_mode``, ``archive_deleted``,
       ``sync_interval_minutes``) appended to the project schema (see :meth:`get_project_settings_schema`).
+    - ``instance_settings_schema``: optional :class:`SettingField` list an instance admin fills in God Mode
+      (no ``status_map``, no ``options_source``). Importers also get the framework's instance options
+      (``default_sync_interval_minutes``, ``import_attachments``, ``max_attachment_size_mb``, ``import_comments``;
+      see :meth:`get_instance_settings_schema`).
+    - ``imports``: what the plugin brings into Plane, as short English phrases (shown in God Mode, e.g.
+      ``("Issues", "Comments")``).
     - ``importer_class``: the :class:`plane.plugins.importer.Importer` subclass (importer capability).
     - ``hidden``: only listed when ``DEBUG`` or ``PLANE_PLUGINS_SHOW_HIDDEN=1`` (test/example plugins).
     - ``external_name``: what imported items are called in the source (e.g. "issue"), used in messages.
@@ -144,6 +165,8 @@ class Plugin:
     capabilities: tuple = ()
     workspace_settings_schema: list = []
     project_settings_schema: list = []
+    instance_settings_schema: list = []
+    imports: tuple = ()
     importer_class = None
     hidden: bool = False
     external_name: str = "item"
@@ -184,6 +207,15 @@ class Plugin:
     def get_workspace_settings_schema(self):
         return list(self.workspace_settings_schema)
 
+    def get_instance_settings_schema(self):
+        fields = list(self.instance_settings_schema)
+        if self.is_importer:
+            from plane.plugins.importer.base import importer_instance_fields
+
+            own = {f.key for f in fields}
+            fields += [f for f in importer_instance_fields() if f.key not in own]
+        return fields
+
     def get_project_settings_schema(self):
         fields = list(self.project_settings_schema)
         if self.is_importer:
@@ -201,6 +233,8 @@ class Plugin:
             "version": self.version,
             "icon": self.icon or self.id,
             "capabilities": list(self.capabilities),
+            "imports": list(self.imports),
+            "instance_settings_schema": [f.as_dict() for f in self.get_instance_settings_schema()],
             "workspace_settings_schema": [f.as_dict() for f in self.get_workspace_settings_schema()],
             "project_settings_schema": [f.as_dict() for f in self.get_project_settings_schema()],
         }

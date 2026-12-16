@@ -462,7 +462,8 @@
         "label": "Archivovat pracovní položky smazané ve zdroji"
       },
       "sync_interval_minutes": {
-        "label": "Synchronizovat každých (minut)"
+        "label": "Synchronizovat každých (minut)",
+        "hint": "Ponechte prázdné pro použití výchozí hodnoty instance."
       }
     }
   },

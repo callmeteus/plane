@@ -12,7 +12,7 @@ from django.test import override_settings
 
 from plane.celery import app
 from plane.plugins import discovery
-from plane.plugins.base import KIND_SECRET, KIND_STATUS_MAP, Plugin, SettingField
+from plane.plugins.base import KIND_SECRET, KIND_STATUS_MAP, Plugin, PluginContext, SettingField
 from plane.plugins.registry import (
     PluginLoadError,
     all_plugins,
@@ -135,8 +135,54 @@ def test_check_plugin_rejects_inconsistent_manifests():
     with pytest.raises(PluginLoadError):
         check_plugin(StatusMapInWorkspace(), "broken")
 
+    class StatusMapInInstance(_Broken):
+        instance_settings_schema = [SettingField("m", KIND_STATUS_MAP, "M")]
+
+    with pytest.raises(PluginLoadError):
+        check_plugin(StatusMapInInstance(), "broken")
+
+    class DynamicOptionsInInstance(_Broken):
+        instance_settings_schema = [SettingField("s", "select", "S", options_source="things")]
+
+    with pytest.raises(PluginLoadError):
+        check_plugin(DynamicOptionsInInstance(), "broken")
+
     class UnknownDependency(_Broken):
         project_settings_schema = [SettingField("board", "select", "Board", depends_on=("site",))]
 
     with pytest.raises(PluginLoadError):
         check_plugin(UnknownDependency(), "broken")
+
+
+def test_importer_manifest_gets_the_instance_options():
+    manifest = get_plugin("example").manifest()
+    fields = {f["key"]: f for f in manifest["instance_settings_schema"]}
+    assert list(fields)[0] == "instance_token" and fields["instance_token"]["kind"] == "secret"
+    assert fields["default_sync_interval_minutes"]["default"] == 15
+    assert fields["default_sync_interval_minutes"]["min_value"] == 5
+    assert fields["import_attachments"]["default"] is True and fields["import_comments"]["default"] is True
+    assert (fields["max_attachment_size_mb"]["default"], fields["max_attachment_size_mb"]["max_value"]) == (25, 100)
+    assert manifest["imports"]
+    # the link's interval has no default of its own: empty means the instance default
+    link_interval = next(f for f in manifest["project_settings_schema"] if f["key"] == "sync_interval_minutes")
+    assert link_interval["default"] is None
+
+
+def test_plugins_without_the_importer_capability_get_no_instance_options():
+    assert _Broken().manifest()["instance_settings_schema"] == []
+
+
+def test_context_setting_precedence():
+    context = PluginContext(
+        plugin=None,
+        workspace=None,
+        workspace_settings={"a": "workspace", "b": "workspace", "c": ""},
+        project_settings={"a": "project", "c": None},
+        instance_settings={"a": "instance", "b": "instance", "c": "instance", "d": False},
+    )
+    assert context.setting("a") == "project"
+    assert context.setting("b") == "workspace"
+    assert context.setting("c") == "instance"  # empty values fall through
+    assert context.setting("d") is False  # False is a value
+    assert context.setting("e", 7) == 7
+    assert PluginContext(plugin=None, workspace=None, workspace_settings={}).instance_settings == {}

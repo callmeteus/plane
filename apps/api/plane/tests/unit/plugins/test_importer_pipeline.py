@@ -6,6 +6,7 @@
 
 import json
 from contextlib import contextmanager
+from datetime import timedelta
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -528,3 +529,83 @@ def test_issue_detail_exposes_the_external_source(env, session_client):
         f"/api/workspaces/{env['workspace'].slug}/projects/{env['project'].id}/issues/{other.id}/"
     )
     assert response.data["external_source"] is None
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Instance options (God Mode)
+# --------------------------------------------------------------------------------------------------------------
+
+
+def set_instance_options(**options):
+    InstancePlugin.objects.filter(plugin_id="example").update(settings=options)
+
+
+def test_instance_options_default_to_importing_everything(env):
+    result = run(env["link"])
+    assert IssueComment.objects.count() == 2 and FileAsset.objects.count() == 1
+    assert any("huge.zip is larger than 25 MB" in w for w in result.warnings)
+
+
+def test_comments_are_not_imported_when_the_instance_turns_them_off(env):
+    set_instance_options(import_comments=False)
+    result = run(env["link"])
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, result.errors
+    assert IssueComment.objects.count() == 0
+    assert FileAsset.objects.count() == 1  # attachments still on
+
+
+def test_attachments_are_not_imported_when_the_instance_turns_them_off(env):
+    set_instance_options(import_attachments=False)
+    result = run(env["link"])
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, result.errors
+    assert FileAsset.objects.count() == 0 and result.storage.upload_file.call_count == 0
+    assert not any("huge.zip" in w or "broken.txt" in w for w in result.warnings)
+    assert IssueComment.objects.count() == 2
+
+
+def test_the_instance_sets_the_largest_attachment(env):
+    set_instance_options(max_attachment_size_mb=100)
+    result = run(env["link"])
+    # huge.zip (30 MB) is now within the limit
+    assert {a.attributes["name"] for a in FileAsset.objects.all()} == {"notes.txt", "huge.zip"}
+    assert not any("huge.zip" in w for w in result.warnings)
+
+
+def test_a_smaller_attachment_limit_skips_files(env):
+    data = base_data()
+    data["items"][0]["attachments"] = [
+        {"id": "f9", "filename": "two-mb.txt", "mime": "text/plain", "content": "x", "size": 2 * 1024 * 1024}
+    ]
+    set_data(env["link"], data)
+    set_instance_options(max_attachment_size_mb=1)
+    result = run(env["link"])
+    assert FileAsset.objects.count() == 0
+    assert any("two-mb.txt is larger than 1 MB" in w for w in result.warnings)
+
+
+def test_links_without_an_interval_use_the_instance_default(env):
+    set_instance_options(default_sync_interval_minutes=60)
+    before = timezone.now()
+    run(env["link"])
+    link = ProjectPluginLink.objects.get(pk=env["link"].pk)
+    assert link.sync_interval_minutes == 60
+    assert link.next_sync_at >= before + timedelta(minutes=59)
+
+
+def test_a_link_interval_wins_over_the_instance_default(env):
+    set_instance_options(default_sync_interval_minutes=60)
+    set_data(env["link"], base_data(), sync_interval_minutes=30)
+    run(env["link"])
+    link = ProjectPluginLink.objects.get(pk=env["link"].pk)
+    assert link.sync_interval_minutes == 30
+    assert link.next_sync_at < timezone.now() + timedelta(minutes=31)
+
+
+def test_importers_get_the_instance_settings(env):
+    set_instance_options(max_attachment_size_mb=3)
+    link = ProjectPluginLink.objects.select_related("project__workspace").get(pk=env["link"].pk)
+    context = engine.plugin_context(get_plugin("example"), link)
+    assert context.instance_settings["max_attachment_size_mb"] == 3
+    assert context.instance_settings["import_comments"] is True  # default filled in
+    importer = get_plugin("example").get_importer(context)
+    assert importer.attachment_max_bytes == 3 * 1024 * 1024

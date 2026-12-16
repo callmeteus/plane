@@ -9,6 +9,7 @@ from django.urls import path
 from plane.plugins.views import (
     InstancePluginDetailEndpoint,
     InstancePluginEndpoint,
+    InstancePluginWorkspacesEndpoint,
     ProjectPluginEndpoint,
     ProjectPluginLinkEndpoint,
     ProjectPluginRunsEndpoint,
@@ -27,6 +28,11 @@ PLUGIN_ID = "<str:plugin_id>"
 urlpatterns = [
     path("instances/plugins/", InstancePluginEndpoint.as_view(), name="instance-plugins"),
     path(f"instances/plugins/{PLUGIN_ID}/", InstancePluginDetailEndpoint.as_view(), name="instance-plugin"),
+    path(
+        f"instances/plugins/{PLUGIN_ID}/workspaces/",
+        InstancePluginWorkspacesEndpoint.as_view(),
+        name="instance-plugin-workspaces",
+    ),
     path(WORKSPACE, WorkspacePluginEndpoint.as_view(), name="workspace-plugins"),
     path(f"{WORKSPACE}{PLUGIN_ID}/", WorkspacePluginDetailEndpoint.as_view(), name="workspace-plugin"),
     path(f"{WORKSPACE}{PLUGIN_ID}/test/", WorkspacePluginTestEndpoint.as_view(), name="workspace-plugin-test"),

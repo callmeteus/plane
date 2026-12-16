@@ -52,6 +52,16 @@ class JiraPlugin(Plugin):
     capabilities = (CAPABILITY_IMPORTER,)
     importer_class = JiraImporter
     external_name = "issue"
+    imports = (
+        "Issues (title, description, priority, labels, start and due dates)",
+        "Statuses, mapped to project states",
+        "Assignees and reporters, matched by email",
+        "Comments",
+        "Attachments",
+        "Sub-tasks as sub-work items",
+        "Sprints as cycles",
+        "Epics as parent work items or modules",
+    )
 
     workspace_settings_schema = [
         SettingField(

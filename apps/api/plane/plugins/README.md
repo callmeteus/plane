@@ -26,12 +26,13 @@ plane/plugins/
 1. **Installed**: the package exists in `plane/plugins/<id>/` and is listed in `PLANE_PLUGINS` (env, comma separated
    ids; unset or `*` = every bundled plugin). The settings add `plane.plugins.<id>` to `INSTALLED_APPS` and
    `plane.plugins.<id>.tasks` (when `tasks.py` exists) to `CELERY_IMPORTS`.
-2. **Enabled for the instance**: an instance admin turns it on in God Mode → Plugins (`InstancePlugin`).
+2. **Enabled for the instance**: an instance admin turns it on in God Mode → Plugins (`InstancePlugin`) and, with
+   **Configure** (`/plugins/<id>`), sets its instance options and sees which workspaces use it.
 3. **Enabled for a workspace**: a workspace admin fills in the workspace settings (one token per workspace per
    plugin) in Settings → Integrations and turns it on (`WorkspacePlugin`, secrets encrypted).
 4. **Linked to a project**: a project admin picks e.g. the board, maps statuses and saves in Project settings →
    Integrations (`ProjectPluginLink`). The first import starts right away; then the scheduler syncs the link every
-   `sync_interval_minutes` (default 15, minimum 5).
+   `sync_interval_minutes` (empty = the instance's `default_sync_interval_minutes`, default 15; minimum 5).
 
 Hidden plugins (`hidden = True`, like `example`) are only listed when `DEBUG` or `PLANE_PLUGINS_SHOW_HIDDEN=1`.
 
@@ -80,7 +81,8 @@ class AcmePluginConfig(AppConfig):
 
 ```python
 from plane.plugins.base import (
-    CAPABILITY_IMPORTER, KIND_SECRET, KIND_SELECT, KIND_URL, Option, Plugin, PluginValidationError, SettingField,
+    CAPABILITY_IMPORTER, KIND_NUMBER, KIND_SECRET, KIND_SELECT, KIND_URL, Option, Plugin, PluginValidationError,
+    SettingField,
 )
 from .importer import AcmeImporter, acme_client
 
@@ -94,6 +96,13 @@ class AcmePlugin(Plugin):
     capabilities = (CAPABILITY_IMPORTER,)
     importer_class = AcmeImporter
     external_name = "task"
+    imports = ("Tasks", "Comments", "Attachments")   # shown in God Mode → Plugins → Acme → About
+
+    # Instance (God Mode), optional. Importers also get the framework's instance options (see below).
+    instance_settings_schema = [
+        SettingField(key="page_size", kind=KIND_NUMBER, label="Tasks per request", default=100, min_value=10,
+                     max_value=500),
+    ]
 
     # Workspace: one token per workspace. Secrets are encrypted and never sent to the browser.
     workspace_settings_schema = [
@@ -130,7 +139,6 @@ from plane.plugins.http import PluginHTTPClient
 from plane.plugins.importer import (
     ChangeBatch, ExternalAttachment, ExternalComment, ExternalItem, ExternalSprint, ExternalStatus, Importer,
 )
-from django.conf import settings
 
 
 def acme_client(workspace_settings):
@@ -149,7 +157,12 @@ class AcmeImporter(Importer):
         # cursor = {} on the first run (full import); then whatever this method returned last time
         page = self.client.get_json(
             f"/api/boards/{self.board}/tasks",
-            params={"updated_since": cursor.get("since"), "page_token": cursor.get("page_token"), "limit": 100},
+            params={
+                "updated_since": cursor.get("since"),
+                "page_token": cursor.get("page_token"),
+                # project link > workspace > instance (God Mode) > code default
+                "limit": self.context.setting("page_size", 100),
+            },
         )
         items = [self._item(task) for task in page["tasks"]]
         if page.get("next_page_token"):
@@ -177,7 +190,7 @@ class AcmeImporter(Importer):
             attachments=[
                 ExternalAttachment(
                     external_id=str(f["id"]), filename=f["name"], size=f["size"], mime_type=f["mime"],
-                    download=lambda url=f["url"]: self.client.download(url, settings.PLUGIN_ATTACHMENT_MAX_SIZE),
+                    download=lambda url=f["url"]: self.client.download(url, self.attachment_max_bytes),
                 )
                 for f in task["files"]
             ],
@@ -205,9 +218,11 @@ framework does the rest. Optional web extras (icon, custom field controls) are d
 
 | Attribute / hook                                                       | Meaning                                                                                                           |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `id`, `name`, `description`, `version`, `icon`                         | Manifest. `icon` is a key of the web registry.                                                                    |
+| `id`, `name`, `description`, `version`, `icon`                         | Manifest. `icon`: key of the web and God Mode icon registries (see `apps/web/plugins/README.md`).                 |
 | `capabilities`                                                         | `("importer",)` today.                                                                                            |
 | `workspace_settings_schema`, `project_settings_schema`                 | Lists of `SettingField`.                                                                                          |
+| `instance_settings_schema`                                             | Optional `SettingField` list set in God Mode (no `status_map`, no `options_source`). Importers get more below.    |
+| `imports`                                                              | What the plugin brings into Plane, short English phrases (God Mode → About).                                      |
 | `importer_class`                                                       | `Importer` subclass (importer capability).                                                                        |
 | `hidden`                                                               | Only listed when `DEBUG` / `PLANE_PLUGINS_SHOW_HIDDEN=1`.                                                         |
 | `validate_workspace_settings(context) -> str \| None`                  | Connection test ("Test connection"). Return a success message; raise `PluginValidationError` / `PluginAuthError`. |
@@ -216,7 +231,25 @@ framework does the rest. Optional web extras (icon, custom field controls) are d
 | `get_importer(context) -> Importer`                                    | Defaults to `importer_class(context)`.                                                                            |
 
 `PluginContext`: `plugin`, `workspace`, `workspace_settings` (decrypted, defaults filled), `project`,
-`project_settings` (the link settings).
+`project_settings` (the link settings), `instance_settings` (God Mode options, decrypted, defaults filled; `{}` when
+a context is built without them). `context.setting(key, default=None)` returns the first non-empty value of `key`
+with this precedence: **project link setting > workspace setting > instance setting > `default`** (the code default).
+
+### Instance options (God Mode)
+
+Instance admins set them in God Mode → Plugins → **Configure** (`InstancePlugin.settings`, secrets encrypted and
+masked like workspace settings). Every importer gets these framework options (appended to its
+`instance_settings_schema`, like the link fields of the project schema), and the engine applies them:
+
+| Key                             | Kind    | Default | Effect                                                                                    |
+| ------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------- |
+| `default_sync_interval_minutes` | number  | 15      | Sync interval of links that don't set their own `sync_interval_minutes` (min 5).          |
+| `import_comments`               | boolean | true    | Off: comments are not imported (`fetch_comments` isn't called); imported ones stay.       |
+| `import_attachments`            | boolean | true    | Off: attachments are not imported (`fetch_attachments` isn't called); imported ones stay. |
+| `max_attachment_size_mb`        | number  | 25      | Larger files are skipped with a warning (1–100). `Importer.attachment_max_bytes`.         |
+
+Pass `self.attachment_max_bytes` to `PluginHTTPClient.download(url, max_bytes)` so a download stops at the same
+limit.
 
 ### `SettingField`
 
@@ -280,10 +313,11 @@ warnings=[])`
 - **Parents** are resolved after each page (two passes); a parent not imported yet waits in the cursor
   (`_pending_parents`) and is set when it arrives.
 - **Comments**: created/updated by external id; authored by the matched member, else by the bot with an
-  "Author (via Acme):" heading.
+  "Author (via Acme):" heading. Skipped when the instance option `import_comments` is off.
 - **Attachments**: downloaded and stored like uploaded attachments (`FileAsset`, issue attachment entity,
-  `S3Storage.upload_file`); larger than `PLUGIN_ATTACHMENT_MAX_SIZE` (default 25 MB) or of a type not in
-  `ATTACHMENT_MIME_TYPES` (unless `application/octet-stream` is allowed) → skipped with a warning.
+  `S3Storage.upload_file`); larger than the instance option `max_attachment_size_mb` (default 25 MB) or of a type
+  not in `ATTACHMENT_MIME_TYPES` (unless `application/octet-stream` is allowed) → skipped with a warning. Skipped
+  entirely when the instance option `import_attachments` is off.
 - **Deletions**: `is_deleted=True` items and mapped items missing from `list_external_ids()` are archived when the
   link's `archive_deleted` is on (default off).
 - **Fields overwritten**: one-way sync, so an imported field changed in Plane is overwritten the next time the item
@@ -308,12 +342,20 @@ warnings=[])`
 
 | Endpoint                                                                                                                            | Who                                                           |
 | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `GET /api/instances/plugins/`, `PATCH /api/instances/plugins/<id>/ {is_enabled}`                                                    | Instance admins                                               |
+| `GET /api/instances/plugins/`, `GET /api/instances/plugins/<id>/` (manifest + instance options, secrets masked + `secrets_set`)     | Instance admins                                               |
+| `PATCH /api/instances/plugins/<id>/ {is_enabled?, settings?}` (the mask keeps a stored secret, `""` clears it)                      | Instance admins                                               |
+| `GET /api/instances/plugins/<id>/workspaces/` (every workspace: enabled, configured, last test, linked projects, last sync, errors) | Instance admins                                               |
 | `GET /api/workspaces/<slug>/plugins/`, `GET .../plugins/<id>/`                                                                      | Workspace Admin/Member (secrets masked)                       |
 | `PATCH .../plugins/<id>/ {is_enabled?, settings?}`, `POST .../plugins/<id>/test/ {settings?}`                                       | Workspace admins                                              |
 | `GET .../plugins/<id>/options/<source>/?q=&<depends_on>=`                                                                           | Workspace Admin/Member                                        |
 | `GET /api/workspaces/<slug>/projects/<pid>/plugins/`, `GET .../plugins/<id>/`, `GET .../statuses/`, `GET .../runs/?page=&per_page=` | Project Admin/Member                                          |
 | `PUT .../plugins/<id>/ {is_enabled?, settings}`, `DELETE .../plugins/<id>/`, `POST .../sync/`                                       | Project admins (and workspace admins who are project members) |
+
+The workspaces overview returns, per workspace: `slug`, `name`, `is_enabled`, `is_configured` (required workspace
+settings present), `last_test` (`{ok, message, tested_at}` of the last "Test connection", stored on
+`WorkspacePlugin`, or `null`), `linked_projects`, `last_sync_at` / `last_sync_status` (the link synced most
+recently) and `errors_24h` (sync runs of the last 24 hours that ended `error` or `partial`). Workspaces that use the
+plugin come first.
 
 Work item detail (`GET .../issues/<id>/`) returns `external_source: {plugin, plugin_name, key, url}` for imported
 work items (`null` otherwise).

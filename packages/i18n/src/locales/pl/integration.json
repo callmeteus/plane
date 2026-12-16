@@ -462,7 +462,8 @@
         "label": "Archiwizuj elementy pracy usunięte w źródle"
       },
       "sync_interval_minutes": {
-        "label": "Synchronizuj co (minuty)"
+        "label": "Synchronizuj co (minuty)",
+        "hint": "Pozostaw puste, aby użyć wartości domyślnej instancji."
       }
     }
   },
