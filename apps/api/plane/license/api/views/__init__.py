@@ -32,3 +32,4 @@ from .workspace import (
     InstanceWorkSpaceAvailabilityCheckEndpoint,
     InstanceWorkSpaceEndpoint,
 )
+from .link_preview import InstanceLinkPreviewEndpoint  # noqa: F401
