@@ -1018,5 +1018,26 @@
       "sat": "za"
     },
     "week_number": "Week {number}"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "Emoji",
+      "icon": "Pictogram",
+      "custom": "Aangepast"
+    },
+    "custom": {
+      "hint": "Upload een vierkante PNG-, JPEG-, WebP- of GIF-afbeelding van maximaal {size}.",
+      "upload": "Afbeelding uploaden",
+      "replace": "Afbeelding vervangen",
+      "remove": "Verwijderen",
+      "uploading": "Uploaden…",
+      "preview_alt": "Voorbeeld van aangepast logo",
+      "not_square": "Deze afbeelding is niet vierkant, dus de randen kunnen worden bijgesneden.",
+      "errors": {
+        "invalid_type": "Gebruik een PNG-, JPEG-, WebP- of GIF-afbeelding.",
+        "too_large": "De afbeelding mag maximaal {size} zijn.",
+        "upload_failed": "Kan de afbeelding niet uploaden. Probeer het opnieuw."
+      }
+    }
   }
 }

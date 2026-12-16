@@ -1018,5 +1018,26 @@
       "sat": "Sat"
     },
     "week_number": "Week {number}"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "Emoji",
+      "icon": "Icon",
+      "custom": "Custom"
+    },
+    "custom": {
+      "hint": "Upload a square PNG, JPEG, WebP or GIF image of up to {size}.",
+      "upload": "Upload image",
+      "replace": "Replace image",
+      "remove": "Remove",
+      "uploading": "Uploading…",
+      "preview_alt": "Custom logo preview",
+      "not_square": "This image isn't square, so its edges may be cropped.",
+      "errors": {
+        "invalid_type": "Use a PNG, JPEG, WebP or GIF image.",
+        "too_large": "The image must be {size} or smaller.",
+        "upload_failed": "Couldn't upload the image. Try again."
+      }
+    }
   }
 }

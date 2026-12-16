@@ -1018,5 +1018,26 @@
       "sat": "週六"
     },
     "week_number": "第{number}週"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "表情符號",
+      "icon": "圖示",
+      "custom": "自訂"
+    },
+    "custom": {
+      "hint": "請上傳不超過 {size} 的正方形 PNG、JPEG、WebP 或 GIF 圖片。",
+      "upload": "上傳圖片",
+      "replace": "取代圖片",
+      "remove": "移除",
+      "uploading": "正在上傳…",
+      "preview_alt": "自訂標誌預覽",
+      "not_square": "此圖片不是正方形，邊緣可能會被裁切。",
+      "errors": {
+        "invalid_type": "請使用 PNG、JPEG、WebP 或 GIF 圖片。",
+        "too_large": "圖片不得超過 {size}。",
+        "upload_failed": "無法上傳圖片，請再試一次。"
+      }
+    }
   }
 }

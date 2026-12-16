@@ -22,10 +22,12 @@ from plane.db.models import (
     ProjectPublicMember,
     IssueSequence,
     WorkspaceMember,
+    FileAsset,
 )
 from plane.utils.content_validator import (
     validate_html_content,
 )
+from plane.utils.project_logo import get_logo_image_asset_id, release_project_logo_asset
 
 
 class ProjectSerializer(BaseSerializer):
@@ -76,6 +78,51 @@ class ProjectSerializer(BaseSerializer):
 
         return identifier
 
+    def validate_logo_props(self, logo_props):
+        if not isinstance(logo_props, dict) or logo_props.get("in_use") != "image":
+            # An emoji or icon logo: drop any image left over from an earlier logo
+            if isinstance(logo_props, dict) and "image" in logo_props:
+                logo_props = {key: value for key, value in logo_props.items() if key != "image"}
+            return logo_props
+
+        asset_id = get_logo_image_asset_id(logo_props)
+        if asset_id is None:
+            raise serializers.ValidationError("A custom logo needs the id of an uploaded image.")
+
+        project_id = self.instance.id if self.instance else None
+        asset = FileAsset.objects.filter(
+            id=asset_id,
+            workspace_id=self.context["workspace_id"],
+            entity_type=FileAsset.EntityTypeContext.PROJECT_LOGO,
+            is_uploaded=True,
+        ).first()
+        if asset is None:
+            raise serializers.ValidationError("The custom logo image was not found.")
+        # The image is either already this project's, or an unbound upload by the caller
+        # (the create modal uploads it before the project exists)
+        if asset.project_id is not None:
+            if project_id is None or asset.project_id != project_id:
+                raise serializers.ValidationError("The custom logo image belongs to another project.")
+        elif asset.created_by_id is None or asset.created_by_id != self.context.get("user_id"):
+            raise serializers.ValidationError("The custom logo image was not found.")
+
+        self._logo_asset = asset
+        return {
+            **{key: value for key, value in logo_props.items() if key not in ("emoji", "icon")},
+            "in_use": "image",
+            "image": {"asset_id": str(asset.id), "url": asset.asset_url},
+        }
+
+    def _sync_logo_asset(self, project, previous_logo_props):
+        """Bind the new logo image to the project and release the one it replaced."""
+        new_asset_id = get_logo_image_asset_id(project.logo_props)
+        asset = getattr(self, "_logo_asset", None)
+        if asset is not None and new_asset_id == str(asset.id) and asset.project_id is None:
+            FileAsset.objects.filter(id=asset.id, project_id__isnull=True).update(project_id=project.id)
+        previous_asset_id = get_logo_image_asset_id(previous_logo_props)
+        if previous_asset_id and previous_asset_id != new_asset_id:
+            release_project_logo_asset(previous_asset_id, project.id)
+
     def validate(self, data):
         # project_lead / default_assignee must be active members of the workspace
         for field in ("project_lead", "default_assignee"):
@@ -107,6 +154,15 @@ class ProjectSerializer(BaseSerializer):
 
         ProjectIdentifier.objects.create(name=project.identifier, project=project, workspace_id=workspace_id)
 
+        self._sync_logo_asset(project, previous_logo_props=None)
+
+        return project
+
+    def update(self, instance, validated_data):
+        previous_logo_props = instance.logo_props
+        project = super().update(instance, validated_data)
+        if "logo_props" in validated_data:
+            self._sync_logo_asset(project, previous_logo_props=previous_logo_props)
         return project
 
 

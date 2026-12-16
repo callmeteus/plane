@@ -18,9 +18,18 @@ import { getTabIndex } from "@plane/utils";
 // components
 import { CoverImage } from "@/components/common/cover-image";
 import { ImagePickerPopover } from "@/components/core/image-picker-popover";
+// helpers
+import {
+  getDefaultProjectLogo,
+  getProjectLogoFromPicker,
+  getProjectLogoImageConfig,
+  getProjectLogoPickerTab,
+} from "@/helpers/project-logo.helper";
 
 type Props = {
   handleClose: () => void;
+  /** Enables the "Custom" logo tab: the image is uploaded to this workspace before the project exists. */
+  workspaceSlug?: string;
   isMobile?: boolean;
   handleFormOnChange?: () => void;
   isClosable?: boolean;
@@ -29,7 +38,7 @@ type Props = {
 };
 
 function ProjectCreateHeader(props: Props) {
-  const { handleClose, isMobile = false, handleFormOnChange, isClosable = true } = props;
+  const { handleClose, workspaceSlug, isMobile = false, handleFormOnChange, isClosable = true } = props;
   const { watch, control, setValue } = useFormContext<IProject>();
   const { t } = useTranslation();
   // derived values
@@ -86,19 +95,8 @@ function ProjectCreateHeader(props: Props) {
                   <Logo logo={value} size={20} />
                 </span>
               }
-              onChange={(val: any) => {
-                let logoValue = {};
-
-                if (val?.type === "emoji")
-                  logoValue = {
-                    value: val.value,
-                  };
-                else if (val?.type === "icon") logoValue = val.value;
-
-                const newLogoProps = {
-                  in_use: val?.type,
-                  [val?.type]: logoValue,
-                };
+              onChange={(val) => {
+                const newLogoProps = getProjectLogoFromPicker(val);
                 setValue("logo_props", newLogoProps, {
                   shouldDirty: true,
                 });
@@ -107,7 +105,22 @@ function ProjectCreateHeader(props: Props) {
                 setIsOpen(false);
               }}
               defaultIconColor={value?.in_use && value.in_use === "icon" ? value.icon?.color : undefined}
-              defaultOpen={value?.in_use && value.in_use === "emoji" ? "emoji" : "icon"}
+              defaultOpen={getProjectLogoPickerTab(value)}
+              customImage={
+                workspaceSlug
+                  ? getProjectLogoImageConfig({
+                      workspaceSlug,
+                      logo: value,
+                      onRemove: () => {
+                        const defaultLogo = getDefaultProjectLogo();
+                        setValue("logo_props", defaultLogo, { shouldDirty: true });
+                        onChange(defaultLogo);
+                        handleFormOnChange?.();
+                        setIsOpen(false);
+                      },
+                    })
+                  : undefined
+              }
             />
           )}
         />

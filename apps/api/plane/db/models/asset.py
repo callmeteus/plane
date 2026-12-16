@@ -43,6 +43,8 @@ class FileAsset(BaseModel):
         USER_AVATAR = "USER_AVATAR"
         WORKSPACE_LOGO = "WORKSPACE_LOGO"
         PROJECT_COVER = "PROJECT_COVER"
+        # Custom image used as a project's logo (logo_props.in_use == "image")
+        PROJECT_LOGO = "PROJECT_LOGO"
         DRAFT_ISSUE_ATTACHMENT = "DRAFT_ISSUE_ATTACHMENT"
         DRAFT_ISSUE_DESCRIPTION = "DRAFT_ISSUE_DESCRIPTION"
         # Instance branding images, uploaded by instance admins in God Mode
@@ -100,6 +102,7 @@ class FileAsset(BaseModel):
             or self.entity_type == self.EntityTypeContext.USER_AVATAR
             or self.entity_type == self.EntityTypeContext.USER_COVER
             or self.entity_type == self.EntityTypeContext.PROJECT_COVER
+            or self.entity_type == self.EntityTypeContext.PROJECT_LOGO
             or self.entity_type in self.INSTANCE_ENTITY_TYPES
         ):
             return f"/api/assets/v2/static/{self.id}/"

@@ -11,8 +11,9 @@ import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 import type { Placement, Side, Align } from "../utils/placement";
 import { convertPlacementToSideAndAlign } from "../utils/placement";
+import { CustomImageRoot } from "./custom/custom-root";
 import { EmojiRoot } from "./emoji/emoji";
-import type { ChangeHandlerPayload, EmojiIconPickerType } from "./helper";
+import type { ChangeHandlerPayload, CustomLogoImageConfig, EmojiIconPickerType, LogoImageValue } from "./helper";
 import { emojiToString } from "./helper";
 import { IconRoot } from "./icon/icon-root";
 
@@ -36,6 +37,11 @@ export type EmojiPickerProps = {
   side?: Side;
   align?: Align;
   showEmojiTab?: boolean;
+  /**
+   * Adds a "Custom" tab for uploading an image logo. Only callers that can store an image logo
+   * (projects) pass it; without it the picker keeps the emoji and icon tabs.
+   */
+  customImage?: CustomLogoImageConfig;
 };
 
 export function EmojiPicker(props: EmojiPickerProps) {
@@ -57,6 +63,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
     side = "bottom",
     align = "start",
     showEmojiTab = true,
+    customImage,
   } = props;
   // plane hooks
   const { t } = useTranslation();
@@ -102,13 +109,24 @@ export function EmojiPicker(props: EmojiPickerProps) {
     [onChange, closeOnSelect, handleOpenChange]
   );
 
+  const handleImageChange = useCallback(
+    (value: LogoImageValue) => {
+      onChange({
+        type: "image",
+        value,
+      });
+      if (closeOnSelect) handleOpenChange(false);
+    },
+    [onChange, closeOnSelect, handleOpenChange]
+  );
+
   const tabs = useMemo(
     () =>
       [
         showEmojiTab
           ? {
               key: "emoji",
-              label: "Emoji",
+              label: t("emoji_icon_picker.tabs.emoji"),
               content: (
                 <EmojiRoot
                   onChange={handleEmojiChange}
@@ -122,7 +140,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
           : null,
         {
           key: "icon",
-          label: "Icon",
+          label: t("emoji_icon_picker.tabs.icon"),
           content: (
             <IconRoot
               defaultColor={defaultIconColor}
@@ -135,8 +153,18 @@ export function EmojiPicker(props: EmojiPickerProps) {
             />
           ),
         },
+        customImage
+          ? {
+              key: "image",
+              label: t("emoji_icon_picker.tabs.custom"),
+              content: <CustomImageRoot {...customImage} onChange={handleImageChange} />,
+            }
+          : null,
       ].filter((tab): tab is NonNullable<typeof tab> => !!tab),
     [
+      t,
+      customImage,
+      handleImageChange,
       defaultIconColor,
       searchDisabled,
       resolvedSearchPlaceholder,
@@ -147,6 +175,8 @@ export function EmojiPicker(props: EmojiPickerProps) {
       showEmojiTab,
     ]
   );
+
+  const defaultTab = tabs.some((tab) => tab.key === defaultOpen) ? defaultOpen : "icon";
 
   return (
     <Popover open={isOpen} onOpenChange={handleOpenChange}>
@@ -177,7 +207,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
         }}
       >
         <div className={cn("flex min-h-0 flex-col", dropdownClassName)}>
-          <Tabs variant="contained" stretch="full" defaultValue={showEmojiTab ? defaultOpen : "icon"}>
+          <Tabs variant="contained" stretch="full" defaultValue={defaultTab}>
             {tabs.length > 1 && (
               <TabsList>
                 {tabs.map((tab) => (

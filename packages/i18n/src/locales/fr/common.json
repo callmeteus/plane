@@ -1018,5 +1018,26 @@
       "sat": "sam."
     },
     "week_number": "Semaine {number}"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "Emoji",
+      "icon": "Icône",
+      "custom": "Personnalisé"
+    },
+    "custom": {
+      "hint": "Importez une image carrée PNG, JPEG, WebP ou GIF de {size} maximum.",
+      "upload": "Importer une image",
+      "replace": "Remplacer l’image",
+      "remove": "Supprimer",
+      "uploading": "Importation…",
+      "preview_alt": "Aperçu du logo personnalisé",
+      "not_square": "Cette image n’est pas carrée, ses bords risquent d’être rognés.",
+      "errors": {
+        "invalid_type": "Utilisez une image PNG, JPEG, WebP ou GIF.",
+        "too_large": "L’image ne doit pas dépasser {size}.",
+        "upload_failed": "Impossible d’importer l’image. Réessayez."
+      }
+    }
   }
 }

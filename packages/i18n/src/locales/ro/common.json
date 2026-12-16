@@ -1018,5 +1018,26 @@
       "sat": "sâ."
     },
     "week_number": "Săptămâna {number}"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "Emoji",
+      "icon": "Pictogramă",
+      "custom": "Personalizat"
+    },
+    "custom": {
+      "hint": "Încărcați o imagine pătrată PNG, JPEG, WebP sau GIF de cel mult {size}.",
+      "upload": "Încărcați imaginea",
+      "replace": "Înlocuiți imaginea",
+      "remove": "Eliminați",
+      "uploading": "Se încarcă…",
+      "preview_alt": "Previzualizarea siglei personalizate",
+      "not_square": "Această imagine nu este pătrată, așa că marginile pot fi decupate.",
+      "errors": {
+        "invalid_type": "Folosiți o imagine PNG, JPEG, WebP sau GIF.",
+        "too_large": "Imaginea trebuie să aibă cel mult {size}.",
+        "upload_failed": "Imaginea nu a putut fi încărcată. Încercați din nou."
+      }
+    }
   }
 }

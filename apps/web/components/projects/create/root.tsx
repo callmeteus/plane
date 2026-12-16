@@ -178,7 +178,7 @@ export const CreateProjectForm = observer(function CreateProjectForm(props: TCre
     <FormProvider {...methods}>
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="flex min-h-0 flex-1 flex-col p-3">
-          <ProjectCreateHeader handleClose={handleClose} isMobile={isMobile} />
+          <ProjectCreateHeader handleClose={handleClose} workspaceSlug={workspaceSlug} isMobile={isMobile} />
           <form id={formId} onSubmit={handleSubmit(onSubmit)} className="flex min-h-0 flex-1 flex-col px-3">
             {/* the fields scroll under the cover so the action row stays pinned */}
             <div className="-mx-0.5 mt-8.5 min-h-0 flex-1 space-y-6 overflow-y-auto px-0.5 pt-0.5 pb-5">

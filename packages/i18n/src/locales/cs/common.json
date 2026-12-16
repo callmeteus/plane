@@ -1018,5 +1018,26 @@
       "sat": "so"
     },
     "week_number": "Týden {number}"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "Emoji",
+      "icon": "Ikona",
+      "custom": "Vlastní"
+    },
+    "custom": {
+      "hint": "Nahrajte čtvercový obrázek PNG, JPEG, WebP nebo GIF o velikosti do {size}.",
+      "upload": "Nahrát obrázek",
+      "replace": "Nahradit obrázek",
+      "remove": "Odebrat",
+      "uploading": "Nahrávání…",
+      "preview_alt": "Náhled vlastního loga",
+      "not_square": "Tento obrázek není čtvercový, takže jeho okraje mohou být oříznuty.",
+      "errors": {
+        "invalid_type": "Použijte obrázek PNG, JPEG, WebP nebo GIF.",
+        "too_large": "Obrázek může mít nejvýše {size}.",
+        "upload_failed": "Obrázek se nepodařilo nahrát. Zkuste to znovu."
+      }
+    }
   }
 }
