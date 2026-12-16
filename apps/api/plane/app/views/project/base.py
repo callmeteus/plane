@@ -261,7 +261,9 @@ class ProjectViewSet(BaseViewSet):
     def create(self, request, slug):
         workspace = Workspace.objects.get(slug=slug)
 
-        serializer = ProjectSerializer(data={**request.data}, context={"workspace_id": workspace.id})
+        serializer = ProjectSerializer(
+            data={**request.data}, context={"workspace_id": workspace.id, "user_id": request.user.id}
+        )
         if serializer.is_valid():
             serializer.save()
 
@@ -352,7 +354,7 @@ class ProjectViewSet(BaseViewSet):
         serializer = ProjectSerializer(
             project,
             data={**request.data, "intake_view": intake_view},
-            context={"workspace_id": workspace.id},
+            context={"workspace_id": workspace.id, "user_id": request.user.id},
             partial=True,
         )
 

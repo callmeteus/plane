@@ -27,6 +27,12 @@ import { ImagePickerPopover } from "@/components/core/image-picker-popover";
 import { TimezoneSelect } from "@/components/global";
 // helpers
 import { handleCoverImageChange } from "@/helpers/cover-image.helper";
+import {
+  getDefaultProjectLogo,
+  getProjectLogoFromPicker,
+  getProjectLogoImageConfig,
+  getProjectLogoPickerTab,
+} from "@/helpers/project-logo.helper";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { usePlatformOS } from "@/hooks/use-platform-os";
@@ -225,24 +231,21 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
                   className="flex items-center justify-center"
                   buttonClassName="flex size-[52px] shrink-0 items-center justify-center rounded-lg bg-layer-3/50"
                   label={<Logo logo={value} size={28} />}
-                  // TODO: fix types
-                  onChange={(val: any) => {
-                    let logoValue = {};
-
-                    if (val?.type === "emoji")
-                      logoValue = {
-                        value: val.value,
-                      };
-                    else if (val?.type === "icon") logoValue = val.value;
-
-                    onChange({
-                      in_use: val?.type,
-                      [val?.type]: logoValue,
-                    });
+                  onChange={(val) => {
+                    onChange(getProjectLogoFromPicker(val));
                     setIsOpen(false);
                   }}
                   defaultIconColor={value?.in_use && value.in_use === "icon" ? value?.icon?.color : undefined}
-                  defaultOpen={value.in_use && value.in_use === "emoji" ? "emoji" : "icon"}
+                  defaultOpen={getProjectLogoPickerTab(value)}
+                  customImage={getProjectLogoImageConfig({
+                    workspaceSlug,
+                    projectId,
+                    logo: value,
+                    onRemove: () => {
+                      onChange(getDefaultProjectLogo());
+                      setIsOpen(false);
+                    },
+                  })}
                   disabled={!isAdmin}
                 />
               )}

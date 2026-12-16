@@ -15,15 +15,45 @@ export type ChangeHandlerPayload =
         name: string;
         color: string;
       };
+    }
+  | {
+      type: "image";
+      value: LogoImageValue;
     };
 
-export type EmojiIconPickerType = "emoji" | "icon";
+export type EmojiIconPickerType = "emoji" | "icon" | "image";
+
+/** An uploaded logo image: the asset id and the path it is served from. */
+export type LogoImageValue = {
+  asset_id: string;
+  url: string;
+};
+
+/** The "Custom" tab: the caller uploads the file and returns the stored image. */
+export type CustomLogoImageConfig = {
+  /** The image currently in use, shown as the tab's preview. */
+  value?: { asset_id?: string; url?: string } | null;
+  /** Uploads the file; reject to show an error in the tab. */
+  onUpload: (file: File) => Promise<LogoImageValue>;
+  /** Drops the custom image. Without it the tab has no Remove button. */
+  onRemove?: () => void;
+  /** Largest accepted file, in bytes. */
+  maxSizeBytes?: number;
+};
+
+/** Image types a custom logo may use. SVG is excluded: the API serves it as a download. */
+export const CUSTOM_LOGO_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+
+export const CUSTOM_LOGO_MAX_SIZE_BYTES = 1024 * 1024;
 
 export type IconsListConfig = {
   defaultColor: string;
   onChange: (val: { name: string; color: string }) => void;
   searchDisabled?: boolean;
 };
+
+/** Converts a 0-255 channel value to a two-character hex string. */
+const toHex = (value: number): string => value.toString(16).padStart(2, "0");
 
 /**
  * Adjusts the given hex color to ensure it has enough contrast.
@@ -59,12 +89,6 @@ export const adjustColorForContrast = (hex: string): string => {
     g = Math.max(0, g - 50);
     b = Math.max(0, b - 50);
   }
-
-  // Convert RGB back to hex
-  const toHex = (value: number): string => {
-    const hex = value.toString(16);
-    return hex.length === 1 ? "0" + hex : hex;
-  };
 
   return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
 };

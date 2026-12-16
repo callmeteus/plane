@@ -48,6 +48,8 @@ export function CalloutBlockLogoSelector(props: Props) {
         })}
         label={<Logo logo={logoValue} size={18} type="lucide" />}
         onChange={(val) => {
+          // callouts don't offer the custom image tab
+          if (val.type === "image") return;
           // construct the new logo value based on the type of value
           let newLogoValue: Partial<TCalloutBlockAttributes> = {};
           let newLogoValueToStoreInLocalStorage: TLogoProps = {

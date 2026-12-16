@@ -1018,5 +1018,26 @@
       "sat": "so"
     },
     "week_number": "Týždeň {number}"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "Emoji",
+      "icon": "Ikona",
+      "custom": "Vlastné"
+    },
+    "custom": {
+      "hint": "Nahrajte štvorcový obrázok PNG, JPEG, WebP alebo GIF s veľkosťou do {size}.",
+      "upload": "Nahrať obrázok",
+      "replace": "Nahradiť obrázok",
+      "remove": "Odstrániť",
+      "uploading": "Nahráva sa…",
+      "preview_alt": "Náhľad vlastného loga",
+      "not_square": "Tento obrázok nie je štvorcový, preto môžu byť jeho okraje orezané.",
+      "errors": {
+        "invalid_type": "Použite obrázok PNG, JPEG, WebP alebo GIF.",
+        "too_large": "Obrázok môže mať najviac {size}.",
+        "upload_failed": "Obrázok sa nepodarilo nahrať. Skúste to znova."
+      }
+    }
   }
 }

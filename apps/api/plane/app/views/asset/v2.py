@@ -26,6 +26,12 @@ from plane.utils.cache import invalidate_cache_directly
 from plane.utils.path_validator import sanitize_filename
 from plane.bgtasks.storage_metadata_task import get_asset_object_metadata
 from plane.throttles.asset import AssetRateThrottle
+from plane.utils.project_logo import (
+    DEFAULT_PROJECT_LOGO_PROPS,
+    PROJECT_LOGO_SIZE_LIMIT,
+    get_logo_image_asset_id,
+)
+from plane.utils.uuid import is_valid_uuid
 
 
 def can_modify_asset(user, asset):
@@ -57,7 +63,10 @@ def can_modify_asset(user, asset):
         # Workspace admins act as admins in the projects they belong to, as in allow_permission
         if role is not None and workspace_role == ROLE.ADMIN.value:
             role = ROLE.ADMIN.value
-        if asset.entity_type == FileAsset.EntityTypeContext.PROJECT_COVER:
+        if asset.entity_type in (
+            FileAsset.EntityTypeContext.PROJECT_COVER,
+            FileAsset.EntityTypeContext.PROJECT_LOGO,
+        ):
             return role == ROLE.ADMIN.value
 
     if asset.created_by_id == user.id and role is not None:
@@ -252,6 +261,11 @@ class WorkspaceFileAssetEndpoint(BaseAPIView):
         if entity_type == FileAsset.EntityTypeContext.PROJECT_COVER:
             return {"project_id": entity_id}
 
+        # Project Logo: bound to the project when editing one, unbound when creating
+        # (the project update that uses it binds it then)
+        if entity_type == FileAsset.EntityTypeContext.PROJECT_LOGO:
+            return {"project_id": entity_id} if entity_id else {}
+
         # User Avatar and Cover
         if entity_type in [
             FileAsset.EntityTypeContext.USER_AVATAR,
@@ -350,6 +364,14 @@ class WorkspaceFileAssetEndpoint(BaseAPIView):
             project.cover_image_asset_id = None
             project.save()
             return
+        # Project Logo: a project still showing the deleted image goes back to the default icon
+        elif entity_type == FileAsset.EntityTypeContext.PROJECT_LOGO:
+            project = Project.objects.filter(id=asset.project_id, workspace_id=asset.workspace_id).first()
+            if project is None or get_logo_image_asset_id(project.logo_props) != str(asset.id):
+                return
+            project.logo_props = dict(DEFAULT_PROJECT_LOGO_PROPS)
+            project.save(update_fields=["logo_props", "updated_at"])
+            return
         else:
             return
 
@@ -379,6 +401,36 @@ class WorkspaceFileAssetEndpoint(BaseAPIView):
                     status=status.HTTP_403_FORBIDDEN,
                 )
 
+        is_project_logo = entity_type == FileAsset.EntityTypeContext.PROJECT_LOGO
+        if is_project_logo:
+            # A logo for an existing project names a project of this workspace (the project
+            # admin check runs below); one for a project being created needs a member who
+            # can create projects
+            if entity_identifier:
+                if (
+                    not is_valid_uuid(str(entity_identifier))
+                    or not Project.objects.filter(id=entity_identifier, workspace__slug=slug).exists()
+                ):
+                    return Response(
+                        {"error": "Project not found.", "status": False},
+                        status=status.HTTP_404_NOT_FOUND,
+                    )
+            elif not WorkspaceMember.objects.filter(
+                workspace__slug=slug,
+                member=request.user,
+                is_active=True,
+                role__in=[ROLE.ADMIN.value, ROLE.MEMBER.value],
+            ).exists():
+                return Response(
+                    {"error": "You don't have the required permissions."},
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+            if size > PROJECT_LOGO_SIZE_LIMIT:
+                return Response(
+                    {"error": "The project logo must be 1 MB or smaller.", "status": False},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
         # Check if the file type is allowed
         allowed_types = [
             "image/jpeg",
@@ -397,7 +449,7 @@ class WorkspaceFileAssetEndpoint(BaseAPIView):
             )
 
         # Get the size limit
-        size_limit = min(settings.FILE_SIZE_LIMIT, size)
+        size_limit = min(PROJECT_LOGO_SIZE_LIMIT if is_project_logo else settings.FILE_SIZE_LIMIT, size)
 
         # Get the workspace
         workspace = Workspace.objects.get(slug=slug)
@@ -544,6 +596,7 @@ class StaticFileAssetEndpoint(BaseAPIView):
             FileAsset.EntityTypeContext.USER_COVER,
             FileAsset.EntityTypeContext.WORKSPACE_LOGO,
             FileAsset.EntityTypeContext.PROJECT_COVER,
+            FileAsset.EntityTypeContext.PROJECT_LOGO,
             *FileAsset.INSTANCE_ENTITY_TYPES,
         ]:
             return Response(
@@ -622,8 +675,13 @@ class ProjectAssetEndpoint(BaseAPIView):
         entity_type = request.data.get("entity_type", "")
         entity_identifier = request.data.get("entity_identifier")
 
-        # Check if the entity type is allowed (instance branding images are uploaded from God Mode only)
-        if entity_type not in FileAsset.EntityTypeContext.values or entity_type in FileAsset.INSTANCE_ENTITY_TYPES:
+        # Check if the entity type is allowed (instance branding images are uploaded from God Mode only;
+        # project logos go through the workspace endpoint, which applies their size and admin rules)
+        if (
+            entity_type not in FileAsset.EntityTypeContext.values
+            or entity_type in FileAsset.INSTANCE_ENTITY_TYPES
+            or entity_type == FileAsset.EntityTypeContext.PROJECT_LOGO
+        ):
             return Response(
                 {"error": "Invalid entity type.", "status": False},
                 status=status.HTTP_400_BAD_REQUEST,

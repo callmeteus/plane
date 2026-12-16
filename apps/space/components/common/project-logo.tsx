@@ -4,18 +4,38 @@
  * See the LICENSE file for details.
  */
 
+import { useState } from "react";
+import { ProjectsOutline } from "@makeplane/propel/icons";
 // types
 import type { TLogoProps } from "@plane/types";
 // helpers
-import { cn } from "@plane/utils";
+import { cn, getFileURL } from "@plane/utils";
 
 type Props = {
   className?: string;
   logo: TLogoProps;
 };
 
+function ProjectLogoImage({ url }: { url: string }) {
+  const [hasFailed, setHasFailed] = useState(false);
+
+  if (hasFailed) return <ProjectsOutline className="size-4" />;
+
+  return (
+    <img
+      src={getFileURL(url) ?? url}
+      alt=""
+      className="size-5 rounded-sm object-cover"
+      onError={() => setHasFailed(true)}
+      draggable={false}
+    />
+  );
+}
+
 export function ProjectLogo(props: Props) {
   const { className, logo } = props;
+
+  if (logo.in_use === "image" && logo.image?.url) return <ProjectLogoImage key={logo.image.url} url={logo.image.url} />;
 
   if (logo.in_use === "icon" && logo.icon)
     return (

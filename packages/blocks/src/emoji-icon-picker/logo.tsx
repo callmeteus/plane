@@ -8,6 +8,9 @@
 // should be after the imported here rather than some below helper functions as it is in the original file
 
 import useFontFaceObserver from "use-font-face-observer";
+import { useState } from "react";
+import { ProjectsOutline } from "@makeplane/propel/icons";
+import { getFileURL } from "@plane/utils";
 // types
 import type { Logo as LogoType } from "../types/logo";
 // local imports
@@ -18,9 +21,38 @@ export type LogoProps = {
   logo?: LogoType;
   size?: number;
   type?: "lucide" | "material";
+  /** Shown when a custom image logo fails to load. Defaults to the project icon. */
+  imageFallback?: React.ReactNode;
 };
 
-export function Logo({ logo, size = 16, type = "material" }: LogoProps) {
+type LogoImageProps = {
+  url: string;
+  size: number;
+  fallback?: React.ReactNode;
+};
+
+/** A custom (uploaded) logo image, sized like the emoji and icon logos. */
+function LogoImage({ url, size, fallback }: LogoImageProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const src = getFileURL(url) ?? url;
+
+  if (failedSrc === src)
+    return fallback ?? <ProjectsOutline className="shrink-0 text-secondary" style={{ height: size, width: size }} />;
+
+  return (
+    <img
+      src={src}
+      alt=""
+      className="shrink-0 rounded-sm object-cover"
+      style={{ height: size, width: size }}
+      onError={() => setFailedSrc(src)}
+      draggable={false}
+      loading="lazy"
+    />
+  );
+}
+
+export function Logo({ logo, size = 16, type = "material", imageFallback }: LogoProps) {
   const isMaterialSymbolsFontLoaded = useFontFaceObserver([
     {
       family: "Material Symbols Rounded",
@@ -36,7 +68,14 @@ export function Logo({ logo, size = 16, type = "material" }: LogoProps) {
   // Early returns for loading/empty states
   if (!logo || !logo.in_use) return loadingSkeleton;
 
-  const { in_use, emoji, icon } = logo;
+  const { in_use, emoji, icon, image } = logo;
+
+  // Custom image rendering
+  if (in_use === "image") {
+    if (!image?.url) return loadingSkeleton;
+    return <LogoImage key={image.url} url={image.url} size={size} fallback={imageFallback} />;
+  }
+
   const value = in_use === "emoji" ? emoji?.value : icon?.name;
 
   if (!value) return loadingSkeleton;

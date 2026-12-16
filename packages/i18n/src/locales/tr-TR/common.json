@@ -1018,5 +1018,26 @@
       "sat": "Cmt"
     },
     "week_number": "Hafta {number}"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "Emoji",
+      "icon": "Simge",
+      "custom": "Özel"
+    },
+    "custom": {
+      "hint": "En fazla {size} boyutunda kare bir PNG, JPEG, WebP veya GIF görseli yükleyin.",
+      "upload": "Görsel yükle",
+      "replace": "Görseli değiştir",
+      "remove": "Kaldır",
+      "uploading": "Yükleniyor…",
+      "preview_alt": "Özel logo önizlemesi",
+      "not_square": "Bu görsel kare değil, bu nedenle kenarları kırpılabilir.",
+      "errors": {
+        "invalid_type": "PNG, JPEG, WebP veya GIF görseli kullanın.",
+        "too_large": "Görsel en fazla {size} olmalıdır.",
+        "upload_failed": "Görsel yüklenemedi. Tekrar deneyin."
+      }
+    }
   }
 }

@@ -1018,5 +1018,26 @@
       "sat": "土"
     },
     "week_number": "{number}週"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "絵文字",
+      "icon": "アイコン",
+      "custom": "カスタム"
+    },
+    "custom": {
+      "hint": "{size} 以下の正方形の PNG、JPEG、WebP、GIF 画像をアップロードしてください。",
+      "upload": "画像をアップロード",
+      "replace": "画像を置き換え",
+      "remove": "削除",
+      "uploading": "アップロード中…",
+      "preview_alt": "カスタムロゴのプレビュー",
+      "not_square": "この画像は正方形ではないため、端が切り取られる場合があります。",
+      "errors": {
+        "invalid_type": "PNG、JPEG、WebP、GIF 画像を使用してください。",
+        "too_large": "画像は {size} 以下にしてください。",
+        "upload_failed": "画像をアップロードできませんでした。もう一度お試しください。"
+      }
+    }
   }
 }

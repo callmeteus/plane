@@ -1018,5 +1018,26 @@
       "sat": "Sab"
     },
     "week_number": "Minggu {number}"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "Emoji",
+      "icon": "Ikon",
+      "custom": "Kustom"
+    },
+    "custom": {
+      "hint": "Unggah gambar persegi PNG, JPEG, WebP, atau GIF berukuran maksimal {size}.",
+      "upload": "Unggah gambar",
+      "replace": "Ganti gambar",
+      "remove": "Hapus",
+      "uploading": "Mengunggah…",
+      "preview_alt": "Pratinjau logo kustom",
+      "not_square": "Gambar ini tidak persegi, sehingga tepinya mungkin terpotong.",
+      "errors": {
+        "invalid_type": "Gunakan gambar PNG, JPEG, WebP, atau GIF.",
+        "too_large": "Ukuran gambar maksimal {size}.",
+        "upload_failed": "Gambar tidak dapat diunggah. Coba lagi."
+      }
+    }
   }
 }

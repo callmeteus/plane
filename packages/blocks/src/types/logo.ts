@@ -5,7 +5,7 @@
  */
 
 export type Logo = {
-  in_use: "emoji" | "icon";
+  in_use: "emoji" | "icon" | "image";
   emoji?: {
     value?: string;
     url?: string;
@@ -14,6 +14,11 @@ export type Logo = {
     name?: string;
     color?: string;
     background_color?: string;
+  };
+  /** An uploaded image (project logos only); `url` is the asset's static path, built by the API */
+  image?: {
+    asset_id?: string;
+    url?: string;
   };
 };
 

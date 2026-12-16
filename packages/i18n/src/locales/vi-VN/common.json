@@ -1018,5 +1018,26 @@
       "sat": "Th 7"
     },
     "week_number": "Tuần {number}"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "Emoji",
+      "icon": "Biểu tượng",
+      "custom": "Tùy chỉnh"
+    },
+    "custom": {
+      "hint": "Tải lên ảnh vuông PNG, JPEG, WebP hoặc GIF có dung lượng tối đa {size}.",
+      "upload": "Tải ảnh lên",
+      "replace": "Thay ảnh",
+      "remove": "Xóa",
+      "uploading": "Đang tải lên…",
+      "preview_alt": "Xem trước logo tùy chỉnh",
+      "not_square": "Ảnh này không vuông nên các cạnh có thể bị cắt.",
+      "errors": {
+        "invalid_type": "Hãy dùng ảnh PNG, JPEG, WebP hoặc GIF.",
+        "too_large": "Ảnh phải có dung lượng tối đa {size}.",
+        "upload_failed": "Không thể tải ảnh lên. Hãy thử lại."
+      }
+    }
   }
 }

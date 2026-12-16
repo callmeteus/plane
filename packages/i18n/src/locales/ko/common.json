@@ -1018,5 +1018,26 @@
       "sat": "토"
     },
     "week_number": "{number}주"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "이모지",
+      "icon": "아이콘",
+      "custom": "사용자 지정"
+    },
+    "custom": {
+      "hint": "{size} 이하의 정사각형 PNG, JPEG, WebP 또는 GIF 이미지를 업로드하십시오.",
+      "upload": "이미지 업로드",
+      "replace": "이미지 교체",
+      "remove": "제거",
+      "uploading": "업로드 중…",
+      "preview_alt": "사용자 지정 로고 미리 보기",
+      "not_square": "이 이미지는 정사각형이 아니므로 가장자리가 잘릴 수 있습니다.",
+      "errors": {
+        "invalid_type": "PNG, JPEG, WebP 또는 GIF 이미지를 사용하십시오.",
+        "too_large": "이미지는 {size} 이하여야 합니다.",
+        "upload_failed": "이미지를 업로드하지 못했습니다. 다시 시도하십시오."
+      }
+    }
   }
 }

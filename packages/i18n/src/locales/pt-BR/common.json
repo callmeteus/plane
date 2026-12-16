@@ -1018,5 +1018,26 @@
       "sat": "sáb."
     },
     "week_number": "Semana {number}"
+  },
+  "emoji_icon_picker": {
+    "tabs": {
+      "emoji": "Emoji",
+      "icon": "Ícone",
+      "custom": "Personalizado"
+    },
+    "custom": {
+      "hint": "Envie uma imagem quadrada PNG, JPEG, WebP ou GIF de até {size}.",
+      "upload": "Enviar imagem",
+      "replace": "Trocar imagem",
+      "remove": "Remover",
+      "uploading": "Enviando…",
+      "preview_alt": "Prévia do logo personalizado",
+      "not_square": "Esta imagem não é quadrada, então as bordas podem ser cortadas.",
+      "errors": {
+        "invalid_type": "Use uma imagem PNG, JPEG, WebP ou GIF.",
+        "too_large": "A imagem deve ter no máximo {size}.",
+        "upload_failed": "Não foi possível enviar a imagem. Tente novamente."
+      }
+    }
   }
 }
