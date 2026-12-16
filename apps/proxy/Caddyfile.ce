@@ -1,24 +1,48 @@
+# While a service restarts (a release recreates its container) its address refuses connections for a few
+# seconds. Hold the request and retry instead of answering 502: the request never reached the old container,
+# so retrying is safe for any method.
+(upstream_retry) {
+	lb_try_duration 30s
+	lb_try_interval 250ms
+}
+
 (plane_proxy) {
 	request_body {
 		max_size {$FILE_SIZE_LIMIT}
 	}
 
   redir /spaces /spaces/ permanent
-	reverse_proxy /spaces/* space:3000
+	reverse_proxy /spaces/* space:3000 {
+		import upstream_retry
+	}
 
   redir /god-mode /god-mode/ permanent
-	reverse_proxy /god-mode/* admin:3000
+	reverse_proxy /god-mode/* admin:3000 {
+		import upstream_retry
+	}
 	
-	reverse_proxy /live/* live:3000
+	reverse_proxy /live/* live:3000 {
+		import upstream_retry
+	}
 
-	reverse_proxy /api/* api:8000
+	reverse_proxy /api/* api:8000 {
+		import upstream_retry
+	}
 
-	reverse_proxy /auth/* api:8000
+	reverse_proxy /auth/* api:8000 {
+		import upstream_retry
+	}
 
-	reverse_proxy /static/* api:8000
+	reverse_proxy /static/* api:8000 {
+		import upstream_retry
+	}
 
-	reverse_proxy /{$BUCKET_NAME}/* plane-minio:9000
-	reverse_proxy /{$BUCKET_NAME} plane-minio:9000
+	reverse_proxy /{$BUCKET_NAME}/* plane-minio:9000 {
+		import upstream_retry
+	}
+	reverse_proxy /{$BUCKET_NAME} plane-minio:9000 {
+		import upstream_retry
+	}
 
 	# Link-preview bots don't run JavaScript, so the SPA's static Open Graph tags would always say "Plane":
 	# send them to the API, which answers with the instance branding set in God Mode.
@@ -28,7 +52,9 @@
 	}
 	rewrite @link_preview /api/instances/link-preview/?path={path}
 
-	reverse_proxy /* web:3000
+	reverse_proxy /* web:3000 {
+		import upstream_retry
+	}
 }
 
 {
