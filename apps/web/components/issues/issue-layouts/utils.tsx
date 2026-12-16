@@ -136,7 +136,7 @@ export const getGroupByColumns = ({
     return [
       {
         id: "All Issues",
-        name: isEpic ? t("issue.layout.all_epics") : t("common.all_issues"),
+        name: isEpic ? t("issue.layout.all_epics") : t("default_global_view.all_issues"),
         payload: {},
         icon: undefined,
       },

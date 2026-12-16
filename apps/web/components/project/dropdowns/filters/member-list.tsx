@@ -74,7 +74,7 @@ export const MemberListFiltersDropdown = observer(function MemberListFiltersDrop
       <MenuContent side="bottom" align="start">
         <MenuGroup>
           <MenuLabel meta={appliedFiltersCount > 0 ? String(appliedFiltersCount) : undefined}>
-            {t("workspace_settings.settings.billing_and_plans.comparison.roles")}
+            {t("common.roles")}
           </MenuLabel>
           {roleOptions.map((role) => (
             <MenuCheckboxItem

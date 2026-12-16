@@ -754,6 +754,7 @@
     "exported_projects": "Geëxporteerde projecten",
     "exported_projects_count": "{count, plural, one {# project} other {# projecten}}",
     "all_projects": "Alle projecten",
+    "roles": "Rollen",
     "three_plus_projects": "3+ projecten",
     "add_property": "Eigenschap toevoegen",
     "group_by_label": "Groeperen op",

@@ -754,6 +754,7 @@
     "exported_projects": "Dışa aktarılan projeler",
     "exported_projects_count": "{count, plural, one {# proje} other {# proje}}",
     "all_projects": "Tüm projeler",
+    "roles": "Roller",
     "three_plus_projects": "3+ proje",
     "add_property": "Özellik ekle",
     "group_by_label": "Şuna göre grupla",

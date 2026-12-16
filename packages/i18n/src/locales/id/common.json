@@ -754,6 +754,7 @@
     "exported_projects": "Proyek yang diekspor",
     "exported_projects_count": "{count, plural, one {# proyek} other {# proyek}}",
     "all_projects": "Semua proyek",
+    "roles": "Peran",
     "three_plus_projects": "3+ proyek",
     "add_property": "Tambah properti",
     "group_by_label": "Kelompokkan berdasarkan",
