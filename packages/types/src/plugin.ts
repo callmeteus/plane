@@ -39,6 +39,10 @@ export type TPluginManifest = {
   version: string;
   icon: string;
   capabilities: TPluginCapability[];
+  /** What the plugin brings into Plane (short English phrases). */
+  imports: string[];
+  /** Options set by instance admins in God Mode (importers also get the framework's options). */
+  instance_settings_schema: TPluginSettingField[];
   workspace_settings_schema: TPluginSettingField[];
   project_settings_schema: TPluginSettingField[];
 };
@@ -48,6 +52,43 @@ export type TPluginSettingsValues = Record<string, unknown>;
 /** GET /api/instances/plugins/ */
 export type TInstancePlugin = TPluginManifest & { is_enabled: boolean };
 
+/** GET / PATCH /api/instances/plugins/:pluginId/ — secrets come back as a mask ("••••••••") or "". */
+export type TInstancePluginDetail = TInstancePlugin & {
+  settings: TPluginSettingsValues;
+  secrets_set: string[];
+  updated_at: string | null;
+};
+
+/** PATCH /api/instances/plugins/:pluginId/ */
+export type TInstancePluginUpdate = {
+  is_enabled?: boolean;
+  settings?: TPluginSettingsValues;
+};
+
+/** The last "Test connection" of a workspace's plugin settings. */
+export type TPluginLastTest = {
+  ok: boolean;
+  message: string;
+  tested_at: string;
+};
+
+/** GET /api/instances/plugins/:pluginId/workspaces/ — one workspace's use of the plugin. */
+export type TInstancePluginWorkspace = {
+  id: string;
+  slug: string;
+  name: string;
+  is_enabled: boolean;
+  /** The required workspace settings are filled in. */
+  is_configured: boolean;
+  last_test: TPluginLastTest | null;
+  linked_projects: number;
+  /** The most recent sync of the workspace's links, and that link's status. */
+  last_sync_at: string | null;
+  last_sync_status: TPluginLinkStatus | null;
+  /** Sync runs of the last 24 hours that ended with errors (error or partial). */
+  errors_24h: number;
+};
+
 /** GET /api/workspaces/:slug/plugins/ — secrets come back as a mask ("••••••••") or "". */
 export type TWorkspacePlugin = TPluginManifest & {
   is_enabled: boolean;
@@ -56,6 +97,7 @@ export type TWorkspacePlugin = TPluginManifest & {
   secrets_set: string[];
   can_edit: boolean;
   updated_at: string | null;
+  last_test: TPluginLastTest | null;
 };
 
 export type TPluginLinkStatus = "idle" | "syncing" | "success" | "partial" | "error";

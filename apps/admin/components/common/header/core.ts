@@ -12,6 +12,10 @@ export const CORE_HEADER_SEGMENT_LABELS: Record<string, string> = {
   authentication: "Authentication",
   "external-applications": "External applications",
   plugins: "Plugins",
+  // plugin pages (/plugins/<id>); other plugin ids are shown upper-cased
+  jira: "Jira",
+  clickup: "ClickUp",
+  example: "Example",
   image: "Image",
   google: "Google",
   github: "GitHub",
