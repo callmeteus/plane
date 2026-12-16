@@ -754,6 +754,7 @@
     "exported_projects": "Експортовані проєкти",
     "exported_projects_count": "{count, plural, one {# проєкт} few {# проєкти} many {# проєктів} other {# проєкту}}",
     "all_projects": "Усі проєкти",
+    "roles": "Ролі",
     "three_plus_projects": "3+ проєкти",
     "add_property": "Додати властивість",
     "group_by_label": "Групувати за",

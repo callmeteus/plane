@@ -754,6 +754,7 @@
     "exported_projects": "ექსპორტირებული პროექტები",
     "exported_projects_count": "{count, plural, one {# პროექტი} other {# პროექტი}}",
     "all_projects": "ყველა პროექტი",
+    "roles": "როლები",
     "three_plus_projects": "3+ პროექტი",
     "add_property": "თვისების დამატება",
     "group_by_label": "დაჯგუფება",

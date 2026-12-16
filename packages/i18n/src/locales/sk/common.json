@@ -754,6 +754,7 @@
     "exported_projects": "Exportované projekty",
     "exported_projects_count": "{count, plural, one {# projekt} few {# projekty} many {# projektu} other {# projektov}}",
     "all_projects": "Všetky projekty",
+    "roles": "Role",
     "three_plus_projects": "3+ projekty",
     "add_property": "Pridať vlastnosť",
     "group_by_label": "Zoskupiť podľa",

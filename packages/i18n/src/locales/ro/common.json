@@ -754,6 +754,7 @@
     "exported_projects": "Proiecte exportate",
     "exported_projects_count": "{count, plural, one {# proiect} few {# proiecte} other {# de proiecte}}",
     "all_projects": "Toate proiectele",
+    "roles": "Roluri",
     "three_plus_projects": "3+ proiecte",
     "add_property": "Adaugă proprietate",
     "group_by_label": "Grupează după",

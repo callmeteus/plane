@@ -754,6 +754,7 @@
     "exported_projects": "내보낸 프로젝트",
     "exported_projects_count": "{count, plural, one {프로젝트 #개} other {프로젝트 #개}}",
     "all_projects": "모든 프로젝트",
+    "roles": "역할",
     "three_plus_projects": "프로젝트 3개 이상",
     "add_property": "속성 추가",
     "group_by_label": "그룹 기준",

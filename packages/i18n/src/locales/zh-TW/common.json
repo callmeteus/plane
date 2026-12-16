@@ -754,6 +754,7 @@
     "exported_projects": "已匯出的專案",
     "exported_projects_count": "{count, plural, one {# 個專案} other {# 個專案}}",
     "all_projects": "所有專案",
+    "roles": "角色",
     "three_plus_projects": "3 個以上專案",
     "add_property": "新增屬性",
     "group_by_label": "分組依據",

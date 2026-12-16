@@ -754,6 +754,7 @@
     "exported_projects": "エクスポートされたプロジェクト",
     "exported_projects_count": "{count, plural, one {# 件のプロジェクト} other {# 件のプロジェクト}}",
     "all_projects": "すべてのプロジェクト",
+    "roles": "ロール",
     "three_plus_projects": "3件以上のプロジェクト",
     "add_property": "プロパティを追加",
     "group_by_label": "グループ化の基準",

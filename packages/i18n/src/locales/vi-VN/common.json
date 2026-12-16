@@ -754,6 +754,7 @@
     "exported_projects": "Dự án đã xuất",
     "exported_projects_count": "{count, plural, one {# dự án} other {# dự án}}",
     "all_projects": "Tất cả dự án",
+    "roles": "Vai trò",
     "three_plus_projects": "3+ dự án",
     "add_property": "Thêm thuộc tính",
     "group_by_label": "Nhóm theo",

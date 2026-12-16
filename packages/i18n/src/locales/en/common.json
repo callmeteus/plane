@@ -754,6 +754,7 @@
     "exported_projects": "Exported projects",
     "exported_projects_count": "{count, plural, one {# project} other {# projects}}",
     "all_projects": "All projects",
+    "roles": "Roles",
     "three_plus_projects": "3+ projects",
     "add_property": "Add Property",
     "group_by_label": "Group By",

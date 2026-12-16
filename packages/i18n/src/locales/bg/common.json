@@ -754,6 +754,7 @@
     "exported_projects": "Експортирани проекти",
     "exported_projects_count": "{count, plural, one {# проект} other {# проекта}}",
     "all_projects": "Всички проекти",
+    "roles": "Роли",
     "three_plus_projects": "3+ проекта",
     "add_property": "Добави свойство",
     "group_by_label": "Групирай по",
