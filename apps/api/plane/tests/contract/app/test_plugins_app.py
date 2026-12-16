@@ -6,6 +6,7 @@
 
 import json
 import uuid
+from datetime import timedelta
 from unittest.mock import patch
 
 import pytest
@@ -107,6 +108,145 @@ class TestInstancePlugins:
                 client.patch("/api/instances/plugins/example/", {"is_enabled": True}, format="json").status_code == 403
             )
         assert APIClient().get("/api/instances/plugins/").status_code in (401, 403)
+        for user in (env["admin"], env["member"]):
+            client = _client(user)
+            assert client.get("/api/instances/plugins/example/").status_code == 403
+            assert client.get("/api/instances/plugins/example/workspaces/").status_code == 403
+            body = {"settings": {"import_comments": False}}
+            assert client.patch("/api/instances/plugins/example/", body, format="json").status_code == 403
+
+    def test_instance_options(self, env):
+        god = _client(env["god"])
+        response = god.get("/api/instances/plugins/example/")
+        assert response.status_code == 200
+        assert response.data["is_enabled"] is False and response.data["secrets_set"] == []
+        keys = [f["key"] for f in response.data["instance_settings_schema"]]
+        assert keys == [
+            "instance_token",
+            "default_sync_interval_minutes",
+            "import_comments",
+            "import_attachments",
+            "max_attachment_size_mb",
+        ]
+        # defaults until saved
+        assert response.data["settings"] == {
+            "instance_token": "",
+            "default_sync_interval_minutes": 15,
+            "import_comments": True,
+            "import_attachments": True,
+            "max_attachment_size_mb": 25,
+        }
+        assert god.get("/api/instances/plugins/nope/").status_code == 404
+
+        body = {"settings": {"instance_token": "t0k3n", "import_attachments": False, "max_attachment_size_mb": 50}}
+        response = god.patch("/api/instances/plugins/example/", body, format="json")
+        assert response.status_code == 200, response.data
+        assert response.data["settings"]["instance_token"] == SECRET_MASK
+        assert response.data["secrets_set"] == ["instance_token"]
+        assert response.data["settings"]["import_attachments"] is False
+        assert response.data["is_enabled"] is False  # settings alone don't enable it
+        assert "t0k3n" not in json.dumps(response.data, default=str)
+        row = InstancePlugin.objects.get(plugin_id="example")
+        assert decrypt_data(row.settings["instance_token"]) == "t0k3n"
+
+        # the mask keeps the secret; missing keys keep their value
+        body = {"is_enabled": True, "settings": {"instance_token": SECRET_MASK, "import_comments": False}}
+        response = god.patch("/api/instances/plugins/example/", body, format="json")
+        assert response.status_code == 200 and response.data["is_enabled"] is True
+        row.refresh_from_db()
+        assert decrypt_data(row.settings["instance_token"]) == "t0k3n"
+        assert row.settings["import_attachments"] is False and row.settings["import_comments"] is False
+        assert row.settings["max_attachment_size_mb"] == 50
+
+        for bad in ({"default_sync_interval_minutes": 1}, {"max_attachment_size_mb": 101}, {"import_comments": "x"}):
+            response = god.patch("/api/instances/plugins/example/", {"settings": bad}, format="json")
+            assert response.status_code == 400 and set(bad) <= set(response.data["fields"])
+        assert god.patch("/api/instances/plugins/example/", {}, format="json").status_code == 400
+
+    def test_workspaces_overview(self, env, create_user):
+        from plane.db.models import Workspace
+
+        god = _client(env["god"])
+        other = Workspace.objects.create(name="Another", slug="another-ws", owner=create_user)
+        _enable_instance(env)
+        _enable_workspace(env)
+        # a failed then a successful connection test is remembered
+        admin = _client(env["admin"])
+        test_url = f"{env['ws_url']}example/test/"
+        assert admin.post(test_url, {"settings": {"api_token": "invalid"}}, format="json").status_code == 400
+        row = WorkspacePlugin.objects.get(workspace=env["workspace"], plugin_id="example")
+        assert row.last_test_ok is False and row.last_test_message == "The token was rejected."
+        assert admin.post(test_url, {}, format="json").status_code == 200
+        row.refresh_from_db()
+        assert row.last_test_ok is True and row.last_tested_at is not None
+        assert admin.get(f"{env['ws_url']}example/").data["last_test"]["ok"] is True
+
+        link = ProjectPluginLink.objects.create(
+            workspace=env["workspace"],
+            project=env["project"],
+            plugin_id="example",
+            settings={"board": "board-1"},
+            status=ProjectPluginLink.STATUS_PARTIAL,
+            last_sync_at=timezone.now(),
+        )
+        for run_status in (PluginSyncRun.STATUS_ERROR, PluginSyncRun.STATUS_PARTIAL, PluginSyncRun.STATUS_SUCCESS):
+            PluginSyncRun.objects.create(
+                link=link,
+                workspace=env["workspace"],
+                project=env["project"],
+                plugin_id="example",
+                started_at=timezone.now(),
+                status=run_status,
+            )
+        # older than 24 hours: not counted
+        PluginSyncRun.objects.create(
+            link=link,
+            workspace=env["workspace"],
+            project=env["project"],
+            plugin_id="example",
+            started_at=timezone.now() - timedelta(hours=25),
+            status=PluginSyncRun.STATUS_ERROR,
+        )
+
+        response = god.get("/api/instances/plugins/example/workspaces/")
+        assert response.status_code == 200
+        by_slug = {w["slug"]: w for w in response.data}
+        assert response.data[0]["slug"] == env["workspace"].slug  # workspaces using it come first
+        used = by_slug[env["workspace"].slug]
+        assert used["is_enabled"] is True and used["is_configured"] is True
+        assert used["last_test"]["ok"] is True and used["last_test"]["message"] == "Connected as Example user."
+        assert used["linked_projects"] == 1
+        assert used["last_sync_status"] == "partial" and used["last_sync_at"] is not None
+        assert used["errors_24h"] == 2
+        unused = by_slug[other.slug]
+        assert unused == {
+            "id": str(other.id),
+            "slug": "another-ws",
+            "name": "Another",
+            "is_enabled": False,
+            "is_configured": False,
+            "last_test": None,
+            "linked_projects": 0,
+            "last_sync_at": None,
+            "last_sync_status": None,
+            "errors_24h": 0,
+        }
+        assert god.get("/api/instances/plugins/nope/workspaces/").status_code == 404
+
+    def test_links_use_the_instance_default_interval(self, env):
+        _enable_instance(env)
+        _enable_workspace(env)
+        god = _client(env["god"])
+        body = {"settings": {"default_sync_interval_minutes": 45}}
+        assert god.patch("/api/instances/plugins/example/", body, format="json").status_code == 200
+        url = f"{env['project_url']}example/"
+        admin = _client(env["project_admin"])
+        with patch.object(tasks.sync_project_plugin, "delay"):
+            response = admin.put(url, {"settings": {"board": "board-1"}}, format="json")
+        assert response.status_code == 201, response.data
+        assert response.data["link"]["sync_interval_minutes"] == 45
+        response = admin.put(url, {"settings": {"sync_interval_minutes": 20}}, format="json")
+        assert response.data["link"]["sync_interval_minutes"] == 20
 
 
 class TestWorkspacePlugins:

@@ -125,8 +125,6 @@ PLANE_PLUGINS = enabled_plugin_ids(os.environ.get("PLANE_PLUGINS"))
 INSTALLED_APPS += [plugin_app(plugin_id) for plugin_id in PLANE_PLUGINS]
 # Show plugins marked hidden (the built-in "example" plugin) outside DEBUG
 PLANE_PLUGINS_SHOW_HIDDEN = os.environ.get("PLANE_PLUGINS_SHOW_HIDDEN", "0") == "1"
-# Imported attachments larger than this are skipped (bytes)
-PLUGIN_ATTACHMENT_MAX_SIZE = int(os.environ.get("PLUGIN_ATTACHMENT_MAX_SIZE", 25 * 1024 * 1024))
 
 # Middlewares
 MIDDLEWARE = [

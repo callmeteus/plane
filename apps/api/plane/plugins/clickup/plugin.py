@@ -56,6 +56,15 @@ class ClickUpPlugin(Plugin):
     capabilities = (CAPABILITY_IMPORTER,)
     importer_class = ClickUpImporter
     external_name = "task"
+    imports = (
+        "Tasks (name, description, priority, tags as labels, start and due dates)",
+        "Statuses, mapped to project states",
+        "Assignees, matched by email",
+        "Comments and their replies",
+        "Attachments",
+        "Subtasks as sub-work items",
+        "Sprints (Sprint Folder Lists) as cycles",
+    )
 
     workspace_settings_schema = [
         SettingField(

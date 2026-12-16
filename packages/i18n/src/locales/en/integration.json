@@ -462,7 +462,8 @@
         "label": "Archive work items deleted in the source"
       },
       "sync_interval_minutes": {
-        "label": "Sync every (minutes)"
+        "label": "Sync every (minutes)",
+        "hint": "Leave empty to use the instance default."
       }
     }
   },

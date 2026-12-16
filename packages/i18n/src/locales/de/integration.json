@@ -462,7 +462,8 @@
         "label": "In der Quelle gelöschte Arbeitselemente archivieren"
       },
       "sync_interval_minutes": {
-        "label": "Synchronisieren alle (Minuten)"
+        "label": "Synchronisieren alle (Minuten)",
+        "hint": "Leer lassen, um den Standardwert der Instanz zu verwenden."
       }
     }
   },

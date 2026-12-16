@@ -24,6 +24,9 @@ EPIC_MODE_PARENT = "parent"
 EPIC_MODE_MODULE = "module"
 DEFAULT_SYNC_INTERVAL_MINUTES = 15
 MIN_SYNC_INTERVAL_MINUTES = 5
+MAX_SYNC_INTERVAL_MINUTES = 24 * 60
+DEFAULT_MAX_ATTACHMENT_SIZE_MB = 25
+MAX_ATTACHMENT_SIZE_MB = 100
 
 
 def importer_link_fields():
@@ -57,11 +60,82 @@ def importer_link_fields():
             key="sync_interval_minutes",
             kind=KIND_NUMBER,
             label="Sync every (minutes)",
-            default=DEFAULT_SYNC_INTERVAL_MINUTES,
+            hint="Leave empty to use the instance default.",
             min_value=MIN_SYNC_INTERVAL_MINUTES,
-            max_value=24 * 60,
+            max_value=MAX_SYNC_INTERVAL_MINUTES,
         ),
     ]
+
+
+def importer_instance_fields():
+    """Instance options every importer gets (appended to the plugin's instance schema, set in God Mode)."""
+    return [
+        SettingField(
+            key="default_sync_interval_minutes",
+            kind=KIND_NUMBER,
+            label="Default sync interval (minutes)",
+            hint="How often a project link syncs when it doesn't set its own interval.",
+            default=DEFAULT_SYNC_INTERVAL_MINUTES,
+            min_value=MIN_SYNC_INTERVAL_MINUTES,
+            max_value=MAX_SYNC_INTERVAL_MINUTES,
+        ),
+        SettingField(
+            key="import_comments",
+            kind=KIND_BOOLEAN,
+            label="Import comments",
+            hint="Off: comments are not imported (the ones already imported stay).",
+            default=True,
+        ),
+        SettingField(
+            key="import_attachments",
+            kind=KIND_BOOLEAN,
+            label="Import attachments",
+            hint="Off: files are not downloaded (the ones already imported stay).",
+            default=True,
+        ),
+        SettingField(
+            key="max_attachment_size_mb",
+            kind=KIND_NUMBER,
+            label="Largest attachment (MB)",
+            hint="Larger files are skipped with a warning in the sync run.",
+            default=DEFAULT_MAX_ATTACHMENT_SIZE_MB,
+            min_value=1,
+            max_value=MAX_ATTACHMENT_SIZE_MB,
+        ),
+    ]
+
+
+def _bounded_int(value, default, minimum, maximum):
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return default
+    return min(max(number, minimum), maximum)
+
+
+def sync_interval_minutes(context):
+    """The sync interval of a project link: its own ``sync_interval_minutes``, else the instance's
+    ``default_sync_interval_minutes``, else :data:`DEFAULT_SYNC_INTERVAL_MINUTES` (bounded)."""
+    value = (context.project_settings or {}).get("sync_interval_minutes")
+    if value is None or value == "":
+        value = (context.instance_settings or {}).get("default_sync_interval_minutes")
+    return _bounded_int(value, DEFAULT_SYNC_INTERVAL_MINUTES, MIN_SYNC_INTERVAL_MINUTES, MAX_SYNC_INTERVAL_MINUTES)
+
+
+def attachment_max_bytes(context):
+    """The largest attachment to import, in bytes (instance option ``max_attachment_size_mb``, default 25 MB)."""
+    megabytes = _bounded_int(
+        (context.instance_settings or {}).get("max_attachment_size_mb"),
+        DEFAULT_MAX_ATTACHMENT_SIZE_MB,
+        1,
+        MAX_ATTACHMENT_SIZE_MB,
+    )
+    return megabytes * 1024 * 1024
+
+
+def instance_option_enabled(context, key):
+    """A boolean instance option (``import_comments`` / ``import_attachments``); on unless set to false."""
+    return (context.instance_settings or {}).get(key) is not False
 
 
 @dataclass
@@ -176,7 +250,7 @@ class ChangeBatch:
 class Importer:
     """Base class of an importer. One instance per sync run of a project link.
 
-    ``self.context`` (:class:`plane.plugins.base.PluginContext`) has the workspace and project settings
+    ``self.context`` (:class:`plane.plugins.base.PluginContext`) has the instance, workspace and project settings
     (decrypted), the workspace and the project. Raise ``PluginAuthError`` on rejected credentials and
     ``PluginError`` on other failures (use ``plane.plugins.http.PluginHTTPClient``, which does that).
     """
@@ -191,6 +265,15 @@ class Importer:
     @property
     def project_settings(self):
         return self.context.project_settings
+
+    @property
+    def instance_settings(self):
+        return self.context.instance_settings
+
+    @property
+    def attachment_max_bytes(self):
+        """The largest attachment the framework imports (pass it to ``PluginHTTPClient.download``)."""
+        return attachment_max_bytes(self.context)
 
     def fetch_changes(self, cursor: dict) -> ChangeBatch:
         """Items created or changed since ``cursor`` (``{}`` on the first run = full import), one page at a time.

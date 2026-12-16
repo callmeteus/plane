@@ -462,7 +462,8 @@
         "label": "Arsipkan item kerja yang dihapus di sumber"
       },
       "sync_interval_minutes": {
-        "label": "Sinkronkan setiap (menit)"
+        "label": "Sinkronkan setiap (menit)",
+        "hint": "Biarkan kosong untuk menggunakan nilai default instansi."
       }
     }
   },

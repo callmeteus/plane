@@ -462,7 +462,8 @@
         "label": "Arquivar itens de trabalho excluídos na origem"
       },
       "sync_interval_minutes": {
-        "label": "Sincronizar a cada (minutos)"
+        "label": "Sincronizar a cada (minutos)",
+        "hint": "Deixe vazio para usar o padrão da instância."
       }
     }
   },

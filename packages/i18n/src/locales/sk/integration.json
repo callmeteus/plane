@@ -462,7 +462,8 @@
         "label": "Archivovať pracovné položky odstránené v zdroji"
       },
       "sync_interval_minutes": {
-        "label": "Synchronizovať každých (minút)"
+        "label": "Synchronizovať každých (minút)",
+        "hint": "Ponechajte prázdne pre použitie predvolenej hodnoty inštancie."
       }
     }
   },

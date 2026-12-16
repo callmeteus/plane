@@ -26,6 +26,7 @@ export default [
     route("external-applications/github", "./(all)/(dashboard)/external-applications/github/page.tsx"),
     route("branding", "./(all)/(dashboard)/branding/page.tsx"),
     route("plugins", "./(all)/(dashboard)/plugins/page.tsx"),
+    route("plugins/:pluginId", "./(all)/(dashboard)/plugins/[pluginId]/page.tsx"),
     route("ai", "./(all)/(dashboard)/ai/page.tsx"),
     route("image", "./(all)/(dashboard)/image/page.tsx"),
   ]),

@@ -462,7 +462,8 @@
         "label": "Lưu trữ các mục công việc đã bị xóa ở nguồn"
       },
       "sync_interval_minutes": {
-        "label": "Đồng bộ mỗi (phút)"
+        "label": "Đồng bộ mỗi (phút)",
+        "hint": "Để trống để sử dụng giá trị mặc định của hệ thống."
       }
     }
   },

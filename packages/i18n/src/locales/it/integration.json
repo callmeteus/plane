@@ -462,7 +462,8 @@
         "label": "Archivia gli elementi di lavoro eliminati nell’origine"
       },
       "sync_interval_minutes": {
-        "label": "Sincronizza ogni (minuti)"
+        "label": "Sincronizza ogni (minuti)",
+        "hint": "Lasciare vuoto per usare il valore predefinito dell’istanza."
       }
     }
   },

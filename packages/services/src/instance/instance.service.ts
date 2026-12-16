@@ -14,6 +14,9 @@ import type {
   IInstanceConfiguration,
   IInstanceInfo,
   TInstancePlugin,
+  TInstancePluginDetail,
+  TInstancePluginUpdate,
+  TInstancePluginWorkspace,
   TInstanceGithubApp,
   TInstanceGithubAppManifestRequest,
   TInstanceBrandingSlot,
@@ -171,8 +174,51 @@ export class InstanceService extends APIService {
    * @returns {Promise<TInstancePlugin>} Promise resolving to the updated plugin
    * @throws {Error} If the API request fails
    */
-  async updatePlugin(pluginId: string, isEnabled: boolean): Promise<TInstancePlugin> {
-    return this.patch(`/api/instances/plugins/${pluginId}/`, { is_enabled: isEnabled })
+  async updatePlugin(pluginId: string, isEnabled: boolean): Promise<TInstancePluginDetail> {
+    return this.patch(`/api/instances/plugins/${encodeURIComponent(pluginId)}/`, { is_enabled: isEnabled })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Retrieves a plugin with its instance options (secrets masked)
+   * @param {string} pluginId - The plugin id
+   * @returns {Promise<TInstancePluginDetail>} Promise resolving to the plugin
+   * @throws {Error} If the API request fails
+   */
+  async plugin(pluginId: string): Promise<TInstancePluginDetail> {
+    return this.get(`/api/instances/plugins/${encodeURIComponent(pluginId)}/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Saves a plugin's instance options and/or whether it is enabled. A masked secret keeps the stored value.
+   * @param {string} pluginId - The plugin id
+   * @param {TInstancePluginUpdate} data - `is_enabled` and/or `settings` (partial: missing keys keep their value)
+   * @returns {Promise<TInstancePluginDetail>} Promise resolving to the updated plugin
+   * @throws {Error} If the API request fails ({ error, fields? })
+   */
+  async updatePluginSettings(pluginId: string, data: TInstancePluginUpdate): Promise<TInstancePluginDetail> {
+    return this.patch(`/api/instances/plugins/${encodeURIComponent(pluginId)}/`, data)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /**
+   * Lists every workspace and its use of a plugin (enabled, configured, last test, links, last sync, errors)
+   * @param {string} pluginId - The plugin id
+   * @returns {Promise<TInstancePluginWorkspace[]>} Promise resolving to the workspaces
+   * @throws {Error} If the API request fails
+   */
+  async pluginWorkspaces(pluginId: string): Promise<TInstancePluginWorkspace[]> {
+    return this.get(`/api/instances/plugins/${encodeURIComponent(pluginId)}/workspaces/`)
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;

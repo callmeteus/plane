@@ -31,7 +31,6 @@ from datetime import timezone as dt_timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 # Django imports
-from django.conf import settings
 from django.utils import timezone
 
 # Module imports
@@ -651,7 +650,7 @@ class JiraImporter(Importer):
     def attachment(self, raw):
         attachment_id = str(raw.get("id") or "")
         url = f"{self.site}/rest/api/3/attachment/content/{attachment_id}?redirect=false"
-        limit = int(getattr(settings, "PLUGIN_ATTACHMENT_MAX_SIZE", 25 * 1024 * 1024))
+        limit = self.attachment_max_bytes
         return ExternalAttachment(
             external_id=attachment_id,
             filename=str(raw.get("filename") or attachment_id),

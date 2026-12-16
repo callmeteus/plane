@@ -462,7 +462,8 @@
         "label": "Arhivează activitățile șterse în sursă"
       },
       "sync_interval_minutes": {
-        "label": "Sincronizează la fiecare (minute)"
+        "label": "Sincronizează la fiecare (minute)",
+        "hint": "Dacă rămâne gol, se folosește valoarea implicită a instanței."
       }
     }
   },

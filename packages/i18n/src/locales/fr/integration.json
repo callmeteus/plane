@@ -462,7 +462,8 @@
         "label": "Archiver les éléments de travail supprimés dans la source"
       },
       "sync_interval_minutes": {
-        "label": "Synchroniser toutes les (minutes)"
+        "label": "Synchroniser toutes les (minutes)",
+        "hint": "Laissez vide pour utiliser la valeur par défaut de l’instance."
       }
     }
   },

@@ -25,7 +25,14 @@ apps/web/plugins/
 
 Pages: `app/(all)/[workspaceSlug]/(settings)/settings/(workspace)/integrations/` (workspace admins) and
 `app/(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/integrations/` (project admins). God Mode has
-its own page (`apps/admin/app/(all)/(dashboard)/plugins/`), which only toggles plugins.
+its own pages (`apps/admin/app/(all)/(dashboard)/plugins/`): the list turns plugins on and off, and **Configure**
+(`/plugins/<id>`) shows what the plugin imports, a form for its instance options (rendered from
+`instance_settings_schema`, `apps/admin/components/plugins/instance-settings-form.tsx`) and the workspaces that use
+it, each linking to `<web>/<slug>/settings/integrations/<id>`.
+
+God Mode can't import the web registry, so a plugin's logo is registered twice: in this registry and in
+`apps/admin/components/plugins/plugin-icon.tsx` (`PLUGIN_ICONS`, keyed by the manifest `icon`; copies of the logos
+live in `apps/admin/components/plugins/logos.tsx`). Without an entry God Mode shows a generic icon.
 
 ## Registry entry (optional)
 
