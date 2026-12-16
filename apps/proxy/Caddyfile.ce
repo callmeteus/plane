@@ -20,6 +20,14 @@
 	reverse_proxy /{$BUCKET_NAME}/* plane-minio:9000
 	reverse_proxy /{$BUCKET_NAME} plane-minio:9000
 
+	# Link-preview bots don't run JavaScript, so the SPA's static Open Graph tags would always say "Plane":
+	# send them to the API, which answers with the instance branding set in God Mode.
+	@link_preview {
+		header_regexp User-Agent (?i)(slackbot|slack-imgproxy|facebookexternalhit|facebot|twitterbot|whatsapp|linkedinbot|discordbot|telegrambot|skypeuripreview|redditbot|embedly|iframely|pinterest|vkshare|mastodon|bluesky|google-pagerenderer|microsoftpreview)
+		not path /api/* /auth/* /static/* /live/* /{$BUCKET_NAME}/*
+	}
+	rewrite @link_preview /api/instances/link-preview/?path={path}
+
 	reverse_proxy /* web:3000
 }
 
