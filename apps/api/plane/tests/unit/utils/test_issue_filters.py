@@ -4,7 +4,7 @@
 
 import pytest
 
-from plane.utils.issue_filters import filter_updated_at
+from plane.utils.issue_filters import filter_exclude_state_group, filter_updated_at, issue_filters
 
 
 @pytest.mark.unit
@@ -51,3 +51,47 @@ class TestFilterUpdatedAt:
         params = {"updated_at": ""}
         filter_updated_at(params, issue_filter, method="GET")
         assert issue_filter == {}
+
+
+@pytest.mark.unit
+class TestFilterExcludeStateGroup:
+    """`exclude_state_group` leaves out work items in the given state groups. The project Backlog page and the
+    work items list (with the backlog view on) split a project's work items with it."""
+
+    def test_excluding_backlog_keeps_every_other_group(self):
+        filters = issue_filters({"exclude_state_group": "backlog"}, "GET")
+        assert filters == {"state__group__in": ["unstarted", "started", "completed", "cancelled"]}
+
+    def test_excluding_every_other_group_keeps_only_backlog(self):
+        filters = issue_filters({"exclude_state_group": "unstarted,started,completed,cancelled"}, "GET")
+        assert filters == {"state__group__in": ["backlog"]}
+
+    def test_narrows_an_explicit_state_group_filter(self):
+        # the list asks for one group's next page with `state_group`; the exclusion still applies on top of it
+        assert issue_filters({"state_group": "backlog,started", "exclude_state_group": "backlog"}, "GET") == {
+            "state__group__in": ["started"]
+        }
+        assert issue_filters({"state_group": "backlog", "exclude_state_group": "backlog"}, "GET") == {
+            "state__group__in": []
+        }
+
+    def test_narrows_the_type_filter(self):
+        filters = issue_filters({"type": "active", "exclude_state_group": "unstarted"}, "GET")
+        assert filters == {"state__group__in": ["started"]}
+
+    def test_empty_or_null_value_is_noop(self):
+        assert issue_filters({"exclude_state_group": ""}, "GET") == {}
+        assert issue_filters({"exclude_state_group": "null"}, "GET") == {}
+
+    def test_keeps_the_prefix(self):
+        filters = issue_filters({"exclude_state_group": "backlog"}, "GET", prefix="issue__")
+        assert filters == {"issue__state__group__in": ["unstarted", "started", "completed", "cancelled"]}
+
+    def test_post_method_accepts_a_list(self):
+        filters = issue_filters({"exclude_state_group": ["backlog", "cancelled"]}, "POST")
+        assert filters == {"state__group__in": ["unstarted", "started", "completed"]}
+
+    def test_direct_call_without_other_filters(self):
+        issue_filter = {}
+        filter_exclude_state_group({"exclude_state_group": "completed,cancelled"}, issue_filter, "GET")
+        assert issue_filter == {"state__group__in": ["backlog", "unstarted", "started"]}

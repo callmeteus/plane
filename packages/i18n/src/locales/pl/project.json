@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Zarządzaj funkcjami"
         }
+      },
+      "backlog": {
+        "title": "Backlog nie jest włączony w tym projekcie.",
+        "description": "Po włączeniu backlogu elementy pracy w stanach backlogu mają osobną stronę, a lista elementów pracy pokazuje tylko planowaną pracę. Można go włączyć w ustawieniach projektu.",
+        "primary_button": {
+          "text": "Zarządzaj funkcjami"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "{count, plural, one {# element pracy} few {# elementy pracy} many {# elementów pracy} other {# elementu pracy}} w backlogu",
+    "empty_state": {
+      "title": "Backlog jest pusty",
+      "description": "Tutaj pojawiają się elementy pracy w stanach backlogu. Pomysły i zgłoszenia można dodawać do backlogu i przenosić do innego stanu, gdy praca nad nimi ma się rozpocząć."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "cyklu",
       "issue_views": "elementów pracy",
       "page": "strony",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "backlogu"
     },
     "verbs": {
       "added": "dodał",

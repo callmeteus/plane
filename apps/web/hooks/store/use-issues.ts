@@ -10,6 +10,7 @@ import type { TIssueMap } from "@plane/types";
 import { EIssuesStoreType } from "@plane/types";
 import { StoreContext } from "@/lib/store-context";
 import type { IArchivedIssues, IArchivedIssuesFilter } from "@/store/issue/archived";
+import type { IBacklogIssuesFilter } from "@/store/issue/backlog";
 import type { IWorkspaceIssues } from "@/store/issue/workspace/issue.store";
 import type { ICycleIssues, ICycleIssuesFilter } from "@/store/issue/cycle";
 import type { IModuleIssues, IModuleIssuesFilter } from "@/store/issue/module";
@@ -44,6 +45,10 @@ export type TStoreIssues = {
   [EIssuesStoreType.PROJECT]: defaultIssueStore & {
     issues: IProjectIssues;
     issuesFilter: IProjectIssuesFilter;
+  };
+  [EIssuesStoreType.BACKLOG]: defaultIssueStore & {
+    issues: IProjectIssues;
+    issuesFilter: IBacklogIssuesFilter;
   };
   [EIssuesStoreType.CYCLE]: defaultIssueStore & {
     issues: ICycleIssues;
@@ -112,6 +117,11 @@ export const useIssues = <T extends EIssuesStoreType>(storeType?: T): TStoreIssu
       return merge(defaultStore, {
         issues: context.issue.projectIssues,
         issuesFilter: context.issue.projectIssuesFilter,
+      }) as TStoreIssues[T];
+    case EIssuesStoreType.BACKLOG:
+      return merge(defaultStore, {
+        issues: context.issue.backlogIssues,
+        issuesFilter: context.issue.backlogIssuesFilter,
       }) as TStoreIssues[T];
     case EIssuesStoreType.CYCLE:
       return merge(defaultStore, {

@@ -230,6 +230,8 @@
   "views_description": "Özel sıralamaları, filtreleri ve görüntüleme seçeneklerini kaydedin veya ekibinizle paylaşın.",
   "pages_description": "Serbest biçimli içerikler oluşturun ve düzenleyin; notlar, belgeler, her şey.",
   "intake_description": "Üye olmayanların hata, geri bildirim ve öneri paylaşmasına izin verin; iş akışınızı bozmadan.",
+  "backlog": "Bekleme Listesi",
+  "backlog_description": "Bekleme listesi durumlarındaki iş öğeleri, iş öğeleri listesinin dışında kendi sayfalarında listelenir.",
   "time_tracking_description": "İş öğeleri ve projelerde harcanan zamanı kaydedin.",
   "work_management_description": "İşlerinizi ve projelerinizi kolayca yönetin.",
   "documentation": "Dokümantasyon",

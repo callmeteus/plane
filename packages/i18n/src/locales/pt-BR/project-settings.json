@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Backlog",
+        "short_title": "Backlog",
+        "description": "Mantenha o trabalho ainda não planejado em uma página própria, para que a lista de itens de trabalho mostre só o que você está planejando.",
+        "toggle_title": "Ativar backlog",
+        "toggle_description": "Os itens de trabalho em estados de backlog ficam na página Backlog em vez da lista de itens de trabalho."
+      },
       "time_tracking": {
         "title": "Rastreamento de tempo",
         "short_title": "Rastreamento de tempo",

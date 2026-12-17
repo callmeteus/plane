@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Gestionar funciones"
         }
+      },
+      "backlog": {
+        "title": "Pendientes no está habilitado para este proyecto.",
+        "description": "Con Pendientes habilitado, los elementos de trabajo en estados pendientes tienen su propia página y la lista de elementos de trabajo muestra solo el trabajo que está planificando. Habilítelo desde la configuración del proyecto.",
+        "primary_button": {
+          "text": "Gestionar funciones"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "{count, plural, one {# elemento de trabajo} other {# elementos de trabajo}} en pendientes",
+    "empty_state": {
+      "title": "No hay pendientes",
+      "description": "Aquí aparecen los elementos de trabajo en estados pendientes. Agregue ideas y solicitudes a pendientes y muévalos a otro estado cuando esté listo para trabajar en ellos."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "ciclo",
       "issue_views": "elementos de trabajo",
       "page": "página",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "pendientes"
     },
     "verbs": {
       "added": "añadió",

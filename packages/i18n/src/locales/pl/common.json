@@ -230,6 +230,8 @@
   "views_description": "Zapisz niestandardowe sortowania, filtry i opcje wyświetlania lub udostępnij je zespołowi.",
   "pages_description": "Twórz i edytuj treści o swobodnej formie – notatki, dokumenty, cokolwiek.",
   "intake_description": "Pozwól osobom spoza zespołu zgłaszać błędy, opinie i sugestie bez zakłócania przepływu pracy.",
+  "backlog": "Backlog",
+  "backlog_description": "Elementy pracy w stanach backlogu trafiają na osobną stronę, poza listę elementów pracy.",
   "time_tracking_description": "Rejestruj czas spędzony na elementach pracy i projektach.",
   "work_management_description": "Łatwo zarządzaj swoją pracą i projektami.",
   "documentation": "Dokumentacja",

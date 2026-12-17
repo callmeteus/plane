@@ -23,6 +23,7 @@ import { ERowVariant, Row } from "@plane/blocks/layout";
 import { cn } from "@plane/utils";
 // hooks
 import { useIssueStoreType } from "@/hooks/use-issue-layout-store";
+import { useBacklogScope } from "@/hooks/use-backlog-scope";
 // plane web imports
 import { useWorkFlowFDragNDrop } from "@/components/workflow";
 // local imports
@@ -399,6 +400,7 @@ export const KanBanSwimLanes = observer(function KanBanSwimLanes(props: IKanBanS
   } = props;
   // store hooks
   const storeType = useIssueStoreType();
+  const backlogScope = useBacklogScope();
   // derived values
   const { t } = useTranslation();
   // sub-grouped data is { [groupId]: { [subGroupId]: issueIds } }
@@ -418,6 +420,7 @@ export const KanBanSwimLanes = observer(function KanBanSwimLanes(props: IKanBanS
     groupBy: group_by as GroupByColumnTypes,
     includeNone: true,
     isWorkspaceLevel: isWorkspaceLevel(storeType),
+    backlogScope,
     isEpic: isEpic,
     groupIds,
     t,
@@ -426,6 +429,7 @@ export const KanBanSwimLanes = observer(function KanBanSwimLanes(props: IKanBanS
     groupBy: sub_group_by as GroupByColumnTypes,
     includeNone: true,
     isWorkspaceLevel: isWorkspaceLevel(storeType),
+    backlogScope,
     isEpic: isEpic,
     groupIds: subGroupIds,
     t,

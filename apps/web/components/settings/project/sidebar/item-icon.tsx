@@ -6,6 +6,7 @@
 
 import type { IconGlyph } from "@makeplane/propel/components/icon";
 import {
+  CircleDashedOutline,
   CyclesOutline,
   EstimateOutline,
   IntakeOutline,
@@ -32,6 +33,7 @@ export const PROJECT_SETTINGS_ICONS: Record<TProjectSettingsTabs, IconGlyph | Re
   features_views: ViewsOutline,
   features_pages: PagesOutline,
   features_intake: IntakeOutline,
+  features_backlog: CircleDashedOutline,
   states: StateOutline,
   labels: LabelsOutline,
   estimates: EstimateOutline,

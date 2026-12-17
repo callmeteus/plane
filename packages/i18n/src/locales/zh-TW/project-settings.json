@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "待辦事項",
+        "short_title": "待辦事項",
+        "description": "將尚未規劃的工作放在單獨的頁面中，讓工作事項清單只顯示您正在規劃的工作。",
+        "toggle_title": "啟用待辦事項",
+        "toggle_description": "處於待辦事項狀態的工作事項將顯示在待辦事項頁面，而不是工作事項清單中。"
+      },
       "time_tracking": {
         "title": "時間追蹤",
         "short_title": "時間追蹤",

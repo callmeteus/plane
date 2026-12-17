@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "機能を管理"
         }
+      },
+      "backlog": {
+        "title": "このプロジェクトではバックログが有効になっていません。",
+        "description": "バックログを有効にすると、バックログ状態の作業項目が専用のページに表示され、作業項目リストには計画中の作業だけが表示されます。プロジェクト設定から有効にしてください。",
+        "primary_button": {
+          "text": "機能を管理"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "バックログに{count, plural, one {作業項目#件} other {作業項目#件}}があります",
+    "empty_state": {
+      "title": "バックログは空です",
+      "description": "バックログ状態の作業項目がここに表示されます。アイデアや要望をバックログに追加し、作業を始める準備ができたら別の状態に移動してください。"
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "サイクル",
       "issue_views": "作業項目",
       "page": "ページ",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "バックログ"
     },
     "verbs": {
       "added": "追加しました",

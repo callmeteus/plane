@@ -230,6 +230,8 @@
   "views_description": "Sla aangepaste sorteringen, filters en weergaveopties op of deel ze met je team.",
   "pages_description": "Maak en bewerk vrije inhoud; notities, documenten, van alles.",
   "intake_description": "Laat niet-leden bugs, feedback en suggesties delen zonder je workflow te verstoren.",
+  "backlog": "Backlog",
+  "backlog_description": "Houd werkitems met een backlogstatus op een eigen pagina, buiten de lijst met werkitems.",
   "time_tracking_description": "Registreer bestede tijd aan werkitems en projecten.",
   "work_management_description": "Beheer je werk en projecten met gemak.",
   "documentation": "Documentatie",

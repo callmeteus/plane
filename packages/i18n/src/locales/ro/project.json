@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Gestionează funcțiile"
         }
+      },
+      "backlog": {
+        "title": "Restante nu este activat pentru acest proiect.",
+        "description": "Cu Restante activat, activitățile cu stări din grupul Restante au o pagină proprie, iar lista de activități arată doar munca pe care o planificați. Activați-l din setările proiectului.",
+        "primary_button": {
+          "text": "Gestionează funcțiile"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "{count, plural, one {# activitate} few {# activități} other {# de activități}} în Restante",
+    "empty_state": {
+      "title": "Nicio activitate în Restante",
+      "description": "Aici apar activitățile cu stări din grupul Restante. Adăugați idei și solicitări în Restante și mutați-le în altă stare când sunteți gata să lucrați la ele."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "Ciclu",
       "issue_views": "elementelor de lucru",
       "page": "Pagină",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "Restante"
     },
     "verbs": {
       "added": "a adăugat",

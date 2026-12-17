@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Gestisci funzionalità"
         }
+      },
+      "backlog": {
+        "title": "Il backlog non è abilitato per questo progetto.",
+        "description": "Con il backlog abilitato, gli elementi di lavoro negli stati di backlog hanno una pagina dedicata e l'elenco degli elementi di lavoro mostra solo il lavoro che sta pianificando. Lo abiliti dalle impostazioni del progetto.",
+        "primary_button": {
+          "text": "Gestisci funzionalità"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "{count, plural, one {# elemento di lavoro} many {# elementi di lavoro} other {# elementi di lavoro}} nel backlog",
+    "empty_state": {
+      "title": "Il backlog è vuoto",
+      "description": "Qui compaiono gli elementi di lavoro negli stati di backlog. Aggiunga idee e richieste al backlog e le sposti in un altro stato quando è pronto a lavorarci."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "ciclo",
       "issue_views": "elementi di lavoro",
       "page": "pagina",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "backlog"
     },
     "verbs": {
       "added": "ha aggiunto",

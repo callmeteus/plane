@@ -9,6 +9,7 @@ import { useParams } from "next/navigation";
 // plane imports
 import type { TIssue } from "@plane/types";
 import { EIssueServiceType, EIssuesStoreType } from "@plane/types";
+import { getBacklogScopeDefaultStateId } from "@plane/utils";
 // components
 import { BulkDeleteIssuesModal } from "@/components/core/modals/bulk-delete-issues-modal";
 import { DeleteIssueModal } from "@/components/issues/delete-issue-modal";
@@ -16,8 +17,10 @@ import { CreateUpdateIssueModal } from "@/components/issues/issue-modal/modal";
 // hooks
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
+import { useProjectState } from "@/hooks/store/use-project-state";
 import { useUser } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";
+import { usePageBacklogScope } from "@/hooks/use-backlog-scope";
 import { useIssuesActions } from "@/hooks/use-issues-actions";
 
 export type TWorkItemLevelModalsProps = {
@@ -27,10 +30,12 @@ export type TWorkItemLevelModalsProps = {
 export const WorkItemLevelModals = observer(function WorkItemLevelModals(props: TWorkItemLevelModalsProps) {
   const { workItemIdentifier } = props;
   // router
-  const { workspaceSlug, cycleId, moduleId } = useParams();
+  const { workspaceSlug, projectId, cycleId, moduleId } = useParams();
   const router = useAppRouter();
   // store hooks
   const { data: currentUser } = useUser();
+  const { getProjectStates } = useProjectState();
+  const backlogScope = usePageBacklogScope();
   const {
     issue: { getIssueById, getIssueIdByIdentifier },
   } = useIssueDetail();
@@ -78,6 +83,11 @@ export const WorkItemLevelModals = observer(function WorkItemLevelModals(props: 
   const getCreateIssueModalData = () => {
     if (cycleId) return { cycle_id: cycleId.toString() };
     if (moduleId) return { module_ids: [moduleId.toString()] };
+    // on the Backlog page (or the work items list, with the backlog view on) start in a state that keeps the work item there
+    if (backlogScope && projectId) {
+      const stateId = getBacklogScopeDefaultStateId(getProjectStates(projectId.toString()), backlogScope);
+      if (stateId) return { state_id: stateId };
+    }
     return undefined;
   };
 

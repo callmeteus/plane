@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Backlog",
+        "short_title": "Backlog",
+        "description": "Praca, która nie jest jeszcze zaplanowana, trafia na osobną stronę, dzięki czemu lista elementów pracy pokazuje tylko planowaną pracę.",
+        "toggle_title": "Włącz backlog",
+        "toggle_description": "Elementy pracy w stanach backlogu są wyświetlane na stronie Backlog zamiast na liście elementów pracy."
+      },
       "time_tracking": {
         "title": "Śledzenie czasu",
         "short_title": "Śledzenie czasu",

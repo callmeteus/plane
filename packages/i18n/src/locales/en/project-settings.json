@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Backlog",
+        "short_title": "Backlog",
+        "description": "Keep work that isn't planned yet on its own page, so the work items list shows only the work you're planning.",
+        "toggle_title": "Enable backlog",
+        "toggle_description": "Work items in backlog states are listed on the Backlog page instead of the work items list."
+      },
       "time_tracking": {
         "title": "Time tracking",
         "short_title": "Time tracking",

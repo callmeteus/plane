@@ -32,6 +32,7 @@ import { useIssues } from "@/hooks/store/use-issues";
 import { useProject } from "@/hooks/store/use-project";
 import { useProjectState } from "@/hooks/store/use-project-state";
 import { useUserPermissions } from "@/hooks/store/user";
+import { useIssueStoreType } from "@/hooks/use-issue-layout-store";
 // helper
 import { ArchiveIssueModal } from "../../archive-issue-modal";
 import { DeleteIssueModal } from "../../delete-issue-modal";
@@ -67,7 +68,10 @@ export const ProjectIssueQuickActions = observer(function ProjectIssueQuickActio
   const [_, setDuplicateWorkItemModal] = useState(false);
   // store hooks
   const { allowPermissions } = useUserPermissions();
-  const { issuesFilter } = useIssues(EIssuesStoreType.PROJECT);
+  // the project Backlog page shares these actions with the work items list
+  const storeType =
+    useIssueStoreType() === EIssuesStoreType.BACKLOG ? EIssuesStoreType.BACKLOG : EIssuesStoreType.PROJECT;
+  const { issuesFilter } = useIssues(storeType);
   const { getStateById } = useProjectState();
   const { getProjectIdentifierById } = useProject();
   // derived values
@@ -113,7 +117,7 @@ export const ProjectIssueQuickActions = observer(function ProjectIssueQuickActio
     handleDelete,
     handleUpdate,
     handleArchive,
-    storeType: EIssuesStoreType.PROJECT,
+    storeType,
   };
 
   const MENU_ITEMS = useProjectIssueMenuItems(menuItemProps);
@@ -153,7 +157,7 @@ export const ProjectIssueQuickActions = observer(function ProjectIssueQuickActio
         onSubmit={async (data) => {
           if (issueToEdit && handleUpdate) await handleUpdate(data);
         }}
-        storeType={EIssuesStoreType.PROJECT}
+        storeType={storeType}
       />
 
       <ContextMenu parentRef={parentRef} items={CONTEXT_MENU_ITEMS} />

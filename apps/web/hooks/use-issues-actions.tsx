@@ -5,6 +5,8 @@
  */
 
 /* eslint-disable react-hooks/exhaustive-deps */
+// the actions take the work item's project (and cycle, module, view), which can differ from the route's
+/* oxlint-disable no-shadow */
 import { useCallback, useMemo } from "react";
 // types
 import { useParams } from "next/navigation";
@@ -46,6 +48,7 @@ export interface IssueActions {
 
 export const useIssuesActions = (storeType: EIssuesStoreType): IssueActions => {
   const projectIssueActions = useProjectIssueActions();
+  const backlogIssueActions = useProjectIssueActions(EIssuesStoreType.BACKLOG);
   const projectEpicsActions = useProjectEpicsActions();
   const cycleIssueActions = useCycleIssueActions();
   const moduleIssueActions = useModuleIssueActions();
@@ -73,19 +76,24 @@ export const useIssuesActions = (storeType: EIssuesStoreType): IssueActions => {
       return workspaceDraftIssueActions;
     case EIssuesStoreType.EPIC:
       return projectEpicsActions;
+    case EIssuesStoreType.BACKLOG:
+      return backlogIssueActions;
     case EIssuesStoreType.PROJECT:
     default:
       return projectIssueActions;
   }
 };
 
-const useProjectIssueActions = () => {
+// the project Backlog page lists a part of the project's work items with the same actions
+const useProjectIssueActions = (
+  storeType: EIssuesStoreType.PROJECT | EIssuesStoreType.BACKLOG = EIssuesStoreType.PROJECT
+) => {
   // router
   const { workspaceSlug: routerWorkspaceSlug, projectId: routerProjectId } = useParams();
   const workspaceSlug = routerWorkspaceSlug?.toString();
   const projectId = routerProjectId?.toString();
   // store hooks
-  const { issues, issuesFilter } = useIssues(EIssuesStoreType.PROJECT);
+  const { issues, issuesFilter } = useIssues(storeType);
 
   const fetchIssues = useCallback(
     async (loadType: TLoader, options: IssuePaginationOptions) => {

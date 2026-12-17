@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Backlog",
+        "short_title": "Backlog",
+        "description": "Práce, která ještě není naplánovaná, má vlastní stránku, takže seznam pracovních položek ukazuje jen práci, kterou plánujete.",
+        "toggle_title": "Povolit backlog",
+        "toggle_description": "Pracovní položky ve stavech backlogu se zobrazují na stránce Backlog místo v seznamu pracovních položek."
+      },
       "time_tracking": {
         "title": "Sledování času",
         "short_title": "Sledování času",

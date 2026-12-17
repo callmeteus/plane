@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Backlog",
+        "short_title": "Backlog",
+        "description": "Pekerjaan yang belum direncanakan memiliki halaman tersendiri, sehingga daftar item kerja hanya menampilkan pekerjaan yang sedang Anda rencanakan.",
+        "toggle_title": "Aktifkan backlog",
+        "toggle_description": "Item kerja dalam status backlog ditampilkan di halaman Backlog, bukan di daftar item kerja."
+      },
       "time_tracking": {
         "title": "Pelacakan waktu",
         "short_title": "Pelacakan waktu",

@@ -145,6 +145,13 @@ export const coreRoutes: RouteConfigEntry[] = [
               "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/issues/(list)/page.tsx"
             ),
           ]),
+          // Project Backlog
+          layout("./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/backlog/layout.tsx", [
+            route(
+              ":workspaceSlug/projects/:projectId/backlog",
+              "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/backlog/page.tsx"
+            ),
+          ]),
           // Issue Detail
           route(
             ":workspaceSlug/projects/:projectId/issues/:issueId",
@@ -359,6 +366,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             route(
               ":workspaceSlug/settings/projects/:projectId/features/intake",
               "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/features/intake/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/settings/projects/:projectId/features/backlog",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/features/backlog/page.tsx"
             ),
             // Project States
             route(

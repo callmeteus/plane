@@ -24,7 +24,13 @@ import {
 import { useIssues } from "@/hooks/store/use-issues";
 import { useProject } from "@/hooks/store/use-project";
 
-export const ProjectIssuesMobileHeader = observer(function ProjectIssuesMobileHeader() {
+type Props = {
+  /** The project's work items list, or its Backlog page */
+  storeType?: EIssuesStoreType.PROJECT | EIssuesStoreType.BACKLOG;
+};
+
+export const ProjectIssuesMobileHeader = observer(function ProjectIssuesMobileHeader(props: Props) {
+  const { storeType = EIssuesStoreType.PROJECT } = props;
   // i18n
   const { t } = useTranslation();
   const [analyticsModal, setAnalyticsModal] = useState(false);
@@ -34,7 +40,7 @@ export const ProjectIssuesMobileHeader = observer(function ProjectIssuesMobileHe
   // store hooks
   const {
     issuesFilter: { issueFilters, updateFilters },
-  } = useIssues(EIssuesStoreType.PROJECT);
+  } = useIssues(storeType);
   const activeLayout = issueFilters?.displayFilters?.layout;
 
   const handleLayoutChange = useCallback(

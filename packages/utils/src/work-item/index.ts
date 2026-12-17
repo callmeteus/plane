@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+export * from "./backlog";
 export * from "./base";
 export * from "./modal";
 export * from "./state";

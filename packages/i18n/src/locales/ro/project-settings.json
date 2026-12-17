@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Restante",
+        "short_title": "Restante",
+        "description": "Munca încă neplanificată are o pagină proprie, astfel încât lista de activități să arate doar munca pe care o planificați.",
+        "toggle_title": "Activați Restante",
+        "toggle_description": "Activitățile cu stări din grupul Restante sunt afișate pe pagina Restante în loc de lista de activități."
+      },
       "time_tracking": {
         "title": "Urmărire timp",
         "short_title": "Urmărire timp",

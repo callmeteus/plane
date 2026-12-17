@@ -189,6 +189,7 @@ class ProjectViewSet(BaseViewSet):
             "module_view",
             "page_view",
             "inbox_view",
+            "backlog_view",
             "guest_view_all_features",
             "project_lead",
             "network",

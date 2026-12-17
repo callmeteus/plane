@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Quản lý tính năng"
         }
+      },
+      "backlog": {
+        "title": "Dự án chưa bật tính năng tồn đọng.",
+        "description": "Khi bật tồn đọng, các mục công việc ở trạng thái tồn đọng có trang riêng và danh sách mục công việc chỉ hiển thị công việc bạn đang lên kế hoạch. Bật tính năng này trong cài đặt dự án.",
+        "primary_button": {
+          "text": "Quản lý tính năng"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "{count, plural, one {# mục công việc} other {# mục công việc}} trong tồn đọng",
+    "empty_state": {
+      "title": "Không có mục tồn đọng",
+      "description": "Các mục công việc ở trạng thái tồn đọng sẽ hiển thị tại đây. Thêm ý tưởng và yêu cầu vào tồn đọng, rồi chuyển chúng sang trạng thái khác khi bạn sẵn sàng thực hiện."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "chu kỳ",
       "issue_views": "mục công việc",
       "page": "trang",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "tồn đọng"
     },
     "verbs": {
       "added": "đã thêm",

@@ -230,6 +230,8 @@
   "views_description": "保存自定义排序、筛选和显示选项，或与团队共享。",
   "pages_description": "创建和编辑自由格式的内容：笔记、文档，任何内容。",
   "intake_description": "允许非成员提交 Bug、反馈和建议，且不会干扰您的工作流程。",
+  "backlog": "待办",
+  "backlog_description": "将处于待办状态的工作项单独放在一个页面中，不显示在工作项列表里。",
   "time_tracking_description": "记录在工作项和项目上花费的时间。",
   "work_management_description": "轻松管理您的工作和项目。",
   "documentation": "文档",

@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Bekleme Listesi",
+        "short_title": "Bekleme Listesi",
+        "description": "Henüz planlanmamış işler kendi sayfasında tutulur; böylece iş öğeleri listesi yalnızca planladığınız işleri gösterir.",
+        "toggle_title": "Bekleme listesini etkinleştir",
+        "toggle_description": "Bekleme listesi durumlarındaki iş öğeleri, iş öğeleri listesi yerine Bekleme Listesi sayfasında listelenir."
+      },
       "time_tracking": {
         "title": "Zaman takibi",
         "short_title": "Zaman takibi",
