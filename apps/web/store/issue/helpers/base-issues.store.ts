@@ -1173,6 +1173,15 @@ export abstract class BaseIssuesStore implements IBaseIssuesStore {
   }
 
   /**
+   * Whether a work item belongs in this list at all, whatever the user's filters.
+   * Lists with a fixed scope (like the project Backlog) override it; work items outside the scope are kept out of the list.
+   * @param _issue
+   */
+  isIssueInScope(_issue: TIssue): boolean {
+    return true;
+  }
+
+  /**
    * Method called to add issue id to list.
    * This will only work if the issue already exists in the main issue map
    * @param issueId
@@ -1207,8 +1216,23 @@ export abstract class BaseIssuesStore implements IBaseIssuesStore {
     issueBeforeUpdate?: TIssue,
     // oxlint-disable-next-line no-shadow
     action?: EIssueGroupedAction.ADD | EIssueGroupedAction.DELETE
-  ) {
+  ): void {
     if (!issue && !issueBeforeUpdate) return;
+
+    // a work item that leaves the list's scope (or enters it) is removed from (or added to) the list
+    if (action !== EIssueGroupedAction.DELETE) {
+      const isInScope = !!issue && this.isIssueInScope(issue);
+      const wasInScope = !!issueBeforeUpdate && this.isIssueInScope(issueBeforeUpdate);
+      if (issue && !isInScope) {
+        if (action === EIssueGroupedAction.ADD || !wasInScope) return;
+        this.updateIssueList(undefined, issueBeforeUpdate, EIssueGroupedAction.DELETE);
+        return;
+      }
+      if (issueBeforeUpdate && !wasInScope && !action) {
+        this.updateIssueList(issue, undefined, EIssueGroupedAction.ADD);
+        return;
+      }
+    }
 
     // get Issue ID from one of the issue objects
     const issueId = issue?.id ?? issueBeforeUpdate?.id;

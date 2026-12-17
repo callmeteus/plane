@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Kelola fitur"
         }
+      },
+      "backlog": {
+        "title": "Backlog tidak diaktifkan untuk proyek ini.",
+        "description": "Dengan backlog aktif, item kerja dalam status backlog memiliki halaman tersendiri dan daftar item kerja hanya menampilkan pekerjaan yang sedang Anda rencanakan. Aktifkan dari pengaturan proyek.",
+        "primary_button": {
+          "text": "Kelola fitur"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "{count, plural, one {# item kerja} other {# item kerja}} di backlog",
+    "empty_state": {
+      "title": "Backlog kosong",
+      "description": "Item kerja dalam status backlog muncul di sini. Tambahkan ide dan permintaan ke backlog, lalu pindahkan ke status lain saat Anda siap mengerjakannya."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "Siklus",
       "issue_views": "item kerja",
       "page": "Halaman",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "Backlog"
     },
     "verbs": {
       "added": "menambahkan",

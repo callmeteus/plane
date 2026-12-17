@@ -8,6 +8,7 @@
 import { EIssuesStoreType } from "@plane/types";
 // components
 import { ProjectArchivedEmptyState } from "./archived-issues";
+import { ProjectBacklogEmptyState } from "./project-backlog";
 import { CycleEmptyState } from "./cycle";
 import { GlobalViewEmptyState } from "./global-view";
 import { ModuleEmptyState } from "./module";
@@ -24,6 +25,8 @@ export function IssueLayoutEmptyState(props: Props) {
   switch (props.storeType) {
     case EIssuesStoreType.PROJECT:
       return <ProjectEmptyState />;
+    case EIssuesStoreType.BACKLOG:
+      return <ProjectBacklogEmptyState />;
     case EIssuesStoreType.PROJECT_VIEW:
       return <ProjectViewEmptyState />;
     case EIssuesStoreType.ARCHIVED:

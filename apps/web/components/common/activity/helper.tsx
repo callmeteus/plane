@@ -9,6 +9,7 @@ import {
   AlignLeftOutline,
   ArchiveOutline,
   AttachOutline,
+  CircleDashedOutline,
   ClockOutline,
   CyclesOutline,
   DocumentationOutline,
@@ -76,6 +77,7 @@ export const iconsMap: ActivityIconMap = {
   issue_views_view: WorkItemsOutline,
   page_view: DocumentationOutline,
   intake_view: IntakeOutline,
+  backlog_view: CircleDashedOutline,
 };
 
 type TTranslate = TTranslationStore["t"];
@@ -106,6 +108,7 @@ const VIEW_NAME_KEYS: Record<string, string> = {
   issue_views_view: "project_activity.views.issue_views",
   page_view: "project_activity.views.page",
   intake_view: "project_activity.views.intake",
+  backlog_view: "project_activity.views.backlog",
 };
 
 const FEATURE_NAME_KEYS: Record<string, string> = {
@@ -272,6 +275,7 @@ export const messages = (
     case "issue_views_view":
     case "page_view":
     case "intake_view":
+    case "backlog_view":
       return {
         message: t("project_activity.view_toggled", {
           state: getBooleanActionText(newValue),

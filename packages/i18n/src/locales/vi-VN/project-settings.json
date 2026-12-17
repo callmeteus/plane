@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Tồn đọng",
+        "short_title": "Tồn đọng",
+        "description": "Công việc chưa được lên kế hoạch có trang riêng, để danh sách mục công việc chỉ hiển thị công việc bạn đang lên kế hoạch.",
+        "toggle_title": "Bật tồn đọng",
+        "toggle_description": "Các mục công việc ở trạng thái tồn đọng được liệt kê trên trang Tồn đọng thay vì danh sách mục công việc."
+      },
       "time_tracking": {
         "title": "Theo dõi thời gian",
         "short_title": "Theo dõi thời gian",

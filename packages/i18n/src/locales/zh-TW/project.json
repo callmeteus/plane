@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "管理功能"
         }
+      },
+      "backlog": {
+        "title": "此專案未啟用待辦事項。",
+        "description": "啟用待辦事項後，處於待辦事項狀態的工作事項將擁有單獨的頁面，工作事項清單只顯示您正在規劃的工作。請在專案設定中啟用。",
+        "primary_button": {
+          "text": "管理功能"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "待辦事項中共有 {count, plural, one {# 個工作事項} other {# 個工作事項}}",
+    "empty_state": {
+      "title": "待辦事項是空的",
+      "description": "處於待辦事項狀態的工作事項會顯示在這裡。將想法和需求加入待辦事項，準備開始處理時再將其移到其他狀態。"
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "週期",
       "issue_views": "工作事項",
       "page": "頁面",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "待辦事項"
     },
     "verbs": {
       "added": "新增",

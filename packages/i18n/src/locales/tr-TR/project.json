@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Özellikleri yönet"
         }
+      },
+      "backlog": {
+        "title": "Bekleme listesi bu proje için etkin değil.",
+        "description": "Bekleme listesi etkinken bekleme listesi durumlarındaki iş öğeleri kendi sayfasında yer alır ve iş öğeleri listesi yalnızca planladığınız işleri gösterir. Proje ayarlarından etkinleştirin.",
+        "primary_button": {
+          "text": "Özellikleri yönet"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "Bekleme listesinde {count, plural, one {# iş öğesi} other {# iş öğesi}} var",
+    "empty_state": {
+      "title": "Bekleme listesi boş",
+      "description": "Bekleme listesi durumlarındaki iş öğeleri burada görünür. Fikirleri ve talepleri bekleme listesine ekleyin, üzerinde çalışmaya hazır olduğunuzda başka bir duruma taşıyın."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "döngü",
       "issue_views": "iş öğesi",
       "page": "sayfa",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "bekleme listesi"
     },
     "verbs": {
       "added": "ekledi",

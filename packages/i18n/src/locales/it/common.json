@@ -230,6 +230,8 @@
   "views_description": "Salva ordinamenti, filtri e opzioni di visualizzazione personalizzati o condividili con il tuo team.",
   "pages_description": "Crea e modifica contenuti liberi: appunti, documenti, qualsiasi cosa.",
   "intake_description": "Consenti ai non membri di segnalare bug, feedback e suggerimenti senza interrompere il tuo flusso di lavoro.",
+  "backlog": "Backlog",
+  "backlog_description": "Gli elementi di lavoro negli stati di backlog hanno una pagina dedicata, fuori dall'elenco degli elementi di lavoro.",
   "time_tracking_description": "Registra il tempo trascorso su elementi di lavoro e progetti.",
   "work_management_description": "Gestisci il tuo lavoro e i tuoi progetti con facilità.",
   "documentation": "Documentazione",

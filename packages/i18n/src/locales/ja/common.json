@@ -230,6 +230,8 @@
   "views_description": "カスタムの並び替え、フィルター、表示オプションを保存するか、チームと共有します。",
   "pages_description": "自由形式のコンテンツを作成・編集できます。メモ、ドキュメント、何でもOKです。",
   "intake_description": "非メンバーがバグ、フィードバック、提案を共有できるようにし、ワークフローを妨げないようにします。",
+  "backlog": "バックログ",
+  "backlog_description": "バックログ状態の作業項目を作業項目リストから分け、専用のページに表示します。",
   "time_tracking_description": "作業項目やプロジェクトに費やした時間を記録します。",
   "work_management_description": "作業とプロジェクトを簡単に管理します。",
   "documentation": "ドキュメント",

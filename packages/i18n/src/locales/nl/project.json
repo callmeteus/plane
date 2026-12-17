@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Functies beheren"
         }
+      },
+      "backlog": {
+        "title": "Backlog is niet ingeschakeld voor dit project.",
+        "description": "Met de backlog ingeschakeld krijgen werkitems met een backlogstatus een eigen pagina en toont de lijst met werkitems alleen het werk dat je plant. Schakel het in via de projectinstellingen.",
+        "primary_button": {
+          "text": "Functies beheren"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "{count, plural, one {# werkitem} other {# werkitems}} in de backlog",
+    "empty_state": {
+      "title": "De backlog is leeg",
+      "description": "Werkitems met een backlogstatus verschijnen hier. Voeg ideeën en verzoeken toe aan de backlog en zet ze in een andere status zodra je eraan wilt werken."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "Cyclus",
       "issue_views": "werkitems",
       "page": "Pagina",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "Backlog"
     },
     "verbs": {
       "added": "toegevoegd",

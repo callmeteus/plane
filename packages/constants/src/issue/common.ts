@@ -104,6 +104,7 @@ export const DRAG_ALLOWED_GROUPS: TIssueGroupByOptions[] = [
 export type TCreateModalStoreTypes =
   | EIssuesStoreType.TEAM
   | EIssuesStoreType.PROJECT
+  | EIssuesStoreType.BACKLOG
   | EIssuesStoreType.TEAM_VIEW
   | EIssuesStoreType.PROJECT_VIEW
   | EIssuesStoreType.PROFILE

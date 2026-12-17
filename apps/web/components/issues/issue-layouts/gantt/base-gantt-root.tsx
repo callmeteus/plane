@@ -38,6 +38,7 @@ interface IBaseGanttRoot {
 
 export type GanttStoreType =
   | EIssuesStoreType.PROJECT
+  | EIssuesStoreType.BACKLOG
   | EIssuesStoreType.MODULE
   | EIssuesStoreType.CYCLE
   | EIssuesStoreType.PROJECT_VIEW

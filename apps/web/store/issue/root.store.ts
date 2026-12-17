@@ -17,6 +17,8 @@ import type { IWorkspaceMembership } from "@/store/member/workspace/workspace-me
 // issues data store
 import type { IArchivedIssuesFilter, IArchivedIssues } from "./archived";
 import { ArchivedIssuesFilter, ArchivedIssues } from "./archived";
+import type { IBacklogIssuesFilter } from "./backlog";
+import { BacklogIssuesFilter } from "./backlog";
 import type { ICycleIssuesFilter, ICycleIssues } from "./cycle";
 import { CycleIssuesFilter, CycleIssues } from "./cycle";
 import type { IIssueStore } from "./issue.store";
@@ -82,6 +84,9 @@ export interface IIssueRootStore {
 
   projectIssuesFilter: IProjectIssuesFilter;
   projectIssues: IProjectIssues;
+
+  backlogIssuesFilter: IBacklogIssuesFilter;
+  backlogIssues: IProjectIssues;
 
   cycleIssuesFilter: ICycleIssuesFilter;
   cycleIssues: ICycleIssues;
@@ -150,6 +155,9 @@ export class IssueRootStore implements IIssueRootStore {
 
   projectIssuesFilter: IProjectIssuesFilter;
   projectIssues: IProjectIssues;
+
+  backlogIssuesFilter: IBacklogIssuesFilter;
+  backlogIssues: IProjectIssues;
 
   cycleIssuesFilter: ICycleIssuesFilter;
   cycleIssues: ICycleIssues;
@@ -236,8 +244,12 @@ export class IssueRootStore implements IIssueRootStore {
     this.workspaceDraftIssuesFilter = new WorkspaceDraftIssuesFilter(this);
     this.workspaceDraftIssues = new WorkspaceDraftIssues(this);
 
-    this.projectIssuesFilter = new ProjectIssuesFilter(this);
+    // the work items list leaves the backlog out while the project has the backlog view on
+    this.projectIssuesFilter = new ProjectIssuesFilter(this, "work_items");
     this.projectIssues = new ProjectIssues(this, this.projectIssuesFilter);
+
+    this.backlogIssuesFilter = new BacklogIssuesFilter(this);
+    this.backlogIssues = new ProjectIssues(this, this.backlogIssuesFilter);
 
     this.teamIssuesFilter = new ProjectIssuesFilter(this);
     this.teamIssues = new ProjectIssues(this, this.teamIssuesFilter);

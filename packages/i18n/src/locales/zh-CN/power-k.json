@@ -93,6 +93,7 @@
       "open_workspace_setting": "打开工作区设置",
       "nav_workspace_settings": "转到工作区设置",
       "nav_project_work_items": "转到工作项",
+      "nav_project_backlog": "转到待办",
       "open_project_cycle": "打开周期",
       "nav_project_cycles": "转到周期",
       "open_project_module": "打开模块",

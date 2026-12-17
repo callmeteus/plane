@@ -27,6 +27,7 @@ import { KanbanColumnLoader } from "@/components/ui/loader/layouts/kanban-layout
 // hooks
 import { useKanbanView } from "@/hooks/store/use-kanban-view";
 import { useIssueStoreType } from "@/hooks/use-issue-layout-store";
+import { useBacklogScope } from "@/hooks/use-backlog-scope";
 // types
 // parent components
 import { useWorkFlowFDragNDrop } from "@/components/workflow";
@@ -111,6 +112,7 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
   // i18n
   // store hooks
   const storeType = useIssueStoreType();
+  const backlogScope = useBacklogScope();
   const issueKanBanView = useKanbanView();
   // derived values
   const isDragDisabled = !issueKanBanView?.getCanUserDragDrop(group_by, sub_group_by);
@@ -123,6 +125,7 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
     groupBy: group_by as GroupByColumnTypes,
     includeNone: true,
     isWorkspaceLevel: isWorkspaceLevel(storeType),
+    backlogScope,
     isEpic: isEpic,
     groupIds: Object.keys(groupedIssueIds ?? {}),
     t,

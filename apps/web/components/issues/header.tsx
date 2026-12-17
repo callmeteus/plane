@@ -11,7 +11,7 @@ import { useParams } from "next/navigation";
 import { EUserPermissions, EUserPermissionsLevel, SPACE_BASE_PATH, SPACE_BASE_URL } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/elements/button";
-import { NewTabOutline, WorkItemsOutline } from "@makeplane/propel/icons";
+import { CircleDashedOutline, NewTabOutline, WorkItemsOutline } from "@makeplane/propel/icons";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { EIssuesStoreType } from "@plane/types";
 import { Breadcrumbs } from "@plane/blocks/breadcrumb";
@@ -32,14 +32,20 @@ import { usePlatformOS } from "@/hooks/use-platform-os";
 import { CommonProjectBreadcrumbs } from "@/components/breadcrumbs/common";
 import { useProjectCrumbProps } from "@/components/breadcrumbs/use-project-crumb-props";
 
-export const IssuesHeader = observer(function IssuesHeader() {
+type Props = {
+  /** The project's work items list, or its Backlog page */
+  storeType?: EIssuesStoreType.PROJECT | EIssuesStoreType.BACKLOG;
+};
+
+export const IssuesHeader = observer(function IssuesHeader(props: Props) {
+  const { storeType = EIssuesStoreType.PROJECT } = props;
   // router
   const { workspaceSlug, projectId } = useParams();
   const projectCrumb = useProjectCrumbProps(workspaceSlug?.toString(), projectId?.toString());
   // store hooks
   const {
     issues: { getGroupIssueCount },
-  } = useIssues(EIssuesStoreType.PROJECT);
+  } = useIssues(storeType);
   // i18n
   const { t } = useTranslation();
 
@@ -55,6 +61,7 @@ export const IssuesHeader = observer(function IssuesHeader() {
   const publishedURL = `${SPACE_APP_URL}/issues/${currentProjectDetails?.anchor}`;
 
   const issuesCount = getGroupIssueCount(undefined, undefined, false);
+  const isBacklog = storeType === EIssuesStoreType.BACKLOG;
   const canUserCreateIssue = allowPermissions(
     [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
     EUserPermissionsLevel.PROJECT
@@ -72,19 +79,32 @@ export const IssuesHeader = observer(function IssuesHeader() {
             />
             <Breadcrumbs.Item
               component={
-                <BreadcrumbLink
-                  label={t("issue.detail.work_items_breadcrumb")}
-                  href={`/${workspaceSlug}/projects/${projectId}/issues/`}
-                  icon={<WorkItemsOutline className="h-4 w-4 text-tertiary" />}
-                  isLast
-                />
+                isBacklog ? (
+                  <BreadcrumbLink
+                    label={t("sidebar.backlog")}
+                    href={`/${workspaceSlug}/projects/${projectId}/backlog/`}
+                    icon={<CircleDashedOutline className="h-4 w-4 text-tertiary" />}
+                    isLast
+                  />
+                ) : (
+                  <BreadcrumbLink
+                    label={t("issue.detail.work_items_breadcrumb")}
+                    href={`/${workspaceSlug}/projects/${projectId}/issues/`}
+                    icon={<WorkItemsOutline className="h-4 w-4 text-tertiary" />}
+                    isLast
+                  />
+                )
               }
               isLast
             />
           </Breadcrumbs>
           {issuesCount && issuesCount > 0 ? (
             <Tooltip
-              label={t("issue.detail.issues_count_in_project", { count: issuesCount })}
+              label={
+                isBacklog
+                  ? t("project_backlog.count", { count: issuesCount })
+                  : t("issue.detail.issues_count_in_project", { count: issuesCount })
+              }
               layout="stacked"
               side="bottom"
               disabled={isMobile}
@@ -115,6 +135,7 @@ export const IssuesHeader = observer(function IssuesHeader() {
             currentProjectDetails={currentProjectDetails}
             workspaceSlug={workspaceSlug}
             canUserCreateIssue={canUserCreateIssue}
+            storeType={storeType}
           />
         </div>
         {canUserCreateIssue && (
@@ -124,7 +145,7 @@ export const IssuesHeader = observer(function IssuesHeader() {
             stretch="auto"
             type="button"
             onClick={() => {
-              toggleCreateIssueModal(true, EIssuesStoreType.PROJECT);
+              toggleCreateIssueModal(true, storeType);
             }}
           >
             <div className="block sm:hidden">{t("issue.label", { count: 1 })}</div>

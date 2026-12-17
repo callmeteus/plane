@@ -15,6 +15,7 @@ import type {
   TBulkOperationsPayload,
 } from "@plane/types";
 // helpers
+import { getBacklogScopeStateId, isStateGroupInBacklogScope } from "@plane/utils";
 // base class
 import type { IBaseIssuesStore } from "../helpers/base-issues.store";
 import { BaseIssuesStore } from "../helpers/base-issues.store";
@@ -83,7 +84,7 @@ export class ProjectIssues extends BaseIssuesStore implements IProjectIssues {
    * @param projectId
    */
   fetchParentStats = async (workspaceSlug: string, projectId?: string) => {
-    projectId && this.rootIssueStore.rootStore.projectRoot.project.fetchProjectDetails(workspaceSlug, projectId);
+    if (projectId) this.rootIssueStore.rootStore.projectRoot.project.fetchProjectDetails(workspaceSlug, projectId);
   };
 
   /** */
@@ -196,9 +197,35 @@ export class ProjectIssues extends BaseIssuesStore implements IProjectIssues {
     return response;
   };
 
+  /**
+   * Keeps work items outside the list's backlog scope (if any) out of the list
+   * @param issue
+   */
+  override isIssueInScope(issue: TIssue): boolean {
+    const scope = issue.project_id ? this.issueFilterStore.getBacklogScope(issue.project_id) : undefined;
+    if (!scope) return true;
+    const stateGroup = this.rootIssueStore.rootStore.state.getStateById(issue.state_id)?.group;
+    return isStateGroupInBacklogScope(stateGroup, scope);
+  }
+
+  /**
+   * Quick adds a work item, in a state that keeps it on the page it was added from when the list has a backlog scope
+   * @param workspaceSlug
+   * @param projectId
+   * @param data
+   */
+  quickAddIssue = async (workspaceSlug: string, projectId: string, data: TIssue) => {
+    const scope = this.issueFilterStore.getBacklogScope(projectId);
+    const stateId = getBacklogScopeStateId(
+      data.state_id,
+      this.rootIssueStore.rootStore.state.getProjectStates(projectId),
+      scope
+    );
+    return await this.issueQuickAdd(workspaceSlug, projectId, stateId ? { ...data, state_id: stateId } : data);
+  };
+
   // Using aliased names as they cannot be overridden in other stores
   archiveBulkIssues = this.bulkArchiveIssues;
-  quickAddIssue = this.issueQuickAdd;
   updateIssue = this.issueUpdate;
   archiveIssue = this.issueArchive;
 }

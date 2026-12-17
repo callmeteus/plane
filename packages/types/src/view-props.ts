@@ -64,6 +64,7 @@ export type TIssueExtraOptions = "show_empty_groups" | "sub_issue" | "show_hiera
 export type TIssueParams =
   | "priority"
   | "state_group"
+  | "exclude_state_group"
   | "state"
   | "assignees"
   | "mentions"

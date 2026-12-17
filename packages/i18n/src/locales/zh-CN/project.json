@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "管理功能"
         }
+      },
+      "backlog": {
+        "title": "项目未启用待办功能。",
+        "description": "启用待办后，处于待办状态的工作项将拥有单独的页面，工作项列表只显示您正在规划的工作。请在项目设置中启用。",
+        "primary_button": {
+          "text": "管理功能"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "待办中共有 {count, plural, one {# 个工作项} other {# 个工作项}}",
+    "empty_state": {
+      "title": "待办为空",
+      "description": "处于待办状态的工作项会显示在这里。将想法和需求添加到待办中，准备开始处理时再将其移到其他状态。"
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "周期",
       "issue_views": "工作项",
       "page": "页面",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "待办"
     },
     "verbs": {
       "added": "添加",

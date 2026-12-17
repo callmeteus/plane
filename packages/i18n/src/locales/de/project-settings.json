@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Backlog",
+        "short_title": "Backlog",
+        "description": "Noch nicht geplante Arbeit bekommt eine eigene Seite, damit die Liste der Arbeitselemente nur die Arbeit zeigt, die Sie planen.",
+        "toggle_title": "Backlog aktivieren",
+        "toggle_description": "Arbeitselemente in Backlog-Status werden auf der Backlog-Seite statt in der Liste der Arbeitselemente angezeigt."
+      },
       "time_tracking": {
         "title": "Zeiterfassung",
         "short_title": "Zeiterfassung",

@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "バックログ",
+        "short_title": "バックログ",
+        "description": "まだ計画していない作業を専用のページにまとめ、作業項目リストには計画中の作業だけを表示します。",
+        "toggle_title": "バックログを有効にする",
+        "toggle_description": "バックログ状態の作業項目は、作業項目リストではなくバックログページに表示されます。"
+      },
       "time_tracking": {
         "title": "時間追跡",
         "short_title": "時間追跡",

@@ -8,6 +8,7 @@ import {
   ActivityOutline,
   ArchiveOutline,
   BarOutline,
+  CircleDashedOutline,
   CyclesOutline,
   DocumentationOutline,
   EditOutline,
@@ -48,6 +49,7 @@ export type TPowerKNavigationCommandKeys =
   | "open_workspace_setting"
   | "nav_workspace_settings"
   | "nav_project_work_items"
+  | "nav_project_backlog"
   | "open_project_cycle"
   | "nav_project_cycles"
   | "open_project_module"
@@ -84,7 +86,9 @@ export const usePowerKNavigationCommandsRecord = (): Record<TPowerKNavigationCom
       ctx.params.workspaceSlug?.toString(),
       ctx.params.projectId?.toString()
     );
+  // oxlint-disable-next-line unicorn/consistent-function-scoping
   const baseWorkspaceConditions = (ctx: TPowerKContext) => Boolean(ctx.params.workspaceSlug?.toString());
+  // oxlint-disable-next-line unicorn/consistent-function-scoping
   const baseProjectConditions = (ctx: TPowerKContext) =>
     Boolean(ctx.params.workspaceSlug?.toString() && ctx.params.projectId?.toString());
   const getContextProject = (ctx: TPowerKContext) => getPartialProjectById(ctx.params.projectId?.toString());
@@ -309,6 +313,24 @@ export const usePowerKNavigationCommandsRecord = (): Record<TPowerKNavigationCom
         ]),
       isEnabled: (ctx) => baseProjectConditions(ctx),
       isVisible: (ctx) => baseProjectConditions(ctx),
+      closeOnSelect: true,
+    },
+    nav_project_backlog: {
+      id: "nav_project_backlog",
+      type: "action",
+      group: "navigation",
+      i18n_title: "power_k.navigation_actions.nav_project_backlog",
+      icon: CircleDashedOutline,
+      keySequence: "gb",
+      action: (ctx) =>
+        handlePowerKNavigate(ctx, [
+          ctx.params.workspaceSlug?.toString(),
+          "projects",
+          ctx.params.projectId?.toString(),
+          "backlog",
+        ]),
+      isEnabled: (ctx) => baseProjectConditions(ctx) && !!getContextProject(ctx)?.backlog_view,
+      isVisible: (ctx) => baseProjectConditions(ctx) && !!getContextProject(ctx)?.backlog_view,
       closeOnSelect: true,
     },
     open_project_cycle: {

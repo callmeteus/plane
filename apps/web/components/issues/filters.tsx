@@ -34,7 +34,7 @@ type Props = {
   projectId: string;
   workspaceSlug: string;
   canUserCreateIssue: boolean | undefined;
-  storeType?: EIssuesStoreType.PROJECT | EIssuesStoreType.EPIC;
+  storeType?: EIssuesStoreType.PROJECT | EIssuesStoreType.BACKLOG | EIssuesStoreType.EPIC;
 };
 const LAYOUTS = [
   EIssueLayoutTypes.LIST,

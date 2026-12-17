@@ -93,6 +93,7 @@
       "open_workspace_setting": "Abrir una configuración del espacio de trabajo",
       "nav_workspace_settings": "Ir a la configuración del espacio de trabajo",
       "nav_project_work_items": "Ir a elementos de trabajo",
+      "nav_project_backlog": "Ir a pendientes",
       "open_project_cycle": "Abrir un ciclo",
       "nav_project_cycles": "Ir a ciclos",
       "open_project_module": "Abrir un módulo",

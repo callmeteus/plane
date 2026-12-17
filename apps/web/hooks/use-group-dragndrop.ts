@@ -18,6 +18,7 @@ import { useTranslation } from "@plane/i18n";
 
 type DNDStoreType =
   | EIssuesStoreType.PROJECT
+  | EIssuesStoreType.BACKLOG
   | EIssuesStoreType.MODULE
   | EIssuesStoreType.CYCLE
   | EIssuesStoreType.PROJECT_VIEW

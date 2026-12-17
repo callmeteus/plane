@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Backlog",
+        "short_title": "Backlog",
+        "description": "Il lavoro non ancora pianificato ha una pagina dedicata, così l'elenco degli elementi di lavoro mostra solo il lavoro che sta pianificando.",
+        "toggle_title": "Abilita backlog",
+        "toggle_description": "Gli elementi di lavoro negli stati di backlog vengono elencati nella pagina Backlog invece che nell'elenco degli elementi di lavoro."
+      },
       "time_tracking": {
         "title": "Monitoraggio del tempo",
         "short_title": "Monitoraggio del tempo",

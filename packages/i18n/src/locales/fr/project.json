@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Gérer les fonctionnalités"
         }
+      },
+      "backlog": {
+        "title": "Le backlog n’est pas activé pour ce projet.",
+        "description": "Avec le backlog activé, les éléments de travail aux états de backlog ont leur propre page et la liste des éléments de travail n’affiche que le travail que vous planifiez. Activez-le dans les paramètres du projet.",
+        "primary_button": {
+          "text": "Gérer les fonctionnalités"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "{count, plural, one {# élément de travail} many {# éléments de travail} other {# éléments de travail}} dans le backlog",
+    "empty_state": {
+      "title": "Le backlog est vide",
+      "description": "Les éléments de travail aux états de backlog apparaissent ici. Ajoutez des idées et des demandes au backlog et passez-les à un autre état quand vous êtes prêt à les traiter."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "Cycle",
       "issue_views": "éléments de travail",
       "page": "Page",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "Backlog"
     },
     "verbs": {
       "added": "ajouté",

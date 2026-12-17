@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Spravovat funkce"
         }
+      },
+      "backlog": {
+        "title": "Backlog není pro tento projekt povolen.",
+        "description": "S povoleným backlogem mají pracovní položky ve stavech backlogu vlastní stránku a seznam pracovních položek ukazuje jen práci, kterou plánujete. Povolte jej v nastavení projektu.",
+        "primary_button": {
+          "text": "Spravovat funkce"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "{count, plural, one {# pracovní položka} few {# pracovní položky} many {# pracovní položky} other {# pracovních položek}} v backlogu",
+    "empty_state": {
+      "title": "Backlog je prázdný",
+      "description": "Zde se zobrazují pracovní položky ve stavech backlogu. Přidávejte do backlogu nápady a požadavky a přesuňte je do jiného stavu, až na nich budete chtít pracovat."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "cyklů",
       "issue_views": "pracovních položek",
       "page": "stránek",
-      "intake": "Intake"
+      "intake": "Intake",
+      "backlog": "backlogu"
     },
     "verbs": {
       "added": "přidal(a)",

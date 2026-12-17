@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Pendientes",
+        "short_title": "Pendientes",
+        "description": "Mantenga el trabajo que aún no está planificado en su propia página, para que la lista de elementos de trabajo muestre solo el trabajo que está planificando.",
+        "toggle_title": "Habilitar pendientes",
+        "toggle_description": "Los elementos de trabajo en estados pendientes se muestran en la página Pendientes en lugar de la lista de elementos de trabajo."
+      },
       "time_tracking": {
         "title": "Seguimiento de tiempo",
         "short_title": "Seguimiento de tiempo",

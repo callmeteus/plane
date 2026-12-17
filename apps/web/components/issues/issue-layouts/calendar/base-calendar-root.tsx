@@ -27,6 +27,7 @@ import { handleDragDrop } from "./utils";
 
 export type CalendarStoreType =
   | EIssuesStoreType.PROJECT
+  | EIssuesStoreType.BACKLOG
   | EIssuesStoreType.MODULE
   | EIssuesStoreType.CYCLE
   | EIssuesStoreType.PROJECT_VIEW

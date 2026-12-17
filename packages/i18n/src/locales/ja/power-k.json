@@ -93,6 +93,7 @@
       "open_workspace_setting": "ワークスペースの設定を開く",
       "nav_workspace_settings": "ワークスペースの設定に移動",
       "nav_project_work_items": "作業項目に移動",
+      "nav_project_backlog": "バックログに移動",
       "open_project_cycle": "サイクルを開く",
       "nav_project_cycles": "サイクルに移動",
       "open_project_module": "モジュールを開く",

@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "待办",
+        "short_title": "待办",
+        "description": "将尚未规划的工作放在单独的页面中，让工作项列表只显示您正在规划的工作。",
+        "toggle_title": "启用待办",
+        "toggle_description": "处于待办状态的工作项将显示在待办页面，而不是工作项列表中。"
+      },
       "time_tracking": {
         "title": "时间跟踪",
         "short_title": "时间跟踪",

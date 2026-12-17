@@ -104,6 +104,33 @@ def filter_state_group(params, issue_filter, method, prefix=""):
     return issue_filter
 
 
+# The state groups a work item can be in (triage work items never reach the work item lists)
+ISSUE_STATE_GROUPS = ["backlog", "unstarted", "started", "completed", "cancelled"]
+
+
+def filter_exclude_state_group(params, issue_filter, method, prefix=""):
+    """Leave out the work items whose state is in one of the given groups.
+
+    Narrows whatever group filter is already in place (`state_group`, `type`, or the group a
+    paginated group asks for), so the result is always the intersection of both.
+    """
+    if method == "GET":
+        excluded = [item for item in params.get("exclude_state_group").split(",") if item not in ("", "null")]
+    else:
+        excluded = params.get("exclude_state_group") or []
+        if isinstance(excluded, str):
+            excluded = [excluded]
+    if not excluded:
+        return issue_filter
+
+    key = f"{prefix}state__group__in"
+    groups = issue_filter.get(key, ISSUE_STATE_GROUPS)
+    if isinstance(groups, str):
+        groups = [groups]
+    issue_filter[key] = [group for group in groups if group not in excluded]
+    return issue_filter
+
+
 def filter_estimate_point(params, issue_filter, method, prefix=""):
     if method == "GET":
         estimate_points = [item for item in params.get("estimate_point").split(",") if item != "null"]
@@ -460,4 +487,8 @@ def issue_filters(query_params, method, prefix=""):
         if key in query_params:
             func = value
             func(query_params, issue_filter, method, prefix)
+
+    # runs last, as it narrows the state group filters set above
+    if "exclude_state_group" in query_params:
+        filter_exclude_state_group(query_params, issue_filter, method, prefix)
     return issue_filter

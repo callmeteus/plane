@@ -474,6 +474,13 @@
           }
         }
       },
+      "backlog": {
+        "title": "Backlog",
+        "short_title": "Backlog",
+        "description": "Werk dat nog niet gepland is krijgt een eigen pagina, zodat de lijst met werkitems alleen het werk toont dat je plant.",
+        "toggle_title": "Backlog inschakelen",
+        "toggle_description": "Werkitems met een backlogstatus staan op de Backlog-pagina in plaats van in de lijst met werkitems."
+      },
       "time_tracking": {
         "title": "Tijdregistratie",
         "short_title": "Tijdregistratie",

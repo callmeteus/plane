@@ -50,7 +50,8 @@ import type {
 import { EIssuesStoreType } from "@plane/types";
 // plane ui
 
-import { renderFormattedDate, getFileURL } from "@plane/utils";
+import type { TBacklogScope } from "@plane/utils";
+import { renderFormattedDate, getFileURL, isStateGroupInBacklogScope } from "@plane/utils";
 // store
 import { store } from "@/lib/store-context";
 import { ISSUE_FILTER_DEFAULT_DATA } from "@/store/issue/helpers/base-issues.store";
@@ -106,7 +107,7 @@ export const isWorkspaceLevel = (type: EIssuesStoreType) =>
     ? true
     : false;
 
-type TGetColumnsWithT = TGetColumns & { t: TTranslationStore["t"] };
+type TGetColumnsWithT = TGetColumns & { t: TTranslationStore["t"]; backlogScope?: TBacklogScope };
 
 type TGetGroupByColumns = {
   groupBy: GroupByColumnTypes | null;
@@ -116,6 +117,8 @@ type TGetGroupByColumns = {
   projectId?: string;
   /** Group ids returned by the server, for groupings whose columns come from the data (e.g. parent). */
   groupIds?: string[];
+  /** The list's backlog scope: state and state group columns outside it are left out */
+  backlogScope?: TBacklogScope;
   t: TTranslationStore["t"];
 };
 
@@ -129,6 +132,7 @@ export const getGroupByColumns = ({
   isEpic = false,
   projectId,
   groupIds,
+  backlogScope,
   t,
 }: TGetGroupByColumns): IGroupByColumn[] | undefined => {
   // If no groupBy is specified and includeNone is true, return "All Issues" group
@@ -162,7 +166,7 @@ export const getGroupByColumns = ({
   };
 
   // Get and return the columns for the specified group by option
-  return groupByColumnMap[groupBy]?.({ isWorkspaceLevel, projectId, groupIds, t });
+  return groupByColumnMap[groupBy]?.({ isWorkspaceLevel, projectId, groupIds, backlogScope, t });
 };
 
 const getProjectColumns = (): IGroupByColumn[] | undefined => {
@@ -245,36 +249,40 @@ const getModuleColumns = ({ t }: TGetColumnsWithT): IGroupByColumn[] | undefined
   return modules;
 };
 
-const getStateColumns = ({ projectId }: TGetColumns): IGroupByColumn[] | undefined => {
+const getStateColumns = ({ projectId, backlogScope }: TGetColumnsWithT): IGroupByColumn[] | undefined => {
   const { getProjectStates, projectStates } = store.state;
   const _states = projectId ? getProjectStates(projectId) : projectStates;
   if (!_states) return;
   // map project states to group by columns
-  return _states.map((state) => ({
-    id: state.id,
-    name: state.name,
-    icon: (
-      <div className="size-4 rounded-full">
-        <StateGroupIcon stateGroup={state.group} color={state.color} size={EIconSize.LG} percentage={state.order} />
-      </div>
-    ),
-    payload: { state_id: state.id },
-  }));
+  return _states
+    .filter((state) => isStateGroupInBacklogScope(state.group, backlogScope))
+    .map((state) => ({
+      id: state.id,
+      name: state.name,
+      icon: (
+        <div className="size-4 rounded-full">
+          <StateGroupIcon stateGroup={state.group} color={state.color} size={EIconSize.LG} percentage={state.order} />
+        </div>
+      ),
+      payload: { state_id: state.id },
+    }));
 };
 
-const getStateGroupColumns = (): IGroupByColumn[] => {
+const getStateGroupColumns = ({ backlogScope }: TGetColumnsWithT): IGroupByColumn[] => {
   const stateGroups = STATE_GROUPS;
   // map state groups to group by columns
-  return Object.values(stateGroups).map((stateGroup) => ({
-    id: stateGroup.key,
-    name: stateGroup.label,
-    icon: (
-      <div className="size-4 rounded-full">
-        <StateGroupIcon stateGroup={stateGroup.key} size={EIconSize.LG} />
-      </div>
-    ),
-    payload: {},
-  }));
+  return Object.values(stateGroups)
+    .filter((stateGroup) => isStateGroupInBacklogScope(stateGroup.key, backlogScope))
+    .map((stateGroup) => ({
+      id: stateGroup.key,
+      name: stateGroup.label,
+      icon: (
+        <div className="size-4 rounded-full">
+          <StateGroupIcon stateGroup={stateGroup.key} size={EIconSize.LG} />
+        </div>
+      ),
+      payload: {},
+    }));
 };
 
 const getPriorityColumns = (): IGroupByColumn[] => {

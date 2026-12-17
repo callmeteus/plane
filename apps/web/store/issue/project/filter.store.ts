@@ -19,14 +19,17 @@ import type {
   IssuePaginationOptions,
   TWorkItemFilterExpression,
   TSupportedFilterForUpdate,
+  IIssueFiltersResponse,
 } from "@plane/types";
 import { EIssuesStoreType } from "@plane/types";
-import { handleIssueQueryParamsByLayout } from "@plane/utils";
+import type { TBacklogScope } from "@plane/utils";
+import { getBacklogScopeFilterParams, handleIssueQueryParamsByLayout, isProjectBacklogEnabled } from "@plane/utils";
 import type { IBaseIssueFilterStore } from "../helpers/issue-filter-helper.store";
 import { IssueFilterHelperStore } from "../helpers/issue-filter-helper.store";
 // helpers
 // types
 import type { IIssueRootStore } from "../root.store";
+import type { IProjectIssues } from "./issue.store";
 import { ProjectService } from "@/services/project";
 // constants
 // services
@@ -41,6 +44,7 @@ export interface IProjectIssuesFilter extends IBaseIssueFilterStore {
     subGroupId: string | undefined
   ) => Partial<Record<TIssueParams, string | boolean>>;
   getIssueFilters(projectId: string): IIssueFilters | undefined;
+  getBacklogScope: (projectId: string) => TBacklogScope | undefined;
   // action
   fetchFilters: (workspaceSlug: string, projectId: string) => Promise<void>;
   updateFilterExpression: (
@@ -63,8 +67,15 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
   rootIssueStore: IIssueRootStore;
   // services
   projectService;
+  // which side of the project backlog split these filters list, if any
+  backlogScope: TBacklogScope | undefined;
 
-  constructor(_rootStore: IIssueRootStore) {
+  /**
+   * @param _rootStore
+   * @param backlogScope the side of the project backlog split the list shows; "work_items" applies only while
+   * the project has the backlog view on
+   */
+  constructor(_rootStore: IIssueRootStore, backlogScope?: TBacklogScope) {
     super();
     makeObservable(this, {
       // observables
@@ -81,7 +92,51 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
     this.rootIssueStore = _rootStore;
     // services
     this.projectService = new ProjectService();
+    this.backlogScope = backlogScope;
   }
+
+  /**
+   * The issues store these filters drive
+   */
+  protected getIssuesStore(): IProjectIssues {
+    return this.rootIssueStore.projectIssues;
+  }
+
+  /**
+   * The key the kanban toggles are kept under in the local storage
+   */
+  protected getLocalFiltersKey(): EIssuesStoreType {
+    return EIssuesStoreType.PROJECT;
+  }
+
+  /**
+   * Loads the user's saved filters for the project
+   */
+  protected async fetchUserFilters(workspaceSlug: string, projectId: string): Promise<IIssueFiltersResponse> {
+    return await this.projectService.getProjectUserProperties(workspaceSlug, projectId);
+  }
+
+  /**
+   * Saves the user's filters for the project
+   */
+  protected async saveUserFilters(
+    workspaceSlug: string,
+    projectId: string,
+    _filterType: EIssueFilterType,
+    filters: Partial<IIssueFiltersResponse>
+  ): Promise<void> {
+    await this.projectService.updateProjectUserProperties(workspaceSlug, projectId, filters);
+  }
+
+  /**
+   * The backlog scope the project's list is restricted to, if any
+   * @param projectId
+   */
+  getBacklogScope = (projectId: string): TBacklogScope | undefined => {
+    if (this.backlogScope !== "work_items") return this.backlogScope;
+    const project = this.rootIssueStore.rootStore.projectRoot.project.getProjectById(projectId);
+    return isProjectBacklogEnabled(project) ? "work_items" : undefined;
+  };
 
   get issueFilters() {
     const projectId = this.rootIssueStore.projectId;
@@ -117,7 +172,7 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
       filteredParams
     );
 
-    return filteredRouteParams;
+    return { ...filteredRouteParams, ...getBacklogScopeFilterParams(this.getBacklogScope(projectId)) };
   }
 
   getFilterParams = computedFn(
@@ -135,7 +190,7 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
   );
 
   fetchFilters = async (workspaceSlug: string, projectId: string) => {
-    const _filters = await this.projectService.getProjectUserProperties(workspaceSlug, projectId);
+    const _filters = await this.fetchUserFilters(workspaceSlug, projectId);
 
     const richFilters = _filters?.rich_filters;
     const displayFilters = this.computedDisplayFilters(_filters?.display_filters);
@@ -149,7 +204,7 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
     const currentUserId = this.rootIssueStore.currentUserId;
     if (currentUserId) {
       const _kanbanFilters = this.handleIssuesLocalFilters.get(
-        EIssuesStoreType.PROJECT,
+        this.getLocalFiltersKey(),
         workspaceSlug,
         projectId,
         currentUserId
@@ -181,8 +236,8 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
         set(this.filters, [projectId, "richFilters"], filters);
       });
 
-      this.rootIssueStore.projectIssues.fetchIssuesWithExistingPagination(workspaceSlug, projectId, "mutation");
-      await this.projectService.updateProjectUserProperties(workspaceSlug, projectId, {
+      this.getIssuesStore().fetchIssuesWithExistingPagination(workspaceSlug, projectId, "mutation");
+      await this.saveUserFilters(workspaceSlug, projectId, EIssueFilterType.FILTERS, {
         rich_filters: filters,
       });
     } catch (error) {
@@ -237,14 +292,14 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
           });
 
           if (this.getShouldClearIssues(updatedDisplayFilters)) {
-            this.rootIssueStore.projectIssues.clear(true); // clear issues for local store when some filters like layout changes
+            this.getIssuesStore().clear(true); // clear issues for local store when some filters like layout changes
           }
 
           if (this.getShouldReFetchIssues(updatedDisplayFilters)) {
-            this.rootIssueStore.projectIssues.fetchIssuesWithExistingPagination(workspaceSlug, projectId, "mutation");
+            this.getIssuesStore().fetchIssuesWithExistingPagination(workspaceSlug, projectId, "mutation");
           }
 
-          await this.projectService.updateProjectUserProperties(workspaceSlug, projectId, {
+          await this.saveUserFilters(workspaceSlug, projectId, type, {
             display_filters: _filters.displayFilters,
           });
 
@@ -264,7 +319,7 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
             });
           });
 
-          await this.projectService.updateProjectUserProperties(workspaceSlug, projectId, {
+          await this.saveUserFilters(workspaceSlug, projectId, type, {
             display_properties: _filters.displayProperties,
           });
           break;
@@ -276,9 +331,16 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
 
           const currentUserId = this.rootIssueStore.currentUserId;
           if (currentUserId)
-            this.handleIssuesLocalFilters.set(EIssuesStoreType.PROJECT, type, workspaceSlug, projectId, currentUserId, {
-              kanban_filters: _filters.kanbanFilters,
-            });
+            this.handleIssuesLocalFilters.set(
+              this.getLocalFiltersKey(),
+              type,
+              workspaceSlug,
+              projectId,
+              currentUserId,
+              {
+                kanban_filters: _filters.kanbanFilters,
+              }
+            );
 
           runInAction(() => {
             Object.keys(updatedKanbanFilters).forEach((_key) => {

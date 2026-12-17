@@ -333,7 +333,21 @@
         "primary_button": {
           "text": "Manage features"
         }
+      },
+      "backlog": {
+        "title": "Backlog is not enabled for this project.",
+        "description": "With the backlog enabled, work items in backlog states get their own page and the work items list shows only the work you're planning. Enable it from project settings.",
+        "primary_button": {
+          "text": "Manage features"
+        }
       }
+    }
+  },
+  "project_backlog": {
+    "count": "{count, plural, one {# work item} other {# work items}} in the backlog",
+    "empty_state": {
+      "title": "The backlog is empty",
+      "description": "Work items in backlog states show up here. Add ideas and requests to the backlog and move them to another state when you're ready to work on them."
     }
   },
   "project_modules": {
@@ -545,7 +559,8 @@
       "cycle": "cycle",
       "issue_views": "issue views",
       "page": "page",
-      "intake": "intake"
+      "intake": "intake",
+      "backlog": "backlog"
     },
     "verbs": {
       "added": "added",
