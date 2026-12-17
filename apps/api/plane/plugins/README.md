@@ -13,7 +13,7 @@ plane/plugins/
   importer/
     base.py         Importer, ExternalItem, ExternalComment, ExternalAttachment, ExternalSprint, ...
     engine.py       the import pipeline (sync_link)
-  tasks.py          Celery: scheduler (every 5 min), per-link sync with a lock, run purge
+  tasks.py          Celery: scheduler (every 5 min), per-link sync with a heartbeat lock, run purge
   views.py urls.py  the API (instance / workspace / project)
   example/          built-in example plugin (hidden outside DEBUG), used by the tests
   clickup/          ClickUp importer (a ClickUp List → a project; see clickup/importer.py for the mapping)
@@ -368,8 +368,16 @@ author_avatar_url="", occurred_at=None, provider="", metadata={})` list (`kind`:
   resumes. When pages remain, the link is due again at once (next scheduler tick).
 - **Scheduling & locking**: `schedule_plugin_syncs` (beat, every 5 minutes) queues `sync_project_plugin` for due
   links of instance- and workspace-enabled plugins and pushes `next_sync_at` forward; each run holds
-  `cache.add("plugin_sync_lock:<link>")` (1 h timeout), so runs of a link never overlap. "Sync now" queues a run
+  `cache.add("plugin_sync_lock:<link>", <run token>)`, so runs of a link never overlap. "Sync now" queues a run
   (409 while one is running).
+- **Worker restarts**: the lock expires after 5 minutes and the run extends it while it makes progress (heartbeat
+  before every page, item, retry chunk and file download, at most every 30 s). A worker killed mid-sync (every
+  release recreates it) stops extending it, so within minutes the scheduler closes its run as `error`
+  ("Interrupted (the worker restarted …)"), resets the link from `syncing` and queues it again in the same tick; a
+  run started by "sync now" closes such leftover runs of its link itself. The task is acked early on purpose
+  (`acks_late` would redeliver runs longer than RabbitMQ's 30-minute `consumer_timeout` in a loop); the next run
+  continues from the cursor. A run that stalled past its lock while another run took over stops at its next
+  heartbeat (`error`) and leaves the link alone.
 
 ## API
 

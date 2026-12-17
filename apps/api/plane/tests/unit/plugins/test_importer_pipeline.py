@@ -139,9 +139,11 @@ def storage():
         yield store
 
 
-def run(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED):
+def run(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED, heartbeat=None):
     with sync_pipeline() as mocks, storage() as store:
-        result = sync_link(ProjectPluginLink.objects.select_related("project__workspace").get(pk=link.pk), trigger)
+        result = sync_link(
+            ProjectPluginLink.objects.select_related("project__workspace").get(pk=link.pk), trigger, heartbeat=heartbeat
+        )
     result.mocks = mocks
     result.storage = store
     return result
@@ -609,3 +611,51 @@ def test_importers_get_the_instance_settings(env):
     assert context.instance_settings["import_comments"] is True  # default filled in
     importer = get_plugin("example").get_importer(context)
     assert importer.attachment_max_bytes == 3 * 1024 * 1024
+
+
+# ----------------------------------------------------------------------------------------------------------
+# Heartbeat
+# ----------------------------------------------------------------------------------------------------------
+
+
+def test_the_heartbeat_is_called_for_every_page_item_and_download(env):
+    beats = []
+    result = run(env["link"], heartbeat=lambda: beats.append(1))
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, result.errors
+    # 1 page + 3 items + the downloads of EX-1 (notes.txt, broken.txt; huge.zip is skipped by size)
+    assert len(beats) >= 1 + 3 + 2
+
+
+def test_a_run_another_run_took_over_stops_and_leaves_the_link_alone(env):
+    calls = []
+
+    def heartbeat():
+        calls.append(1)
+        if len(calls) == 2:  # page fetched, then the first item
+            raise engine.SyncInterrupted("Stopped: another sync of this link started.")
+
+    result = run(env["link"], heartbeat=heartbeat)
+    assert result.status == PluginSyncRun.STATUS_ERROR
+    assert result.finished_at is not None
+    assert result.errors[-1] == {"external_id": None, "message": "Stopped: another sync of this link started."}
+    # not an item failure: nothing imported, nothing queued for retry
+    assert result.failed_count == 0
+    assert not ExternalObjectMap.objects.filter(project=env["project"], kind="work_item").exists()
+    link = ProjectPluginLink.objects.get(pk=env["link"].pk)
+    # status, cursor and next sync belong to the run that took over
+    assert link.last_sync_at is None
+    assert not (link.cursor or {}).get("_retry")
+
+
+def test_interrupted_downloads_roll_the_item_back(env):
+    calls = []
+
+    def heartbeat():
+        calls.append(1)
+        if len(calls) == 3:  # page, EX-1, then its first download
+            raise engine.SyncInterrupted("Stopped.")
+
+    result = run(env["link"], heartbeat=heartbeat)
+    assert result.status == PluginSyncRun.STATUS_ERROR
+    assert not Issue.objects.filter(project=env["project"]).exists()
+    assert FileAsset.objects.count() == 0

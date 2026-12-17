@@ -52,6 +52,10 @@ and an imported field changed in Plane is overwritten the next time the item cha
   is dropped from it when it is imported, when the source no longer returns it, or after :data:`MAX_ITEM_ATTEMPTS`
   failed attempts (warning). Importers without ``fetch_items``: the item is imported again when it changes in the
   source (warning in the run).
+- Heartbeat: ``sync_link(heartbeat=...)`` is called before every page, item, retry chunk and file download (the
+  caller extends the link's lock there, see :class:`plane.plugins.tasks.SyncLock`). It raises
+  :class:`SyncInterrupted` when another run of the link took over: the run stops as ``error`` and leaves the link
+  to the other run.
 """
 
 # Python imports
@@ -209,9 +213,18 @@ def item_hash(item):
     )
 
 
+class SyncInterrupted(Exception):
+    """Raised by the heartbeat: another run of the link took over (this one stalled past its lock), so it stops."""
+
+    def __init__(self, message):
+        super().__init__(message)
+        self.message = str(message)
+
+
 class _Run:
-    def __init__(self, link, plugin, trigger):
+    def __init__(self, link, plugin, trigger, heartbeat=None):
         self.link = link
+        self.heartbeat = heartbeat
         self.plugin = plugin
         self.project = link.project
         self.workspace = link.project.workspace
@@ -259,6 +272,11 @@ class _Run:
         self.can_fetch_items = None  # known once the importer exists
         self._failed_now = set()
         self._not_retried = []
+
+    def beat(self):
+        """Progress: let the caller extend the link's lock (raises :class:`SyncInterrupted`)."""
+        if self.heartbeat is not None:
+            self.heartbeat()
 
     def configure(self, context):
         """Apply the instance options of ``context`` (God Mode) to this run."""
@@ -776,6 +794,7 @@ class _Run:
             return None
         if attachment.download is None:
             return None
+        self.beat()
         try:
             content = attachment.download()
         except PluginAuthError:
@@ -1293,10 +1312,11 @@ class _Run:
     def import_item(self, item, importer):
         """:meth:`process_item` in its own transaction. A failure is recorded (error + retry); True on success."""
         external_id = str(item.external_id)
+        self.beat()
         try:
             with transaction.atomic():
                 self.process_item(item, importer)
-        except PluginAuthError:
+        except (PluginAuthError, SyncInterrupted):
             raise
         except Exception as e:
             logger.warning("Plugin import of %s failed: %s", external_id, e)
@@ -1342,6 +1362,7 @@ class _Run:
         ids = list(self.retry)[:MAX_RETRIES_PER_RUN]
         for start in range(0, len(ids), RETRY_BATCH_SIZE):
             chunk = ids[start : start + RETRY_BATCH_SIZE]
+            self.beat()
             try:
                 items = list(importer.fetch_items(chunk) or [])
             except PluginAuthError:
@@ -1398,6 +1419,7 @@ class _Run:
         self.retry_failed(importer)
         for _ in range(MAX_BATCHES_PER_RUN):
             cursor_in = {k: v for k, v in self.cursor.items() if not k.startswith("_")}
+            self.beat()
             batch = importer.fetch_changes(cursor_in)
             if isinstance(batch, tuple):
                 batch = ChangeBatch(
@@ -1548,8 +1570,9 @@ def plugin_context(plugin, link):
     )
 
 
-def sync_link(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED):
-    """Run one sync of ``link`` (the caller holds the link's lock). Returns the :class:`PluginSyncRun`."""
+def sync_link(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED, heartbeat=None):
+    """Run one sync of ``link`` (the caller holds the link's lock; ``heartbeat`` is called while the run makes
+    progress, see :class:`SyncInterrupted`). Returns the :class:`PluginSyncRun`."""
     from plane.plugins.registry import get_plugin, is_enabled_for_workspace
 
     plugin = get_plugin(link.plugin_id)
@@ -1568,9 +1591,10 @@ def sync_link(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED):
         )
         return run
 
-    state = _Run(link, plugin, trigger)
+    state = _Run(link, plugin, trigger, heartbeat=heartbeat)
     ProjectPluginLink.objects.filter(pk=link.pk).update(status=ProjectPluginLink.STATUS_SYNCING)
     fatal = None
+    interrupted = False
     has_more = False
     context = None
     try:
@@ -1578,6 +1602,9 @@ def sync_link(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED):
         state.configure(context)
         importer = plugin.get_importer(context)
         has_more = state.execute(importer)
+    except SyncInterrupted as e:
+        fatal = e.message
+        interrupted = True
     except PluginAuthError as e:
         fatal = f"{e.message} Check the credentials in the workspace integration settings."
     except PluginError as e:
@@ -1608,6 +1635,9 @@ def sync_link(link, trigger=PluginSyncRun.TRIGGER_SCHEDULED):
     run.details = state.details
     run.has_more = has_more
     run.save(disable_auto_set_user=True)
+    if interrupted:
+        # the link (status, cursor, next sync) belongs to the run that took over
+        return run
 
     # the link's own interval, else the instance default (it may have changed since the link was saved)
     if context is not None:
