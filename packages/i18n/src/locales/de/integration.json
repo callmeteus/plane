@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Statuszuordnung"
       },
+      "create_states": {
+        "label": "Status der Quelle im Projekt anlegen",
+        "hint": "Nicht zugeordnete Status ohne gleichnamigen Status im Projekt werden als neue Status derselben Gruppe angelegt, in der Reihenfolge des Boards. Bereits importierte Arbeitselemente werden bei den nächsten Synchronisierungen dorthin verschoben."
+      },
       "epic_mode": {
         "label": "Epics werden zu",
         "hint": "Epics werden als übergeordnete Arbeitselemente oder als Module importiert.",

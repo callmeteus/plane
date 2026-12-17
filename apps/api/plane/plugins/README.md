@@ -111,7 +111,7 @@ class AcmePlugin(Plugin):
         SettingField(key="api_token", kind=KIND_SECRET, label="API token", required=True,
                      hint="Create one in Acme → Profile → API tokens."),
     ]
-    # Project link. Importers also get status_map, epic_mode, archive_deleted and sync_interval_minutes.
+    # Project link. Importers also get status_map, create_states, epic_mode, archive_deleted and sync_interval_minutes.
     project_settings_schema = [
         SettingField(key="board", kind=KIND_SELECT, label="Board", required=True, options_source="boards"),
     ]
@@ -202,7 +202,8 @@ class AcmeImporter(Importer):
 
     def list_statuses(self):
         rows = self.client.get_json(f"/api/boards/{self.board}/statuses")
-        return [ExternalStatus(str(s["id"]), s["name"], "") for s in rows]
+        # in the board's order: the states created from them (create_states) keep it
+        return [ExternalStatus(str(s["id"]), s["name"], s["category"]) for s in rows]
 
     def list_external_ids(self):
         return None   # or every task id of the board, to archive tasks deleted in Acme (archive_deleted)
@@ -272,7 +273,7 @@ options_source=None, depends_on=(), min_value=None, max_value=None)`
 | `fetch_comments(item) -> list[ExternalComment]`                       | When an item has `comments=None` and changed.                                                                                                                                                                                                                                                                                          |
 | `fetch_attachments(item) -> list[ExternalAttachment]`                 | When an item has `attachments=None` and changed.                                                                                                                                                                                                                                                                                       |
 | `fetch_development(item) -> list[ExternalDevelopmentLink] \| None`    | Optional. Pull requests, branches and commits of an item that came with `development=None`, for every item of a page when the link option `import_development` is on. The list is complete (links imported earlier and missing from it are removed). Raise `PluginError` when unreadable (code `DEVELOPMENT_PARTIAL`: this item only). |
-| `list_statuses() -> list[ExternalStatus]`                             | For the status mapping UI.                                                                                                                                                                                                                                                                                                             |
+| `list_statuses() -> list[ExternalStatus]`                             | In the board's order, for the status mapping UI and the link option `create_states` (the missing states are created from it at the start of each run). `ExternalStatus.external_id` is the `status_id` of the items; `category` is the group of the state created for it.                                                              |
 | `list_users() -> list[ExternalUser]`                                  | Informational (matching is by email).                                                                                                                                                                                                                                                                                                  |
 | `list_external_ids() -> set[str] \| None`                             | Every id that still exists (archives deleted items when `archive_deleted`).                                                                                                                                                                                                                                                            |
 
@@ -311,8 +312,30 @@ author_avatar_url="", occurred_at=None, provider="", metadata={})` list (`kind`:
 - **Marked as imported**: activities carry `{"plugin_id", "plugin_name", "url"}` (shown as "via <plugin>"), and the
   automation events they emit have `origin="integration"` (depth 0): automation rules react to imported changes like
   to a user's change; the event's actor is the bot.
-- **Status → state**: link `status_map` (external status id or name → state id) → state with the same name →
-  first state of the `status_category` group → project default state (with a warning in the run).
+- **Status → state**: link `status_map` (external status id or name → state id) → the state created for the status
+  (`State.external_source` = plugin id, `external_id` = status id) → state with the same name → first state of the
+  `status_category` group → project default state (with a warning in the run). Triage states are never picked by
+  name or group.
+- **States** (link option `create_states`, default on; links saved before it existed count as on; importers with
+  `list_statuses`): at the start of each run, the statuses of `list_statuses()`, in the board's order, become
+  project states, so a board with "In review", "QA", "Blocked" keeps those columns instead of being squashed into
+  the default states. For each status the `status_map` does not map: the state created for it earlier; else a
+  non-triage state with the same name (case-insensitive), adopted (its `external_source` / `external_id` are set
+  when empty; a state imported from another source is only used by name); else a new state in the group of the
+  status' `category` (`unstarted` when unknown), with that group's color, after the project's last state. A same-name
+  state that is triage or already belongs to another status of the plugin → the new state is named "Name (Acme)".
+  A state created for a status and deleted in Plane is **not** recreated. When the source renames a status (the
+  last names are kept in the cursor, `_status_names`), its state is renamed unless another state has the name
+  (warning). The run counts `states_created` / `states_updated` in its details and lists the created states in a
+  warning. Listing the statuses or creating a state failing is a warning: the run goes on with the states there
+  are.
+- **Existing imports pick up new states**: when a run creates states and the link already has imported work items,
+  the cursor goes back to a full import (`{}` for `fetch_changes`; the reserved keys such as `_retry` and
+  `_pending_parents` are kept) and `_refresh_states` lists the new state ids. During that pass (paced by
+  `MAX_BATCHES_PER_RUN` / `has_more` like any import, so it can take a few syncs) an item whose content did not
+  change only gets its state re-resolved, and moves only when it now resolves to one of the new states (no
+  notification, counted as `states_reresolved`); changed items are updated as usual. The entry is dropped when the
+  pass reaches the end.
 - **People**: assignees and comment authors are matched by email to active workspace members; assignees must also be
   project members (Member or above). Unmatched people are left out with a warning. Work items are created by the
   bot; the reporter is written in a footer of the description ("Imported from Acme KEY-1 · Reporter: Jane").

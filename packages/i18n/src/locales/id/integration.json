@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Pemetaan status"
       },
+      "create_states": {
+        "label": "Buat status sumber di proyek",
+        "hint": "Status yang belum dipetakan dan tidak memiliki status dengan nama yang sama menjadi status baru dalam grup yang sama, sesuai urutan papan. Item kerja yang sudah diimpor dipindahkan ke status tersebut pada sinkronisasi berikutnya."
+      },
       "epic_mode": {
         "label": "Epik diimpor sebagai",
         "hint": "Epik diimpor sebagai item kerja induk atau sebagai modul.",

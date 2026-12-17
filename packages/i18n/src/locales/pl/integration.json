@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Mapowanie statusów"
       },
+      "create_states": {
+        "label": "Utwórz statusy źródła jako stany",
+        "hint": "Niezmapowane statusy bez stanu o tej samej nazwie stają się nowymi stanami tej samej grupy, w kolejności tablicy. Zaimportowane już elementy pracy zostaną do nich przeniesione podczas kolejnych synchronizacji."
+      },
       "epic_mode": {
         "label": "Importuj epiki jako",
         "hint": "Epiki są importowane jako nadrzędne elementy pracy lub jako moduły.",

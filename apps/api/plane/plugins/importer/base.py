@@ -32,6 +32,7 @@ MAX_ATTACHMENT_SIZE_MB = 100
 # Project link options the framework reads (a plugin lists them in its project settings schema when it supports them)
 CREATE_MEMBERS = "create_members"
 IMPORT_DEVELOPMENT = "import_development"
+CREATE_STATES = "create_states"
 
 # Kinds of ExternalDevelopmentLink (the IssueDevelopmentLink kinds)
 DEV_PULL_REQUEST = "pull_request"
@@ -71,8 +72,16 @@ def importer_link_fields():
             key="status_map",
             kind=KIND_STATUS_MAP,
             label="Status mapping",
-            hint="Which Plane state each status becomes. Unmapped statuses use the state with the same name, "
-            "else one of the same group, else the project's default state.",
+            hint="Which Plane state each status becomes. Unmapped statuses use the state created for them, else the "
+            "state with the same name, else one of the same group, else the project's default state.",
+        ),
+        SettingField(
+            key=CREATE_STATES,
+            kind=KIND_BOOLEAN,
+            label="Create the source's statuses as states",
+            hint="Statuses that are not mapped and have no state with the same name become new states of the same "
+            "group, in the board's order. Work items already imported move to them on the next syncs.",
+            default=True,
         ),
         SettingField(
             key="epic_mode",
@@ -213,8 +222,10 @@ class ExternalUser:
 
 @dataclass
 class ExternalStatus:
-    """A status of the source, listed by :meth:`Importer.list_statuses` for the mapping UI. ``category``: one of
-    :data:`STATUS_CATEGORIES` (used when the status is not mapped and no state has its name)."""
+    """A status of the source, listed by :meth:`Importer.list_statuses` for the mapping UI and the link option
+    ``create_states``. ``external_id``: the ``status_id`` of the items in this status. ``category``: one of
+    :data:`STATUS_CATEGORIES` (the group of the state created for it; used when the status is not mapped and no
+    state has its name)."""
 
     external_id: str
     name: str
@@ -412,7 +423,9 @@ class Importer:
         return None
 
     def list_statuses(self) -> list:
-        """The :class:`ExternalStatus` list of the linked board/list (status mapping UI)."""
+        """The :class:`ExternalStatus` list of the linked board/list, in the board's order (status mapping UI; with
+        the link option ``create_states``, the framework creates the missing states from it at the start of each
+        run)."""
         return []
 
     def list_users(self) -> list:

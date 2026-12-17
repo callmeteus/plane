@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Durum eşleme"
       },
+      "create_states": {
+        "label": "Kaynaktaki durumları projede oluştur",
+        "hint": "Eşlenmemiş ve aynı adlı bir durumu olmayan durumlar, panodaki sırayla aynı grupta yeni durumlar olarak oluşturulur. Daha önce içe aktarılan iş öğeleri sonraki senkronizasyonlarda bunlara taşınır."
+      },
       "epic_mode": {
         "label": "Epikler şuna dönüşür",
         "hint": "Epikler üst iş öğeleri veya modüller olarak içe aktarılır.",

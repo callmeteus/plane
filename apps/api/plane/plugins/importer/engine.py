@@ -15,8 +15,27 @@ and an imported field changed in Plane is overwritten the next time the item cha
   plugin's bot user, with ``integration`` = ``{"plugin_id", "plugin_name", "url"}`` on the activities (shown as
   "via <plugin>") and ``origin="integration"`` on the automation events. The first (full) import sends no
   notifications.
-- Status → state: the link's ``status_map`` (status id or name → state id), else the state with the same name,
-  else the first state of the status category's group, else the project's default state (warning).
+- Status → state: the link's ``status_map`` (status id or name → state id), else the state created for the status
+  (``State.external_source`` = plugin id, ``external_id`` = status id), else the state with the same name, else the
+  first state of the status category's group, else the project's default state (warning). Triage states are never
+  picked by name or group.
+- States (link option ``create_states``, default on; a link without the value counts as on; importers with
+  ``list_statuses``): at the start of each run, every status of ``list_statuses()`` (in the board's order) that the
+  ``status_map`` does not map gets a state: the state created for it earlier, else a non-triage state with the same
+  name (adopted: its external source / id are set when empty; one imported from another source is only used by
+  name), else a new state of the status category's group (``unstarted`` when unknown) with that group's color, after
+  the project's last state. A state created for a status and deleted in Plane is not recreated. A same-name state
+  that is triage or already belongs to another status of the plugin → the new state is named "Name (Plugin)". When
+  the source renames a status (the last names are kept in the cursor, ``_status_names``), its state is renamed
+  unless the new name is taken (warning). Counted as ``states_created`` / ``states_updated`` in the run details,
+  with a warning listing the created states. Listing the statuses or creating a state failing is a warning: the run
+  goes on with the states there are.
+  Re-resolution: when a run creates states and the link already has imported work items, the cursor goes back to a
+  full import (the reserved keys, e.g. ``_retry`` and ``_pending_parents``, are kept) and ``_refresh_states`` lists
+  the ids of the new states. Until that full pass reaches the end (paced by :data:`MAX_BATCHES_PER_RUN` /
+  ``has_more`` like any import), an item whose content did not change only gets its state re-resolved, and is moved
+  only when it now resolves to one of those new states (no notification; items resolving to a state that already
+  existed are left as they are); changed items are updated as usual.
 - People: assignees / comment authors are matched by email to active workspace members (assignees must also be
   project members, Member role or above); the rest are left out with a warning. Work items are created by the bot;
   the reporter is written in the description footer.
@@ -74,6 +93,7 @@ from django.conf import settings
 from django.core import serializers as django_serializers
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import IntegrityError, transaction
+from django.template.defaultfilters import slugify
 from django.utils import timezone
 
 # Third party imports
@@ -97,10 +117,12 @@ from plane.db.models import (
     State,
     WorkspaceMember,
 )
+from plane.db.models.state import StateGroup
 from plane.db.models.user import BotTypeEnum
 from plane.plugins.base import PluginAuthError, PluginContext, PluginError
 from plane.plugins.importer.base import (
     CREATE_MEMBERS,
+    CREATE_STATES,
     DEFAULT_MAX_ATTACHMENT_SIZE_MB,
     DEVELOPMENT_PARTIAL,
     DEV_COMMIT,
@@ -129,12 +151,26 @@ MAX_WARNINGS = 50
 PENDING_PARENTS = "_pending_parents"
 INITIAL_DONE = "_initial_import_done"
 RETRY = "_retry"
+# a full pass that re-resolves the state of the items already imported (see "States" above)
+REFRESH_STATES = "_refresh_states"
+# {status id: name} of the source's statuses at the last run (renames)
+STATUS_NAMES = "_status_names"
 MAX_ITEM_ATTEMPTS = 3
 RETRY_BATCH_SIZE = 100
 MAX_RETRIES_PER_RUN = 200
 MAX_RETRY_IDS = 1000
 MAX_LISTED_IDS = 20
 LABEL_COLORS = ("#3f76ff", "#f59e0b", "#10b981", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16")
+# colors of the states created from the source's statuses, per group: the first one is the color of Plane's default
+# state of the group, the next ones are used as the group gets more states
+STATE_COLORS = {
+    "backlog": ("#60646C", "#8B8D98", "#A1A4AB"),
+    "unstarted": ("#60646C", "#3F76FF", "#6E56CF"),
+    "started": ("#F59E0B", "#3F76FF", "#0EA5E9", "#8B5CF6", "#EC4899"),
+    "completed": ("#46A758", "#10B981", "#0D9488"),
+    "cancelled": ("#9AA4BC", "#E5484D", "#A1A4AB"),
+}
+FALLBACK_STATE_GROUP = "unstarted"
 M = ExternalObjectMap
 INLINE_IMAGE_RE = re.compile(
     rf'<{INLINE_IMAGE_TAG} data-ref="([^"<>]*)"(?: data-width="(\d{{1,5}})")?(?: data-height="(\d{{1,5}})")?>'
@@ -235,6 +271,8 @@ class _Run:
         self.import_development = self.settings.get(IMPORT_DEVELOPMENT) is not False
         # stored explicitly by a workspace admin (the link API never stores true for anybody else)
         self.create_members = self.settings.get(CREATE_MEMBERS) is True
+        # links saved before the option existed have no value: on
+        self.create_states = self.settings.get(CREATE_STATES) is not False
         self._development_off = False
         self._people_done = set()
         # bytes of the inline images of the item being imported (reused when the file is also an attachment)
@@ -247,6 +285,8 @@ class _Run:
         self.cursor = dict(link.cursor or {})
         self.initial = not self.cursor.get(INITIAL_DONE)
         self.notify = not self.initial
+        # ids of the states created by an earlier run that the items already imported may move to (see "States")
+        self.refresh_state_ids = _refresh_ids(self.cursor.get(REFRESH_STATES))
         self.run = PluginSyncRun.objects.create(
             link=link,
             workspace=self.workspace,
@@ -368,8 +408,9 @@ class _Run:
 
     @property
     def states(self):
+        """The project's states a work item can be put in (not deleted, not triage), in order."""
         if self._states is None:
-            self._states = list(State.objects.filter(project=self.project).order_by("sequence"))
+            self._states = list(State.objects.filter(project=self.project).exclude(is_triage=True).order_by("sequence"))
         return self._states
 
     def resolve_state(self, item):
@@ -380,6 +421,11 @@ class _Run:
             target = status_map.get(item.status_name)
         if target and str(target) in by_id:
             return by_id[str(target)]
+        status_id = str(item.status_id or "")
+        if status_id:
+            for state in self.states:
+                if state.external_source == self.plugin.id and state.external_id == status_id:
+                    return state
         name = (item.status_name or "").strip().lower()
         if name:
             for state in self.states:
@@ -394,6 +440,149 @@ class _Run:
         if label and default is not None:
             self.warn(f'Status "{label}" is not mapped; "{default.name}" was used.')
         return default
+
+    # ------------------------------------------------------------------------------------------------------
+    # States from the source's statuses
+    # ------------------------------------------------------------------------------------------------------
+
+    def ensure_states(self, importer):
+        """Create, adopt and rename the states of the source's statuses (link option ``create_states``, see "States"
+        in the module docstring). A failure is a warning: the run goes on with the states there are."""
+        if not self.create_states or not supports_list_statuses(importer):
+            return
+        self.beat()
+        try:
+            statuses = list(importer.list_statuses() or [])
+        except Exception as e:  # noqa: BLE001 - the states are a bonus: the import goes on
+            logger.warning("Plugin status listing failed: %s", e)
+            self.warn(f"Could not read the statuses of {self.plugin.name} to create the states: {_error_message(e)}")
+            return
+        known = self.cursor.get(STATUS_NAMES)
+        known = {str(k): str(v) for k, v in known.items()} if isinstance(known, dict) else {}
+        status_map = self.settings.get("status_map") or {}
+        # every state of the project (triage and deleted ones too: names are unique, deleted ones are not recreated)
+        rows = list(State.all_state_objects.filter(project=self.project))
+        names, created, updated = {}, [], 0
+        for status in statuses:
+            external_id = str(getattr(status, "external_id", "") or "").strip()[:255]
+            name = str(getattr(status, "name", "") or "").strip()[:255]
+            if not external_id or not name or external_id in names:
+                continue
+            names[external_id] = name
+            try:
+                with transaction.atomic():
+                    outcome = self.ensure_state(status, external_id, name, known.get(external_id), status_map, rows)
+            except Exception as e:  # noqa: BLE001 - e.g. a state created meanwhile with the same name
+                logger.warning("Plugin state creation for %s failed: %s", external_id, e)
+                self.warn(f'Could not create the state of the status "{name}": {_error_message(e)}')
+                continue
+            if isinstance(outcome, State):
+                created.append(outcome)
+            elif outcome:
+                updated += 1
+        if names:
+            self.cursor[STATUS_NAMES] = {**known, **names}
+        if updated:
+            self.count("states_updated", updated)
+            self._states = None
+        if created:
+            self.count("states_created", len(created))
+            self.warn(
+                f"Created {len(created)} state(s) from the statuses of {self.plugin.name}: "
+                f"{_id_list(s.name for s in created)}."
+            )
+            self._states = None
+            if M.objects.filter(project=self.project, plugin_id=self.plugin.id, kind=M.KIND_WORK_ITEM).exists():
+                self.start_state_refresh([str(s.id) for s in created])
+        ProjectPluginLink.objects.filter(pk=self.link.pk).update(cursor=self.cursor)
+
+    def ensure_state(self, status, external_id, name, previous_name, status_map, rows):
+        """The state of one status: the new :class:`State`, True when an existing state was adopted or renamed, else
+        None. ``rows``: every state of the project (a created state is added to it)."""
+        live = [s for s in rows if s.deleted_at is None]
+        usable = {str(s.id) for s in live if not _is_triage(s)}
+        target = status_map.get(str(status.external_id)) or status_map.get(status.name)
+        if target and str(target) in usable:
+            return None
+        own = [s for s in rows if s.external_source == self.plugin.id and s.external_id == external_id]
+        mine = next((s for s in own if s.deleted_at is None), None)
+        if mine is None and own:
+            # created for the status and deleted in Plane: not recreated
+            return None
+        if mine is not None:
+            if previous_name is not None and previous_name != name and mine.name != name:
+                return self.rename_state(mine, previous_name, name, live)
+            return None
+        same = next((s for s in live if not _is_triage(s) and s.name.strip().lower() == name.lower()), None)
+        if same is not None:
+            if same.external_source and same.external_source != self.plugin.id:
+                # imported from another source: used by name, left as it is
+                return None
+            if not (same.external_source == self.plugin.id and same.external_id):
+                State.all_state_objects.filter(pk=same.pk).update(
+                    external_source=self.plugin.id, external_id=external_id, updated_by=self.bot
+                )
+                same.external_source, same.external_id = self.plugin.id, external_id
+                return True
+            # the state of another status of the same name: this one gets its own state, named after the plugin
+        taken = {s.name.strip().lower() for s in live}
+        state_name = name
+        if state_name.lower() in taken:
+            state_name = f"{name[:240]} ({self.plugin.name})"[:255]
+            if state_name.lower() in taken:
+                self.warn(f'The status "{name}" has no state of its own: the name "{state_name}" is taken.')
+                return None
+        group = status.category if status.category in STATUS_CATEGORIES else FALLBACK_STATE_GROUP
+        colors = STATE_COLORS[group]
+        state = State(
+            name=state_name,
+            project=self.project,
+            workspace=self.workspace,
+            group=group,
+            color=colors[sum(1 for s in live if s.group == group) % len(colors)],
+            external_source=self.plugin.id,
+            external_id=external_id,
+        )
+        # State.save puts it after the project's last state
+        state.save(created_by_id=self.bot.id)
+        rows.append(state)
+        return state
+
+    def rename_state(self, state, previous_name, name, live):
+        """The source renamed the status of ``state``: rename it, unless another state has the name (warning)."""
+        if any(s.pk != state.pk and s.name.strip().lower() == name.lower() for s in live):
+            self.warn(
+                f'The status "{previous_name}" was renamed to "{name}" in {self.plugin.name}, but another state has '
+                f'that name: the state "{state.name}" was not renamed.'
+            )
+            return None
+        State.all_state_objects.filter(pk=state.pk).update(
+            name=name, slug=slugify(name), updated_by=self.bot, updated_at=timezone.now()
+        )
+        state.name = name
+        return True
+
+    def start_state_refresh(self, state_ids):
+        """Go back to a full import so the items already imported can move to the states just created (``state_ids``).
+        The reserved keys of the cursor (retries, pending parents, ...) are kept."""
+        self.refresh_state_ids = list(dict.fromkeys([*self.refresh_state_ids, *state_ids]))
+        self.cursor = {k: v for k, v in self.cursor.items() if k.startswith("_")}
+        self.cursor[REFRESH_STATES] = self.refresh_state_ids
+        self.warn(
+            "The work items imported earlier are read again from the source to move them to the new states; "
+            "this can take a few syncs."
+        )
+
+    def refresh_state(self, issue, item):
+        """During a state refresh: move an unchanged work item to the state it resolves to now, when it is one of the
+        states created for the refresh (no notification). True when it moved."""
+        state = self.resolve_state(item)
+        if state is None or state.id == issue.state_id or str(state.id) not in self.refresh_state_ids:
+            return False
+        moved = self.update_issue(issue, {"state_id": str(state.id)}, item.url, notification=False)
+        if moved:
+            self.count("states_reresolved")
+        return moved
 
     @property
     def members(self):
@@ -540,8 +729,9 @@ class _Run:
         )
         return issue
 
-    def update_issue(self, issue, data, url=None):
-        """Apply the fields of ``data`` that differ from the work item. Returns True when something changed."""
+    def update_issue(self, issue, data, url=None, notification=None):
+        """Apply the fields of ``data`` that differ from the work item. Returns True when something changed.
+        ``notification``: None = notify unless this is the first import."""
         from plane.app.serializers import IssueCreateSerializer
 
         current = snapshot(issue)
@@ -565,6 +755,7 @@ class _Run:
             Issue.objects.filter(pk=issue.pk).update(description_binary=None)
         self.queue_activity(
             url=url,
+            notification=notification,
             type="issue.activity.updated",
             requested_data=json.dumps(changed, cls=DjangoJSONEncoder),
             issue_id=str(issue.id),
@@ -1229,6 +1420,8 @@ class _Run:
                     self.counts["skipped"] += 1
                 self.set_map(M.KIND_WORK_ITEM, item.external_id, issue.id, mapping, **map_fields)
                 issue.refresh_from_db()
+            elif self.refresh_state_ids and self.refresh_state(issue, item):
+                self.counts["updated"] += 1
             else:
                 self.counts["skipped"] += 1
         if changed:
@@ -1416,6 +1609,7 @@ class _Run:
     def execute(self, importer):
         has_more = False
         self.can_fetch_items = supports_fetch_items(importer)
+        self.ensure_states(importer)
         self.retry_failed(importer)
         for _ in range(MAX_BATCHES_PER_RUN):
             cursor_in = {k: v for k, v in self.cursor.items() if not k.startswith("_")}
@@ -1440,6 +1634,8 @@ class _Run:
         if not has_more:
             self.archive_missing(importer)
             self.cursor[INITIAL_DONE] = True
+            # the full pass of a state refresh reached the end
+            self.cursor.pop(REFRESH_STATES, None)
         return has_more
 
 
@@ -1453,10 +1649,25 @@ def _retry_entries(value):
     return entries
 
 
+def _refresh_ids(value):
+    """The state ids of a ``_refresh_states`` cursor entry."""
+    return [str(i) for i in value] if isinstance(value, list) else []
+
+
+def _is_triage(state):
+    return bool(state.is_triage) or state.group == StateGroup.TRIAGE.value
+
+
 def supports_fetch_items(importer):
     """Whether ``importer`` implements :meth:`Importer.fetch_items`."""
     method = getattr(type(importer), "fetch_items", None)
     return callable(method) and method is not Importer.fetch_items
+
+
+def supports_list_statuses(importer):
+    """Whether ``importer`` implements :meth:`Importer.list_statuses`."""
+    method = getattr(type(importer), "list_statuses", None)
+    return callable(method) and method is not Importer.list_statuses
 
 
 def _id_list(ids):

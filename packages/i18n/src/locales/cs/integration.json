@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Mapování statusů"
       },
+      "create_states": {
+        "label": "Vytvořit statusy zdroje jako stavy",
+        "hint": "Statusy bez mapování a bez stavu se stejným názvem se stanou novými stavy ve stejné skupině, v pořadí nástěnky. Již importované pracovní položky se do nich přesunou při dalších synchronizacích."
+      },
       "epic_mode": {
         "label": "Importovat epiky jako",
         "hint": "Epiky se importují jako nadřazené pracovní položky nebo jako moduly.",

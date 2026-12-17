@@ -25,6 +25,7 @@ from plane.db.models import (
     ModuleIssue,
     PluginSyncRun,
     ProjectPluginLink,
+    State,
     WorkspacePlugin,
 )
 from plane.license.utils.encryption import encrypt_data
@@ -149,7 +150,7 @@ def env(workspace, create_user, jira):
     alice = make_user(workspace, email="alice@acme.com")
     add_member(project, alice)
     link = ProjectPluginLink.objects.create(
-        workspace=workspace, project=project, plugin_id="jira", settings={"board_id": "1"}
+        workspace=workspace, project=project, plugin_id="jira", settings={"board_id": "1", "create_states": False}
     )
     return {"workspace": workspace, "project": project, "states": states, "alice": alice, "link": link, "jira": jira}
 
@@ -397,6 +398,33 @@ def test_statuses_of_the_board(env):
     set_settings(env["link"], board_id="")
     env["link"].refresh_from_db()
     assert plugin.get_importer(plugin_context(plugin, env["link"])).list_statuses() == []
+
+
+def test_the_board_columns_become_states(env):
+    link = env["link"]
+    link.refresh_from_db()
+    link.settings = {k: v for k, v in link.settings.items() if k != "create_states"}  # no value: on
+    link.save()
+    result = run(link)
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, (result.errors, result.warnings)
+
+    states = env["states"]
+    created = list(
+        State.objects.filter(project=env["project"], external_source="jira")
+        .exclude(pk__in=[s.id for s in states.values()])
+        .order_by("sequence")
+    )
+    # in the board's order; "Done" (5) and "In Progress" (3) are adopted, so the other "Done" (77) gets its own
+    assert [(s.name, s.group, s.external_id) for s in created] == [
+        ("To Do", "unstarted", "1"),
+        ("Won't Do", "cancelled", "6"),
+        ("Done (Jira)", "unstarted", "77"),
+    ]
+    assert State.objects.get(pk=states["progress"].id).external_id == "3"
+    assert State.objects.get(pk=states["done"].id).external_id == "5"
+    assert issue_for(env, "101").state_id == states["progress"].id
+    assert issue_for(env, "103").state_id == created[1].id
+    assert result.details["states_created"] == 3 and result.details["states_updated"] == 2
 
 
 def test_status_map_is_used(env):

@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Asocierea statusurilor"
       },
+      "create_states": {
+        "label": "Creează statusurile sursei ca stări",
+        "hint": "Statusurile neasociate și fără o stare cu același nume devin stări noi în același grup, în ordinea panoului. Activitățile deja importate sunt mutate în ele la următoarele sincronizări."
+      },
       "epic_mode": {
         "label": "Epicele devin",
         "hint": "Epicele sunt importate ca activități părinte sau ca module.",

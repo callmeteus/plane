@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Asignación de estados"
       },
+      "create_states": {
+        "label": "Crear los estados del origen en el proyecto",
+        "hint": "Los estados del origen que no estén asignados y no tengan un estado con el mismo nombre se crean como estados nuevos del mismo grupo, en el orden del tablero. Los elementos de trabajo ya importados pasan a ellos en las próximas sincronizaciones."
+      },
       "epic_mode": {
         "label": "Los Epics se convierten en",
         "hint": "Los Epics se importan como elementos de trabajo padre o como módulos.",

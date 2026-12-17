@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Mappatura degli stati"
       },
+      "create_states": {
+        "label": "Crea gli stati dell’origine nel progetto",
+        "hint": "Gli stati non mappati e senza uno stato con lo stesso nome diventano nuovi stati dello stesso gruppo, nell’ordine della bacheca. Gli elementi di lavoro già importati vi vengono spostati nelle prossime sincronizzazioni."
+      },
       "epic_mode": {
         "label": "Gli Epics diventano",
         "hint": "Gli Epics vengono importati come elementi di lavoro principali o come moduli.",

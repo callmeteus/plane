@@ -29,6 +29,7 @@ from plane.db.models import (
     PluginSyncRun,
     ProjectMember,
     ProjectPluginLink,
+    State,
     WorkspaceMember,
     WorkspacePlugin,
 )
@@ -121,7 +122,13 @@ def env(workspace, create_user):
         workspace=workspace,
         project=project,
         plugin_id="example",
-        settings={"board": "board-1", "data": json.dumps(base_data()), "status_map": {"s1": str(states["todo"].id)}},
+        settings={
+            "board": "board-1",
+            "data": json.dumps(base_data()),
+            "status_map": {"s1": str(states["todo"].id)},
+            # the tests of the status resolution on its own; the states created from the statuses: test_states_*
+            "create_states": False,
+        },
     )
     return {"workspace": workspace, "project": project, "states": states, "alice": alice, "bob": bob, "link": link}
 
@@ -659,3 +666,261 @@ def test_interrupted_downloads_roll_the_item_back(env):
     assert result.status == PluginSyncRun.STATUS_ERROR
     assert not Issue.objects.filter(project=env["project"]).exists()
     assert FileAsset.objects.count() == 0
+
+
+# ----------------------------------------------------------------------------------------------------------
+# States created from the source's statuses (link option create_states)
+# ----------------------------------------------------------------------------------------------------------
+
+STATUSES = [
+    {"id": "s1", "name": "To Do", "category": "unstarted"},  # mapped by the link's status_map
+    {"id": "s2", "name": "in progress", "category": "started"},  # an existing state of the same name: adopted
+    {"id": "s4", "name": "Em revisão", "category": "started"},
+    {"id": "s5", "name": "Homologação", "category": "started"},
+    {"id": "s6", "name": "Bloqueado", "category": ""},  # no category: unstarted
+    {"id": "s3", "name": "Weird", "category": "completed"},
+]
+
+
+def states_data(statuses=None):
+    data = base_data()
+    data["statuses"] = [dict(s) for s in (STATUSES if statuses is None else statuses)]
+    return data
+
+
+def with_states(env, data=None, **settings):
+    """The link without a ``create_states`` value (like the links saved before the option existed: on)."""
+    link = env["link"]
+    link.refresh_from_db()
+    link.settings = {
+        **{k: v for k, v in link.settings.items() if k != "create_states"},
+        "data": json.dumps(data or states_data()),
+        **settings,
+    }
+    link.save()
+
+
+def new_states(env):
+    """The states created by the import, in the project's order."""
+    return list(
+        State.objects.filter(project=env["project"], external_source="example")
+        .exclude(pk__in=[s.id for s in env["states"].values()])
+        .order_by("sequence")
+    )
+
+
+def test_states_are_created_from_the_statuses_in_the_board_order(env):
+    last = max(s.sequence for s in env["states"].values())
+    with_states(env)
+    result = run(env["link"])
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, result.errors
+
+    new = new_states(env)
+    assert [(s.name, s.group, s.external_id) for s in new] == [
+        ("Em revisão", "started", "s4"),
+        ("Homologação", "started", "s5"),
+        ("Bloqueado", "unstarted", "s6"),
+        ("Weird", "completed", "s3"),
+    ]
+    assert all(s.sequence > last and s.color in engine.STATE_COLORS[s.group] for s in new)
+    assert result.details["states_created"] == 4 and result.details["states_updated"] == 1
+    assert "Created 4 state(s) from the statuses of Example: Em revisão, Homologação, Bloqueado, Weird." in (
+        result.warnings
+    )
+    # the state of the same name is adopted (its name is kept); the mapped status gets no state
+    progress = State.objects.get(pk=env["states"]["progress"].id)
+    assert (progress.name, progress.external_source, progress.external_id) == ("In Progress", "example", "s2")
+    assert not State.objects.filter(project=env["project"], name="To Do").exists()
+
+    # the work items are in them
+    assert issue_for(env, "2").state_id == new[3].id
+    assert issue_for(env, "1").state_id == progress.id
+    assert issue_for(env, "3").state_id == env["states"]["todo"].id
+    assert not any("is not mapped" in w for w in result.warnings)
+    # nothing was imported before the states: no refresh
+    assert engine.REFRESH_STATES not in link_cursor(env)
+
+    second = run(env["link"])
+    assert "states_created" not in second.details and "states_updated" not in second.details
+    assert len(new_states(env)) == 4
+
+
+def test_states_of_the_same_name_are_adopted(env):
+    State.all_state_objects.create(
+        name="Triage", color="#4E5355", group="triage", is_triage=True, project=env["project"]
+    )
+    done = env["states"]["done"]
+    State.objects.filter(pk=done.id).update(external_source="jira", external_id="10")
+    statuses = [
+        {"id": "x1", "name": "IN REVIEW", "category": "started"},
+        {"id": "x2", "name": "Triage", "category": "backlog"},  # triage states are never adopted
+        {"id": "x3", "name": "Done", "category": "completed"},  # imported from another source: used by name
+        {"id": "x4", "name": "in review", "category": "started"},  # the state of the name belongs to x1 now
+    ]
+    with_states(env, states_data(statuses))
+    result = run(env["link"])
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, result.errors
+
+    review = State.objects.get(pk=env["states"]["review"].id)
+    assert (review.name, review.external_source, review.external_id) == ("In Review", "example", "x1")
+    assert [(s.name, s.group, s.external_id) for s in new_states(env)] == [
+        ("Triage (Example)", "backlog", "x2"),
+        ("in review (Example)", "started", "x4"),
+    ]
+    done.refresh_from_db()
+    assert (done.name, done.external_source, done.external_id) == ("Done", "jira", "10")
+    assert result.details["states_updated"] == 1 and result.details["states_created"] == 2
+
+
+def test_states_deleted_in_plane_are_not_recreated(env):
+    with_states(env)
+    run(env["link"])
+    weird = State.objects.get(project=env["project"], external_id="s3")
+    State.all_state_objects.filter(pk=weird.pk).update(deleted_at=timezone.now())
+
+    data = states_data()
+    data["items"][1].update(title="Auth epic v2", updated_at="2026-02-01T00:00:00Z")
+    with_states(env, data)
+    result = run(env["link"])
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, result.errors
+    assert "states_created" not in result.details
+    assert not State.objects.filter(project=env["project"], name="Weird").exists()
+    # the status resolves like before the option: no category, so the default state
+    assert issue_for(env, "2").state_id == env["states"]["todo"].id
+
+
+def test_states_follow_the_statuses_renamed_in_the_source(env):
+    with_states(env)
+    run(env["link"])
+    weird = State.objects.get(project=env["project"], external_id="s3")
+
+    def rename(name):
+        statuses = [dict(s) for s in STATUSES]
+        statuses[-1]["name"] = name
+        with_states(env, states_data(statuses))
+        return run(env["link"])
+
+    result = rename("Odd")
+    weird.refresh_from_db()
+    assert (weird.name, weird.slug) == ("Odd", "odd")
+    assert result.details["states_updated"] == 1 and "states_created" not in result.details
+
+    # renamed in Plane only: kept
+    State.objects.filter(pk=weird.pk).update(name="Strange")
+    result = run(env["link"])
+    weird.refresh_from_db()
+    assert weird.name == "Strange" and "states_updated" not in result.details
+
+    # another state has the new name: not renamed, with a warning
+    result = rename("Done")
+    weird.refresh_from_db()
+    assert weird.name == "Strange"
+    assert any('was renamed to "Done"' in w and '"Strange" was not renamed' in w for w in result.warnings)
+    assert "states_created" not in result.details and "states_updated" not in result.details
+
+
+def test_the_status_map_wins_over_the_states(env):
+    todo, done = env["states"]["todo"], env["states"]["done"]
+    # a mapping to a state that does not exist does not count
+    status_map = {"s1": str(todo.id), "Weird": str(done.id), "s4": "00000000-0000-0000-0000-000000000000"}
+    with_states(env, status_map=status_map)
+    result = run(env["link"])
+    assert [s.name for s in new_states(env)] == ["Em revisão", "Homologação", "Bloqueado"]
+    assert result.details["states_created"] == 3
+    assert issue_for(env, "2").state_id == done.id
+
+    # mapped after its state was created: the mapping wins
+    with_states(env, status_map={"s1": str(todo.id)})
+    run(env["link"])
+    weird = State.objects.get(project=env["project"], external_id="s3")
+    assert issue_for(env, "2").state_id == weird.id
+    data = states_data()
+    data["items"][1].update(title="Auth epic v2", updated_at="2026-02-01T00:00:00Z")
+    with_states(env, data, status_map={"s1": str(todo.id), "s3": str(env["states"]["cancelled"].id)})
+    run(env["link"])
+    assert issue_for(env, "2").state_id == env["states"]["cancelled"].id
+
+
+def test_no_states_are_created_when_the_option_is_off(env):
+    set_data(env["link"], states_data())  # the fixture's link has create_states off
+    before = State.all_state_objects.filter(project=env["project"]).count()
+    result = run(env["link"])
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, result.errors
+    assert State.all_state_objects.filter(project=env["project"]).count() == before
+    assert not State.objects.filter(project=env["project"], external_source="example").exists()
+    assert "states_created" not in result.details
+    assert issue_for(env, "2").state_id == env["states"]["todo"].id
+    assert any('"Weird" is not mapped' in w for w in result.warnings)
+    assert engine.STATUS_NAMES not in link_cursor(env)
+
+
+def test_work_items_imported_before_move_to_the_new_states(env):
+    todo, done = env["states"]["todo"], env["states"]["done"]
+    set_data(env["link"], states_data())
+    run(env["link"])  # before the option: squashed into the existing states
+    assert issue_for(env, "2").state_id == todo.id
+    # moved by hand in Plane; its status resolves to a state that already existed, so the refresh leaves it alone
+    Issue.objects.filter(pk=issue_for(env, "1").pk).update(state_id=done.id)
+
+    with_states(env, page_size=1)
+    with patch.object(engine, "MAX_BATCHES_PER_RUN", 1):
+        first = run(env["link"])
+        assert first.status == PluginSyncRun.STATUS_SUCCESS, first.errors
+        assert first.has_more and first.details["states_created"] == 4
+        assert any("read again from the source" in w for w in first.warnings)
+        cursor = link_cursor(env)
+        # back to a full import (page 1 of 3), the reserved keys kept
+        assert cursor["offset"] == 1 and cursor["since"] == ""
+        assert cursor[engine.INITIAL_DONE] is True
+        assert cursor[engine.REFRESH_STATES] == [str(s.id) for s in new_states(env)]
+        assert issue_for(env, "1").state_id == done.id
+
+        second = run(env["link"])
+        weird = State.objects.get(project=env["project"], external_id="s3")
+        assert issue_for(env, "2").state_id == weird.id
+        assert second.updated_count == 1 and second.details["states_reresolved"] == 1
+        calls = second.mocks["issue_activity"].call_args_list
+        assert calls and all(call.kwargs["notification"] is False for call in calls)
+
+        third = run(env["link"])
+    assert not third.has_more
+    cursor = link_cursor(env)
+    assert engine.REFRESH_STATES not in cursor and cursor["since"] == "2026-01-01T12:00:00Z"
+    assert issue_for(env, "3").state_id == todo.id and issue_for(env, "1").state_id == done.id
+
+    fourth = run(env["link"])
+    assert (fourth.created_count, fourth.updated_count) == (0, 0) and "states_created" not in fourth.details
+
+
+def test_a_failure_reading_the_statuses_is_a_warning(env):
+    from plane.plugins.base import PluginError
+    from plane.plugins.example.importer import ExampleImporter
+
+    def broken(self):
+        raise PluginError("HTTP 500")
+
+    with_states(env)
+    with patch.object(ExampleImporter, "list_statuses", broken):
+        result = run(env["link"])
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, result.errors
+    assert "Could not read the statuses of Example to create the states: HTTP 500" in result.warnings
+    assert result.created_count == 3 and not new_states(env)
+    assert issue_for(env, "2").state_id == env["states"]["todo"].id
+
+
+def test_a_state_that_cannot_be_created_is_a_warning(env):
+    from django.db import IntegrityError
+
+    original = engine._Run.ensure_state
+
+    def flaky(self, status, *args):
+        if status.name == "Homologação":
+            raise IntegrityError("duplicate key value violates unique constraint")
+        return original(self, status, *args)
+
+    with_states(env)
+    with patch.object(engine._Run, "ensure_state", flaky):
+        result = run(env["link"])
+    assert result.status == PluginSyncRun.STATUS_SUCCESS, result.errors
+    assert [s.name for s in new_states(env)] == ["Em revisão", "Bloqueado", "Weird"]
+    assert any('Could not create the state of the status "Homologação"' in w for w in result.warnings)
