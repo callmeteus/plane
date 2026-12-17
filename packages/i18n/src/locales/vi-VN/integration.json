@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Ánh xạ trạng thái"
       },
+      "create_states": {
+        "label": "Tạo các trạng thái của nguồn trong dự án",
+        "hint": "Các trạng thái chưa được ánh xạ và không có trạng thái cùng tên sẽ trở thành trạng thái mới trong cùng nhóm, theo thứ tự của bảng. Các mục công việc đã nhập sẽ được chuyển sang chúng trong các lần đồng bộ tiếp theo."
+      },
       "epic_mode": {
         "label": "Epic được nhập thành",
         "hint": "Epic được nhập dưới dạng mục công việc cha hoặc mô-đun.",

@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Mapeamento de status"
       },
+      "create_states": {
+        "label": "Criar os status da origem como estados",
+        "hint": "Status sem mapeamento e sem um estado com o mesmo nome viram novos estados do mesmo grupo, na ordem do quadro. Os itens de trabalho já importados passam para eles nas próximas sincronizações."
+      },
       "epic_mode": {
         "label": "Os Epics se tornam",
         "hint": "Os Epics são importados como itens de trabalho pai ou como módulos.",

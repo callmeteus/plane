@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Correspondance des statuts"
       },
+      "create_states": {
+        "label": "Créer les statuts de la source comme états",
+        "hint": "Les statuts sans correspondance et sans état du même nom deviennent de nouveaux états du même groupe, dans l’ordre du tableau. Les éléments de travail déjà importés y passent lors des prochaines synchronisations."
+      },
       "epic_mode": {
         "label": "Les Epics deviennent",
         "hint": "Les Epics sont importés comme éléments de travail parents ou comme modules.",

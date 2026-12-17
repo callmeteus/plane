@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Statustoewijzing"
       },
+      "create_states": {
+        "label": "Statussen van de bron in het project aanmaken",
+        "hint": "Statussen zonder toewijzing en zonder status met dezelfde naam worden nieuwe statussen in dezelfde groep, in de volgorde van het bord. Al geïmporteerde werkitems worden bij de volgende synchronisaties daarnaartoe verplaatst."
+      },
       "epic_mode": {
         "label": "Epics worden",
         "hint": "Epics worden geïmporteerd als bovenliggende werkitems of als modules.",

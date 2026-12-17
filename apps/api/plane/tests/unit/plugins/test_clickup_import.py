@@ -107,6 +107,7 @@ def env(workspace, create_user):
             "list_id": "L1",
             "sprint_folder_id": "F1",
             "status_map": {"to do": str(states["backlog"].id)},
+            "create_states": False,
         },
     )
     return {"workspace": workspace, "project": project, "states": states, "alice": alice, "link": link}

@@ -450,6 +450,10 @@
       "status_map": {
         "label": "Status mapping"
       },
+      "create_states": {
+        "label": "Create the source's statuses as states",
+        "hint": "Statuses that are not mapped and have no state with the same name become new states of the same group, in the board's order. Work items already imported move to them on the next syncs."
+      },
       "epic_mode": {
         "label": "Epics become",
         "hint": "Epics are imported as parent work items or as modules.",
