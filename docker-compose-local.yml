@@ -128,12 +128,13 @@ services:
       dockerfile: Dockerfile.dev
       args:
         DOCKER_BUILDKIT: 1
-    restart: "no"
+    # keeps running: applies new migrations as soon as their files change (git pull, makemigrations)
+    restart: unless-stopped
     networks:
       - dev_env
     volumes:
       - ./apps/api:/code
-    command: ./bin/docker-entrypoint-migrator.sh --settings=plane.settings.local
+    command: ./bin/docker-entrypoint-migrator-local.sh --settings=plane.settings.local
     env_file:
       - ./apps/api/.env
     depends_on:
