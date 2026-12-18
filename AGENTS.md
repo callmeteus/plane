@@ -38,6 +38,7 @@
 - A merge conflict in the lockfile means another PR added a migration to the same app first: merge `preview`, delete your migration, and run `makemigrations` again
 - `migration-check.yml` fails a PR that touches migrations when the lockfile does not match the migration graph
 - Locally (`docker-compose-local.yml`) the `migrator` keeps running and applies new migrations by itself when their files change (pull, branch switch, makemigrations); see `apps/api/bin/docker-entrypoint-migrator-local.sh`
+- Locally the Celery `worker` and `beat-worker` restart by themselves when a Python file under `apps/api/plane/` changes (`apps/api/bin/dev-autoreload.sh`), like `runserver` does for the API
 
 ## Backend tests (Docker)
 
