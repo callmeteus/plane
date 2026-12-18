@@ -37,6 +37,7 @@
 - Generate migrations with `uv run python manage.py makemigrations <app> -n <name>`. The command also rewrites `apps/api/migrations_lockfile.txt`; commit it with the migration and never edit it by hand
 - A merge conflict in the lockfile means another PR added a migration to the same app first: merge `preview`, delete your migration, and run `makemigrations` again
 - `migration-check.yml` fails a PR that touches migrations when the lockfile does not match the migration graph
+- Locally (`docker-compose-local.yml`) the `migrator` keeps running and applies new migrations by itself when their files change (pull, branch switch, makemigrations); see `apps/api/bin/docker-entrypoint-migrator-local.sh`
 
 ## Backend tests (Docker)
 
